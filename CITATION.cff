@@ -14,7 +14,7 @@ authors:
   - family-names: Del Pin
     given-names: Marco
 repository-code: "https://github.com/marcodelpin/tollens"
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.25011866
 identifiers:
   - type: doi

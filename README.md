@@ -206,7 +206,7 @@ Cite two things: the version of Tollens and the id of the element.
   split in its message, repository, version); GitHub shows it as "Cite this repository". Each release
   has a DOI on Zenodo: cite the DOI of the version you used rather than the repository address.
   Version 1.0: https://doi.org/10.5281/zenodo.25011866. All versions (resolves to the latest): https://doi.org/10.5281/zenodo.25011865.
-- The element: its id, for example "Tollens 1.0.0, A0045". An old code (K12, L8, ...) still
+- The element: its id, for example "Tollens 1.1.0, A0045". An old code (K12, L8, ...) still
   resolves: look it up in the `alias` column of `ids.tsv` or run `python3 tools/ids.py resolve K12`.
 - An exact file: when a citation must point at one file as it was (a snippet, a control, a table),
   add its SWHID from Software Heritage (https://archive.softwareheritage.org), which identifies that
