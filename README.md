@@ -159,7 +159,7 @@ run it from Git Bash or WSL; `tools/ids.py` uses `fcntl` where it exists and `ms
 a Mathlib dependency that no file imports, so the first `lake build` downloads it (run
 `lake exe cache get` first to fetch prebuilt files). CI runs `lake build` (failing on any `sorry`)
 and `bash verify.sh` on every push. The warnings `not explicitly referenced` printed by `lake build`
-for five unused hypotheses are intended: they show premises that carry no weight.
+for eight unused hypotheses are intended: they show premises that carry no weight.
 
 ## Ids and how to cite
 

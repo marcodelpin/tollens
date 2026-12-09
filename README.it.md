@@ -176,7 +176,7 @@ uscita 3). Su Windows va eseguito da Git Bash o WSL; `tools/ids.py` usa `fcntl` 
 una dipendenza da Mathlib che nessun file importa, quindi il primo `lake build` la scarica (eseguire
 prima `lake exe cache get` per scaricare i file precompilati). La CI esegue `lake build` (fallendo su
 qualunque `sorry`) e `bash verify.sh` a ogni push. Gli avvisi `not explicitly referenced` stampati da
-`lake build` per cinque ipotesi non usate sono voluti: mostrano premesse che non reggono alcun peso.
+`lake build` per otto ipotesi non usate sono voluti: mostrano premesse che non reggono alcun peso.
 
 ## Id e come citare
 
