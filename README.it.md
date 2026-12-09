@@ -101,6 +101,7 @@ pagina dice "ampiezza: non ancora misurata".
   supervalutazionismo, gradi di verità, contestualismo, nichilismo) come insiemi alternativi di
   premesse, calibrati su una trattazione formale pubblicata e collegati alle righe sul gradualismo
   del dominio dell'aborto.
+- **Etica animale** - `animal-ethics/README.md` (A0136-A0142, `Proofs/AnimalEthics/`). L'argomento dei casi marginali, le risposte per specie, relazionale e della potenzialità con le loro obiezioni, la replica di Singer, e lo stesso criterio a soglia applicato nel dominio aborto (M1, M5 importati).
 - **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
   usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
 

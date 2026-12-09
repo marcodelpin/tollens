@@ -92,6 +92,7 @@ follow; until then every page says "breadth: not yet measured".
   classical premise set (inconsistent) and the main responses (epistemicism, supervaluationism,
   degrees of truth, contextualism, nihilism) as alternative premise sets, calibrated against a
   published formal treatment and linked to the gradualism rows of the abortion domain.
+- **Animal ethics** - `animal-ethics/README.md` (A0136-A0142, `Proofs/AnimalEthics/`). The argument from marginal cases, the kind-based, relational and potentiality replies with their objections, Singer's reply, and the same threshold criterion applied in the abortion domain (M1, M5 imported).
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 

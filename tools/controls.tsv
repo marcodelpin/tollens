@@ -301,3 +301,11 @@ A0117	A0117.2	V8_induced_control	app-type-mismatch	proof-only
 A0117	A0117.3	V8_heap_instance_control	unsolved-goals	proof-only
 A0118	A0118.1	V9_continuum_control	app-type-mismatch,tactic-rewrite	proof-only
 A0118	A0118.2	V9_gradualism_control	omega	model:V9_gradualism_as_degrees
+A0136	A0136.1	amc_dilemma_control	decide	model:amc_without_consistency_model
+A0136	A0136.2	amc_threshold_gives_consistency_control	app-type-mismatch,tactic-rewrite	proof-only
+A0137	A0137.1	kind_view_splits_equal_degree_control	omega	proof-only
+A0138	A0138.1	kind_view_status_moves_with_norm_control	omega	proof-only
+A0139	A0139.1	relational_view_splits_equal_degree_control	omega	proof-only
+A0140	A0140.1	potentiality_vs_every_human_control	omega	proof-only
+A0141	A0141.1	singer_reply_vs_split_verdicts_control	app-type-mismatch	proof-only
+A0142	A0142.1	same_threshold_both_domains_control	omega	proof-only
