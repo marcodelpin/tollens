@@ -103,6 +103,7 @@ pagina dice "ampiezza: non ancora misurata".
   del dominio dell'aborto.
 - **Fine vita** - `end-of-life/README.md` (A0119-A0123, `Proofs/EndOfLife/`). Le premesse del dominio dell'aborto applicate invariate a eutanasia, sospensione dei trattamenti, sedazione palliativa e suicidio assistito, con gli insiemi di premesse coerenti nei due domini e quelli minimi che non lo sono.
 - **Libero arbitrio** - `free-will/README.md` (A0130-A0135, `Proofs/FreeWill/`). L'argomento della conseguenza di van Inwagen (regole Alpha e Beta), il contromodello pubblicato a Beta (McKay e Johnson) come modello Lean, la riparazione con Beta 2 e due repliche compatibiliste (il miracolo locale di Lewis; l'analisi condizionale con l'obiezione di Lehrer).
+- **Sentenze** - `rulings/README.it.md` (A0124-A0129, `Proofs/Rulings/`). Corte costituzionale, ordinanza 207/2018 e sentenza 242/2019 (aiuto al suicidio, caso Cappato): l'argomento della Corte dalla legge n. 219/2017 all'illegittimità parziale dell'art. 580 c.p., le posizioni contrarie riportate dalla sentenza, e un insieme minimo in contrasto con "la vita è un bene indisponibile".
 - **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
   usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
 

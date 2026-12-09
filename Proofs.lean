@@ -47,3 +47,4 @@ import Proofs.SocialChoice.Models
 import Proofs.Vagueness.Sorites
 import Proofs.EndOfLife.EndOfLife
 import Proofs.FreeWill.Consequence
+import Proofs.Rulings.Cappato

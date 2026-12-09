@@ -311,6 +311,17 @@ A0122	A0122.1	EL4_assistance_forbidden_control	tactic-assumption	proof-only
 A0122	A0122.2	EL4_assistance_permitted_control	tactic-assumption	proof-only
 A0123	A0123.1	EL5_equivalence_inconsistent_control	tactic-assumption	proof-only
 A0123	A0123.2	EL5_two_domain_model_control	decide	model:EL5_two_domain_model
+A0124	A0124.1	law219_step_control	app-type-mismatch	proof-only
+A0125	A0125.1	unconstitutional_in_part_control	app-type-mismatch	proof-only
+A0125	A0125.2	without_ratio_control	decide	model:without_ratio_countermodel
+A0126	A0126.1	state_position_control	type-mismatch	proof-only
+A0127	A0127.1	court_vs_indisponibility_control	app-type-mismatch	proof-only
+A0127	A0127.2	no_case_control	decide	model:no_case_model
+A0127	A0127.3	no_lawful_control	decide	model:no_lawful_model
+A0127	A0127.4	no_ratio_control	decide	model:no_ratio_model
+A0127	A0127.5	no_indisponible_control	decide	model:no_indisponible_model
+A0128	A0128.1	strong_indisponibility_vs_law219_control	app-type-mismatch	proof-only
+A0129	A0129.1	exemption_scope_control	app-type-mismatch	proof-only
 A0130	A0130.1	FW1_consequence_argument_control	app-type-mismatch	proof-only
 A0130	A0130.2	FW1_no_beta_control	unsolved-goals	model:FW2_argument_countermodel@A0131
 A0131	A0131.1	FW2_beta_countermodel_control	app-type-mismatch	model:FW2_beta_countermodel
