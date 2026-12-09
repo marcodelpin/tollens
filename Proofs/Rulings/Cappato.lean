@@ -18,42 +18,55 @@
 namespace Rulings.Cappato
 
 /-- A0124 (VALID) The step from law n. 219/2017 that the court takes in 242/2019, par. 2.3: a
-    person in the conditions of the ruling may already, under the law in force, take the decision
-    to accept death, by refusing life-sustaining treatment together with deep continuous
-    sedation. Irreversibility of the pathology is not used by this step. -/
+    person kept alive by life-sustaining treatment and capable of deciding may already, under the
+    law in force, take the decision to accept death, by asking for the interruption of that
+    treatment together with deep continuous palliative sedation, to which the person consents.
+    The request and the consent are conditions inside that permission (`lawfulDeath`). The
+    sedation provision is used with its own condition, the patient's consent; the court's
+    reading extends it only to the suffering caused by the lawful refusal of life support
+    (`refractory`). Irreversibility of the pathology and the intolerable suffering are not used
+    by this step. -/
 theorem law219_step {P : Type}
     (Irreversible Intolerable Sustained Capable : P -> Prop)
-    (CapableToAct MayRefuse Refractory MayBeSedated MayChooseDeath : P -> Prop)
+    (CapableToAct RequestsWithdrawal ConsentsSedation : P -> Prop)
+    (MayRefuse Refractory MayBeSedated MayChooseDeath : P -> Prop)
     -- refusal [legal premise] law n. 219/2017, art. 1, c. 5 (F0159): every person capable of acting may refuse or interrupt any treatment, also one needed to survive
     (refusal : forall p, CapableToAct p -> MayRefuse p)
-    -- sedation [legal premise] law n. 219/2017, art. 2, c. 2 (F0159): with suffering refractory to treatment, and the patient's consent, deep continuous palliative sedation
-    (sedation : forall p, Refractory p -> MayBeSedated p)
+    -- sedation [legal premise] law n. 219/2017, art. 2, c. 2 (F0159): in the presence of suffering refractory to treatment the physician may use deep continuous palliative sedation in association with pain therapy, with the patient's consent (MayBeSedated p: that sedation may be given to p)
+    (sedation : forall p, Refractory p -> ConsentsSedation p -> MayBeSedated p)
     -- capacity [Court's premise] [interpretive premise] full capacity to decide freely counts as capacity to act under law n. 219/2017 (242/2019, par. 2.3, F0156)
     (capacity : forall p, Capable p -> CapableToAct p)
-    -- refractory [Court's premise] [interpretive premise] art. 2, c. 2 also covers the suffering caused by a lawful refusal of life support (242/2019, par. 2.3, quoting 207/2018, F0156)
-    (refractory : forall p, Sustained p -> Intolerable p -> Refractory p)
-    -- lawfulDeath [Court's premise] refusing life support with sedation is a decision to accept death that the law already allows (242/2019, par. 2.3, F0156)
-    (lawfulDeath : forall p, Sustained p -> MayRefuse p -> MayBeSedated p -> MayChooseDeath p) :
+    -- refractory [Court's premise] [interpretive premise] art. 2, c. 2 also covers the suffering caused by the patient's lawful refusal of life support: for a person kept alive by it, who may refuse it and asks for its interruption, that suffering counts as refractory (242/2019, par. 2.3, quoting 207/2018, F0156)
+    (refractory : forall p, Sustained p -> MayRefuse p -> RequestsWithdrawal p -> Refractory p)
+    -- lawfulDeath [Court's premise] if a person kept alive by life support may refuse it, and the sedation may be given whenever the person asks for the interruption and consents to the sedation, then the law already allows the person to take the decision to accept death by that request, with binding effect on third parties (MayChooseDeath p) (242/2019, par. 2.3, F0156)
+    (lawfulDeath : forall p, Sustained p -> MayRefuse p ->
+      (RequestsWithdrawal p -> ConsentsSedation p -> MayBeSedated p) -> MayChooseDeath p) :
     forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> MayChooseDeath p := by
-  intro p _ hi hs hc
-  exact lawfulDeath p hs (refusal p (capacity p hc)) (sedation p (refractory p hs hi))
+  intro p _ _ hs hc
+  exact lawfulDeath p hs (refusal p (capacity p hc))
+    (fun hw hcs => sedation p (refractory p hs (refusal p (capacity p hc)) hw) hcs)
 
-/-- A0125 (VALID) The court's conclusion in 242/2019, par. 2.3 and 8: for a person in the four
-    conditions, punishing aid to suicide is unconstitutional (artt. 2, 13 and 32, second
-    paragraph, of the Constitution). The decisive premise is `ratio`, the court's equal-treatment
-    step from the lawful refusal of life support to aid. -/
+/-- A0125 (VALID) The court's finding against the absolute ban, 242/2019, par. 2.3: for a person in
+    the four conditions, the absolute criminal ban on aid to suicide limits the freedom of
+    self-determination in the choice of therapies (artt. 2, 13 and 32, second paragraph, of the
+    Constitution) without being required, and is unconstitutional in that part. This is not the
+    operative declaration of par. 8, which also requires a decision formed autonomously and
+    freely, the manner provided by artt. 1 and 2 of law n. 219/2017 (for earlier facts,
+    equivalent safeguards, par. 7) and the verification by a public structure (row A0129): those
+    conditions are not premises or conclusions here. The decisive premise is `ratio`, the
+    court's equal-treatment step from the lawful refusal of life support to aid. -/
 theorem unconstitutional_in_part {P : Type}
     (Irreversible Intolerable Sustained Capable : P -> Prop)
-    (MayChooseDeath BanRequired LimitsChoice UnconstitutionalPart : P -> Prop)
+    (MayChooseDeath BanRequired LimitsChoice AbsoluteBanUnconstitutional : P -> Prop)
     -- lawful [Court's premise] the conclusion of A0124: in the four conditions the law already allows the decision to accept death (242/2019, par. 2.3, F0156)
     (lawful : forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> MayChooseDeath p)
     -- ratio [Court's premise] [interpretive premise] equal treatment: if the value of life does not exclude respecting that decision, it does not require an absolute criminal ban on aid (242/2019, par. 2.3, F0156)
     (ratio : forall p, MayChooseDeath p -> Capable p -> Not (BanRequired p))
     -- limits [Court's premise] in the four conditions the absolute ban limits the patient's freedom of self-determination in the choice of therapies (242/2019, par. 2.3, F0156)
     (limits : forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> LimitsChoice p)
-    -- test [Court's premise] [interpretive premise] a ban that limits that freedom without being required by the protection of another constitutional interest is unconstitutional in that part (207/2018, par. 9, F0157)
-    (test : forall p, LimitsChoice p -> Not (BanRequired p) -> UnconstitutionalPart p) :
-    forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> UnconstitutionalPart p := by
+    -- test [Court's premise] [interpretive premise] an absolute ban that limits that freedom without being required by the protection of another constitutional interest is unconstitutional in that part (207/2018, par. 9, F0157)
+    (test : forall p, LimitsChoice p -> Not (BanRequired p) -> AbsoluteBanUnconstitutional p) :
+    forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> AbsoluteBanUnconstitutional p := by
   intro p hr hi hs hc
   exact test p (limits p hr hi hs hc) (ratio p (lawful p hr hi hs hc) hc)
 
@@ -73,16 +86,20 @@ theorem without_ratio_countermodel :
     (And.intro (fun _ _ h => absurd trivial h) (fun h => h)))
 
 /-- A0126 (VALID) The position of the Avvocatura generale dello Stato, as 242/2019 reports it
-    (Ritenuto in fatto, par. 2): the freedom to end one's life must be ensured "usque ad vitae
-    supremum exitum", so the execution of the decision stays with the person alone, to keep a
-    change of mind possible to the last instant; then the ban on aid is required in every case,
-    the four conditions included. -/
+    (Ritenuto in fatto, par. 2): the incrimination of aid is "intrinsecamente ragionevole",
+    because the freedom to end one's life must be ensured "usque ad vitae supremum exitum", so
+    that the execution of the decision stays with the person alone and a change of mind remains
+    possible to the last instant. Formalized, as a reconstruction: for every person capable of
+    deciding, and so for a person in the four conditions, the ban on aid is required. The ruling
+    reports the conclusion as the ban being reasonable; reading it as the ban being required, and
+    the step from the execution reserved to the person to that requirement (`rethink`), are this
+    formalization's, not sentences of the ruling. -/
 theorem state_position {P : Type}
     (Irreversible Intolerable Sustained Capable : P -> Prop)
     (ReservedToPerson BanRequired : P -> Prop)
     -- reserved [Avvocatura's premise] the execution of the decision to end one's life must stay with the person alone, for every person capable of deciding (242/2019, Ritenuto in fatto, par. 2, F0156)
     (reserved : forall p, Capable p -> ReservedToPerson p)
-    -- rethink [Avvocatura's premise] what must stay with the person alone may not be done with the help of others: the ban is required (242/2019, Ritenuto in fatto, par. 2, F0156)
+    -- rethink [Avvocatura's premise] [interpretive premise] a reconstruction, not a sentence of the ruling: what must stay with the person alone may not be done with the help of others, so the ban on aid is required; the ruling reports the Avvocatura's conclusion as the ban being intrinsically reasonable (242/2019, Ritenuto in fatto, par. 2, F0156)
     (rethink : forall p, ReservedToPerson p -> BanRequired p) :
     forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> BanRequired p := by
   intro p _ _ _ hc
@@ -165,21 +182,26 @@ theorem strong_indisponibility_vs_law219 {P : Type}
     False :=
   strongIndisponible a (lawful a caseA.1 caseA.2.1 caseA.2.2.1 caseA.2.2.2)
 
-/-- A0129 (VALID) The scope of the exemption: art. 580 c.p. as it reads after 242/2019 punishes
-    aid unless the four conditions AND the verification by a public structure of the national
-    health service (after the opinion of the ethics committee) both hold. So aid to a person
-    not kept alive by life-sustaining treatment stays punishable, and so does aid without the
-    verification. Read for a suicide that takes place; the other elements of the offence are
-    left out. -/
+/-- A0129 (VALID) The scope of the exemption, for aid given after the publication of 242/2019:
+    art. 580 c.p. as it reads after that ruling (par. 8 and operative part) leaves aid unpunished
+    only when the four conditions hold, the decision was formed autonomously and freely, the aid
+    was given in the manner provided by artt. 1 and 2 of law n. 219/2017, and a public structure
+    of the national health service verified the conditions and the manner of execution (after
+    the opinion of the ethics committee). So aid given after publication to a person not kept
+    alive by life-sustaining treatment stays punishable, and so does aid given after publication
+    without the verification. For earlier facts the ruling accepts safeguards substantially
+    equivalent to these (par. 7); they are not formalized. Read for a suicide that takes place;
+    the other elements of the offence are left out, and so are later decisions on art. 580. -/
 theorem exemption_scope {P : Type}
     (Irreversible Intolerable Sustained Capable : P -> Prop)
-    (Verified Aided Punishable : P -> Prop)
-    -- amended [legal premise] art. 580 c.p. (F0158) as amended by 242/2019, par. 8 (F0156): aid to suicide is punishable unless the four conditions and the verification by a public health structure all hold
-    (amended : forall p, Aided p ->
-      Not ((Irreversible p /\ Intolerable p /\ Sustained p /\ Capable p) /\ Verified p) -> Punishable p) :
-    (forall p, Aided p -> Not (Sustained p) -> Punishable p) /\
-      (forall p, Aided p -> Not (Verified p) -> Punishable p) :=
-  And.intro (fun p ha hs => amended p ha (fun h => hs h.1.2.2.1))
-    (fun p ha hv => amended p ha (fun h => hv h.2))
+    (FreelyFormed ByLaw219 Verified After Aided Punishable : P -> Prop)
+    -- amended [legal premise] art. 580 c.p. (F0158) as amended by 242/2019, par. 8 and operative part (F0156), for aid given after the publication of the ruling (After p): aid to suicide is punishable unless the four conditions, a decision formed autonomously and freely (FreelyFormed p), the manner of artt. 1 and 2 of law n. 219/2017 (ByLaw219 p) and the verification by a public health structure (Verified p) all hold
+    (amended : forall p, After p -> Aided p ->
+      Not (((Irreversible p /\ Intolerable p /\ Sustained p /\ Capable p) /\ FreelyFormed p /\ ByLaw219 p) /\
+        Verified p) -> Punishable p) :
+    (forall p, After p -> Aided p -> Not (Sustained p) -> Punishable p) /\
+      (forall p, After p -> Aided p -> Not (Verified p) -> Punishable p) :=
+  And.intro (fun p ht ha hs => amended p ht ha (fun h => hs h.1.1.2.2.1))
+    (fun p ht ha hv => amended p ht ha (fun h => hv h.2))
 
 end Rulings.Cappato
