@@ -1,0 +1,271 @@
+id	kind	themes	path	title	alias	depth	review	status_note
+A0001	argument	abortion	abortion/snippets/A0001.lean	Root capacity; killing an innocent only to save a life; after rape: wrong but excused	L1	1	lean	2 not met: 8 [fact] premise(s) without a source on their line (kills, notNecessary, allKill, onlyLifeSavingIsNecessary, ...); 3 met: row names answer with a formal reference; 4 not met: no calibration against a published formal result
+A0002	argument	abortion	abortion/snippets/A0002.lean	Absolute ban, no exception even for the mother's life	L2	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0003	argument	abortion	abortion/snippets/A0003.lean	Absolute ban plus a rape exception as a permission	L3	1	lean	2 not met: 4 [fact] premise(s) without a source on their line (hK, kills, rapeNotConsented, ordinaryConsented); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0004	argument	abortion	abortion/snippets/A0004.lean	Root capacity plus IVF that discards embryos	L4	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (kills); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0005	argument	abortion	abortion/snippets/A0005.lean	Arguments: "life begins at conception" (literal), "unique DNA", "union of gametes", "if your mother had aborted you"	L5	1	lean	2 not met: 12 [fact] premise(s) without a source on their line (before, claim, gameteAlive, biology, ...); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0006	argument	abortion	abortion/snippets/A0006.lean	"Not a human being", "cluster of cells", "part of her body", "potential life", "parasite"	C1	1	lean	2 not met: 20 [fact] premise(s) without a source on their line (claim, adultIsCells, adultIsHuman, organismNotPart, ...); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0007	argument	abortion	abortion/snippets/A0007.lean	Lacks a property NOW (consciousness, heartbeat, viability)	C2	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (lacksP); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0008	argument	abortion	abortion/snippets/A0008.lean	Developed rationality or self-awareness (Warren, Tooley)	C3	1	lean	2 not met: 3 [fact] premise(s) without a source on their line (neverHad, lacks, neverWill); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0009	argument	abortion	abortion/snippets/A0009.lean	Has HAD consciousness (McMahan, Boonin)	C4	1	lean	2 not met: 8 [fact] premise(s) without a source on their line (sleeperNotConsciousNow, grows, hk, hk1, ...); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0010	argument	abortion,abortion/gradualism,vagueness	abortion/snippets/A0010.lean	Birth as the line	C5	1	lean	2 not met: 3 [fact] premise(s) without a source on their line (pretermBorn, fetusUnborn, moreDeveloped); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0011	argument	abortion,abortion/gradualism,vagueness	abortion/snippets/A0011.lean	Viability as the line	C6	1	lean	2 not met: 3 [fact] premise(s) without a source on their line (alike, vx, nvy); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0012	argument	abortion,abortion/gradualism,vagueness	abortion/snippets/A0012.lean	Gradualism	C7	1	lean	2 not met: 2 [fact] premise(s) without a source on their line (younger, before); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0013	argument	abortion	abortion/snippets/A0013.lean	Bodily autonomy (Thomson), rape case	C8	1	lean	2 not met: 6 [fact] premise(s) without a source on their line (rape, withdraws, reclaimKills, disconnectEndsUse, ...); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0014	argument	abortion	abortion/snippets/A0014.lean	Bodily autonomy, consensual sex with contraception	C9	1	lean	2 not met: 3 [fact] premise(s) without a source on their line (precautions, residual, prudent); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0015	argument	abortion	abortion/snippets/A0015.lean	A right "for any reason" plus a ban on sex-selective abortion	C10	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0016	argument	abortion	abortion/snippets/A0016.lean	Wrong, but should not be criminalised (harm reduction)	C11	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (H2); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0017	argument	abortion	abortion/snippets/A0017.lean	"Legal, so moral"; "it happens anyway, so moral"	C12	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0018	argument	abortion	abortion/snippets/A0018.lean	Relativism: right and wrong = what the local law says	C13	1	lean	2 not met: 3 [fact] premise(s) without a source on their line (forbiddenHere, allowedThere, allowedThere); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0019	argument	abortion	abortion/snippets/A0019.lean	Impairment argument (Hendricks 2019): grants the fetus is not a person	L6	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0020	argument	abortion	abortion/snippets/A0020.lean	Double effect (death never intended as a means)	L7	1	lean	2 not met: 2 [fact] premise(s) without a source on their line (means, necessary); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0021	argument	abortion	abortion/snippets/A0021.lean	"Never kill a human being" (consistent life ethic) plus death penalty	L8	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (kills); 3 met: snippet theorem `CL1_innocence_principle_allows_execution` states the answer; 4 not met: no calibration against a published formal result
+A0022	argument	abortion	abortion/snippets/A0022.lean	"It's my choice" as an argument; "fetus as patient"	L9	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (wanted); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0023	argument	abortion	abortion/snippets/A0023.lean	Actual Future Principle (Harman 1999)	C14	1	lean	2 not met: 2 [fact] premise(s) without a source on their line (abortionPreventsIt, aborted); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0024	argument	abortion	abortion/snippets/A0024.lean	Contractarianism (rights only for parties to agreement)	C15	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (cannot); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0025	argument	abortion	abortion/snippets/A0025.lean	Sex equality (bans burden only women)	C16	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (only); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0026	argument	abortion	abortion/snippets/A0026.lean	"Conscience decides" as a general principle	C17	1	lean	2 not met: 1 [fact] premise(s) without a source on their line (approved); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0027	argument	abortion	abortion/snippets/A0027.lean	Withdrawal of support after rape (Thomson, TR1) and self-defence against an innocent threat (McDonough, DR7); Little's role-based duty (1999) is not formalized	C18	1	lean	2 not met: 2 [fact] premise(s) without a source on their line (rape, withdraws); 3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0028	argument	classics,classics/goedelontological	classics/snippets/A0028.lean	Goedel's ontological argument, Scott's variant: necessary existence, consistency, modal collapse	K1	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0029	argument	classics,classics/goedelontological	classics/snippets/A0029.lean	Goedel's ontological argument, Goedel's original definition of essence	K2	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0030	argument	classics,classics/condorcet,social-choice	classics/snippets/A0030.lean	Condorcet's paradox: coherent voters, cyclic majority	K3	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0031	argument	classics,classics/anselm	classics/snippets/A0031.lean	Anselm's ontological argument (Proslogion II): Oppenheimer-Zalta 1991, the Prover9 simplification, Rushby's PVS premises	K4	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0032	argument	classics,classics/anselm	classics/snippets/A0032.lean	Gaunilo's perfect island: the same form over islands, and the reply that blocks it	K5	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names reply with a formal reference; 4 met: agrees with a published formal verdict
+A0033	argument	classics,classics/aquinas	classics/snippets/A0033.lean	Aquinas, Prima via (the argument from motion)	K6	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: A0035 names it with reply; 4 not met: published verdict: n/a, not agreement
+A0034	argument	classics,classics/aquinas	classics/snippets/A0034.lean	Aquinas, Tertia via (possibility and necessity): the quantifier shift, the premises that repair it, the regress of caused necessities	K7	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: A0035 names it with reply; 4 not met: agrees with an informal published verdict only
+A0035	argument	classics,classics/aquinas	classics/snippets/A0035.lean	Hume, Dialogues concerning Natural Religion, Part IX: infinite succession, the whole and its parts, the material universe	K8	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names reply with a formal reference; 4 not met: agrees with an informal published verdict only
+A0036	argument	classics,classics/kant	classics/snippets/A0036.lean	Kant, Formula of Universal Law (practical contradiction reading): the lying promise	K9	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: A0057 names it with objection; 4 not met: published verdict: outcome only, not agreement
+A0037	argument	classics,classics/kant	classics/snippets/A0037.lean	Constant's objection: the murderer at the door, and Kant's reply (1797)	K10	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names answer with a formal reference; 4 not met: agrees with the published verdict on the outcome only
+A0038	argument	classics,classics/kant	classics/snippets/A0038.lean	the maxim-description problem: the same act under two descriptions	K11	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 not met: agrees with an informal published verdict only
+A0039	argument	classics,classics/descartes	classics/snippets/A0039.lean	Descartes, Meditation V: a supremely perfect being exists (existence as a predicate)	K12	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0040	argument	classics,classics/descartes	classics/snippets/A0040.lean	Kant, existence is not a real predicate: only the conditional follows	K13	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0041	argument	classics,classics/spinoza	classics/snippets/A0041.lean	Spinoza, Ethics I: P7, P11 (God necessarily exists), P14 (God the only substance)	K14	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0042	argument	classics,classics/spinoza	classics/snippets/A0042.lean	Leibniz's objection to Ethics I P5: two substances sharing one attribute	K15	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 met: agrees with a published formal verdict
+A0043	argument	classics,classics/evil	classics/snippets/A0043.lean	Leibniz, Theodicy and Monadology 53-55: the actual world is the best of all possible worlds	K16	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0044	argument	classics,classics/evil	classics/snippets/A0044.lean	Mackie, Evil and Omnipotence (1955): the logical problem of evil	K17	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: the page calls the comparison informal (A0043-A0046 (Leibniz's best of all possible worlds; Mackie's ...)
+A0045	argument	classics,classics/evil	classics/snippets/A0045.lean	Plantinga, God, Freedom, and Evil (1974): the free will defense	K18	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0046	argument	classics,classics/evil	classics/snippets/A0046.lean	Voltaire and Hume against Leibniz: much evil, so not the best possible world	K19	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0047	argument	classics,classics/paley	classics/snippets/A0047.lean	Paley, Natural Theology ch. 1-3: the watch and the works of nature, as a deduction	K20	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0048	argument	classics,classics/paley	classics/snippets/A0048.lean	Paley as an inference to the best explanation; Darwin's natural selection as a rival	K21	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0049	argument	classics,classics/paley	classics/snippets/A0049.lean	Hume, Dialogues Parts IV-V: many designers, an imperfect designer, a designer of the designer	K22	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0050	argument	classics,classics/pascal	classics/snippets/A0050.lean	Pascal, Pensees 233 (Brunschvicg) / 418 (Lafuma): the wager	K23	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: the page calls the comparison informal (For A0047-A0051 the "published verdict" column reports the i ...)
+A0051	argument	classics,classics/pascal	classics/snippets/A0051.lean	The many-gods objection (Diderot): two religions, each promising an infinite reward	K24	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 not met: agrees with an informal published verdict only
+A0052	argument	classics,classics/pascal	classics/snippets/A0052.lean	Hajek, Waging War on Pascal's Wager (2003): mixed strategies	K25	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0053	argument	classics,classics/cogito	classics/snippets/A0053.lean	Descartes, the cogito as an inference: valid in classical logic, invalid in a free logic without Principles I.10	K26	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0054	argument	classics,classics/cogito	classics/snippets/A0054.lean	Lichtenberg, "es denkt": from "thinking occurs" to "there is a thinker"	K27	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 not met: agrees with an informal published verdict only
+A0055	argument	classics,classics/cogito	classics/snippets/A0055.lean	Kant, first paralogism (B410-411): a thinking being is a substance	K28	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0056	argument	classics,classics/cogito	classics/snippets/A0056.lean	Hintikka, the performative reading: "I do not exist" is false whenever uttered	K29	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0057	argument	classics,classics/kant,classics/hegel	classics/snippets/A0057.lean	Hegel against Kant, the empty formalism objection (Philosophy of Right, par. 135 remark)	K30	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 not met: agrees with an informal published verdict only
+A0058	argument	classics,classics/hegel	classics/snippets/A0058.lean	Contradiction: explosion in classical logic, no explosion in Priest's LP	K31	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 met: agrees with a published formal verdict
+A0059	argument	classics,classics/nietzsche	classics/snippets/A0059.lean	Eternal recurrence (WP 1066) and Simmel's three wheels	K32	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0060	argument	classics,classics/nietzsche	classics/snippets/A0060.lean	Genealogy of morals and the genetic fallacy	K33	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 not met: agrees with an informal published verdict only
+A0061	argument	classics,classics/nietzsche	classics/snippets/A0061.lean	Perspectivism ("no facts, only interpretations", WP 481) and self-refutation	K34	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 not met: agrees with an informal published verdict only
+A0062	argument	classics,classics/frege	classics/snippets/A0062.lean	Frege's Basic Law V and Russell's paradox (letter of 16 June 1902)	K35	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0063	argument	classics,classics/frege	classics/snippets/A0063.lean	The repairs: a typed reading of Basic Law V, and Frege's way out (Appendix, V')	K36	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0064	argument	classics,classics/intuitionism	classics/snippets/A0064.lean	Hilbert: the excluded middle (tertium non datur) and what it gives	K37	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0065	argument	classics,classics/intuitionism	classics/snippets/A0065.lean	Brouwer: the excluded middle not valid, and not false	K38	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0066	argument	classics,classics/foreknowledge	classics/snippets/A0066.lean	The argument from divine foreknowledge (Luther, De servo arbitrio, 1525; SEP Basic Argument)	K39	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0067	argument	classics,classics/foreknowledge	classics/snippets/A0067.lean	The replies: Boethius (conditioned necessity), Ockham (the necessity of the past), Erasmus (De libero arbitrio, 1524)	K40	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names replies with a formal reference; 4 met: agrees with a published formal verdict
+A0068	argument	classics,classics/euthyphro	classics/snippets/A0068.lean	Plato, Euthyphro 10a-11b: Socrates' argument and the Euthyphro dilemma	K41	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0069	argument	classics,classics/euthyphro	classics/snippets/A0069.lean	The third way: goodness grounded in God's nature (Adams, Alston), and the dilemma relocated	K42	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objection with a formal reference; 4 met: agrees with a published formal verdict
+A0070	argument	classics,classics/contingency	classics/snippets/A0070.lean	Copleston's argument from contingency (BBC debate with Russell, 1948)	K43	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: A0071 names it with replies; 4 met: agrees with a published formal verdict
+A0071	argument	classics,classics/contingency	classics/snippets/A0071.lean	Russell's replies to Copleston: the universe is just there; necessity belongs to propositions	K44	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names replies with a formal reference; 4 not met: agrees with an informal published verdict only
+A0072	argument	classics,classics/leibnizclarke	classics/snippets/A0072.lean	Leibniz's shift argument against absolute space and Clarke's reply (correspondence 1715-1716)	K45	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names reply with a formal reference; 4 met: agrees with a published formal verdict
+A0073	argument	classics,classics/leibnizclarke	classics/snippets/A0073.lean	Black's two spheres (1952) and the identity of indiscernibles	K46	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0074	argument	classics,classics/trolley	classics/snippets/A0074.lean	Foot (1967): the trolley driver, double effect and negative duties	K47	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0075	argument	classics,classics/trolley	classics/snippets/A0075.lean	Thomson (1976, 1985, 2008): the bystander at the switch, the loop and the reversal	K48	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 met: agrees with a published formal verdict
+A0076	argument	classics,classics/chineseroom	classics/snippets/A0076.lean	Searle (1980, 1984): the Chinese room and the syllogism against strong AI	K49	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names answers with a formal reference; 4 met: agrees with a published formal verdict
+A0077	argument	classics,classics/chineseroom	classics/snippets/A0077.lean	The replies to the Chinese room: systems (Dennett, Hofstadter), virtual mind, robot	K50	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names replies with a formal reference; 4 met: agrees with a published formal verdict
+A0078	argument	classics,classics/turing	classics/snippets/A0078.lean	Turing (1950) and Searle (1980): the imitation game as a sufficient criterion and the Chinese room	K51	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names replies with a formal reference; 4 not met: agrees with an informal published verdict only
+A0079	argument	classics,classics/wittgenstein	classics/snippets/A0079.lean	Tractatus 6.54: the book by its own criterion of sense	K52	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0080	argument	classics,classics/wittgenstein	classics/snippets/A0080.lean	Tractatus 6.54: the ladder, resolute and traditional readings	K53	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0081	argument	classics,classics/wittgenstein	classics/snippets/A0081.lean	Turing in 1939: explosion, the bridge and the hidden contradiction	K54	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names objections with a formal reference; 4 not met: agrees with an informal published verdict only
+A0082	argument	classics,classics/wittgenstein	classics/snippets/A0082.lean	Wittgenstein in 1939: "don't draw any conclusions from a contradiction"	K55	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names reply with a formal reference; 4 not met: agrees with an informal published verdict only
+A0083	argument	classics,classics/wittgenstein	classics/snippets/A0083.lean	Kripke's sceptic: plus, quus and the finite record	K56	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names answer with a formal reference; 4 not met: agrees with an informal published verdict only
+A0084	argument	classics,classics/wittgenstein	classics/snippets/A0084.lean	Replies to Kripke's sceptic: meaning as a primitive fact, dispositions	K57	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names replies with a formal reference; 4 not met: agrees with an informal published verdict only
+A0085	argument	classics,classics/wittgenstein	classics/snippets/A0085.lean	The private language argument (PI 243-315), Orthodox reading	K58	1	lean	2 not met: premises not tagged by kind in the snippet; 3 not met: no objection or reply formalized; 4 not met: agrees with an informal published verdict only
+A0086	argument	classics,classics/wittgenstein	classics/snippets/A0086.lean	The Cartesian reply to the private language argument	K59	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: row names reply with a formal reference; 4 not met: agrees with an informal published verdict only
+A0087	argument	economics,economics/euro	economics/snippets/A0087.lean	E7 against C7: the debt ratio after a spending cut	X1	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E7 / C7); 4 not met: no calibration against a published formal result
+A0088	argument	economics,economics/euro	economics/snippets/A0088.lean	E13 against C13: Tinbergen, two targets and the instruments	X2	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E13 / C13); 4 not met: no calibration against a published formal result
+A0089	argument	economics,economics/euro	economics/snippets/A0089.lean	E5 against C5: the channels of adjustment under a fixed exchange rate	X3	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E5 / C5); 4 not met: no calibration against a published formal result
+A0090	argument	economics,economics/euro	economics/snippets/A0090.lean	E11 against C11: the Marshall-Lerner condition	X4	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E11 / C11); 4 not met: no calibration against a published formal result
+A0091	argument	economics,economics/euro	economics/snippets/A0091.lean	E9 against C9: exchange-rate pass-through	X5	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E9 / C9); 4 not met: no calibration against a published formal result
+A0092	argument	economics,economics/euro	economics/snippets/A0092.lean	E2 against C2: a private foreign-debt crisis	X6	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E2 / C2); 4 not met: no calibration against a published formal result
+A0093	argument	economics,economics/euro	economics/snippets/A0093.lean	E1 against C1: optimum currency area and endogeneity	X7	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E1 / C1); 4 not met: no calibration against a published formal result
+A0094	argument	economics,economics/euro	economics/snippets/A0094.lean	E6 against C6: who adjusts	X8	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E6 / C6); 4 not met: no calibration against a published formal result
+A0095	argument	economics	economics/snippets/A0095.lean	E8 against C8: what "sustainable" means	X9	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E8 / C8); 4 not met: no calibration against a published formal result
+A0096	argument	economics	economics/snippets/A0096.lean	E10 against C10: real wages after a devaluation	X10	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E10 / C10); 4 not met: no calibration against a published formal result
+A0097	argument	economics	economics/snippets/A0097.lean	E16 against C20: Italy and the EU budget	X11	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E16 / C20); 4 not met: no calibration against a published formal result
+A0098	argument	economics	economics/snippets/A0098.lean	E17 against C16: the single market in a recession	X12	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E17 / C16); 4 not met: no calibration against a published formal result
+A0099	argument	economics	economics/snippets/A0099.lean	E18 against C19: the euro's international role	X13	1	lean	2 not met: premises not tagged by kind in the snippet; 3 met: thesis and published answer paired (E18 / C19); 4 not met: no calibration against a published formal result
+A0100	argument	social-choice,classics/condorcet	social-choice/snippets/A0100.lean	Arrow's theorem, 2 voters and 3 alternatives	S1	2	lean	3 not met: no objection or reply formalized; 4 met: named in an agreeing calibration bullet
+A0101	argument	social-choice,social-choice/arrow	social-choice/snippets/A0101.lean	drop non-dictatorship: the dictatorship of voter 1	S2	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0102	argument	social-choice,social-choice/arrow	social-choice/snippets/A0102.lean	drop weak Pareto: an imposed ranking	S3	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0103	argument	social-choice,social-choice/arrow	social-choice/snippets/A0103.lean	drop IIA: the Borda count	S4	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0104	argument	social-choice,social-choice/arrow	social-choice/snippets/A0104.lean	drop transitivity, 2 voters: each pair has its own decisive voter	S5	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0105	argument	social-choice,social-choice/arrow,classics/condorcet	social-choice/snippets/A0105.lean	drop transitivity, 3 voters: pairwise majority (Condorcet's paradox, classics K3)	S6	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0106	argument	social-choice,social-choice/arrow	social-choice/snippets/A0106.lean	drop unrestricted domain, 2 voters: each voter ranks a > b > c or c > b > a	S7	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0107	argument	social-choice,social-choice/arrow	social-choice/snippets/A0107.lean	drop unrestricted domain, 3 voters: single-peaked rankings (Black)	S8	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0108	argument	social-choice,social-choice/arrow	social-choice/snippets/A0108.lean	drop "at least three alternatives": two alternatives	S9	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0109	argument	social-choice,social-choice/arrow	social-choice/snippets/A0109.lean	drop completeness: the unanimity relation	S10	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0110	argument	vagueness,vagueness/sorites	vagueness/snippets/A0110.lean	the classical sorites: an inconsistent premise set	V1	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0111	argument	vagueness,vagueness/sorites	vagueness/snippets/A0111.lean	the line-drawing form: bivalence alone yields a sharp line	V2	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0112	argument	vagueness,vagueness/sorites	vagueness/snippets/A0112.lean	epistemicism: a sharp cutoff, unknown	V3	3	lean	4 not met: no calibration against a published formal result
+A0113	argument	vagueness,vagueness/sorites	vagueness/snippets/A0113.lean	supervaluationism: truth on every admissible sharpening	V4	3	lean	4 not met: no calibration against a published formal result
+A0114	argument	vagueness,vagueness/sorites	vagueness/snippets/A0114.lean	degrees of truth: Lukasiewicz on a finite scale	V5	3	lean	4 not met: no calibration against a published formal result
+A0115	argument	vagueness,vagueness/sorites	vagueness/snippets/A0115.lean	contextualism: each step true in its own context	V6	3	lean	4 not met: no calibration against a published formal result
+A0116	argument	vagueness,vagueness/sorites	vagueness/snippets/A0116.lean	nihilism: "heap" applies to nothing	V7	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0117	argument	vagueness,vagueness/sorites	vagueness/snippets/A0117.lean	calibration: supervenience, tolerance and connectedness (Dzhafarov)	V8	2	lean	3 not met: no objection or reply formalized; 4 met: named in an agreeing calibration bullet
+A0118	argument	vagueness,vagueness/sorites,abortion/gradualism	vagueness/snippets/A0118.lean	the same tolerance structure in the gradualism rows of the abortion domain	V9	3	lean	4 not met: no calibration against a published formal result
+F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
+F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
+F0003	source	abortion	abortion/POSITIONS.md	McMahan				
+F0004	source	abortion	abortion/POSITIONS.md	Boonin				
+F0005	source	abortion	abortion/POSITIONS.md	International Covenant on Civil and Political Rights (ICCPR), art. 6(1)				
+F0006	source	abortion	abortion/POSITIONS.md	Thomson 1971, the violinist				
+F0007	source	abortion	abortion/POSITIONS.md	Hendricks 2019				
+F0008	source	abortion	abortion/POSITIONS.md	Harman 1999				
+F0009	source	abortion	abortion/POSITIONS.md	Little 1999				
+F0010	source	abortion	abortion/POSITIONS.md	McDonough				
+F0011	source	classics	classics/README.md	Benzmueller and Woltzenlogel Paleo, ECAI 2014 (doi:10.3233/978-1-61499-419-0-93), https://page.mi.fu-berlin.de/cbenzmueller/papers/C40.pdf				
+F0012	source	classics	classics/README.md	Benzmueller and Woltzenlogel Paleo, IJCAI 2016, https://www.ijcai.org/Proceedings/16/Papers/137.pdf				
+F0013	source	classics	classics/README.md	Sobel 1987 (as cited in IJCAI 2016 Sec. 2)				
+F0014	source	classics,social-choice	classics/README.md	Condorcet 1785, Essai sur l'application de l'analyse a la probabilite des decisions rendues a la pluralite des voix				
+F0015	source	classics	classics/README.md	https://plato.stanford.edu/entries/voting-methods/				
+F0016	source	classics	classics/README.md	https://mally.stanford.edu/Papers/ontological.pdf				
+F0017	source	classics	classics/README.md	https://mally.stanford.edu/Papers/ontological-computational.pdf				
+F0018	source	classics	classics/README.md	https://www.csl.sri.com/users/rushby/papers/ontological.pdf				
+F0019	source	classics	classics/README.md	https://www.isa-afp.org/entries/AnselmGod.html				
+F0020	source	classics	classics/README.md	https://plato.stanford.edu/entries/ontological-arguments/				
+F0021	source	classics	classics/README.md	https://www.corpusthomisticum.org/sth1002.html				
+F0022	source	classics	classics/README.md	https://www.newadvent.org/summa/1002.htm				
+F0023	source	classics	classics/README.md	https://www.isa-afp.org/entries/Thomistic_Causal_Arguments.html				
+F0024	source	classics	classics/README.md	https://plato.stanford.edu/entries/cosmological-argument/				
+F0025	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/4583				
+F0026	source	classics	classics/README.md	https://arxiv.org/abs/2207.10152				
+F0027	source	classics	classics/README.md	https://arxiv.org/abs/1801.03160				
+F0028	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/5682				
+F0029	source	classics	classics/README.md	https://korpora.org/kant/aa08/425.html				
+F0030	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/23306				
+F0031	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/4280				
+F0032	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/3800				
+F0033	source	classics	classics/README.md	https://github.com/skbaek/Ethics				
+F0034	source	classics	classics/README.md	https://doi.org/10.1515/opphil-2019-0012				
+F0035	source	classics	classics/README.md	https://archive.org/details/11320592bsb				
+F0036	source	classics	classics/README.md	https://arxiv.org/abs/2605.02331				
+F0037	source	classics	classics/README.md	https://plato.stanford.edu/entries/spinoza/				
+F0038	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/17147				
+F0039	source	classics	classics/README.md	https://archive.org/details/monadologyotherp00gott				
+F0040	source	classics	classics/README.md	https://plato.stanford.edu/entries/leibniz-evil/				
+F0041	source	classics	classics/README.md	https://doi.org/10.1093/mind/LXIV.254.200				
+F0042	source	classics	classics/README.md	https://iep.utm.edu/evil-log/				
+F0043	source	classics	classics/README.md	https://archive.org/details/godfreedomevil0000unse				
+F0044	source	classics	classics/README.md	https://archive.org/details/tolerationothere00volt				
+F0045	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/19942				
+F0046	source	classics	classics/README.md	https://plato.stanford.edu/entries/evil/				
+F0047	source	classics	classics/README.md	https://archive.org/details/naturaltheologyo1802pale				
+F0048	source	classics	classics/README.md	https://plato.stanford.edu/entries/teleological-arguments/				
+F0049	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/1228				
+F0050	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/18269				
+F0051	source	classics	classics/README.md	https://www.penseesdepascal.fr/General/Infini.php				
+F0052	source	classics	classics/README.md	https://plato.stanford.edu/entries/pascal-wager/				
+F0053	source	classics	classics/README.md	https://fr.wikisource.org/wiki/Pens%C3%A9es_philosophiques/Addition_aux_Pens%C3%A9es_philosophiques				
+F0054	source	classics	classics/README.md	https://doi.org/10.1215/00318108-112-1-27				
+F0055	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/13846				
+F0056	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/4391				
+F0057	source	classics	classics/README.md	https://doi.org/10.2307/2183678				
+F0058	source	classics	classics/README.md	https://archive.org/details/vermischteschrif02lichuoft				
+F0059	source	classics	classics/README.md	https://plato.stanford.edu/entries/kant-mind/				
+F0060	source	classics	classics/README.md	https://plato.stanford.edu/entries/descartes-epistemology/				
+F0061	source	classics	classics/README.md	https://archive.org/details/cu31924014578979				
+F0062	source	classics	classics/README.md	https://doi.org/10.1017/S0263523200000215				
+F0063	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/6729				
+F0064	source	classics	classics/README.md	https://plato.stanford.edu/entries/logic-paraconsistent/				
+F0065	source	classics	classics/README.md	https://plato.stanford.edu/entries/hegel-dialectics/				
+F0066	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/52915				
+F0067	source	classics	classics/README.md	https://archive.org/details/schopenhauerundn00simm				
+F0068	source	classics	classics/README.md	https://github.com/drewarrowood/nietzsche-lean-eternal-return				
+F0069	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/52319				
+F0070	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/52881				
+F0071	source	classics	classics/README.md	https://doi.org/10.1093/arisoc/aoz009				
+F0072	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/4363				
+F0073	source	classics	classics/README.md	https://doi.org/10.1017/CBO9780511624728				
+F0074	source	classics	classics/README.md	https://plato.stanford.edu/entries/russell-paradox/				
+F0075	source	classics	classics/README.md	https://plato.stanford.edu/entries/frege-theorem/				
+F0076	source	classics	classics/README.md	Geach, P. and Black, M. (eds.) (1952), Translations from the Philosophical Writings of Gottlob Frege, Blackwell				
+F0077	source	classics	classics/README.md	https://plato.stanford.edu/entries/russell-paradox/supplement.html				
+F0078	source	classics	classics/README.md	https://archive.org/details/hilbert-1928-die-grundlagen-der-mathematik				
+F0079	source	classics	classics/README.md	https://plato.stanford.edu/entries/logic-intuitionistic/				
+F0080	source	classics	classics/README.md	https://plato.stanford.edu/entries/intuitionistic-logic-development/				
+F0081	source	classics	classics/README.md	https://github.com/bbentzen/ipl				
+F0082	source	classics	classics/README.md	https://plato.stanford.edu/entries/free-will-foreknowledge/				
+F0083	source	classics	classics/README.md	https://archive.org/details/martinlutheronth00luthuoft				
+F0084	source	classics	classics/README.md	https://github.com/SituationistAI/philosophy/blob/main/lean/Philosophy/REL/REL_05.lean				
+F0085	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/14328				
+F0086	source	classics	classics/README.md	https://archive.org/details/roterodamvs-erasmus-opera-omnia-1-10				
+F0087	source	classics	classics/README.md	https://www.gutenberg.org/ebooks/1642				
+F0088	source	classics	classics/README.md	https://iep.utm.edu/divine-command-theory/				
+F0089	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Ethics/EuthyphroDilemma.lean				
+F0090	source	classics	classics/README.md	https://plato.stanford.edu/entries/voluntarism-theological/				
+F0091	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Ethics/Euthyphro/Solution.lean				
+F0092	source	classics	classics/README.md	https://archive.org/details/dli.ernet.53996				
+F0093	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Causality/ContingentTotalityCause/Solution.lean				
+F0094	source	classics	classics/README.md	https://archive.org/details/acollectionpape00leibgoog				
+F0095	source	classics	classics/README.md	https://plato.stanford.edu/entries/leibniz-physics/				
+F0096	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Space/TranslationBoundary/Solution.lean				
+F0097	source	classics	classics/README.md	https://plato.stanford.edu/entries/identity-indiscernible/				
+F0098	source	classics	classics/README.md	https://doi.org/10.1093/mind/LXI.242.153				
+F0099	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Causality/PureIndiscernibility.lean				
+F0100	source	classics	classics/README.md	https://openyls.law.yale.edu/handle/20.500.13051/16338				
+F0101	source	classics	classics/README.md	https://plato.stanford.edu/entries/double-effect/				
+F0102	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Ethics/Trolley.lean				
+F0103	source	classics	classics/README.md	https://plato.stanford.edu/entries/doing-allowing/				
+F0104	source	classics	classics/README.md	https://doi.org/10.1111/j.1088-4963.2008.00144.x				
+F0105	source	classics	classics/README.md	https://pmc.ncbi.nlm.nih.gov/articles/PMC9232450/				
+F0106	source	classics	classics/README.md	https://doi.org/10.1017/S0140525X00005756				
+F0107	source	classics	classics/README.md	Searle, J. (1984), Minds, Brains and Science, Harvard University Press				
+F0108	source	classics	classics/README.md	https://plato.stanford.edu/entries/chinese-room/				
+F0109	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Alternatives/ChineseRoom.lean				
+F0110	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Alternatives/ChineseRoom/Solution.lean				
+F0111	source	classics	classics/README.md	https://doi.org/10.1093/mind/LIX.236.433				
+F0112	source	classics	classics/README.md	https://plato.stanford.edu/entries/turing-test/				
+F0113	source	classics	classics/README.md	https://people.umass.edu/klement/tlp/tlp.html				
+F0114	source	classics	classics/README.md	https://plato.stanford.edu/entries/wittgenstein/				
+F0115	source	classics	classics/README.md	https://github.com/ckitidle/lean-tractatus-logico-philosophicus				
+F0116	source	classics	classics/README.md	https://doi.org/10.1017/S0031819100043102				
+F0117	source	classics	classics/README.md	https://doi.org/10.5007/1808-1711.2020v24n3p603				
+F0118	source	classics	classics/README.md	https://doi.org/10.1080/09608788.2020.1815646				
+F0119	source	classics	classics/README.md	https://doi.org/10.1111/phin.12417				
+F0120	source	classics	classics/README.md	https://research-repository.st-andrews.ac.uk/bitstream/10023/25131/1/Matthi_asson_Wittgenstein_Turing.pdf				
+F0121	source	classics	classics/README.md	https://biblio.ugent.be/publication/01HVGXYPB1HZ8YCVPVYA7DD3BJ/file/01J9V7856HK4JN53MJPK3F6ND2.pdf				
+F0122	source	classics	classics/README.md	Kripke, S. (1982), Wittgenstein on Rules and Private Language, Harvard University Press				
+F0123	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Wittgenstein/InterpretationRegress/Solution.lean				
+F0124	source	classics	classics/README.md	Wittgenstein, L. (1953), Philosophical Investigations, trans. G.E.M. Anscombe, Blackwell				
+F0125	source	classics	classics/README.md	https://plato.stanford.edu/entries/private-language/				
+F0126	source	classics	classics/README.md	https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Logic/CorrectionCriterion.lean				
+F0127	source	social-choice	social-choice/README.md	Nipkow 2009, Social choice theory in HOL: Arrow and Gibbard-Satterthwaite				
+F0128	source	social-choice	social-choice/README.md	https://www.isa-afp.org/entries/ArrowImpossibilityGS.html				
+F0129	source	social-choice	social-choice/README.md	Arrow 1950				
+F0130	source	social-choice	social-choice/README.md	Arrow 1951, Social Choice and Individual Values				
+F0131	source	social-choice	social-choice/README.md	Stanford Encyclopedia of Philosophy, "Arrow's Theorem" (Morreau), https://plato.stanford.edu/entries/arrows-theorem/				
+F0132	source	social-choice	social-choice/README.md	Black 1948 (as stated in the SEP entry "Arrow's Theorem")				
+F0133	source	vagueness	vagueness/README.md	Stanford Encyclopedia of Philosophy, "Sorites Paradox" (Hyde and Raffman)				
+F0134	source	vagueness	vagueness/README.md	Williamson 1994 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0135	source	vagueness	vagueness/README.md	Sorensen 1988 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0136	source	vagueness	vagueness/README.md	Graff 2000 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0137	source	vagueness	vagueness/README.md	Fine 1975 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0138	source	vagueness	vagueness/README.md	Keefe 2000 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0139	source	vagueness	vagueness/README.md	Tye 1994 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0140	source	vagueness	vagueness/README.md	Stanford Encyclopedia of Philosophy, "Fuzzy Logic" (Cintula, Fermueller, Noguera)				
+F0141	source	vagueness	vagueness/README.md	Goguen 1969 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0142	source	vagueness	vagueness/README.md	Machina 1976 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0143	source	vagueness	vagueness/README.md	Hyde 2008 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0144	source	vagueness	vagueness/README.md	Smith 2008 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0145	source	vagueness	vagueness/README.md	Kamp 1981 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0146	source	vagueness	vagueness/README.md	Raffman 1994 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0147	source	vagueness	vagueness/README.md	Raffman 2005 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0148	source	vagueness	vagueness/README.md	Stanley 2003 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0149	source	vagueness	vagueness/README.md	Unger 1979 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0150	source	vagueness	vagueness/README.md	Wheeler 1979 (as reported in the SEP entry "Sorites Paradox"; not read)				
+F0151	source	vagueness	vagueness/README.md	Dzhafarov 2019, A note on the reverse mathematics of the sorites, The Review of Symbolic Logic 12, 30-36 (arXiv 1610.00213)				
+F0152	source	vagueness	vagueness/README.md	Dzhafarov and Dzhafarov 2010, Theoria 76 (as restated in Dzhafarov 2019)				

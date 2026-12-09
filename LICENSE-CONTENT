@@ -1,0 +1,25 @@
+Copyright (c) 2026 Marco Del Pin and contributors
+
+The texts of this project (the Markdown documents in this repository and the
+texts of the companion site) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, even
+commercially, provided you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:         https://creativecommons.org/licenses/by/4.0/
+
+The code (Lean sources, verify.sh and build files) is licensed separately
+under the MIT License, see LICENSE.
+
+Quotations from third-party works (in the Markdown documents and in the
+comments of the Lean sources, including standalone copies of those sources)
+are reproduced for commentary and remain under the terms of their owners.
+They are excluded from BOTH licenses of this project: neither this CC BY 4.0
+license nor the MIT License in LICENSE grants any right in them. Reusing them
+needs the owner's permission or an exception that applies where you reuse
+them (in Italy, article 70 of law 633/1941: criticism or discussion, the
+amount justified by that purpose, and attribution of the source, author,
+publisher and translator where they appear on the work).

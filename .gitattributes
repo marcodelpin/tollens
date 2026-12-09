@@ -1,0 +1,9 @@
+* text=auto
+# A Windows clone with core.autocrlf=true must not turn these into CRLF:
+# verify.sh runs under bash, elan reads lean-toolchain verbatim, and the
+# snippets and controls are the files verify.sh checks line by line.
+*.sh text eol=lf
+*.lean text eol=lf
+lean-toolchain text eol=lf
+lakefile.toml text eol=lf
+lake-manifest.json text eol=lf

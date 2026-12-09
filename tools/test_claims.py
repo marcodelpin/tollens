@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Tests for tools/claims.py (standard library only): python3 -m unittest tools/test_claims.py -v
+
+The checks that need Lean (copies, controls) are exercised end to end by verify.sh; these tests
+cover the parts that decide a verdict from text: declaration scanning, error reasons, the
+JSON-to-text conversion, statement normalisation and the control comparison."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import claims  # noqa: E402
+
+
+def msg(line, sev, data, col=0):
+    return json.dumps({"pos": {"line": line, "column": col}, "severity": sev, "data": data})
+
+
+class Declarations(unittest.TestCase):
+    def test_namespaces_comments_and_indentation(self):
+        text = "\n".join([
+            "/- theorem hidden : True := trivial -/",
+            "namespace A",
+            "-- def alsoHidden := 1",
+            "theorem t1 : True := trivial",
+            "  theorem indented : True := trivial",
+            "section",
+            "def d1 : Nat := 1",
+            "end",
+            "end A",
+            "theorem _root_.Top : True := trivial",
+            "instance : Inhabited Nat := inferInstance",
+        ])
+        self.assertEqual(claims.declarations(text),
+                         [("theorem", "A.t1"), ("def", "A.d1"), ("theorem", "Top")])
+
+
+class PremiseNames(unittest.TestCase):
+    def test_binders_not_comments_or_defaults(self):
+        text = "\n".join([
+            "-- (hidden : True)",
+            "theorem t (kills : K a) (h1 h2 : P) {impl : Type} (x : Nat := 3) : True := trivial",
+            "def f (n : Nat) : Nat := n",
+            "example : (fun (y : Nat) => y) 1 = 1 := rfl",
+        ])
+        names = claims.premise_names(text)
+        self.assertTrue({"kills", "h1", "h2", "x", "n", "y"} <= names)
+        self.assertNotIn("hidden", names)
+        self.assertNotIn("impl", names)
+
+
+class Reasons(unittest.TestCase):
+    def test_reason_classes(self):
+        self.assertEqual(claims.reason("omega could not prove the goal:"), "omega")
+        self.assertEqual(claims.reason("Type mismatch"), "type-mismatch")
+        self.assertEqual(claims.reason("Application type mismatch"), "app-type-mismatch")
+        self.assertEqual(claims.reason("Tactic `assumption` failed"), "tactic-assumption")
+        self.assertTrue(claims.reason("Unknown identifier `x`").startswith("other:"))
+
+
+class LeanText(unittest.TestCase):
+    def test_info_bare_errors_prefixed_and_lines_cut(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "out.json")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write("\n".join([
+                    msg(3, "information", "'x' does not depend on any axioms"),
+                    msg(4, "error", "unsolved goals", 2),
+                    msg(9, "information", "copy-check output"),
+                    "a crash line that is not JSON",
+                ]) + "\n")
+            import io
+            from contextlib import redirect_stdout
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                claims.cmd_lean_text(p, "t/snippets/A0001.lean", "5")
+            self.assertEqual(buf.getvalue().splitlines(), [
+                "'x' does not depend on any axioms",
+                "t/snippets/A0001.lean:4:2: error: unsolved goals",
+                "a crash line that is not JSON",
+            ])
+
+    def test_messages_by_line(self):
+        out = msg(7, "information", "a : Nat") + "\n" + msg(7, "warning", "w")
+        self.assertEqual(claims.messages(out), {7: [("info", "a : Nat"), ("warning", "w")]})
+
+
+class Normal(unittest.TestCase):
+    def test_aux_names_and_whitespace(self):
+        a = "fun x =>  N.prof.match_1.{1} (fun x => R) x"
+        b = "fun x => N.prof2.match_1.{1}\n (fun x => R) x"
+        self.assertEqual(claims.normal(a), claims.normal(b))
+
+    def test_real_difference_kept(self):
+        self.assertNotEqual(claims.normal("forall (a : Act), P a"), claims.normal("forall (b : Act), P b"))
+
+
+class Controls(unittest.TestCase):
+    CTL = "\n".join([
+        "theorem twin : True := trivial",
+        "-- CONTROL X.1 first",
+        "theorem c1 : False := by omega",
+        "-- CONTROL X.2 second",
+        "theorem c2 : False := by assumption",
+    ]) + "\n"
+
+    def run_control(self, out_lines, expected):
+        with tempfile.TemporaryDirectory() as d:
+            ctl = os.path.join(d, "c.lean")
+            out = os.path.join(d, "c.out")
+            with open(ctl, "w", encoding="utf-8") as f:
+                f.write(self.CTL)
+            with open(out, "w", encoding="utf-8") as f:
+                f.write("\n".join(out_lines) + "\n")
+            old = claims.expected_controls
+            claims.expected_controls = lambda: {"X": expected}
+            try:
+                import io
+                from contextlib import redirect_stdout
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    rc = claims.cmd_control("X", ctl, out)
+            finally:
+                claims.expected_controls = old
+            return rc, buf.getvalue().strip()
+
+    GOOD = ["c.lean:3:26: error: omega could not prove the goal:", "c.lean:5:26: error: Tactic `assumption` failed"]
+    EXP = [("X.1", "c1", "omega"), ("X.2", "c2", "tactic-assumption")]
+
+    def test_expected_reasons_ok(self):
+        self.assertEqual(self.run_control(self.GOOD, self.EXP), (0, "OK"))
+
+    def test_wrong_reason(self):
+        rc, text = self.run_control(["c.lean:3:26: error: Type mismatch", self.GOOD[1]], self.EXP)
+        self.assertEqual(rc, 1)
+        self.assertIn("X.1 fails with [type-mismatch], expected [omega]", text)
+
+    def test_unlisted_block(self):
+        rc, text = self.run_control(self.GOOD, self.EXP[:1])
+        self.assertEqual(rc, 1)
+        self.assertIn("BLOCKS", text)
+
+    def test_block_not_failing(self):
+        rc, text = self.run_control(self.GOOD[:1], self.EXP)
+        self.assertEqual(rc, 1)
+        self.assertIn("X.2 fails with [no error]", text)
+
+
+class StrictRows(unittest.TestCase):
+    """`rows` on a miniature tree: one abortion table, one snippet, one library file. Each case
+    breaks one row in a way that must make `rows` fail (and so ALL VERIFIED impossible)."""
+    HEADER = "/-\n  A0001 (was L1) - A position\n  Verdict: VALID\n\n  Check: `lean abortion/snippets/A0001.lean`\n-/\n"
+    SNIPPET = HEADER + "theorem X1_holds (kills : True) : True := kills\n"
+    LIBRARY = "theorem X1_holds : True := trivial\ntheorem ME1_feticide : True := trivial\n"
+    HEAD = ["| # | Position | Verdict | Theorems | Price or condition |", "|---|---|---|---|---|"]
+    GOOD = "| A0001 (was L1) | A position | VALID | X1 | none |"
+
+    def run_rows(self, rows, snippet=None):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "abortion", "snippets"))
+            os.makedirs(os.path.join(d, "Proofs"))
+            files = {
+                "ids.tsv": "id\tkind\tthemes\tpath\ttitle\talias\n"
+                           "A0001\targument\tabortion\tabortion/snippets/A0001.lean\tA position\tL1\n",
+                "abortion/snippets/A0001.lean": snippet or self.SNIPPET,
+                "Proofs/Lib.lean": self.LIBRARY,
+            }
+            for page in ("abortion/POSITIONS.md", "abortion/POSITIONS.it.md"):
+                files[page] = "\n".join(["# Positions", ""] + self.HEAD + rows) + "\n"
+            for rel, text in files.items():
+                with open(os.path.join(d, rel), "w", encoding="utf-8") as f:
+                    f.write(text)
+            saved = (claims.ROOT, claims.TABLE_PAGES)
+            claims.ROOT = d
+            claims.TABLE_PAGES = {"abortion": ["abortion/POSITIONS.md", "abortion/POSITIONS.it.md"]}
+            claims._OTHER.clear()
+            try:
+                import io
+                from contextlib import redirect_stdout
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    rc = claims.cmd_rows()
+            finally:
+                claims.ROOT, claims.TABLE_PAGES = saved
+                claims._OTHER.clear()
+            return rc, buf.getvalue()
+
+    def test_good_row_passes(self):
+        rc, out = self.run_rows([self.GOOD])
+        self.assertEqual(rc, 0, out)
+
+    def test_empty_id_cell_fails(self):
+        rc, out = self.run_rows([self.GOOD, "|  | Another position | INCONSISTENT | X1 | none |"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("POSITIONS.md:6:", out)
+
+    def test_unknown_theorem_name_fails(self):
+        rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | X1_hlods | none |"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("X1_hlods", out)
+
+    def test_code_in_parentheses_with_trailing_text_fails(self):
+        row = "| A0001 (was L1) | A position | VALID | X1 | not feticide (ME1, with a clinical premise) |"
+        rc, out = self.run_rows([row])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("ME1", out)
+
+    def test_header_verdict_differs_from_row_fails(self):
+        # the row qualifies the verdict, the header gives it bare (A0026, A0004)
+        row = "| A0001 (was L1) | A position | VALID with an added premise (X1) | X1 | none |"
+        rc, out = self.run_rows([row])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("differs from the header `Verdict:`", out)
+
+    def test_wrapped_header_verdict_equal_to_row_passes(self):
+        snippet = self.SNIPPET.replace("Verdict: VALID\n", "Verdict: VALID with an added\n  premise (X1)\n")
+        row = "| A0001 (was L1) | A position | VALID with an added premise (X1) | X1 | none |"
+        rc, out = self.run_rows([row], snippet)
+        self.assertEqual(rc, 0, out)
+
+    def test_verdict_cell_without_keyword_fails(self):
+        snippet = self.SNIPPET.replace("Verdict: VALID", "Verdict: variants of X1")
+        rc, out = self.run_rows(["| A0001 (was L1) | A position | variants of X1 | X1 | none |"], snippet)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("no verdict keyword", out)
+
+    def test_header_check_path_not_own_path_fails(self):
+        # the removed alias file name (abortion/snippets/L1.lean)
+        snippet = self.SNIPPET.replace("snippets/A0001.lean", "snippets/L1.lean")
+        rc, out = self.run_rows([self.GOOD], snippet)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("not the snippet's own path", out)
+
+    def test_header_without_check_line_fails(self):
+        snippet = self.SNIPPET.replace("  Check: `lean abortion/snippets/A0001.lean`\n", "")
+        rc, out = self.run_rows([self.GOOD], snippet)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("no `Check:", out)
+
+
+class SummaryVerdicts(unittest.TestCase):
+    """Where the verdict cell also carries theorem names (every table but the abortion positions)
+    the header `Verdict:` is a summary: it must name the same verdict keywords as the cell."""
+
+    def test_keyword_sets(self):
+        cell = "INCONSISTENT: ... (`t1`); CONSISTENT: Va alone (`t2`)"
+        self.assertEqual(claims.verdict_keywords(cell), {"INCONSISTENT", "CONSISTENT"})
+        self.assertEqual(claims.verdict_keywords("INCONSISTENTE: ...; VALIDO"), {"INCONSISTENT", "VALID"})
+        self.assertEqual(claims.verdict_keywords("model (`m`)"), set())
+        probs = claims.header_problems("p.md", 1, "A0062", "c/snippets/A0062.lean",
+                                       "/-\n  Verdict: INCONSISTENT; Va alone has a model\n"
+                                       "  Reading: x: y\n  Check: `lean c/snippets/A0062.lean`\n-/\n",
+                                       cell, exact=False)
+        self.assertEqual(len(probs), 1, probs)
+        self.assertIn("names ['CONSISTENT', 'INCONSISTENT']", probs[0])
+
+
+class ControlClaims(unittest.TestCase):
+    """The claim column of tools/controls.tsv (ADR 0001 rule 2) on a miniature tree: one argument,
+    one snippet, one control. Each case breaks the claim of one block."""
+    SNIPPET = "theorem p_valid (h : True) : True := h\ntheorem p_needs_h : Not False := id\n"
+    TWIN = "theorem rule_twin : IIA rule := trivial\n"
+
+    def run_claims(self, rows, control):
+        with tempfile.TemporaryDirectory() as d:
+            for sub in ("classics/snippets", "classics/controls", "tools"):
+                os.makedirs(os.path.join(d, sub))
+            files = {
+                "ids.tsv": "id\tkind\tthemes\tpath\ttitle\talias\n"
+                           "A0001\targument\tclassics\tclassics/snippets/A0001.lean\tAn argument\tK1\n",
+                "classics/snippets/A0001.lean": self.SNIPPET,
+                "classics/controls/A0001_control.lean": control,
+                "tools/controls.tsv": "id\tblock\tdeclaration\treason\tclaim\n"
+                                      + "".join("\t".join(r) + "\n" for r in rows),
+            }
+            for rel, text in files.items():
+                with open(os.path.join(d, rel), "w", encoding="utf-8") as f:
+                    f.write(text)
+            saved = claims.ROOT
+            claims.ROOT = d
+            try:
+                import io
+                from contextlib import redirect_stdout
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    rc = claims.cmd_control_claims()
+            finally:
+                claims.ROOT = saved
+            return rc, buf.getvalue()
+
+    DROP = "-- CONTROL A0001.1 p_valid: drop premise \"h\" (p_needs_h is a countermodel)\n" \
+           "theorem p_valid_control : True := by omega\n"
+
+    def test_model_declared_passes_and_counts(self):
+        rc, out = self.run_claims([("A0001", "A0001.1", "p_valid_control", "omega", "model:p_needs_h")],
+                                  self.DROP)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("0 blocks proof-only", out)
+        self.assertIn("1 blocks model:<declaration>", out)
+
+    def test_model_not_declared_fails(self):
+        control = self.DROP.replace("p_needs_h", "p_needs_hh")
+        rc, out = self.run_claims([("A0001", "A0001.1", "p_valid_control", "omega", "model:p_needs_hh")],
+                                  control)
+        self.assertEqual(rc, 1)
+        self.assertIn("model `p_needs_hh` is declared in neither", out)
+
+    def test_necessity_claimed_without_model_fails(self):
+        rc, out = self.run_claims([("A0001", "A0001.1", "p_valid_control", "omega", "proof-only")],
+                                  self.DROP)
+        self.assertEqual(rc, 1)
+        self.assertIn("claim column says proof-only", out)
+
+    def test_model_word_without_declaration_fails(self):
+        control = "-- CONTROL A0001.1 p_valid: drop premise \"h\" (a model: see another row)\n" \
+                  "theorem p_valid_control : True := by omega\n"
+        rc, out = self.run_claims([("A0001", "A0001.1", "p_valid_control", "omega", "proof-only")], control)
+        self.assertEqual(rc, 1)
+        self.assertIn("claim column says proof-only", out)
+
+    def test_proof_only_plain_drop_passes(self):
+        control = "-- CONTROL A0001.1 p_valid: drop premise \"h\"\ntheorem p_valid_control : True := by omega\n"
+        rc, out = self.run_claims([("A0001", "A0001.1", "p_valid_control", "omega", "proof-only")], control)
+        self.assertEqual(rc, 0, out)
+
+    def test_unknown_claim_value_fails(self):
+        rc, out = self.run_claims([("A0001", "A0001.1", "p_valid_control", "omega", "necessary")], self.DROP)
+        self.assertEqual(rc, 1)
+        self.assertIn("neither proof-only nor model:", out)
+
+    def test_twin_with_other_property_fails(self):
+        control = self.TWIN + "-- CONTROL A0001.1 rule: claim that the rule is also transitive\n" \
+                              "theorem rule_control : Transitive rule := by decide\n"
+        rc, out = self.run_claims([("A0001", "A0001.1", "rule_control", "decide", "proof-only")], control)
+        self.assertEqual(rc, 1)
+        self.assertIn("twin `rule_twin` proves ['IIA'], the block asserts ['Transitive']", out)
+
+    def test_twin_with_same_property_passes(self):
+        control = self.TWIN + "-- CONTROL A0001.1 rule: claim IIA of the other rule\n" \
+                              "theorem rule_control : Not (IIA other) := by decide\n"
+        rc, out = self.run_claims([("A0001", "A0001.1", "rule_control", "decide", "proof-only")], control)
+        self.assertEqual(rc, 0, out)
+
+    def test_twin_of_replaced_object_passes_only_on_replace(self):
+        twin = "theorem r_twin : Not (reachA 1 1) := trivial\n"
+        body = "theorem r_control : Not (reachB 1 1) := by omega\n"
+        ok = twin + "-- CONTROL A0001.1 r: replace instruments A by B\n" + body
+        bad = twin + "-- CONTROL A0001.1 r: claim it for B\n" + body
+        row = [("A0001", "A0001.1", "r_control", "omega", "proof-only")]
+        self.assertEqual(self.run_claims(row, ok)[0], 0)
+        self.assertEqual(self.run_claims(row, bad)[0], 1)
+
+
+class Hypotheses(unittest.TestCase):
+    def test_hypotheses_not_vocabulary(self):
+        text = ("theorem T1_x (P Q : Act -> Prop) (a : Act) {b : Act} (n : Nat)\n"
+                "    (rule : forall b, P b -> Q b) (fact : P a) (lt : n < 3) : Q a := rule a fact\n")
+        self.assertEqual(claims.theorem_hypotheses(text, "T1_x"), ["rule", "fact", "lt"])
+        self.assertIsNone(claims.theorem_hypotheses(text, "T2"))
+
+
+if __name__ == "__main__":
+    unittest.main()

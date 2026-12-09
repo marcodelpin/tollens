@@ -1,0 +1,79 @@
+/-
+  A0054 (was K27) - Lichtenberg, "es denkt": from "thinking occurs" to "there is a thinker"
+  Verdict: INVALID without "every thought has a thinker" (countermodel: thoughts and no subject); VALID with it; even with it, ONE subject of all thoughts does not follow (quantifier shift, countermodel)
+
+  STANDALONE: core Lean 4 only, no imports. The declarations below are copied
+  unchanged from Proofs/Classics/Cogito.lean of the repository (same statements, same proofs);
+  the shared theorem they use is inlined from Proofs/Core/QuantifierShift.lean.
+  Lean checks that each conclusion FOLLOWS from its premises. It does not check
+  that a premise is TRUE: every premise is declared, its doc comment says what it means.
+  Check: `lean classics/snippets/A0054.lean` (or paste the file in https://live.lean-lang.org).
+  The `#print axioms` lines at the end must show no axiom beyond propext/Quot.sound/Classical.choice.
+-/
+
+namespace Core.QuantifierShift
+
+/-- Invalid direction: "every x has some y" does not give "some y for every x".
+    Countermodel: two things, each related only to itself. -/
+theorem shift_invalid :
+    Not (forall (Q : Bool -> Bool -> Prop),
+      (forall a, exists b, Q a b) -> exists b, forall a, Q a b) := by
+  intro h
+  cases h (fun a b => a = b) (fun a => Exists.intro a rfl) with
+  | intro b hb =>
+    have ht : true = b := hb true
+    have hf : false = b := hb false
+    rw [<- hf] at ht
+    exact Bool.noConfusion ht
+
+end Core.QuantifierShift
+
+namespace Classics.Cogito
+
+/-! ### A0054 - Lichtenberg: "es denkt", thinking occurs
+
+  Two types: `T`, the thoughts; `S`, the subjects. `thinks s t`: subject s thinks thought t.
+  "Thinking occurs" (es denkt) is "there is a thought"; "there is a thinker" is "some subject
+  thinks some thought". -/
+
+/-- A0054 (INVALID) From "thinking occurs" to "there is a thinker". Countermodel: one thought
+    and NO subject at all (the empty type of subjects). Lichtenberg: "Es denkt, sollte man
+    sagen, so wie man sagt: es blitzt" (one should say "it thinks", as one says "it
+    lightens"). -/
+theorem lichtenberg_invalid :
+    (exists _ : Unit, True) /\
+    Not (exists (s : Empty) (t : Unit), (fun (_ : Empty) (_ : Unit) => True) s t) := by
+  refine And.intro (Exists.intro () trivial) ?_
+  intro h
+  cases h with
+  | intro s _ => exact Empty.elim s
+
+/-- A0054 (VALID with the premise) With `every_thought_has_thinker` (every thought is thought
+    by some subject), "thinking occurs" gives "there is a thinker". The premise is decisive:
+    `lichtenberg_invalid` is a countermodel without it. -/
+theorem lichtenberg_valid_with_thinker {T S : Type} (thinks : S -> T -> Prop)
+    (every_thought_has_thinker : forall t, exists s, thinks s t)
+    (occurs : exists _ : T, True) :
+    exists (s : S) (t : T), thinks s t := by
+  cases occurs with
+  | intro t _ =>
+    cases every_thought_has_thinker t with
+    | intro s hs => exact Exists.intro s (Exists.intro t hs)
+
+/-- A0054 (INVALID, quantifier shift) Even with `every_thought_has_thinker`, it does not follow
+    that ONE subject thinks every thought (the "I" of "I think" as the single subject of all
+    thoughts): "every thought has a thinker" is "forall t, exists s", the single subject is
+    "exists s, forall t". The step is the quantifier shift of Proofs/Core/QuantifierShift.lean,
+    with two thoughts, each thought by a different subject. -/
+theorem lichtenberg_no_single_subject :
+    Not (forall (thinks : Bool -> Bool -> Prop),
+      (forall t, exists s, thinks s t) -> exists s, forall t, thinks s t) := by
+  intro h
+  exact Core.QuantifierShift.shift_invalid (fun Q hQ => h (fun s t => Q t s) hQ)
+
+end Classics.Cogito
+
+-- Axioms used by the declarations above (expected: at most propext / Quot.sound / Classical.choice):
+#print axioms Classics.Cogito.lichtenberg_invalid
+#print axioms Classics.Cogito.lichtenberg_valid_with_thinker
+#print axioms Classics.Cogito.lichtenberg_no_single_subject

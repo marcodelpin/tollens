@@ -1,0 +1,8 @@
+/.lake
+.tmp/
+.tmp-*
+worktrees/
+__pycache__/
+.todelete/
+docs/**/run-2*/
+docs/**/dispatch.out

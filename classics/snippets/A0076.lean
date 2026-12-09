@@ -1,0 +1,107 @@
+/-
+  A0076 (was K49) - Searle (1980, 1984): the Chinese room and the syllogism against strong AI
+  Verdict: VALID: programs are formal, minds have semantic contents, syntax is not sufficient for semantics, so running a program is not sufficient for a mind; INCONSISTENT: strong AI (running the program is sufficient for understanding) with the room (Searle runs it and does not understand); INCONSISTENT: strong AI with the internalized room and "what a part of a man understands, the man understands"; VALID: the robot in which Searle runs the program, without understanding, shows that neither the program nor the program with a robot body is sufficient
+  Reading: a verdict says what follows from which premises; it does not say which premises to accept, or who is right.
+
+  STANDALONE: core Lean 4 only, no imports. The declarations below are copied
+  unchanged from Proofs/Classics/ChineseRoom.lean of the repository (same statements, same proofs);
+  the Core declarations they use are inlined from Proofs/Core/Sufficiency.lean.
+  Lean checks that each conclusion FOLLOWS from its premises. It does not check
+  that a premise is TRUE: every premise is declared, its doc comment says what it means.
+  Check: `lean classics/snippets/A0076.lean` (or paste the file in https://live.lean-lang.org).
+  The `#print axioms` lines at the end must show no axiom beyond propext/Quot.sound/Classical.choice.
+-/
+
+namespace Core.Sufficiency
+
+/-- `P` is sufficient for `Q`: whatever has `P` has `Q`. -/
+def Sufficient {A : Type} (P Q : A -> Prop) : Prop := forall x, P x -> Q x
+
+/-- Sufficiency is transitive: if P suffices for Q and Q for R, then P suffices for R. -/
+theorem sufficient_trans {A : Type} {P Q R : A -> Prop}
+    (hpq : Sufficient P Q) (hqr : Sufficient Q R) : Sufficient P R :=
+  fun x hp => hqr x (hpq x hp)
+
+/-- One case with P and without Q refutes "P is sufficient for Q". -/
+theorem case_refutes_sufficient {A : Type} {P Q : A -> Prop} (x : A)
+    (hp : P x) (hq : Not (Q x)) : Not (Sufficient P Q) :=
+  fun h => hq (h x hp)
+
+/-- A sufficient condition stays sufficient when another condition is added to it. -/
+theorem sufficient_strengthen {A : Type} {P Q : A -> Prop} (R : A -> Prop)
+    (h : Sufficient P Q) : Sufficient (fun x => P x /\ R x) Q :=
+  fun x hx => h x hx.1
+
+/-- So if "P and R" is not sufficient for Q, P alone is not sufficient for Q. -/
+theorem insufficient_weaken {A : Type} {P Q : A -> Prop} (R : A -> Prop)
+    (h : Not (Sufficient (fun x => P x /\ R x) Q)) : Not (Sufficient P Q) :=
+  fun hp => h (sufficient_strengthen R hp)
+
+end Core.Sufficiency
+
+namespace Classics.ChineseRoom
+
+open Core.Sufficiency
+
+/-! ### A0076 - Searle: the room and the syllogism
+
+  `S`: systems, anything that can run a program (a computer, a man in a room, a man who has
+  memorized the rules, a robot). `runs x`: x runs the Chinese program. `formal x`: x has the
+  formal (syntactic) structure the program specifies. `semantics x`: x has semantic contents,
+  states about what the Chinese symbols mean. `mind x`: x understands Chinese. -/
+
+/-- A0076 (VALID) Searle's syllogism (1984). `programs_formal`: a program is "entirely defined
+    by its formal, or syntactical, structure", so whatever has that structure runs it;
+    `minds_semantic`: "Minds have mental contents; specifically, they have semantic
+    contents"; `syntax_not_semantics`: "Syntax is not sufficient for semantics". Conclusion:
+    running the program is not sufficient for a mind (Core `sufficient_trans`). -/
+theorem searle_syllogism {S : Type} (formal runs mind semantics : S -> Prop)
+    (programs_formal : Sufficient formal runs)
+    (minds_semantic : Sufficient mind semantics)
+    (syntax_not_semantics : Not (Sufficient formal semantics)) :
+    Not (Sufficient runs mind) :=
+  fun h => syntax_not_semantics
+    (sufficient_trans (sufficient_trans programs_formal h) minds_semantic)
+
+/-- A0076 (INCONSISTENT) The narrow argument (SEP, Sec. 3). `strong_ai`: running the program is
+    sufficient for understanding Chinese; `room_runs`: Searle in the room runs it ("For the
+    purposes of the Chinese, I am simply an instantiation of the computer program", p. 418);
+    `room_verdict`: he does not understand. Core `case_refutes_sufficient`. -/
+theorem strong_ai_room_inconsistent {S : Type} (runs mind : S -> Prop) (searle : S)
+    (strong_ai : Sufficient runs mind)
+    (room_runs : runs searle) (room_verdict : Not (mind searle)) : False :=
+  case_refutes_sufficient searle room_runs room_verdict strong_ai
+
+/-- A0076 (INCONSISTENT) Searle's answer to the systems reply (p. 419). `system_runs`: the
+    system runs the program; `internalized`: Searle "memorizes the rules ... the system is
+    just a part of him"; `inherit`: what a part of a man understands, the man understands
+    ("If he doesn't understand, then there is no way the system could understand");
+    `room_verdict`: he does not understand. With strong AI: False. -/
+theorem searle_internalized_inconsistent {S : Type} (runs mind : S -> Prop)
+    (part_of : S -> S -> Prop) (searle system : S)
+    (strong_ai : Sufficient runs mind)
+    (system_runs : runs system) (internalized : part_of system searle)
+    (inherit : forall x y, part_of x y -> mind x -> mind y)
+    (room_verdict : Not (mind searle)) : False :=
+  room_verdict (inherit system searle internalized (strong_ai system system_runs))
+
+/-- A0076 (VALID) Searle's answer to the robot reply (p. 420). `robot_runs`, `robot_grounded`:
+    the program runs in a robot whose symbols come from cameras and move its limbs ("I am the
+    robot's homunculus"); `robot_verdict`: "the robot has no intentional states at all".
+    Then the program with a robot body is not sufficient for understanding, and so the
+    program alone is not either (Core `insufficient_weaken`). -/
+theorem searle_robot_room {S : Type} (runs grounded mind : S -> Prop) (robot : S)
+    (robot_runs : runs robot) (robot_grounded : grounded robot)
+    (robot_verdict : Not (mind robot)) :
+    Not (Sufficient (fun x => runs x /\ grounded x) mind) /\ Not (Sufficient runs mind) :=
+  have h := case_refutes_sufficient (P := fun x => runs x /\ grounded x) robot
+    (And.intro robot_runs robot_grounded) robot_verdict
+  And.intro h (insufficient_weaken grounded h)
+
+end Classics.ChineseRoom
+
+-- Axioms used by the declarations above (expected: at most propext / Quot.sound / Classical.choice):
+#print axioms Classics.ChineseRoom.searle_syllogism
+#print axioms Classics.ChineseRoom.strong_ai_room_inconsistent
+#print axioms Classics.ChineseRoom.searle_internalized_inconsistent
+#print axioms Classics.ChineseRoom.searle_robot_room

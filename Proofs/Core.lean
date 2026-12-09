@@ -1,0 +1,13 @@
+import Proofs.Core.Verdicts
+import Proofs.Core.Modal
+import Proofs.Core.Regress
+import Proofs.Core.Descriptions
+import Proofs.Core.Greater
+import Proofs.Core.Deontic
+import Proofs.Core.QuantifierShift
+import Proofs.Core.Equivocation
+import Proofs.Core.Diagonal
+import Proofs.Core.Indiscernibles
+import Proofs.Core.Sufficiency
+import Proofs.Core.SelfApplication
+import Proofs.Core.Paraconsistent

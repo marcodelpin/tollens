@@ -1,0 +1,46 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # create-release.yml calls this workflow and releases only if it succeeds
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      # installs the toolchain of lean-toolchain, fetches the Mathlib cache, runs `lake build`
+      - uses: leanprover/lean-action@v1
+      - name: lake build has no sorry
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -q "declaration uses 'sorry'" build.log; then
+            echo "lake build: a declaration uses sorry" >&2; exit 1
+          fi
+      - name: verify.sh (snippets, negative controls, axioms)
+        shell: bash
+        run: bash verify.sh
+
+  # API documentation: building docs for the Mathlib dependency is expensive, so it runs only on
+  # a manual dispatch, after the build job succeeded.
+  docs:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # Read access to repository contents
+      pages: write # Write access to GitHub Pages
+      id-token: write # Write access to ID tokens
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+      - uses: leanprover-community/docgen-action@v1

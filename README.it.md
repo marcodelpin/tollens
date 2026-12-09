@@ -1,0 +1,256 @@
+[English](README.md) | **Italiano**
+
+<p align="center"><img src="assets/tollens-512.png" alt="Tollens logo" width="160"></p>
+
+# Tollens
+
+Tollens verifica argomentazioni con un assistente di dimostrazione. Ogni argomentazione è scritta in
+Lean 4 come un insieme di premesse dichiarate e una conclusione, e Lean verifica se la conclusione ne
+segue. Il nome viene dal modus tollens, la regola "se P allora Q; non Q; dunque non P": quando una
+conclusione viene respinta, almeno una delle premesse che la implicano deve cadere, e una
+dimostrazione formale mostra esattamente quali sono quelle premesse.
+
+> **Stato e livello di validazione.** Scritto con l'assistenza dell'IA. Che cosa è verificato da
+> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (118
+> snippet autonomi compilano, 118 controlli negativi vengono respinti per la ragione prevista). Che
+> cosa NON è verificato da una macchina: se una premessa è vera, se una formalizzazione è una lettura
+> fedele della sua fonte, e se una citazione o un riferimento normativo è esatto. Il lavoro non è
+> stato sottoposto a revisione paritaria. Uso previsto: materiale di consultazione e di ricerca,
+> aperto alla revisione; per segnalare un errore indicare il file, l'id della riga e la premessa.
+
+## Metodo
+
+- **Lean decide la forma, mai la verità.** Lean 4 (solo il nucleo per ogni dimostrazione; nessun
+  import di Mathlib) verifica che una conclusione segua dalle sue premesse, che un controesempio
+  soddisfi le sue premesse, o che un insieme di affermazioni sia contraddittorio. Non dice nulla
+  sulla verità di una premessa.
+- **Le premesse sono dichiarate.** Ogni premessa è un'ipotesi nell'enunciato di un teorema, con un
+  commento di una riga che dice che cosa significa. Nulla è nascosto in una definizione o in un
+  assioma: una dichiarazione `axiom` del progetto fa fallire la verifica, e i soli assiomi che una
+  dimostrazione può usare sono quelli standard di Lean, `propext`, `Quot.sound` e `Classical.choice`.
+- **Le premesse sono classificate.** Le premesse sono etichettate per tipo nei commenti Lean
+  (`[definition]`, `[fact]`, `[moral premise]`); le premesse empiriche riportano la loro fonte; le
+  letture interpretative di un testo sono nominate nel teorema che ne ha bisogno; le disposizioni
+  normative riportano un grado di verifica in `abortion/LAWS.md` (lette alla fonte primaria oppure no).
+- **Un giudizio di valore è una premessa come tutte le altre.** I principi morali o politici non
+  vengono fatti passare di contrabbando come fatti né vengono esclusi: compaiono come ipotesi con un
+  nome, così un lettore che respinge una conclusione può indicare il principio che respinge.
+- **Ogni riga ha un controllo negativo.** Per ogni verdetto, un file di controllo rimuove una premessa
+  (oppure afferma la forma opposta, o aggiunge una premessa che il modello viola) e deve fallire la
+  compilazione per una ragione di dimostrazione, non per un errore di battitura. Questo mostra che la
+  dimostrazione pubblicata usa la premessa, non che la premessa sia necessaria; la necessità è
+  affermata solo dove è indicata una dichiarazione di modello o di contromodello
+  (`tools/controls.tsv`, colonna `claim`).
+
+## Tipi di verdetto
+
+| Verdetto | Significato | Che cosa produce Lean |
+|---|---|---|
+| VALID | la conclusione segue dalle premesse | una dimostrazione |
+| INVALID | le premesse possono valere mentre la conclusione è falsa | un controesempio |
+| INCONSISTENT | le affermazioni, prese insieme, implicano il falso | una dimostrazione del falso a partire da esse |
+| CONSISTENT | le affermazioni possono valere tutte insieme | un modello di tutte |
+| CONDITIONAL | le premesse nominate implicano il falso; non viene fornito alcun modello della posizione intera | una dimostrazione del falso a partire dalle premesse nominate |
+
+Un verdetto CONSISTENT non dice nulla sulla verità delle affermazioni; un verdetto INCONSISTENT mostra
+che un'affermazione deve cadere, non quale. La tabella degli ordinamenti giuridici usa livelli più
+fini, definiti in `abortion/LAWS.md`. Il vocabolario è definito una sola volta, come forme di
+enunciato, in `Proofs/Core/Verdicts.lean`.
+
+### Profondità e revisione
+
+Un verdetto dice che cosa segue; due misure ulteriori dicono fin dove arriva l'analisi di una riga e
+chi l'ha controllata. **Profondità**, su una scala fissa in cui ogni livello comprende i precedenti:
+1 la tesi è formalizzata; 2 ogni premessa ha una fonte o è una definizione o una premessa morale
+dichiarata; 3 obiezioni e risposte sono formalizzate, come righe o teoremi; 4 il verdetto è
+calibrato su un risultato formale pubblicato. **Revisione**: verificata dalla macchina (solo Lean),
+umana (fedeltà alle fonti controllata da una persona), paritaria (peer review); nessuna riga è
+ancora stata rivista da una persona. Sono colonne di `ids.tsv`, ricavate da `tools/depth.py` da ciò
+che i file dichiarano, mai assegnate a mano: un livello che i file non permettono di stabilire conta
+come non raggiunto, e la colonna `status_note` dice che cosa manca. Un criterio di profondità conta
+solo quando i file ne nominano la prova: una fonte sulla riga stessa della premessa, un'obiezione o
+una replica che è una riga o un teorema il cui commento lo dichiara, una taratura che nomina il
+risultato formale pubblicato e ne afferma l'accordo; un confronto che la pagina chiama informale non
+è una taratura. Un valore di revisione diverso da verificata dalla macchina richiede una riga di
+prova in `tools/reviews.tsv`. Ogni pagina di argomento si apre
+con una riga di stato generata da queste colonne. Una terza misura, l'ampiezza (quanta parte di un
+argomento è coperta, rispetto a una mappa pubblica dei suoi argomenti), seguirà; fino ad allora ogni
+pagina dice "ampiezza: non ancora misurata".
+
+## Domini
+
+- **Argomentazioni classiche della filosofia** - `classics/README.md` (A0028-A0086, `Proofs/Classics/`).
+  Calibrazione rispetto a verdetti formali pubblicati (l'argomento ontologico di Gödel, il paradosso
+  di Condorcet, Anselmo e Gaunilone, e altri), dove Lean deve riprodurre il risultato noto, più nuovo
+  lavoro formale su argomentazioni per le quali non è stata trovata alcuna versione verificata a
+  macchina.
+- **Aborto** - `abortion/README.md` (posizioni in `abortion/POSITIONS.md`, A0001-A0027 (era L1-L9 e C1-C18); ordinamenti
+  giuridici in `abortion/LAWS.md`, 31 righe). Prima i termini e i fatti, poi le argomentazioni sulla
+  questione se l'uccisione sia giustificata, e la coerenza degli ordinamenti giuridici con i principi che
+  essi stessi proclamano.
+- **Economia e politica** - `economics/README.md` (A0087-A0099, `Proofs/Economics/`). L'UE e l'euro: tesi
+  di un critico e risposte pubblicate, appaiate; premesse empiriche etichettate e corredate di fonte,
+  mai dimostrate (`economics/COMPARISON.md`).
+- **Scelta sociale** - `social-choice/README.md` (A0100-A0109, `Proofs/SocialChoice/`). Il teorema di
+  impossibilità di Arrow per 2 votanti e 3 alternative, calibrato sulla dimostrazione Isabelle/HOL
+  pubblicata (Nipkow), con una regola concreta per ogni premessa tranne l'asimmetria che mostra le
+  altre consistenti insieme (per l'asimmetria una regola simile non è data); collegato al paradosso
+  di Condorcet (A0030).
+- **Vaghezza** - `vagueness/README.md` (A0110-A0118, `Proofs/Vagueness/`). Il paradosso del sorite:
+  l'insieme classico di premesse (inconsistente) e le risposte principali (epistemicismo,
+  supervalutazionismo, gradi di verità, contestualismo, nichilismo) come insiemi alternativi di
+  premesse, calibrati su una trattazione formale pubblicata e collegati alle righe sul gradualismo
+  del dominio dell'aborto.
+- **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
+  usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
+
+## Ambito e direzione
+
+I domini qui sopra sono una prima serie di esempi svolti, scelti per mettere alla prova il metodo su
+argomentazioni di tipo diverso: la filosofia, con verdetti formali pubblicati rispetto ai quali
+calibrarsi, un dibattito morale e giuridico applicato, e la politica economica con premesse
+empiriche. Sono un punto di partenza, non il confine del progetto, che crescerà nel tempo. Direzioni
+allo studio:
+
+- **Sentenze dei tribunali** - il ragionamento di una pronuncia, dalle disposizioni normative e dagli
+  accertamenti su cui si fonda fino alla decisione, con ogni premessa legata al testo della sentenza.
+- **Articoli di giornale e commenti** - l'argomentazione che un articolo sostiene, con le sue premesse
+  implicite scritte per esteso.
+- **Discussioni in generale** - qualunque scambio in cui le persone danno ragioni a sostegno di una
+  conclusione, così che un disaccordo possa essere ricondotto alla premessa in cui le parti si
+  separano.
+
+Il metodo resta lo stesso: premesse dichiarate, verdetti verificati a macchina, un controllo negativo
+per ogni riga.
+
+## Come verificare
+
+Tutto può essere ricontrollato senza fidarsi di questo testo. Per ogni riga il repository contiene,
+nella directory `<topic>` del suo dominio (`abortion/`, `classics/`, `economics/`,
+`social-choice/`, `vagueness/`):
+
+- `<topic>/snippets/<id>.lean` - un file Lean autonomo (solo il nucleo, nessun import) con le
+  dichiarazioni che la riga cita, copiate senza modifiche da `Proofs/` (con incorporate le
+  definizioni di `Proofs/Core/` che usano), e una riga di commento per ogni premessa che dice che cosa
+  significa;
+- `<topic>/controls/<id>_control.lean` - il controllo negativo descritto sopra. Prima del primo
+  marcatore `-- CONTROL` ogni file di controllo contiene teoremi "gemelli" con TUTTE le loro premesse e
+  la stessa dimostrazione generica: devono compilare, il che mostra che il metodo di dimostrazione non
+  è la ragione del fallimento.
+
+```
+git clone https://github.com/marcodelpin/tollens.git && cd tollens
+lake build                          # the whole library (needed by the copy check of verify.sh)
+bash verify.sh                      # every row: snippets, controls, axioms, copies
+lean abortion/snippets/A0001.lean   # one row
+```
+
+`verify.sh` stampa una riga per ogni riga della tabella, per esempio
+`A0001 snippet=OK control=REJECTED axioms=propext`, chiude ciascuna delle sue cinque tabelle (posizioni,
+argomentazioni classiche, economia, scelta sociale, vaghezza) con un totale, ed esce con 0 solo se ogni verifica passa.
+`snippet=OK`: il file autonomo compila senza errori e senza alcun `sorry`, e ogni `#print axioms` al
+suo interno ha prodotto un resoconto. `control=REJECTED`: i gemelli compilano senza alcun `sorry`, e
+ogni blocco di controllo fallisce la compilazione per un fallimento di dimostrazione (obiettivi non
+risolti, un tipo non corrispondente, una tattica fallita, `omega` o `decide` che confutano
+l'obiettivo); un blocco che fallisce per un identificatore o un campo sconosciuto, o per un errore di
+sintassi, viene riportato come `control=BAD-REASON` e non conta. `axioms=`: `none`, oppure solo i tre
+standard. Le righe che `verify.sh` controlla sono gli id di tipo argomento di `ids.tsv` (vedi "Id e
+come citare" più sotto); prima viene eseguito `tools/ids.py check`, poi gli id di ogni tabella sono
+confrontati con `<topic>/snippets/` e `<topic>/controls/`.
+
+Toolchain: la versione di Lean fissata in `lean-toolchain` (v4.36.0), installata con
+[elan](https://github.com/leanprover/elan). `verify.sh` richiede l'eseguibile `lean` (impostare
+`LEAN=/path/to/lean` se non è nel PATH), bash, coreutils, `grep`, `sed`, `awk` e `python3` (solo
+libreria standard, per gli script in `tools/`); il suo controllo delle copie, che confronta ogni
+snippet con le dichiarazioni di `Proofs/`, richiede anche `lake` e la libreria compilata prima con
+`lake build` (`SKIP_COPY_CHECK=1` lo salta, e l'esecuzione termina allora con `RESULT: PARTIAL`,
+uscita 3). Su Windows va eseguito da Git Bash o WSL; `tools/ids.py` usa `fcntl` dove esiste e
+`msvcrt` su Windows. `lake build` compila l'intera libreria; `lakefile.toml` dichiara ancora
+una dipendenza da Mathlib che nessun file importa, quindi il primo `lake build` la scarica (eseguire
+prima `lake exe cache get` per scaricare i file precompilati). La CI esegue `lake build` (fallendo su
+qualunque `sorry`) e `bash verify.sh` a ogni push. Gli avvisi `not explicitly referenced` stampati da
+`lake build` per cinque ipotesi non usate sono voluti: mostrano premesse che non reggono alcun peso.
+
+## Id e come citare
+
+Ogni elemento ha un id unico in tutto il progetto: una lettera per il TIPO di elemento seguita da un
+numero progressivo di quattro cifre. L'argomento non fa parte dell'id, così un id non cambia quando
+una riga riceve un'altra etichetta o compare in un secondo dominio.
+
+| Lettera | Tipo | Esempio |
+|---|---|---|
+| A | argomento: una riga verificata (uno snippet, un controllo negativo, un verdetto) | A0045 |
+| F | fonte: un libro, un articolo, una sentenza, una legge, una formalizzazione citata da una riga (registrate finora per le pagine di aborto, argomentazioni classiche, scelta sociale e vaghezza; le fonti di economia sono citate con titolo e link sulla riga della loro premessa, non ancora come id F) | F0014 |
+| P | premessa (riservata, non ancora assegnata) | |
+| C | concetto (riservata, non ancora assegnata) | |
+
+Il registro è `ids.tsv` nella radice del repository, una riga per elemento, separata da tabulazioni:
+`id kind themes path title alias`. `themes` contiene le etichette di argomento, anche più d'una per
+elemento (per esempio `classics,classics/condorcet,social-choice` per il paradosso di Condorcet): la
+prima è la cartella della riga, le altre dicono dove altro appartiene. `path` è lo snippet di un
+argomento, o il documento che cita per primo una fonte. `alias` è il codice che una riga aveva prima
+degli id (L1-L9 e C1-C18 in aborto, K1-K59 nelle argomentazioni classiche, X1-X13 in economia,
+S1-S10 nella scelta sociale, V1-V9 nella vaghezza); ogni tabella lo mostra una volta per riga come
+"(era K12)".
+
+- Citare una riga con il suo id: "Tollens A0045". L'id è anche il nome dei suoi file,
+  `<topic>/snippets/A0045.lean` e `<topic>/controls/A0045_control.lean`.
+- Risolvere un vecchio codice o un id: `python3 tools/ids.py resolve K12` stampa la riga di `ids.tsv`.
+- Aggiungere un elemento: `python3 tools/ids.py next A` stampa il prossimo id libero e lo riserva
+  sotto un lock, così due processi dello stesso clone non ottengono mai lo stesso numero; poi si
+  aggiunge la sua riga a `ids.tsv`. Il lock vale per un solo clone: due clone separati possono
+  riservare lo stesso numero, quindi un id è definitivo quando è su main (`check` lì rifiuta un
+  duplicato); citare solo id che sono su main.
+- `python3 tools/ids.py check` (eseguito da `verify.sh`) fallisce su un id duplicato, un vecchio codice
+  duplicato, un file di riga senza id o un id senza i suoi file. I nomi delle dichiarazioni Lean non
+  sono id e non cambiano.
+
+### Come citare
+
+Si citano due cose: la versione di Tollens e l'id dell'elemento.
+
+- La versione: `CITATION.cff` nella radice del repository contiene i metadati (titolo, autore,
+  ripartizione delle licenze nel suo messaggio, repository, versione); GitHub lo mostra come "Cite this repository". La prima release
+  riceverà un DOI; quando esiste, si cita il DOI della versione usata invece dell'indirizzo del
+  repository.
+- L'elemento: il suo id, per esempio "Tollens 1.0.0-rc, A0045". Un vecchio codice (K12, L8, ...) si
+  risolve ancora: si cerca nella colonna `alias` di `ids.tsv` oppure si esegue
+  `python3 tools/ids.py resolve K12`.
+- Un file esatto: quando una citazione deve indicare un singolo file così com'era (uno snippet, un
+  controllo, una tabella), si aggiunge il suo SWHID di Software Heritage
+  (https://archive.softwareheritage.org), che identifica esattamente quel contenuto indipendentemente
+  da questo repository.
+
+## Limiti
+
+- Nessuna revisione paritaria. Le dimostrazioni sono verificate a macchina; la scelta delle premesse,
+  le letture delle fonti e le citazioni no.
+- Un teorema compila anche quando una premessa è formulata male: controllare che ogni premessa dica
+  ciò che si intende.
+- Una formalizzazione è una lettura di un'argomentazione. Dove un testo ammette più letture, il file
+  del dominio nomina quella usata, e altre letture possono dare altri verdetti.
+- Le premesse empiriche sono etichettate e corredate di fonte, mai dimostrate; un verdetto che dipende
+  da una di esse vale quanto quella premessa.
+- Il nucleo di Lean 4 non ha i numeri reali: le premesse quantitative usano numeri interi su una scala
+  dichiarata.
+- I controlli di `verify.sh` trovano gli errori per cui sono stati scritti, non ogni modifica. Lacune
+  note, da chiudere nella prossima versione: una riga di tabella indentata in modo che il parser non
+  la veda mentre la pagina la mostra; citazioni di teoremi date come intervallo o con un namespace,
+  che non vengono risolte membro per membro; celle di verdetto italiane confrontate con quelle
+  inglesi per parola chiave, non per qualificazione; un controllo negativo che può passare per un
+  fallimento diverso da quello previsto; prove di profondità non legate alla premessa che
+  documentano; righe giuridiche con nomi di paesi o eccezioni scambiati a parità di verdetto; il
+  conteggio di copertura delle premesse, che può mancare un input della dimostrazione; una voce `model:` del manifesto dei controlli, di cui si verifica l'esistenza ma non che valga nel caso per cui è citata; e, sotto Git Bash con un Python nativo di Windows, un controllo valido che può risultare WRONG-REASON per un ritorno a capo (un falso allarme, mai un falso successo). Fino ad
+  allora un `verify.sh` verde non garantisce che la formulazione di una riga corrisponda al suo
+  teorema: riga e snippet sono entrambi pubblici e si possono confrontare.
+- La copertura delle premesse non è misurata. Il conteggio di copertura trova 326 ipotesi dei teoremi
+  citati il cui nome non compare nelle pagine degli argomenti; in un campione di 15 di esse, 2 non
+  erano dette con altre parole e 1 lo era in parte. La quota sul totale delle ipotesi non è nota.
+
+## Licenza
+
+Codice (sorgenti Lean, `verify.sh`, file di build): MIT, vedere `LICENSE`. Testi (i documenti
+Markdown): CC BY 4.0, vedere `LICENSE-CONTENT`. Le citazioni da opere di terzi restano soggette ai
+propri termini. `CITATION.cff` non ha il campo `license`: il Citation File Format legge quel campo come la licenza
+dell'intera opera (e un elenco di licenze come alternative), quindi MIT lì varrebbe anche per i
+testi; la ripartizione qui sopra è scritta nel suo `message`.

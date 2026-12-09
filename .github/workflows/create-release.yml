@@ -1,0 +1,31 @@
+name: Create Release
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'master'
+    paths:
+      - 'lean-toolchain'
+
+jobs:
+  # the release is gated on the full CI: lake build, no sorry, verify.sh
+  verify:
+    uses: ./.github/workflows/lean_action_ci.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  lean-release-tag:
+    name: Add Lean release tag
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - name: lean-release-tag action
+      uses: leanprover-community/lean-release-tag@v1
+      with:
+        do-release: true
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

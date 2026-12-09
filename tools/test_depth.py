@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Tests for tools/depth.py (standard library only): python3 -m unittest tools/test_depth.py -v
+
+A minimal repository with two topics: `classics` (agree column) and `vagueness` (calibration and
+premise-source sections), checking each depth criterion, the cumulative scale and the status line."""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEPTH = os.path.join(HERE, "depth.py")
+HEADER = "id\tkind\tthemes\tpath\ttitle\talias\n"
+
+
+def write(root, rel, text=""):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+TAGGED = "\n".join([
+    "theorem t",
+    "    -- [definition] a heap",
+    "    -- [moral premise] something",
+    "    -- [fact] grains exist (Williamson 1994)",
+    "    (h : True) : True := h",
+])
+UNSOURCED = "theorem t\n    --   kills [fact]: it kills\n    (kills : True) : True := kills\n"
+
+
+class Repo:
+    def __init__(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        r = self.root = self.tmp.name
+        # classics: A0001 tagged + objection row + formal calibration -> 4
+        #           A0002 untagged + informal calibration -> 1
+        #           A0003 tagged, unsourced fact -> 1
+        write(r, "classics/snippets/A0001.lean", TAGGED)
+        write(r, "classics/snippets/A0002.lean", "theorem u (h : True) : True := h\n")
+        write(r, "classics/snippets/A0003.lean", UNSOURCED)
+        write(r, "classics/README.md", "\n".join([
+            "# Classics", "",
+            "| id | argument | our verdict | published verdict | agree | source |",
+            "|---|---|---|---|---|---|",
+            "| A0001 (was K1) | an argument | VALID (`t`) | valid | yes (machine-checked) | X 2014 |",
+            "| A0002 (was K2) | the objection to A0001 | VALID | valid | yes (informal verdict); NEW formal work | Y |",
+            "| A0003 (was K3) | another | VALID | valid | outcome only | Z |",
+            "",
+        ]))
+        # vagueness: A0004 untagged but sourced on the page, calibrated, no objection -> 2
+        write(r, "vagueness/snippets/A0004.lean", "theorem v (h : True) : True := h\n")
+        write(r, "vagueness/README.md", "\n".join([
+            "# Vagueness", "",
+            "| id | premise set | verdicts | premise that decides |",
+            "|---|---|---|---|",
+            "| A0004 (was V1) | classical | INCONSISTENT | none |",
+            "",
+            "### Premises in words and their sources", "",
+            "- **Base (A0004)**: as SEP section 2 gives it.",
+            "",
+            "## Calibration", "",
+            "- **Paper 2019**: A0004 reproduces Theorem 1.3.",
+            "  **Agrees.**",
+            "- **SEP** (informal): A0004 again. Agrees.",
+            "",
+        ]))
+        for t in ("abortion", "economics", "social-choice"):
+            page = "abortion/POSITIONS.md" if t == "abortion" else f"{t}/README.md"
+            write(r, page, "# T\n")
+        for t in ("abortion", "classics", "economics", "social-choice", "vagueness"):
+            write(r, f"{t}/README.it.md", "# T\n\ntesto\n")
+            if not os.path.exists(os.path.join(r, t, "README.md")):
+                write(r, f"{t}/README.md", "# T\n\ntext\n")
+        rows = [
+            "A0001\targument\tclassics\tclassics/snippets/A0001.lean\ta\tK1",
+            "A0002\targument\tclassics\tclassics/snippets/A0002.lean\tb\tK2",
+            "A0003\targument\tclassics\tclassics/snippets/A0003.lean\tc\tK3",
+            "A0004\targument\tvagueness\tvagueness/snippets/A0004.lean\td\tV1",
+            "F0001\tsource\tclassics\tclassics/README.md\ta book\t",
+        ]
+        write(r, "ids.tsv", HEADER + "\n".join(rows) + "\n")
+
+    def run(self, *args):
+        env = dict(os.environ, TOLLENS_IDS_ROOT=self.root)
+        return subprocess.run([sys.executable, DEPTH] + list(args), capture_output=True, text=True, env=env)
+
+    def registry(self):
+        with open(os.path.join(self.root, "ids.tsv"), encoding="utf-8") as f:
+            return {l.split("\t")[0]: l.rstrip("\n").split("\t") for l in f.readlines()[1:]}
+
+
+class DepthTest(unittest.TestCase):
+    def setUp(self):
+        self.r = Repo()
+
+    def tearDown(self):
+        self.r.tmp.cleanup()
+
+    def test_derive_levels(self):
+        self.assertEqual(self.r.run("derive").returncode, 1)  # no columns yet
+        p = self.r.run("derive", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        reg = self.r.registry()
+        self.assertEqual([reg[i][6] for i in ("A0001", "A0002", "A0003", "A0004")], ["4", "1", "1", "2"])
+        self.assertEqual(reg["A0001"][7:], ["lean", "all four criteria met"])
+        self.assertIn("premises not tagged", reg["A0002"][8])
+        self.assertIn("informal", reg["A0002"][8])
+        self.assertIn("1 [fact] premise(s) without a source on their line (kills)", reg["A0003"][8])
+        self.assertIn("outcome only", reg["A0003"][8])
+        self.assertIn("3 not met", reg["A0004"][8])
+        self.assertIn("4 met", reg["A0004"][8])
+        self.assertEqual(reg["F0001"][6:], ["", "", ""])
+        self.assertEqual(self.r.run("derive").returncode, 0)
+
+    def test_derive_detects_drift(self):
+        self.r.run("derive", "--write")
+        path = os.path.join(self.r.root, "ids.tsv")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text.replace("\tK2\t1\t", "\tK2\t3\t"))
+        p = self.r.run("derive")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("A0002: ids.tsv has depth=3", p.stdout)
+
+    def test_status_lines(self):
+        self.r.run("derive", "--write")
+        self.assertEqual(self.r.run("line", "classics").stdout.strip(),
+                         "Status of the analysis: depth 4: 1 row, 1: 2 (criteria met on their own, of 3 rows: "
+                         "every premise sourced 1, objections and replies 2, calibrated against a published "
+                         "result 1); review: machine-checked; "
+                         "human review: none yet; peer review: none; breadth: not yet measured.")
+        # the Italian line carries the same numbers, in the same order, as the English one
+        en = self.r.run("line", "classics").stdout
+        it = self.r.run("line", "classics", "it").stdout
+        self.assertIn("profondit" + chr(0xE0) + " 4: 1 ", it)
+        self.assertEqual(re.findall(r"\d+", it), re.findall(r"\d+", en))
+        self.assertEqual(self.r.run("lines").returncode, 1)
+        self.assertEqual(self.r.run("lines", "--write").returncode, 0)
+        self.assertEqual(self.r.run("lines").returncode, 0)
+        with open(os.path.join(self.r.root, "classics/README.md"), encoding="utf-8") as f:
+            self.assertEqual(f.read().split("\n")[:3],
+                             ["# Classics", "", self.r.run("line", "classics").stdout.strip()])
+        # writing twice replaces the line, it does not add a second one
+        self.r.run("lines", "--write")
+        with open(os.path.join(self.r.root, "classics/README.md"), encoding="utf-8") as f:
+            self.assertEqual(f.read().count("Status of the analysis:"), 1)
+
+    def add(self, aid, topic, alias, snippet_text):
+        write(self.r.root, f"{topic}/snippets/{aid}.lean", snippet_text)
+        with open(os.path.join(self.r.root, "ids.tsv"), "a", encoding="utf-8") as f:
+            f.write(f"{aid}\targument\t{topic}\t{topic}/snippets/{aid}.lean\tx\t{alias}\n")
+
+    def test_page_prose_calling_a_comparison_informal_blocks_calibration(self):
+        # ADR 0001 rule 3: the agree cell says yes, but the page prose above the table calls the
+        # comparison of that row informal (a range, then a clause with no id continuing it)
+        page = os.path.join(self.r.root, "classics/README.md")
+        with open(page, encoding="utf-8") as f:
+            text = f.read()
+        prose = ("# Classics\n\nA0005-A0006 (two arguments; one more) are new formal work: no machine-checked\n"
+                 "formalization of either was found. The column reports the informal verdicts.\n\n"
+                 "A0007 agrees with a machine-checked formalization (Lean 4, 2026).\n\n")
+        rows = "".join(f"| {a} (was K{k}) | x | VALID (`t`) | valid | yes | Y |\n"
+                       for a, k in (("A0005", 5), ("A0006", 6), ("A0007", 7)))
+        with open(page, "w", encoding="utf-8") as f:
+            f.write(text.replace("# Classics\n\n", prose).replace("| A0003", rows + "| A0003"))
+        for a, k in (("A0005", 5), ("A0006", 6), ("A0007", 7)):
+            self.add(a, "classics", f"K{k}", TAGGED)
+        self.r.run("derive", "--write")
+        reg = self.r.registry()
+        self.assertIn("4 not met: the page calls the comparison informal", reg["A0005"][8])
+        self.assertIn("4 not met: the page calls the comparison informal", reg["A0006"][8])
+        self.assertNotIn("informal", reg["A0007"][8])
+        self.assertEqual(reg["A0001"][6], "4")
+
+    def test_objection_stated_by_a_snippet_theorem(self):
+        # criterion 3 from a theorem whose doc comment says, first, that it is the objection;
+        # a reply mentioned later in another doc comment does not count
+        self.add("A0005", "vagueness", "V2", TAGGED + "\n/-- A0005 (INCONSISTENT) The objection: no witness.\n"
+                 "More text. -/\ntheorem w_fails : True := trivial\n")
+        self.add("A0006", "vagueness", "V3", TAGGED + "\n/-- A model. The same as the reply of A0005. -/\n"
+                 "def m : Nat := 0\n/-- A0006 (VALID) a theorem. -/\ntheorem s : True := trivial\n")
+        self.r.run("derive", "--write")
+        reg = self.r.registry()
+        self.assertEqual(reg["A0005"][6], "3")  # tagged premises and the objection theorem
+        self.assertEqual(reg["A0006"][6], "2")
+        self.assertIn("3 not met", reg["A0006"][8])
+
+    def test_review_needs_an_evidence_row(self):
+        self.r.run("derive", "--write")
+        path = os.path.join(self.r.root, "ids.tsv")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text.replace("\tK1\t4\tlean\t", "\tK1\t4\thuman\t"))
+        p = self.r.run("derive")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("A0001: ids.tsv has depth=4 review=human, derived depth=4 review=lean", p.stdout)
+        write(self.r.root, "tools/reviews.tsv", "id\treview\tevidence\nA0001\thuman\tsources read, 2026\n")
+        self.assertEqual(self.r.run("derive").returncode, 0)
+
+
+class LiveRowsTest(unittest.TestCase):
+    """The three rows of finding 11 on the repository itself (ADR 0001 rule 3)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, HERE)
+        import depth
+        cls.d = depth.derive()
+
+    def test_A0044_A0050_not_calibrated_when_the_page_calls_it_informal(self):
+        for aid in ("A0044", "A0050"):
+            self.assertIn("4 not met", self.d[aid][2], aid)
+
+    def test_A0113_objection_is_the_witness_theorem(self):
+        self.assertEqual(self.d["A0113"][0], "3")
+        self.assertNotIn("3 not met", self.d["A0113"][2])
+        sys.path.insert(0, HERE)
+        import depth
+        _, rows = depth.table("vagueness")
+        self.assertEqual(depth.objections("A0113", "vagueness", rows),
+                         (True, "snippet theorem `V4_witness_property_fails` states the objection"))
+
+
+if __name__ == "__main__":
+    unittest.main()

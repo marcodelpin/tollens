@@ -1,0 +1,232 @@
+**English** | [Italiano](README.it.md)
+
+<p align="center"><img src="assets/tollens-512.png" alt="Tollens logo" width="160"></p>
+
+# Tollens
+
+Tollens checks arguments with a proof assistant. Each argument is written in Lean 4 as a set of
+declared premises and a conclusion, and Lean checks whether the conclusion follows. The name comes
+from modus tollens, the rule "if P then Q; not Q; therefore not P": when a conclusion is rejected, at
+least one of the premises that entail it has to go, and a formal proof shows exactly which premises
+those are.
+
+> **Status and validation level.** Written with AI assistance. What is machine-checked: every
+> theorem compiles with no `sorry`, and `verify.sh` re-checks every row (118 standalone snippets
+> compile, 118 negative controls are rejected for the intended reason). What is NOT checked by a
+> machine: whether a premise is true, whether a formalization is a faithful reading of its source,
+> and whether a quotation or a legal reference is exact. The work has not been peer-reviewed.
+> Intended use: reference and research material, open to review; report an error by naming the
+> file, the row id (for example A0045) and the premise.
+
+## Method
+
+- **Lean decides form, never truth.** Lean 4 (core only for every proof; no Mathlib import) checks
+  that a conclusion follows from its premises, that a countermodel satisfies its premises, or that a
+  set of claims is contradictory. It says nothing about whether a premise is true.
+- **Premises are declared.** Every premise is a hypothesis in the statement of a theorem, with a
+  one-line comment saying what it means. Nothing is hidden in a definition or an axiom: a project
+  `axiom` declaration fails the check, and the only axioms a proof may use are Lean's standard
+  `propext`, `Quot.sound` and `Classical.choice`.
+- **Premises are graded.** Premises are tagged by kind in the Lean comments (`[definition]`,
+  `[fact]`, `[moral premise]`); empirical premises carry their source; interpretive readings of a
+  text are named in the theorem that needs them; legal provisions carry a verification grade in
+  `abortion/LAWS.md` (read at the primary source or not).
+- **A value judgement is a premise like any other.** Moral or political principles are not
+  smuggled in as facts and not ruled out either: they appear as named hypotheses, so a reader who
+  rejects a conclusion can name the principle they reject.
+- **Every row has a negative control.** For each verdict, a control file removes a premise (or
+  asserts the opposite form, or adds a premise the model violates) and must fail to compile, for a
+  proof reason, not a typo. This shows that the published proof uses the premise, not that the
+  premise is necessary; necessity is claimed only where a model or countermodel declaration is
+  named for it (`tools/controls.tsv`, column `claim`).
+
+## Verdict types
+
+| Verdict | Meaning | What Lean produces |
+|---|---|---|
+| VALID | the conclusion follows from the premises | a proof |
+| INVALID | the premises can hold while the conclusion fails | a countermodel |
+| INCONSISTENT | the claims held together imply False | a proof of False from them |
+| CONSISTENT | the claims can all hold at once | a model of all of them |
+| CONDITIONAL | the named premises imply False; no model of the whole position is given | a proof of False from the named premises |
+
+A CONSISTENT verdict says nothing about whether the claims are true; an INCONSISTENT verdict shows
+that one claim must go, not which one. The legal-systems table uses finer levels, defined in
+`abortion/LAWS.md`. The vocabulary is defined once as statement shapes in `Proofs/Core/Verdicts.lean`.
+
+### Depth and review
+
+A verdict says what follows; two further measures say how far the analysis of a row goes and who
+has checked it. **Depth**, on a fixed scale where each level includes the ones below: 1 the thesis
+is formalized; 2 every premise has a source or is a declared definition or moral premise; 3
+objections and replies are formalized, as rows or theorems; 4 the verdict is calibrated against a
+published formal result. **Review**: machine-checked (Lean only), human (fidelity to the sources
+reviewed by a person), peer-reviewed; no row has yet been reviewed by a person. Both are columns of
+`ids.tsv`, derived from what the files state by `tools/depth.py`, never assigned by hand: a level
+that cannot be established from the files counts as not reached, and the `status_note` column says
+what is missing. A depth criterion counts only when the files name its evidence: a source on the
+premise's own line, an objection or reply that is a row or a theorem whose doc comment says so, a
+calibration that names the published formal result and states agreement; a comparison the page
+calls informal is not a calibration. A review value other than machine-checked needs an evidence
+row in `tools/reviews.tsv`. Each topic page opens with a status line generated from them. A third measure,
+breadth (how much of a topic is covered, against a public reference map of its arguments), will
+follow; until then every page says "breadth: not yet measured".
+
+## Domains
+
+- **Classic arguments of philosophy** - `classics/README.md` (A0028-A0086, `Proofs/Classics/`). Calibration
+  against published formal verdicts (Goedel's ontological argument, Condorcet's paradox, Anselm and
+  Gaunilo, and others), where Lean must reproduce the known result, plus new formal work on
+  arguments with no machine-checked version found.
+- **Abortion** - `abortion/README.md` (positions in `abortion/POSITIONS.md`, A0001-A0027 (was L1-L9 and C1-C18); legal systems in
+  `abortion/LAWS.md`, 31 rows). Terms and facts first, then the arguments about whether killing is justified,
+  and the consistency of legal systems with their own proclaimed principles.
+- **Economics and politics** - `economics/README.md` (A0087-A0099, `Proofs/Economics/`). The EU and the
+  euro: theses of a critic and the published answers, paired; empirical premises tagged and
+  sourced, never proved (`economics/COMPARISON.md`).
+- **Social choice** - `social-choice/README.md` (A0100-A0109, `Proofs/SocialChoice/`). Arrow's impossibility
+  theorem for 2 voters and 3 alternatives, calibrated against the published Isabelle/HOL proof
+  (Nipkow), with a concrete rule for every premise except asymmetry showing that the others are
+  jointly consistent (no such rule is given for asymmetry); linked to Condorcet's paradox (A0030).
+- **Vagueness** - `vagueness/README.md` (A0110-A0118, `Proofs/Vagueness/`). The sorites paradox: the
+  classical premise set (inconsistent) and the main responses (epistemicism, supervaluationism,
+  degrees of truth, contextualism, nihilism) as alternative premise sets, calibrated against a
+  published formal treatment and linked to the gradualism rows of the abortion domain.
+- **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
+  (verdicts, modal logic, deontic notions), defined once.
+
+## Scope and direction
+
+The domains above are a first set of worked examples, chosen to test the method on arguments of
+different kinds: philosophy with published formal verdicts to calibrate against, an applied moral and
+legal debate, and economic policy with empirical premises. They are a starting point, not the
+boundary of the project, which will grow over time. Directions under consideration:
+
+- **Court judgments** - the reasoning of a ruling, from the legal provisions and findings it relies
+  on to its decision, with each premise tied to the text of the judgment.
+- **Newspaper articles and opinion pieces** - the argument an article makes, with its unstated
+  premises written out.
+- **Discussions in general** - any exchange where people give reasons for a conclusion, so that a
+  disagreement can be traced to the premise where the sides part.
+
+The method stays the same: premises declared, verdicts machine-checked, a negative control for
+every row.
+
+## How to verify
+
+Everything can be re-checked without trusting this text. For every row the repository holds, in the directory `<topic>` of its domain (`abortion/`,
+`classics/`, `economics/`, `social-choice/`, `vagueness/`):
+
+- `<topic>/snippets/<id>.lean` - a standalone Lean file (core only, no imports) with the declarations the
+  row cites, copied unchanged from `Proofs/` (with the `Proofs/Core/` definitions they use inlined),
+  and one comment line per premise saying what it means;
+- `<topic>/controls/<id>_control.lean` - the negative control described above. Before the first
+  `-- CONTROL` marker each control file holds "twin" theorems with ALL their premises and the same
+  generic proof: they must compile, which shows the proof method is not the reason for the failure.
+
+```
+git clone https://github.com/marcodelpin/tollens.git && cd tollens
+lake build                          # the whole library (needed by the copy check of verify.sh)
+bash verify.sh                      # every row: snippets, controls, axioms, copies
+lean abortion/snippets/A0001.lean   # one row
+```
+
+`verify.sh` prints one line per row, for example `A0001 snippet=OK control=REJECTED axioms=propext`,
+ends each of its five tables (positions, classic arguments, economics, social choice, vagueness) with a total, and exits 0
+only if every check passes. `snippet=OK`: the standalone file compiles with no error and no `sorry`,
+and every `#print axioms` in it produced a report. `control=REJECTED`: the twins compile with no
+`sorry`, and every control block fails to compile because of a proof failure (unsolved goals, a type
+mismatch, a failed tactic, `omega` or `decide` refuting the goal); a block that fails on an unknown
+identifier or field, or on a syntax error, is reported as `control=BAD-REASON` and does not count.
+`axioms=`: `none`, or only the standard three. The rows `verify.sh` checks are the argument ids of
+`ids.tsv` (see "Ids and how to cite" below); `tools/ids.py check` runs first, and each table's ids are
+checked against `<topic>/snippets/` and `<topic>/controls/`.
+
+Toolchain: the Lean version pinned in `lean-toolchain` (v4.36.0), installed with
+[elan](https://github.com/leanprover/elan). `verify.sh` needs the `lean` binary (set
+`LEAN=/path/to/lean` if it is not on the PATH), bash, coreutils, `grep`, `sed`, `awk` and `python3`
+(standard library only, for the scripts in `tools/`); its copy check, which compares each snippet
+with the declarations of `Proofs/`, also needs `lake` and the library built with `lake build` first
+(`SKIP_COPY_CHECK=1` skips it, and the run then ends with `RESULT: PARTIAL`, exit 3). On Windows
+run it from Git Bash or WSL; `tools/ids.py` uses `fcntl` where it exists and `msvcrt` on Windows. `lake build` builds the whole library; `lakefile.toml` still declares
+a Mathlib dependency that no file imports, so the first `lake build` downloads it (run
+`lake exe cache get` first to fetch prebuilt files). CI runs `lake build` (failing on any `sorry`)
+and `bash verify.sh` on every push. The warnings `not explicitly referenced` printed by `lake build`
+for five unused hypotheses are intended: they show premises that carry no weight.
+
+## Ids and how to cite
+
+Every element has a project-wide id: one letter for the KIND of element followed by a progressive
+number of four digits. The topic is not part of the id, so an id never changes when a row is
+relabelled or appears in a second domain.
+
+| Letter | Kind | Example |
+|---|---|---|
+| A | argument: a verified row (a snippet, a negative control, a verdict) | A0045 |
+| F | source: a book, an article, a ruling, a statute, a formalization a row cites (registered so far for the abortion, classics, social-choice and vagueness pages; the economics sources are cited with title and link on the line of their premise, not yet as F ids) | F0014 |
+| P | premise (reserved, not yet assigned) | |
+| C | concept (reserved, not yet assigned) | |
+
+The registry is `ids.tsv` at the repository root, one line per element, tab-separated:
+`id kind themes path title alias`. `themes` holds the topic labels, several per element allowed
+(for example `classics,classics/condorcet,social-choice` for Condorcet's paradox): the first is
+the directory of the row, the others say where else it belongs. `path` is the snippet of an
+argument, or the document that first cites a source. `alias` is the code a row had before the ids
+(L1-L9 and C1-C18 in abortion, K1-K59 in classics, X1-X13 in economics, S1-S10 in social choice,
+V1-V9 in vagueness); every table shows it once per row as "(was K12)".
+
+- Cite a row by its id: "Tollens A0045". The id is also the name of its files,
+  `<topic>/snippets/A0045.lean` and `<topic>/controls/A0045_control.lean`.
+- Resolve an old code or an id: `python3 tools/ids.py resolve K12` prints the line of `ids.tsv`.
+- Add an element: `python3 tools/ids.py next A` prints the next free id and reserves it under a lock,
+  so two workers of the same clone never get the same number; then add its line to `ids.tsv`. The
+  lock is per clone: two separate clones can reserve the same number, so an id is final once it is
+  on main (`check` rejects a duplicate there); cite only ids that are on main.
+- `python3 tools/ids.py check` (run by `verify.sh`) fails on a duplicate id, a duplicate old code,
+  a row file without an id or an id without its files. Lean declaration names are not ids and do
+  not change.
+
+### How to cite
+
+Cite two things: the version of Tollens and the id of the element.
+
+- The version: `CITATION.cff` at the repository root holds the metadata (title, author, the licence
+  split in its message, repository, version); GitHub shows it as "Cite this repository". The first release will get a DOI;
+  once it exists, cite the DOI of the version you used rather than the repository address.
+- The element: its id, for example "Tollens 1.0.0-rc, A0045". An old code (K12, L8, ...) still
+  resolves: look it up in the `alias` column of `ids.tsv` or run `python3 tools/ids.py resolve K12`.
+- An exact file: when a citation must point at one file as it was (a snippet, a control, a table),
+  add its SWHID from Software Heritage (https://archive.softwareheritage.org), which identifies that
+  exact content independently of this repository.
+
+## Limits
+
+- Not peer-reviewed. The proofs are machine-checked; the choice of premises, the readings of the
+  sources and the quotations are not.
+- A theorem compiles even when a premise is badly worded: check that each premise says what is
+  meant.
+- A formalization is one reading of an argument. Where a text admits several readings, the
+  domain file names the one used, and other readings may give other verdicts.
+- Empirical premises are tagged and sourced, never proved; a verdict that depends on one is only
+  as good as that premise.
+- Lean 4 core has no real numbers: quantitative premises use whole numbers on a stated scale.
+- The checks in `verify.sh` catch the errors they were written for, not every edit. Known gaps,
+  to be closed in the next release: a table row indented so that the parser misses it while the
+  page still renders it; theorem citations given as a range or with a namespace, which are not
+  resolved member by member; Italian verdict cells compared with the English ones by keyword,
+  not by qualifier; a negative control that can pass on a failure other than the intended one;
+  depth evidence that is not bound to the premise it documents; legal rows whose country names or
+  exceptions are swapped while the verdict stays the same; the premise-coverage count, which can
+  miss a proof input; a `model:` entry in the control manifest, which is checked to exist but not to hold in the case it is credited for; and, under Git Bash with a native Windows Python, a valid control that may read WRONG-REASON because of a carriage return (a false alarm, never a false pass). Until then, a reader should not take a green `verify.sh` as proof that a
+  row's wording matches its theorem: the row and the snippet are both public, and can be compared.
+- Premise coverage is not measured. The coverage count finds 326 hypotheses of cited theorems whose
+  names do not appear in the argument pages; in a sample of 15 of them, 2 were not stated in other
+  words and 1 was stated in part. The share over all hypotheses is not known.
+
+## License
+
+Code (Lean sources, `verify.sh`, build files): MIT, see `LICENSE`. Texts (the Markdown documents):
+CC BY 4.0, see `LICENSE-CONTENT`. Quotations from third-party works stay under their own terms.
+`CITATION.cff` has no `license` field: the Citation File Format reads that field as the licence of
+the whole work (and a list of licences as alternatives), so MIT there would read as the licence of
+the texts too; the split above is stated in its `message`.

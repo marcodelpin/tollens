@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  If you use Tollens, please cite the version you used and the id of the
+  element (for example A0045); see "How to cite" in README.md. A DOI will be
+  added with the first release. Licences: the code (Lean sources,
+  verify.sh, build files) is under MIT (LICENSE); the original texts
+  (the Markdown documents) are under CC BY 4.0 (LICENSE-CONTENT); quotations
+  from third-party works are under neither and keep their own terms. This
+  file has no structured license key on purpose: CFF 1.2 reads that key as
+  the licence of the whole work (several values as alternatives), and no
+  single licence covers both the code and the texts.
+title: Tollens
+type: software
+authors:
+  - family-names: Del Pin
+    given-names: Marco
+repository-code: "https://github.com/marcodelpin/tollens"
+version: 1.0.0-rc
+abstract: >-
+  Arguments from ethics, philosophy, law, economics, social choice and
+  vagueness, each formalized in Lean 4 with its premises written out: a
+  standalone snippet that Lean checks and a negative control that must fail.
