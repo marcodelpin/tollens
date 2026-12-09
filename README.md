@@ -102,15 +102,15 @@ follow; until then every page says "breadth: not yet measured".
 
 ## Scope and direction
 
-The domains above are a first set of worked examples, chosen to test the method on arguments of
+The domains above are a set of worked examples, chosen to test the method on arguments of
 different kinds: philosophy with published formal verdicts to calibrate against, an applied moral and
-legal debate, and economic policy with empirical premises. They are a starting point, not the
-boundary of the project, which will grow over time. Directions under consideration:
+legal debate, economic policy with empirical premises, the reasoning of a court ruling (Court
+rulings) and two opposing newspaper editorials with their unstated premises written out
+(Editorials). They are a starting point, not the boundary of the project, which will grow over
+time. Directions under consideration:
 
-- **Court judgments** - the reasoning of a ruling, from the legal provisions and findings it relies
-  on to its decision, with each premise tied to the text of the judgment.
-- **Newspaper articles and opinion pieces** - the argument an article makes, with its unstated
-  premises written out.
+- **More rulings and articles** - other judgments and opinion pieces, in the form the two topics
+  above already use.
 - **Discussions in general** - any exchange where people give reasons for a conclusion, so that a
   disagreement can be traced to the premise where the sides part.
 
@@ -218,15 +218,30 @@ Cite two things: the version of Tollens and the id of the element.
 - Empirical premises are tagged and sourced, never proved; a verdict that depends on one is only
   as good as that premise.
 - Lean 4 core has no real numbers: quantitative premises use whole numbers on a stated scale.
-- The checks in `verify.sh` catch the errors they were written for, not every edit. Known gaps,
-  to be closed in the next release: a negative control that can pass on a failure other than the
-  intended one (a twin is not yet bound to each control block); a `model:` entry in the control
-  manifest, which is checked to exist but not to hold in the case it is credited for; the
-  premise-coverage count, which can miss a proof input. Until then, a reader should not take a green `verify.sh` as proof that a
-  row's wording matches its theorem: the row and the snippet are both public, and can be compared.
-- Premise coverage is not measured. The coverage count finds 414 hypotheses of cited theorems whose
-  names do not appear in the argument pages; in a sample of 15 of them, 2 were not stated in other
-  words and 1 was stated in part. The share over all hypotheses is not known.
+- Three layers, three scopes (see `docs/adr/0002-verifier-scope.md`):
+  - **Lean** checks the proofs: every snippet compiles with no `sorry`, so its theorems follow from
+    its premises, and every negative control is rejected, so the proof uses the premise it removes.
+  - **`verify.sh`** checks the bookkeeping against the honest mistakes of a careful author: ids,
+    citations of theorems, verdict keywords and qualifiers in both languages, snippet header paths,
+    control classes, depth evidence, and the provisions and numbers of the legal rows. It is not a
+    guard against edits crafted to pass it.
+  - **Nobody checks automatically** that a row's prose says what its theorem states: whether a
+    position is described fairly, whether a qualifier, a negation or a number belongs to the claim
+    it is attached to, whether a premise is worded as meant. That is reviewed by people; the row
+    and its snippet are both public, and can be compared.
+- Gap classes of `verify.sh`, out of its scope: a row hidden in a fenced or HTML-wrapped block, or
+  indented by hand; an escaped pipe inside a cell; a reversed or sparse range of theorem codes; a
+  declaration placed before a control so that its error supplies the expected failure; a control
+  name that only contains the word `control`; a negative control that can pass on a failure other
+  than the intended one; a `model:` entry of the control manifest, checked to exist but not to hold
+  in the case it is credited for; two codes or two numbers swapped inside one cell; a ledger entry
+  moved into an HTML comment.
+- Premise coverage is not measured. The coverage count (`python3 tools/claims.py coverage`) finds
+  414 hypotheses of cited theorems whose names do not appear in the argument pages; a page may state
+  a premise in other words, so the count is not a measure of premises actually left out. A sample
+  of 15 of them, taken on an earlier and smaller count, found 2 not stated in other words and 1
+  stated in part; on the current count no sample has been measured, and the share over all
+  hypotheses is not known.
 
 ## License
 

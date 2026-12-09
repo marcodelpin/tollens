@@ -1,0 +1,79 @@
+[English](0002-verifier-scope.md) | **Italiano**
+
+# ADR 0002 - L'ambito del verificatore: errori in buona fede, non modifiche costruite ad arte
+
+- Stato: accettata
+- Data: 2026-12-09
+- Ambito: `verify.sh`, i controllori in `tools/` e la sezione Limiti del README principale
+- Precisa: [ADR 0001](0001-verifier-contract.it.md)
+
+## Contesto
+
+L'ADR 0001 ha reso rigoroso il controllore delle righe e ha elencato che cosa garantisce
+`ALL VERIFIED`. Una revisione esterna della versione successiva ha poi costruito modifiche che
+lasciano verde ogni controllo pur cambiando ciò che una pagina mostra o dice. Si dividono in due
+gruppi.
+
+1. **Sviste che un autore attento può commettere.** Un nome di teorema qualificato che salta un
+   namespace (`Classics.spinoza_p7` per `Classics.Spinoza.spinoza_p7`) veniva accettato. Una cella
+   di verdetto italiana ridotta al suo codice (`INCONSISTENT (CN1)`) passava come qualificata,
+   perché le lettere del codice contavano come parole. Cancellare il commento di una premessa di
+   fatto senza fonte poteva alzare il livello di profondità quando un altro teorema dello stesso
+   file etichettava un binder con lo stesso nome. L'estremo di un intervallo giuridico (`13-20`
+   scritto `13-29` in una lingua) non veniva confrontato. E `verify.sh` eseguiva uno solo dei file
+   di test unitari, così un test rosso negli altri non fermava l'esecuzione.
+2. **Modifiche fatte per superare i controlli.** Una riga spostata in un blocco di codice recintato
+   e rientrato, una barra verticale con escape dentro una cella, un intervallo di codici di teoremi
+   rovesciato o lacunoso (`N4-N2`, `X1-X103` con dichiarati solo i due estremi), una dichiarazione
+   messa davanti a un controllo perché il suo errore fornisca il fallimento atteso, un teorema di
+   controllo il cui nome contiene soltanto la parola `control`, una riga rientrata a mano o aperta
+   da un tag HTML, una voce del registro spostata in un commento HTML. Nessuna di queste è una
+   svista che un autore attento commette scrivendo una riga; ognuna richiede qualcuno che conosce
+   il controllore e scrive contro di esso.
+
+Chiudere il secondo gruppo uno schema alla volta trasformerebbe i controllori in un parser
+Markdown e in un front end di Lean, e ogni schema chiuso lascia aperto il successivo.
+
+## Decisione
+
+1. **`verify.sh` è un controllo contro gli errori di registrazione in buona fede di un autore
+   attento.** Verifica che id, citazioni, parole chiave del verdetto, percorsi nelle intestazioni
+   degli snippet, classi dei controlli, prove della profondità e legami delle righe giuridiche
+   concordino fra i file e fra le due lingue. Non è una protezione contro modifiche costruite per
+   superarlo.
+2. **Lean verifica le dimostrazioni.** Uno snippet che compila dimostra i suoi teoremi dalle sue
+   premesse, e un controllo respinto mostra che la dimostrazione usa la premessa che toglie. Questa
+   parte non dipende dai controllori in `tools/`.
+3. **Nulla di automatico verifica che il testo di una riga dica ciò che il suo teorema enuncia.**
+   Se una posizione è descritta in modo equo, se un qualificatore, una negazione o un numero in una
+   frase appartengono all'affermazione a cui sono legati, e se una premessa è formulata come si
+   intende, lo verificano delle persone. La riga e il suo snippet sono entrambi pubblici perché
+   questo confronto si possa fare.
+4. **Le sviste del gruppo 1 sono corrette ora**, ciascuna con un test unitario che fallisce sulla
+   svista e passa dopo la correzione: un nome qualificato deve essere un suffisso contiguo del nome
+   dichiarato; i codici vengono tolti prima di confrontare i qualificatori italiani e inglesi; le
+   righe di etichetta di un teorema sono quelle sopra di esso, così una premessa il cui commento è
+   cancellato conta come non etichettata e non alza mai la profondità; entrambi gli estremi di un
+   intervallo in una riga giuridica vengono confrontati fra le lingue; `verify.sh` esegue ogni
+   `tools/test_*.py` e fallisce su qualunque test rosso.
+5. **Gli schemi del gruppo 2 sono fuori ambito e registrati come rinviati.** Sono elencati nella
+   sezione Limiti del README come classi di lacune, senza data di rilascio.
+6. **Una riprogettazione successiva è registrata con il suo innesco.** La riprogettazione genera le
+   righe delle tabelle da dati strutturati (un record per argomentazione: id, parole chiave del
+   verdetto, dichiarazioni citate, qualificatori, numeri) e controlla una pagina rigenerandola e
+   confrontando, così che una riga non possa dire ciò che il suo record non contiene. Si avvia
+   quando una svista in buona fede in una riga o in una citazione arriva in una versione pubblicata
+   nonostante i controlli.
+
+## Conseguenze
+
+- La sezione Limiti del README dice che cosa verifica Lean, che cosa verifica `verify.sh` e che
+  cosa nessuno verifica automaticamente, ed elenca le classi di lacune rinviate senza promettere
+  una data.
+- Un rilievo di revisione contro i controllori viene prima classificato: una svista che un autore
+  può commettere si corregge con un test che fallisce su di essa; una modifica che richiede di
+  conoscere il controllore si aggiunge alle classi rinviate, a meno che mostri che passa anche una
+  svista in buona fede.
+- Il conteggio di copertura delle premesse (`python3 tools/claims.py coverage`) resta una guida per
+  la revisione. Conta le ipotesi i cui nomi le pagine non menzionano; una pagina può enunciare una
+  premessa con altre parole, quindi il conteggio non misura le premesse davvero omesse.

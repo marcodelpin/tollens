@@ -111,16 +111,15 @@ pagina dice "ampiezza: non ancora misurata".
 
 ## Ambito e direzione
 
-I domini qui sopra sono una prima serie di esempi svolti, scelti per mettere alla prova il metodo su
+I domini qui sopra sono una serie di esempi svolti, scelti per mettere alla prova il metodo su
 argomentazioni di tipo diverso: la filosofia, con verdetti formali pubblicati rispetto ai quali
-calibrarsi, un dibattito morale e giuridico applicato, e la politica economica con premesse
-empiriche. Sono un punto di partenza, non il confine del progetto, che crescerà nel tempo. Direzioni
-allo studio:
+calibrarsi, un dibattito morale e giuridico applicato, la politica economica con premesse
+empiriche, il ragionamento di una pronuncia giudiziaria (Sentenze) e due editoriali di giornale
+opposti con le loro premesse implicite scritte per esteso (Editoriali). Sono un punto di partenza,
+non il confine del progetto, che crescerà nel tempo. Direzioni allo studio:
 
-- **Sentenze dei tribunali** - il ragionamento di una pronuncia, dalle disposizioni normative e dagli
-  accertamenti su cui si fonda fino alla decisione, con ogni premessa legata al testo della sentenza.
-- **Articoli di giornale e commenti** - l'argomentazione che un articolo sostiene, con le sue premesse
-  implicite scritte per esteso.
+- **Altre sentenze e altri articoli** - altre pronunce e altri commenti, nella forma che i due domini
+  qui sopra già usano.
 - **Discussioni in generale** - qualunque scambio in cui le persone danno ragioni a sostegno di una
   conclusione, così che un disaccordo possa essere ricondotto alla premessa in cui le parti si
   separano.
@@ -240,17 +239,34 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   da una di esse vale quanto quella premessa.
 - Il nucleo di Lean 4 non ha i numeri reali: le premesse quantitative usano numeri interi su una scala
   dichiarata.
-- I controlli di `verify.sh` trovano gli errori per cui sono stati scritti, non ogni modifica. Lacune
-  note, da chiudere nella prossima versione: un controllo negativo che può passare per un
-  fallimento diverso da quello previsto (un gemello non è ancora legato a ciascun blocco di
-  controllo); una voce `model:` del manifesto dei controlli, di cui si verifica l'esistenza ma non
-  che valga nel caso per cui è citata; il conteggio di copertura delle premesse, che può mancare un
-  input della dimostrazione. Fino ad
-  allora un `verify.sh` verde non garantisce che la formulazione di una riga corrisponda al suo
-  teorema: riga e snippet sono entrambi pubblici e si possono confrontare.
-- La copertura delle premesse non è misurata. Il conteggio di copertura trova 414 ipotesi dei teoremi
-  citati il cui nome non compare nelle pagine degli argomenti; in un campione di 15 di esse, 2 non
-  erano dette con altre parole e 1 lo era in parte. La quota sul totale delle ipotesi non è nota.
+- Tre livelli, tre ambiti (vedere `docs/adr/0002-verifier-scope.it.md`):
+  - **Lean** verifica le dimostrazioni: ogni snippet compila senza alcun `sorry`, quindi i suoi
+    teoremi seguono dalle sue premesse, e ogni controllo negativo viene respinto, quindi la
+    dimostrazione usa la premessa che toglie.
+  - **`verify.sh`** verifica la registrazione contro gli errori in buona fede di un autore attento:
+    id, citazioni dei teoremi, parole chiave e qualificatori del verdetto nelle due lingue, percorsi
+    nelle intestazioni degli snippet, classi dei controlli, prove della profondità, disposizioni e
+    numeri delle righe giuridiche. Non è una protezione contro modifiche costruite per superarlo.
+  - **Nessuno verifica automaticamente** che il testo di una riga dica ciò che il suo teorema
+    enuncia: se una posizione è descritta in modo equo, se un qualificatore, una negazione o un
+    numero appartengono all'affermazione a cui sono legati, se una premessa è formulata come si
+    intende. Lo verificano delle persone; riga e snippet sono entrambi pubblici e si possono
+    confrontare.
+- Classi di lacune di `verify.sh`, fuori dal suo ambito: una riga nascosta in un blocco recintato o
+  racchiuso in HTML, o rientrata a mano; una barra verticale con escape dentro una cella; un
+  intervallo di codici di teoremi rovesciato o lacunoso; una dichiarazione messa davanti a un
+  controllo perché il suo errore fornisca il fallimento atteso; un nome di controllo che contiene
+  soltanto la parola `control`; un controllo negativo che può passare per un fallimento diverso da
+  quello previsto; una voce `model:` del manifesto dei controlli, di cui si verifica l'esistenza ma
+  non che valga nel caso per cui è citata; due codici o due numeri scambiati dentro una stessa
+  cella; una voce del registro spostata in un commento HTML.
+- La copertura delle premesse non è misurata. Il conteggio di copertura
+  (`python3 tools/claims.py coverage`) trova 414 ipotesi dei teoremi citati il cui nome non compare
+  nelle pagine degli argomenti; una pagina può enunciare una premessa con altre parole, quindi il
+  conteggio non misura le premesse davvero omesse. Un campione di 15 di esse, preso su un conteggio
+  precedente e più piccolo, ne ha trovate 2 non dette con altre parole e 1 detta in parte; sul
+  conteggio attuale nessun campione è stato misurato, e la quota sul totale delle ipotesi non è
+  nota.
 
 ## Licenza
 
