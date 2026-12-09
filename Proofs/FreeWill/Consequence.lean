@@ -14,7 +14,9 @@
   semantics of A0131-A0133 is Kripke-style: a relation `out a v` between the acts `a` open to the
   agent and the worlds `v` that may result from doing `a`; N p holds when p is actually true and
   no open act guarantees that p is false (every act has an outcome where p holds). With one
-  outcome per act the relation is a Kripke accessibility relation and N is a normal box (A0132).
+  outcome per act N p is p at the actual world and at every act's outcome; it is a normal box over
+  the outcomes only when the actual world is among them. A0132 proves Beta for the two readings
+  separately (unique outcomes; a normal box).
 
   Each block below (one per id) is self-contained: the snippet `free-will/snippets/<id>.lean` is
   the block copied unchanged, with the shared definitions it uses.
@@ -208,8 +210,9 @@ theorem FW3_beta_valid_one_outcome {W Act : Type} (M : Model W Act)
     subst e
     exact Exists.intro v (And.intro hv.1 (hu.2 hv.2))
 
-/-- [definition] N as a normal box over one accessibility relation R (Kripke semantics): p holds
-    at every world R-accessible from w. -/
+/-- [definition] A separate reading of N, a normal box over one accessibility relation R (Kripke
+    semantics): p holds at every world R-accessible from w. Unlike the choice N, it does not ask
+    that p hold at w unless w is R-accessible from itself. -/
 def Box {W : Type} (R : W -> W -> Prop) (w : W) (p : W -> Prop) : Prop :=
   forall v, R w v -> p v
 
