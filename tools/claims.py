@@ -205,11 +205,11 @@ def library_names():
 _OTHER = {}
 
 
-def other_short(aid, args):
-    """Short names declared in the snippet of another argument (empty if unknown)."""
+def other_full(aid, args):
+    """Fully qualified names declared in the snippet of another argument (empty if unknown)."""
     if aid not in _OTHER:
         p = snippet_path(args[aid][0], aid) if aid in args else ""
-        _OTHER[aid] = ({n.split(".")[-1] for _, n in declarations(read(p))}
+        _OTHER[aid] = ({n for _, n in declarations(read(p))}
                        if p and os.path.exists(os.path.join(ROOT, p)) else set())
     return _OTHER[aid]
 
@@ -221,7 +221,7 @@ def snippet_path(topic, aid):
 CODE = r"[A-Z][A-Za-z]*\d+[a-z]?"
 # a parenthesized group that opens with one or more codes, possibly followed by text:
 # '(ME1)', '(ME1, with the clinical premise ...)', '(M5 and EQ4 are separate VALID steps)'
-PAREN_CODES_RE = re.compile(r"^\s*(" + CODE + r"(?:\s*(?:,|and|e|/)\s*" + CODE + r")*)(?=$|[\s,;:.])")
+PAREN_CODES_RE = re.compile(r"^\s*(" + CODE + r"(?:\s*(?:,|and|ed|e|/)\s*" + CODE + r")*)(?=$|[\s,;:.])")
 # Lean names a row may cite that are not declared in this repository (Lean core); a cited name
 # that is neither here, nor in a snippet, nor in the library is an unknown name and fails.
 EXTERNAL = {"Classical.choice", "Function.cantor_injective", "Nat.succ",
@@ -237,13 +237,101 @@ def paren_codes(row):
     for group in re.findall(r"\(([^()]*)\)", row):
         m = PAREN_CODES_RE.match(group)
         if m:
-            out.update(t for t in re.split(r"\s*(?:,|\band\b|\be\b|/)\s*", m.group(1).strip()) if t
+            out.update(t for t in re.split(r"\s*(?:,|\band\b|\bed?\b|/)\s*", m.group(1).strip()) if t
                        and not re.fullmatch(r"[AF]\d{4}", t))
     return out
 
 
 def cells_of(row):
-    return [c.strip() for c in row.strip().strip("|").split("|")]
+    """The cells of a table line as a GFM renderer splits them: an optional leading and trailing
+    pipe, cells separated by unescaped pipes, `\\|` kept as a literal pipe inside a cell."""
+    s = row.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|") and not s.endswith("\\|"):
+        s = s[:-1]
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", s)]
+
+
+DELIM_CELL_RE = re.compile(r"^:?-+:?$")
+# a line that starts another block and so ends a table (GFM): a blank line, an ATX heading, a block
+# quote, a fence, a list item, an HTML block, or a line indented as code
+BLOCK_START_RE = re.compile(r"^\s*$|^ {0,3}(?:#{1,6}(?:\s|$)|>|```|~~~|[-*+]\s|\d{1,9}[.)]\s|<)|^(?: {4,}|\t)")
+# a line that looks like an argument row; outside a table Markdown prints it as text
+ROW_LIKE_RE = re.compile(r"^\s*\|\s*A\d{4}\b")
+ID_CELL_RE = re.compile(r"^(A\d{4})\s*(?:\((?:was|era)\s+([A-Z]+\d+)\))?$")
+
+
+def is_delimiter(line):
+    if "|" not in line or not re.match(r"^ {0,3}\S", line):
+        return False
+    return all(DELIM_CELL_RE.match(c) for c in cells_of(line))
+
+
+def markdown_tables(lines):
+    """Events of a Markdown page read as a GFM renderer reads tables: ('header', ln, cells) for the
+    header of a table, ('row', ln, cells) for every line the renderer puts in its body (indented by
+    up to three spaces, with or without a leading pipe, until a blank line or the start of another
+    block), ('text', ln, line) for every other line. A header whose cell count differs from the
+    delimiter row below it is not a table: both lines are text."""
+    i, n, in_table = 0, len(lines), False
+    while i < n:
+        line, ln = lines[i], i + 1
+        if in_table:
+            if BLOCK_START_RE.match(line):
+                in_table = False
+            else:
+                yield "row", ln, cells_of(line)
+                i += 1
+                continue
+        if (re.match(r"^ {0,3}\S", line) and i + 1 < n and is_delimiter(lines[i + 1])
+                and len(cells_of(line)) == len(cells_of(lines[i + 1]))):
+            yield "header", ln, cells_of(line)
+            in_table = True
+            i += 2
+            continue
+        yield "text", ln, line
+        i += 1
+
+
+def resolves(name, fulls):
+    """True if name (a short or qualified name, or a code such as DR8 standing for `DR8_...`) names
+    one of the fully qualified declarations fulls: the last component matches, and the qualifier,
+    if any, is a run of namespaces of that declaration (`Abortion.C3` for
+    `Abortion.Arguments.C3_viability_vs_intrinsic_status`; `TypoNamespace.C3` names nothing)."""
+    parts = name.split(".")
+    qual, last = parts[:-1], parts[-1]
+    is_code = re.fullmatch(CODE, last) is not None
+    for f in fulls:
+        fp = f.split(".")
+        if not (fp[-1] == last or (is_code and fp[-1].startswith(last + "_"))):
+            continue
+        ns = fp[:-1]
+        if not qual or any(ns[k:k + len(qual)] == qual for k in range(len(ns) - len(qual) + 1)):
+            return True
+    return False
+
+
+RANGE_RE = re.compile(r"([A-Z][A-Za-z]*)(\d+)-\1?(\d+)")
+
+
+def theorem_tokens(cell):
+    """The names of a Theorems cell. A range `E1-E5` stands for each of its members, every one of
+    which must resolve; a token that is neither a name nor a range is kept as it is (and fails as
+    an unknown name)."""
+    out = []
+    for tok in re.split(r"[,;\s]+", cell):
+        tok = tok.strip("`()")
+        if not tok:
+            continue
+        m = RANGE_RE.fullmatch(tok)
+        if m:
+            lo, hi = int(m.group(2)), int(m.group(3))
+            members = range(lo, hi + 1) if lo <= hi and hi - lo <= 100 else (lo, hi)
+            out.extend(f"{m.group(1)}{k}" for k in members)
+        else:
+            out.append(tok)
+    return out
 
 
 def cited_names(row, topic, theorems_col, verdict_col=None):
@@ -260,10 +348,7 @@ def cited_names(row, topic, theorems_col, verdict_col=None):
     cells = cells_of(row)
     if theorems_col is not None:
         if theorems_col < len(cells):
-            for tok in re.split(r"[,;\s]+", cells[theorems_col]):
-                tok = tok.strip("`()")
-                if re.fullmatch(IDENT, tok):
-                    strict.add(tok)
+            strict.update(theorem_tokens(cells[theorems_col]))
         # a code in parentheses anywhere in the row is the proof of the claim next to it:
         # 'with "never kill an INNOCENT": no contradiction (CL1)'; text after the code does not
         # hide it: '(ME1, with the clinical premise that ...)' cites ME1
@@ -285,6 +370,22 @@ VERDICT_IT = {"VALIDO": "VALID", "INVALIDO": "INVALID", "INCONSISTENTE": "INCONS
 
 def verdict_keywords(text):
     return {VERDICT_IT.get(k, k) for k in VERDICT_KW_RE.findall(text)}
+
+
+def verdict_signature(cell):
+    """The language-independent content of a verdict cell, which the English and the Italian cell
+    must share: the verdict keywords in order, the cited names (backticked names and codes in
+    parentheses), the numbers, and whether the cell qualifies its verdict with words at all (bare
+    `INCONSISTENT` against `INCONSISTENT with an added premise ... (CN1)` differs)."""
+    kws = tuple(VERDICT_IT.get(k, k) for k in VERDICT_KW_RE.findall(cell))
+    names = tuple(sorted(set(re.findall(r"`(" + IDENT + r")`", cell)) | paren_codes(cell)))
+    plain = re.sub(r"`[^`]*`", " ", cell)
+    # a number is language-independent once the decimal comma is read as a point (1,1 = 1.1); a
+    # digit run inside a word or a decade ('1970s', "'70") is not a number of the claim
+    nums = tuple(sorted(n.replace(",", ".") for n in
+                        re.findall(r"(?<![A-Za-z_0-9.,'])\d+(?:[.,]\d+)?(?![A-Za-z_0-9'])", plain)))
+    qualified = bool(re.search(r"[^\W\d_]{2,}", VERDICT_KW_RE.sub(" ", plain)))
+    return {"keywords": kws, "names": names, "numbers": nums, "qualified": qualified}
 
 
 def snippet_header(text):
@@ -325,8 +426,8 @@ def header_problems(page, ln, aid, snip, text, cell, exact):
 
 
 def table_header(line):
-    """(id column?, Theorems column, Lean-verdict column) of a table header line."""
-    cells = [c.lower() for c in cells_of(line)]
+    """(id column?, Theorems column, Lean-verdict column) of a table header (a line or its cells)."""
+    cells = [c.lower() for c in (cells_of(line) if isinstance(line, str) else line)]
     theorems = next((k for k, c in enumerate(cells) if c in ("theorems", "teoremi")), None)
     verdict = next((k for k, c in enumerate(cells) if re.match(r"(our |nostro )?(verdict|verdett)", c)), None)
     return cells[0] in ("#", "id"), theorems, verdict
@@ -334,41 +435,49 @@ def table_header(line):
 
 def cmd_rows():
     args = arguments()
-    lib_short, _ = library_names()
+    _, lib_full = library_names()
     problems = []
-    en_keywords = {}
+    en_signature = {}
     for topic, pages in TABLE_PAGES.items():
         want = {a for a, (t, _) in args.items() if t == topic}
         for page in pages:
             seen = {}
-            in_table, id_table, theorems_col, verdict_col = False, False, None, None
+            id_table, theorems_col, verdict_col = False, None, None
             lines = read(page).splitlines()
-            for ln, line in enumerate(lines, 1):
-                if not line.startswith("|"):
-                    in_table = False
-                    continue
-                if not in_table:
-                    if ln < len(lines) and SEP_RE.match(lines[ln]):  # the header of a new table
-                        in_table = True
-                        id_table, theorems_col, verdict_col = table_header(line)
-                        if topic != "abortion":
-                            theorems_col = None
-                        continue
-                    if ROW_RE.match(line):
-                        # Markdown renders it as text, not as a row (a blank line ended the table)
+            for kind, ln, item in markdown_tables(lines):
+                if kind == "text":
+                    if ROW_LIKE_RE.match(item):
+                        # Markdown renders it as text, not as a row (a blank line ended the table, or
+                        # the header and delimiter above it do not make a table)
                         problems.append(f"{page}:{ln}: argument row outside a table (no header and separator "
-                                        f"above it): {line[:60]}")
-                if SEP_RE.match(line):
+                                        f"above it): {item.strip()[:60]}")
                     continue
-                m = ROW_RE.match(line)
+                if kind == "header":
+                    id_table, theorems_col, verdict_col = table_header(item)
+                    if topic != "abortion":
+                        theorems_col = None
+                    if id_table and verdict_col is None:
+                        problems.append(f"{page}:{ln}: argument table with no verdict column "
+                                        f"(Verdict / Our verdict / Verdetto): {' | '.join(item)[:80]}")
+                    if id_table and topic == "abortion" and theorems_col is None:
+                        problems.append(f"{page}:{ln}: positions table with no Theorems column: "
+                                        f"{' | '.join(item)[:80]}")
+                    continue
+                cells = item
+                line = "| " + " | ".join(cells) + " |"
+                m = ID_CELL_RE.match(cells[0])
                 if not m:
                     if id_table:
                         # an argument table publishes only argument rows: a row with an empty or
                         # malformed id cell is a published claim that nothing checks
                         problems.append(f"{page}:{ln}: row of an argument table without a valid id "
                                         f"(`| A0000 | ...`): {line[:60]}")
-                    elif re.match(r"^\|\s*(?:A|F)\d{4}\b", line) or re.match(r"^\|\s*[A-Z]{1,2}\d+\b", line):
+                    elif re.match(r"^(?:A|F)\d{4}\b", cells[0]) or re.match(r"^[A-Z]{1,2}\d+\b", cells[0]):
                         problems.append(f"{page}:{ln}: table row with an id that is not a published argument row: {line[:60]}")
+                    continue
+                if not id_table:
+                    problems.append(f"{page}:{ln}: argument row in a table whose header does not start with "
+                                    f"`#` or `id`: {line[:60]}")
                     continue
                 aid, old = m.group(1), m.group(2)
                 if aid in seen:
@@ -389,36 +498,35 @@ def cmd_rows():
                 if not os.path.exists(os.path.join(ROOT, snip)):
                     continue  # verify.sh reports the missing file
                 sdecl = [n for _, n in declarations(read(snip))]
-                sshort = {n.split(".")[-1] for n in sdecl}
                 spremises = premise_names(read(snip))
-                cells = cells_of(line)
                 cell = cells[verdict_col] if verdict_col is not None and verdict_col < len(cells) else None
-                if cell is not None and not verdict_keywords(cell):
+                if verdict_col is not None and not verdict_keywords(cell or ""):
                     problems.append(f"{page}:{ln}: {aid} verdict cell holds no verdict keyword "
-                                    f"(VALID, INVALID, INCONSISTENT, CONSISTENT, CONDITIONAL): {cell[:60]}")
+                                    f"(VALID, INVALID, INCONSISTENT, CONSISTENT, CONDITIONAL): {(cell or '')[:60]}")
                 if page == pages[0]:  # the snippet headers are English: compared with the English row
                     problems.extend(header_problems(page, ln, aid, snip, read(snip), cell, theorems_col is not None))
-                    en_keywords[aid] = verdict_keywords(cell or "")
-                elif aid in en_keywords and verdict_keywords(cell or "") != en_keywords[aid]:
-                    problems.append(f"{page}:{ln}: {aid} verdict cell names {sorted(verdict_keywords(cell or ''))}, "
-                                    f"the English row names {sorted(en_keywords[aid])}")
+                    en_signature[aid] = verdict_signature(cell or "")
+                elif aid in en_signature:
+                    ours, theirs = verdict_signature(cell or ""), en_signature[aid]
+                    for key in ("keywords", "names", "numbers", "qualified"):
+                        if ours[key] != theirs[key]:
+                            problems.append(f"{page}:{ln}: {aid} verdict cell differs from the English row in its "
+                                            f"{key}: {ours[key]} here, {theirs[key]} in English")
                 names, strict = cited_names(line, topic, theorems_col, verdict_col)
                 for name in sorted(names):
                     last = name.split(".")[-1]
-                    is_code = re.fullmatch(CODE, last) is not None
-                    if last in sshort:
-                        continue
-                    # a short code (DR8, M5) names the theorem `DR8_...` of the snippet
-                    if is_code and any(s.startswith(last + "_") for s in sshort):
+                    # a declaration of the snippet; a short code (DR8, M5) names the theorem `DR8_...`;
+                    # a qualifier must be a run of its namespaces
+                    if resolves(name, sdecl):
                         continue
                     # a premise of a theorem of the snippet, cited by its binder name (`kills`)
                     if "." not in name and name in spremises:
                         continue
                     # a cross-reference: the name belongs to another row this row names by id
-                    others = [other_short(o, args) for o in re.findall(r"\bA\d{4}\b", line) if o != aid]
-                    if any(last in o or (is_code and any(s.startswith(last + "_") for s in o)) for o in others):
+                    others = [other_full(o, args) for o in re.findall(r"\bA\d{4}\b", line) if o != aid]
+                    if any(resolves(name, o) for o in others):
                         continue
-                    if last in lib_short or (is_code and any(s.startswith(last + "_") for s in lib_short)):
+                    if resolves(name, lib_full) or (name not in strict and resolves(last, lib_full)):
                         problems.append(f"{page}:{ln}: {aid} cites {name}, which its snippet {snip} does not declare")
                         continue
                     if name in strict and name not in EXTERNAL:
@@ -441,6 +549,15 @@ def theorem_hypotheses(text, name):
     m = re.search(r"^(?:theorem|lemma)\s+(?:\S+\.)?" + re.escape(name) + r"\b", text, re.M)
     if not m:
         return None
+    # the propositions in scope: a binder of type Prop of this theorem (`(Aborted : Prop)`) or a
+    # file-level `def`/`axiom`/`opaque`/`variable` of type Prop; a binder whose type is one of them
+    # is a proof the theorem uses (`(aborted : Aborted)`), a hypothesis, not vocabulary
+    props = set()
+    for decl in re.finditer(r"^(?:def|axiom|opaque|abbrev)\s+(\S+)\s*:\s*Prop\b", text, re.M):
+        props.add(decl.group(1).split(".")[-1])
+    for group in re.finditer(r"^variable\b.*$", text, re.M):
+        for names in re.findall(r"\(([^():]+):\s*Prop\s*\)", group.group(0)):
+            props.update(names.split())
     i, n, depth, hyps = m.end(), len(text), 0, []
     while i < n:
         ch = text[i]
@@ -457,7 +574,17 @@ def theorem_hypotheses(text, name):
                 if ":" in group:
                     names, typ = group.split(":", 1)
                     typ = " ".join(typ.split())
+                    if typ == "Prop":
+                        props.update(names.split())
                     vocabulary = (re.fullmatch(r"[A-Za-z_][\w'.]*", typ) or re.search(r"(?:Prop|Type\w*)$", typ))
+                    if typ.split(".")[-1] in props:
+                        vocabulary = False
+                    # a function symbol (`Impairment : Act -> Nat`): a chain of plain names whose
+                    # result is not a proposition in scope
+                    chain = [p.strip() for p in split_top(typ, "->")]
+                    if (len(chain) > 1 and all(re.fullmatch(r"[A-Za-z_][\w'.]*", p) for p in chain)
+                            and chain[-1].split(".")[-1] not in props and chain[-1] != "False"):
+                        vocabulary = True
                     if not vocabulary and not typ.startswith("="):
                         hyps.extend(names.split())
         i += 1
@@ -476,21 +603,19 @@ def cmd_coverage():
                           if f.endswith(".md") and not f.endswith(".it.md"))
         words = set(re.findall(r"[A-Za-z_][A-Za-z0-9_']*", prose))
         theorems = hyps = unnamed = 0
-        in_table, theorems_col, verdict_col = False, None, None
-        lines = read(pages[0]).splitlines()
-        for ln, line in enumerate(lines, 1):
-            if not line.startswith("|"):
-                in_table = False
-                continue
-            if not in_table and ln < len(lines) and SEP_RE.match(lines[ln]):
-                in_table = True
-                _, theorems_col, verdict_col = table_header(line)
+        theorems_col, verdict_col = None, None
+        for kind, ln, item in markdown_tables(read(pages[0]).splitlines()):
+            if kind == "header":
+                _, theorems_col, verdict_col = table_header(item)
                 if topic != "abortion":
                     theorems_col = None
                 continue
-            m = ROW_RE.match(line)
+            if kind != "row":
+                continue
+            m = ID_CELL_RE.match(item[0])
             if not m or m.group(1) not in args:
                 continue
+            line = "| " + " | ".join(item) + " |"
             snip = snippet_path(topic, m.group(1))
             if not os.path.exists(os.path.join(ROOT, snip)):
                 continue
@@ -767,6 +892,9 @@ MODEL_PATTERNS = [
     re.compile(rf"\(({CLAIM_ID}): "),
     re.compile(rf"\(({CLAIM_ID})\)\s*$"),
 ]
+TOP_DECL_RE = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|private|protected)\s+)*"
+                         r"(theorem|lemma|def|abbrev|structure|inductive|class|instance|example|axiom|opaque)"
+                         r"\b\s*([^\s(:{\[]+)?")
 MODEL_WORDS = re.compile(r"\b(?:counter)?models?\b|\bnecess(?:ary|ity)\b", re.I)
 CLAIM_RE = re.compile(rf"^(?:proof-only|model:({CLAIM_ID})(?:@(A\d{{4}}))?)$")
 
@@ -917,6 +1045,20 @@ def claim_problems(aid, topic, label, decl, claim):
     elif marker_claims_model(marker):
         out.append(f"{where}: the marker claims a model or necessity, the claim column says proof-only"
                    f" (name the model declaration, or reword the marker): {marker}")
+    # the block ends with its control declaration: its last top-level declaration is named and is
+    # the manifest declaration or a `..._control` one; nothing (no `example`) follows it, so an
+    # error the manifest expects cannot come from a declaration added after the control
+    lines = text.splitlines()
+    start = next((k for k, l in enumerate(lines) if MARK_RE.match(l) and MARK_RE.match(l).group(1) == label), None)
+    if start is not None:
+        end = next((k for k in range(start + 1, len(lines)) if MARK_RE.match(lines[k])), len(lines))
+        tops = [TOP_DECL_RE.match(lines[k]) for k in range(start + 1, end)]
+        tops = [(m.group(1), m.group(2) or "") for m in tops if m]
+        last_kind, last_name = tops[-1] if tops else ("", "")
+        if (not tops or last_kind == "example" or not last_name
+                or not (last_name == decl or "control" in last_name.split(".")[-1])):
+            out.append(f"{where}: block does not end with its control declaration (declarations: "
+                       f"{', '.join((k + ' ' + n).strip() for k, n in tops) or 'none'})")
     # twin rule: the twin `X_twin` of block `X_control` must state the same property
     if decl.endswith("_control"):
         twin = decl[:-len("_control")] + "_twin"

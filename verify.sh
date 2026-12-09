@@ -162,7 +162,7 @@ check_id() {
   # the messages of the snippet's own lines are turned back into plain text for the checks below
   nl=$(wc -l < "$snip" | tr -d ' ')
   "$LEAN" --json "$WORK/$id.lean" > "$WORK/$id.out" 2>&1; rc=$?
-  out=$("$PYTHON" tools/claims.py lean-text "$WORK/$id.out" "$snip" "$((nl + 1))")
+  out=$("$PYTHON" tools/claims.py lean-text "$WORK/$id.out" "$snip" "$((nl + 1))" | tr -d '\r')
   s=OK
   # a non-zero exit with no error at all (a crash, or an error only in the copy lines) is a failure
   [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -Eq '^[^ ]+:[0-9]+:[0-9]+: error' && s=FAIL
@@ -217,7 +217,8 @@ check_id() {
           print "REJECTED" }')
   why=""
   if [ "$c" = REJECTED ]; then
-    why=$("$PYTHON" tools/claims.py control "$id" "$ctl" "$WORK/$id.ctl.out" 2>&1)
+    # a native Windows Python writes CRLF; command substitution keeps the \r, so strip it
+    why=$("$PYTHON" tools/claims.py control "$id" "$ctl" "$WORK/$id.ctl.out" 2>&1 | tr -d '\r')
     [ "$why" = OK ] || c=WRONG-REASON
   fi
   [ "$c" = REJECTED ] && ctl_ok=$((ctl_ok + 1))

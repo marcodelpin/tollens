@@ -158,7 +158,7 @@ class StrictRows(unittest.TestCase):
     HEAD = ["| # | Position | Verdict | Theorems | Price or condition |", "|---|---|---|---|---|"]
     GOOD = "| A0001 (was L1) | A position | VALID | X1 | none |"
 
-    def run_rows(self, rows, snippet=None):
+    def run_rows(self, rows, snippet=None, rows_it=None, head=None):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, "abortion", "snippets"))
             os.makedirs(os.path.join(d, "Proofs"))
@@ -168,8 +168,9 @@ class StrictRows(unittest.TestCase):
                 "abortion/snippets/A0001.lean": snippet or self.SNIPPET,
                 "Proofs/Lib.lean": self.LIBRARY,
             }
-            for page in ("abortion/POSITIONS.md", "abortion/POSITIONS.it.md"):
-                files[page] = "\n".join(["# Positions", ""] + self.HEAD + rows) + "\n"
+            for page, body in (("abortion/POSITIONS.md", rows),
+                               ("abortion/POSITIONS.it.md", rows if rows_it is None else rows_it)):
+                files[page] = "\n".join(["# Positions", ""] + (head or self.HEAD) + body) + "\n"
             for rel, text in files.items():
                 with open(os.path.join(d, rel), "w", encoding="utf-8") as f:
                     f.write(text)
@@ -239,6 +240,67 @@ class StrictRows(unittest.TestCase):
         rc, out = self.run_rows([self.GOOD], snippet)
         self.assertEqual(rc, 1, out)
         self.assertIn("no `Check:", out)
+
+    # tables are read the way a GFM renderer reads them (a row may be indented by up to three
+    # spaces or lack its leading pipe; a header whose cell count differs from its delimiter row
+    # is not a table)
+    def test_indented_row_with_empty_id_fails(self):
+        rc, out = self.run_rows([self.GOOD, "  |  | Another position | INCONSISTENT | no_such_theorem | |"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("POSITIONS.md:6:", out)
+
+    def test_row_without_leading_pipe_fails(self):
+        rc, out = self.run_rows([self.GOOD, "Another position | INCONSISTENT | X1 | none"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("POSITIONS.md:6:", out)
+
+    def test_header_with_short_delimiter_is_not_a_table(self):
+        head = [self.HEAD[0], "|---|---|"]
+        rc, out = self.run_rows([self.GOOD], head=head)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("outside a table", out)
+
+    def test_indented_row_inside_table_is_checked(self):
+        rc, out = self.run_rows(["   " + self.GOOD.replace("| X1 |", "| X1_hlods |")])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("X1_hlods", out)
+
+    # every member of a range and every qualifier of a name must resolve
+    def test_theorem_range_with_unknown_member_fails(self):
+        rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | X1-X999 | none |"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("X999", out)
+
+    def test_theorem_range_of_declared_members_passes(self):
+        snippet = self.SNIPPET + "theorem X2_holds : True := trivial\n"
+        rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | X1-X2 | none |"], snippet)
+        self.assertEqual(rc, 0, out)
+
+    def test_unknown_namespace_fails(self):
+        snippet = self.SNIPPET.replace("theorem X1_holds", "namespace Ns\ntheorem X1_holds") + "end Ns\n"
+        rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | TypoNamespace.X1 | none |"], snippet)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("TypoNamespace.X1", out)
+        rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | Ns.X1 | none |"], snippet)
+        self.assertEqual(rc, 0, out)
+
+    # the Italian verdict says what the English one says, qualifiers included
+    def test_italian_verdict_without_qualifier_fails(self):
+        snippet = self.SNIPPET.replace("Verdict: VALID", "Verdict: VALID with an added premise (X1)")
+        en = "| A0001 (was L1) | A position | VALID with an added premise (X1) | X1 | none |"
+        it = "| A0001 (era L1) | Una posizione | VALID | X1 | nessuno |"
+        rc, out = self.run_rows([en], snippet, rows_it=[it])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("POSITIONS.it.md", out)
+        ok = "| A0001 (era L1) | Una posizione | VALIDO con una premessa aggiunta (X1) | X1 | nessuno |"
+        rc, out = self.run_rows([en], snippet, rows_it=[ok])
+        self.assertEqual(rc, 0, out)
+
+    def test_renamed_verdict_and_theorems_headers_fail(self):
+        head = ["| # | Position | Outcome | Proofs | Price or condition |", "|---|---|---|---|---|"]
+        rc, out = self.run_rows(["| A0001 (was L1) | A position |  | X1 | none |"], head=head)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("no verdict column", out)
 
 
 class SummaryVerdicts(unittest.TestCase):
@@ -344,6 +406,23 @@ class ControlClaims(unittest.TestCase):
         rc, out = self.run_claims([("A0001", "A0001.1", "rule_control", "decide", "proof-only")], control)
         self.assertEqual(rc, 0, out)
 
+    def test_block_with_a_later_declaration_fails(self):
+        # codex: s5_control proves its claim, a later `example : False := by decide` supplies the
+        # expected error; the block must end with its control declaration
+        control = self.TWIN + "-- CONTROL A0001.1 rule: claim IIA of the other rule\n" \
+                              "theorem rule_control : IIA other := trivial\n" \
+                              "example : False := by decide\n"
+        rc, out = self.run_claims([("A0001", "A0001.1", "rule_control", "decide", "proof-only")], control)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("does not end with its control declaration", out)
+
+    def test_helper_before_the_control_declaration_passes(self):
+        control = self.TWIN + "-- CONTROL A0001.1 rule: claim IIA of the other rule\n" \
+                              "def other : Nat := 1\n" \
+                              "theorem rule_control : Not (IIA other) := by decide\n"
+        rc, out = self.run_claims([("A0001", "A0001.1", "other", "decide", "proof-only")], control)
+        self.assertEqual(rc, 0, out)
+
     def test_twin_of_replaced_object_passes_only_on_replace(self):
         twin = "theorem r_twin : Not (reachA 1 1) := trivial\n"
         body = "theorem r_control : Not (reachB 1 1) := by omega\n"
@@ -360,6 +439,19 @@ class Hypotheses(unittest.TestCase):
                 "    (rule : forall b, P b -> Q b) (fact : P a) (lt : n < 3) : Q a := rule a fact\n")
         self.assertEqual(claims.theorem_hypotheses(text, "T1_x"), ["rule", "fact", "lt"])
         self.assertIsNone(claims.theorem_hypotheses(text, "T2"))
+
+    def test_proof_of_a_proposition_is_a_hypothesis(self):
+        # A0023: `(aborted : Aborted)` is a proof the theorem applies, Aborted being a Prop
+        text = ("theorem AF1_x\n    (HasStatus WillBecomePerson Aborted : Prop)\n"
+                "    (prevents : Aborted -> Not WillBecomePerson)\n    (aborted : Aborted) : Not HasStatus := by\n"
+                "  exact absurd (prevents aborted) id\n")
+        self.assertEqual(claims.theorem_hypotheses(text, "AF1_x"), ["prevents", "aborted"])
+        # a Prop declared at file level counts as well; an object of a type does not
+        text = "def Raining : Prop := True\ntheorem T3 (r : Raining) (a : Act) : True := trivial\n"
+        self.assertEqual(claims.theorem_hypotheses(text, "T3"), ["r"])
+        # a function symbol is vocabulary; an implication between propositions in scope is not
+        text = "theorem T4 (P Q : Prop) (f : Act -> Nat) (pq : P -> Q) (np : P -> False) : True := trivial\n"
+        self.assertEqual(claims.theorem_hypotheses(text, "T4"), ["pq", "np"])
 
 
 if __name__ == "__main__":

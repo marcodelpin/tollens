@@ -234,13 +234,11 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
 - Il nucleo di Lean 4 non ha i numeri reali: le premesse quantitative usano numeri interi su una scala
   dichiarata.
 - I controlli di `verify.sh` trovano gli errori per cui sono stati scritti, non ogni modifica. Lacune
-  note, da chiudere nella prossima versione: una riga di tabella indentata in modo che il parser non
-  la veda mentre la pagina la mostra; citazioni di teoremi date come intervallo o con un namespace,
-  che non vengono risolte membro per membro; celle di verdetto italiane confrontate con quelle
-  inglesi per parola chiave, non per qualificazione; un controllo negativo che può passare per un
-  fallimento diverso da quello previsto; prove di profondità non legate alla premessa che
-  documentano; righe giuridiche con nomi di paesi o eccezioni scambiati a parità di verdetto; il
-  conteggio di copertura delle premesse, che può mancare un input della dimostrazione; una voce `model:` del manifesto dei controlli, di cui si verifica l'esistenza ma non che valga nel caso per cui è citata; e, sotto Git Bash con un Python nativo di Windows, un controllo valido che può risultare WRONG-REASON per un ritorno a capo (un falso allarme, mai un falso successo). Fino ad
+  note, da chiudere nella prossima versione: un controllo negativo che può passare per un
+  fallimento diverso da quello previsto (un gemello non è ancora legato a ciascun blocco di
+  controllo); una voce `model:` del manifesto dei controlli, di cui si verifica l'esistenza ma non
+  che valga nel caso per cui è citata; il conteggio di copertura delle premesse, che può mancare un
+  input della dimostrazione. Fino ad
   allora un `verify.sh` verde non garantisce che la formulazione di una riga corrisponda al suo
   teorema: riga e snippet sono entrambi pubblici e si possono confrontare.
 - La copertura delle premesse non è misurata. Il conteggio di copertura trova 326 ipotesi dei teoremi

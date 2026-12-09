@@ -55,7 +55,10 @@ import os
 import re
 import sys
 
-ROOT = os.environ.get("TOLLENS_IDS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import claims  # noqa: E402  (text-only helpers: declarations, theorem hypotheses)
+
+ROOT =os.environ.get("TOLLENS_IDS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOPICS = ["abortion", "classics", "economics", "social-choice", "vagueness"]
 TABLE_PAGE = {
     "abortion": "abortion/POSITIONS.md",
@@ -224,9 +227,25 @@ def premises(aid, topic):
                 unsourced.append(name.group(1) if name else f"line {ln}")
     if tags == 0:
         return False, "premises not tagged by kind in the snippet"
+    # a tag is bound to its premise: every hypothesis of a theorem the tag lines document (one of
+    # its hypotheses is tagged by name, or a comment names the theorem) needs its own tag line, so
+    # deleting the comment of an unsourced [fact] leaves an untagged premise, never a better result
+    named_tags = set(re.findall(r"^\s*--\s*([A-Za-z0-9_']+)\s*\[", text, re.M))
+    comments = "\n".join(l for l in text.splitlines() if l.lstrip().startswith("--"))
+    untagged = []
+    for kind, full in claims.declarations(text):
+        if kind not in ("theorem", "lemma"):
+            continue
+        short = full.split(".")[-1]
+        hyps = claims.theorem_hypotheses(text, short) or []
+        if any(h in named_tags for h in hyps) or re.search(r"\b" + re.escape(short) + r"\b", comments):
+            untagged += [h for h in hyps if h not in named_tags and h not in untagged]
     if unsourced:
         shown = ", ".join(unsourced[:4]) + (", ..." if len(unsourced) > 4 else "")
         return False, f"{len(unsourced)} [fact] premise(s) without a source on their line ({shown})"
+    if untagged:
+        shown = ", ".join(untagged[:4]) + (", ..." if len(untagged) > 4 else "")
+        return False, f"{len(untagged)} premise(s) without a tag line ({shown})"
     return True, f"{tags} premise tags, every fact sourced"
 
 

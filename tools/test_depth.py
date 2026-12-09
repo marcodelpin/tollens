@@ -116,6 +116,21 @@ class DepthTest(unittest.TestCase):
         self.assertEqual(reg["F0001"][6:], ["", "", ""])
         self.assertEqual(self.r.run("derive").returncode, 0)
 
+    def test_removing_a_fact_comment_never_helps(self):
+        # A0003: `kills` is tagged [fact] without a source; deleting only that comment line must
+        # not turn the criterion into "every fact sourced": the premise is then untagged
+        base = ("-- t (INCONSISTENT). One line per hypothesis, what it means:\n"
+                "--   rule [moral premise]: never permissible\n"
+                "--   kills [fact]: it kills\n"
+                "theorem t (P : Prop) (rule : P -> False) (kills : P) : False := rule kills\n")
+        path = os.path.join(self.r.root, "classics/snippets/A0003.lean")
+        for text, want in ((base, "without a source on their line (kills)"),
+                           (base.replace("--   kills [fact]: it kills\n", ""), "without a tag line (kills)")):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            self.r.run("derive", "--write")
+            self.assertIn(want, self.r.registry()["A0003"][8])
+
     def test_derive_detects_drift(self):
         self.r.run("derive", "--write")
         path = os.path.join(self.r.root, "ids.tsv")

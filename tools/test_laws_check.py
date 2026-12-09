@@ -15,8 +15,10 @@ CAL_EN = ('| California | Penal Code 187(a): the offence of *murder*, "the unlaw
           'being, or a fetus, with malice aforethought" | rule | CS1, C3 | CS1 | P (PEN 187) |')
 CAL_IT = ('| California | Penal Code 187(a): il reato di *murder*, "the unlawful killing of a human '
           'being, or a fetus, with malice aforethought" | regola | CS1, C3 | CS1 | P (PEN 187) |')
-JP_EN = '| Japan | p | art. 14(1) woman and spouse; art. 14(2) her consent alone | C3 | Abortion.C3 | P (MBPA 14) |'
-JP_IT = '| Giappone | p | art. 14(1) donna e coniuge; art. 14(2) il suo solo consenso | C3 | Abortion.C3 | P (MBPA 14) |'
+JP_EN = ("| Japan | p | art. 14(1) woman and spouse; art. 14(2): the woman's consent alone suffices where the "
+         "spouse is unknown or cannot express a decision | C3 | Abortion.C3 | P (MBPA 14) |")
+JP_IT = ("| Giappone | p | art. 14(1) donna e coniuge; art. 14(2): il suo solo consenso, coniuge ignoto, "
+         "esprimere | C3 | Abortion.C3 | P (MBPA 14) |")
 HU_EN = '| Hungary | p | r | TENSION, T5 | T5 | P (Act LXXIX s.6 at njt.jog.gov.hu) |'
 HU_IT = '| Ungheria | p | r | TENSION, T5 | T5 | P (Legge LXXIX s.6 su njt.jog.gov.hu) |'
 ES_EN = '| Spain | p | r | CS1 (CP 144). T5 dropped: no ban | CS1 | P (CE 15) |'
@@ -30,10 +32,20 @@ IT_SUMMARY = ("Riepilogo (4 righe; sovrapposte): 0 INCONSISTENT; 2 CS1 (Californ
               "\nCensimento (4 righe): 1\nrighe T5.\n")
 
 
+def ledger(rows):
+    """A verification ledger with one entry ending at P for every row (and the host it cites)."""
+    out = ["", "## Ledger", "", "| Date | Row | Source | Verif. | Change |", "|---|---|---|---|---|"]
+    for row in rows:
+        c = laws_check.cells(row)
+        hosts = " ".join(laws_check.HOST_RE.findall(c[5]))
+        out.append(f"| 2026-12-09 | {c[0]} | {hosts or 'source'} | P -> P | none |")
+    return out
+
+
 def page(lang, rows, summary):
     head = ("| System | Principle | Rule | Verdict | Theorem | Verif. |" if lang == "en" else
             "| Ordinamento | Principio | Regola | Verdetto | Teorema | Verif. |")
-    return "\n".join(["# t", "", head, "|---|---|---|---|---|---|"] + rows + ["", summary])
+    return "\n".join(["# t", "", head, "|---|---|---|---|---|---|"] + rows + ["", summary] + ledger(rows))
 
 
 EN_ROWS = [CAL_EN, ES_EN, HU_EN, JP_EN]
@@ -119,9 +131,14 @@ class Terms(Base):
         self.assertTrue(any("lacks '*murder*'" in p for p in probs), probs)
 
     def test_japan_needs_14_2_in_both(self):
-        en = [CAL_EN, ES_EN, HU_EN, JP_EN.replace("; art. 14(2) her consent alone", "")]
+        en = [CAL_EN, ES_EN, HU_EN, JP_EN.replace("; art. 14(2):", ";")]
         probs = self.run_pages(en_rows=en)
         self.assertTrue(any("Japan (EN" in p and "14(2)" in p for p in probs), probs)
+
+    def test_japan_italian_exception_needs_consent_alone(self):
+        it = [CAL_IT, ES_IT, HU_IT, JP_IT.replace("solo consenso", "consenso")]
+        probs = self.run_pages(it_rows=it)
+        self.assertTrue(any("Japan (IT" in p and "solo consenso" in p for p in probs), probs)
 
 
 class InternalReferences(Base):
@@ -225,6 +242,57 @@ class PublishedRows(unittest.TestCase):
         lean = read("Proofs/Abortion/Laws.lean")
         self.assertIsNone(re.search(r"\bCS1_status_depends_on_consent\b", lean))
         self.assertRegex(lean, r"theorem CS1_classification_differs_with_consent\b")
+
+
+class RowBinding(unittest.TestCase):
+    """Mutations of the published pages that keep the verdict labels, the theorem cell and the
+    verification level, and so must be caught by binding names, provisions and evidence per row."""
+
+    def check_mutated(self, en=lambda t: t, it=lambda t: t):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "abortion"))
+            for (lang, rel), mutate in zip(laws_check.PAGES.items(), (en, it)):
+                text = read(rel)
+                new = mutate(text)
+                with open(os.path.join(d, rel), "w", encoding="utf-8") as f:
+                    f.write(new)
+            return laws_check.check(d)
+
+    @staticmethod
+    def swap_rows(text, a, b):
+        lines = text.split("\n")
+        ia = next(k for k, l in enumerate(lines) if l.startswith("| %s |" % a))
+        ib = next(k for k, l in enumerate(lines) if l.startswith("| %s |" % b))
+        la, lb = lines[ia], lines[ib]
+        lines[ia] = "| %s |" % b + la[len("| %s |" % a):]
+        lines[ib] = "| %s |" % a + lb[len("| %s |" % b):]
+        return "\n".join(lines)
+
+    def test_live_pages_pass(self):
+        self.assertEqual(self.check_mutated(), [])
+
+    def test_swapped_italian_country_names_fail(self):
+        probs = self.check_mutated(it=lambda t: self.swap_rows(t, "Israele", "Nuova Zelanda"))
+        self.assertTrue(any("Israel" in p for p in probs), probs)
+
+    def test_reversed_japan_exception_fails(self):
+        old = "the woman's consent alone suffices where the spouse is unknown or cannot express a decision"
+        new = "the spouse's consent is required even where the spouse is unknown or cannot express a decision"
+        self.assertIn(old, read(laws_check.PAGES["en"]))
+        probs = self.check_mutated(en=lambda t: t.replace(old, new))
+        self.assertTrue(any("Japan" in p for p in probs), probs)
+
+    def test_changed_italian_provision_fails(self):
+        probs = self.check_mutated(it=lambda t: t.replace("Legge penale s.313:", "Legge penale s.312:", 1))
+        self.assertTrue(any("Israel" in p for p in probs), probs)
+
+    def test_removed_ledger_entry_of_a_p_row_fails(self):
+        def drop(t):
+            return "\n".join(l for l in t.split("\n")
+                             if not (l.startswith("| 2026-12-09 | Hungary |") or l.startswith("| 2026-12-09 | Ungheria |")))
+        probs = self.check_mutated(en=drop, it=drop)
+        self.assertTrue(any("Hungary" in p for p in probs), probs)
 
 
 if __name__ == "__main__":

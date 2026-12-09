@@ -48,10 +48,37 @@ TERM_PAIRS = {
         "it_forbidden": ["omicidio"],
     },
     "Japan": {
-        "pairs": [("art. 14(2)", "art. 14(2)"), ("spouse", "coniuge")],
+        "pairs": [("art. 14(2)", "art. 14(2)"), ("spouse", "coniuge"),
+                  ("the woman's consent alone suffices where the spouse is unknown or cannot express a decision",
+                   None)],
+        # the exception of art. 14(2) in the Italian page, by its key words in order (consent alone;
+        # spouse unknown; cannot express): reversing it keeps the article number but not these
+        "it_regex": [r"14\(2\):[^;]*\bsolo consenso\b[^;]*\bignoto\b[^;]*\besprimere\b"],
         "it_forbidden": [],
     },
 }
+
+# The Italian name of every row, by its English name: the twin of a row must carry this name, so a
+# swap of two Italian names (rows that share labels, theorem cell and level) fails.
+COUNTRY_IT = {
+    "Argentina": "Argentina", "Mexico (Chihuahua)": "Messico (Chihuahua)", "Poland": "Polonia",
+    "USA (federal)": "USA (federale)", "California": "California", "Spain": "Spagna",
+    "Colombia": "Colombia", "England and Wales (UK)": "Inghilterra e Galles (Regno Unito)",
+    "India": "India", "Australia (NSW)": "Australia (NSW)", "France": "Francia", "Italy": "Italia",
+    "Hungary": "Ungheria", "Chile": "Cile", "Brazil": "Brasile", "Kenya": "Kenya",
+    "El Salvador": "El Salvador", "Philippines": "Filippine", "Netherlands": "Paesi Bassi",
+    "Sweden": "Svezia", "Japan": "Giappone", "Germany": "Germania", "Austria": "Austria",
+    "Malta": "Malta", "Ireland": "Irlanda", "Canada": "Canada", "New Zealand": "Nuova Zelanda",
+    "Israel": "Israele", "Russia": "Russia", "South Korea": "Corea del Sud", "South Africa": "Sudafrica",
+}
+# a provision or number of a row (`s.313`, `art. 14(2)`, `20` weeks): the same in both languages
+PROVISION_RE = re.compile(r"(?<![\w,-])\d+(?:\.\d+)?(?:\([0-9a-z]+\))*")
+
+
+def provisions(text):
+    """The provisions and numbers of a text, the Italian decimal comma read as a point."""
+    return sorted(PROVISION_RE.findall(re.sub(r"(\d),(\d)", r"\1.\2", text)))
+LEDGER_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\b")
 
 
 def cells(line):
@@ -249,6 +276,61 @@ def check_twins(en_rows, it_rows):
             problems.append(f"twins: {e[0]} verification status differs (EN line {eln}, IT line {iln})")
         if e[4] != i[4]:
             problems.append(f"twins: {e[0]} theorem cell differs: '{e[4]}' vs '{i[4]}'")
+        want = COUNTRY_IT.get(e[0])
+        if want is None:
+            problems.append(f"twins: {e[0]} (EN line {eln}) has no Italian name in COUNTRY_IT")
+        elif i[0] != want:
+            problems.append(f"twins: {e[0]} (EN line {eln}) is '{i[0]}' at IT line {iln}, expected '{want}'")
+        # the provisions and numbers of the constitution, law, verdict and verification cells
+        en_p = provisions(" ".join([e[1], e[2], e[3], e[5]]))
+        it_p = provisions(" ".join([i[1], i[2], i[3], i[5]]))
+        if en_p != it_p:
+            only_en = sorted(set(en_p) - set(it_p)) or en_p
+            only_it = sorted(set(it_p) - set(en_p)) or it_p
+            problems.append(f"twins: {e[0]} cites other provisions in Italian (IT line {iln}): "
+                            f"EN {only_en[:6]}, IT {only_it[:6]}")
+    return problems
+
+
+HOST_RE = re.compile(r"\b(?:[a-z0-9-]+\.)+[a-z]{2,6}\b")
+
+
+def ledger_entries(text):
+    """[(names, level after, whole entry text)] of the verification ledger, in page order; names =
+    the row cell and the same with one or two trailing parentheses removed (`Mexico (Chihuahua)
+    (residual)`, `Austria (constitution)`)."""
+    out = []
+    for line in text.split("\n"):
+        if not line.startswith("|"):
+            continue
+        c = cells(line)
+        if len(c) >= 4 and LEDGER_DATE_RE.match(c[0]) and "->" in c[3]:
+            names, name = {c[1]}, c[1]
+            for _ in range(2):
+                name = re.sub(r"\s*\([^()]*\)\s*$", "", name).strip()
+                names.add(name)
+            out.append((names, c[3].split("->")[-1].strip(), " ".join(c)))
+    return out
+
+
+def check_ledger(text, lang, path, rows):
+    """A row whose verification cell is P-only must rest on the ledger: its last entry ends at P, and
+    every host the cell names as the place it was read (`at njt.jog.gov.hu`) appears in an entry
+    for that row that ends at P. Removing the entry that records the reading fails."""
+    entries = ledger_entries(text)
+    problems = []
+    for ln, c in rows:
+        if not p_only(c[5]):
+            continue
+        mine = [(level, whole) for names, level, whole in entries if names & aliases(c[0])]
+        if not mine or not p_only(mine[-1][0]):
+            problems.append(f"{path}:{ln}: {c[0]}: verification P but the last ledger entry does not end "
+                            f"at P (last: {mine[-1][0] if mine else 'none'})")
+            continue
+        for host in HOST_RE.findall(c[5]):
+            if not any(host in whole for level, whole in mine if p_only(level)):
+                problems.append(f"{path}:{ln}: {c[0]}: verification cites {host}, no ledger entry ending "
+                                f"at P records a reading there")
     return problems
 
 
@@ -262,8 +344,11 @@ def check_terms(en_rows, it_rows):
         for en_term, it_term in spec["pairs"]:
             if en_term not in en_text:
                 problems.append(f"terms: {e[0]} (EN line {eln}) lacks '{en_term}'")
-            if it_term not in it_text:
+            if it_term is not None and it_term not in it_text:
                 problems.append(f"terms: {e[0]} (IT line {iln}) lacks '{it_term}'")
+        for rx in spec.get("it_regex", []):
+            if not re.search(rx, it_text):
+                problems.append(f"terms: {e[0]} (IT line {iln}) does not match /{rx}/")
         for word in spec["it_forbidden"]:
             if re.search(r"\b" + word, it_text, re.I):
                 problems.append(f"terms: {e[0]} (IT line {iln}) uses '{word}', broader than the "
@@ -278,8 +363,10 @@ def check(root):
     problems, rows = [], {}
     for lang, rel in PAGES.items():
         with open(os.path.join(root, rel), encoding="utf-8") as fh:
-            p, rows[lang] = check_page(fh.read(), lang, rel)
+            text = fh.read()
+        p, rows[lang] = check_page(text, lang, rel)
         problems += p
+        problems += check_ledger(text, lang, rel, rows[lang])
     if rows["en"] and rows["it"]:
         problems += check_twins(rows["en"], rows["it"])
         problems += check_terms(rows["en"], rows["it"])

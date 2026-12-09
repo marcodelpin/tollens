@@ -212,13 +212,10 @@ Cite two things: the version of Tollens and the id of the element.
   as good as that premise.
 - Lean 4 core has no real numbers: quantitative premises use whole numbers on a stated scale.
 - The checks in `verify.sh` catch the errors they were written for, not every edit. Known gaps,
-  to be closed in the next release: a table row indented so that the parser misses it while the
-  page still renders it; theorem citations given as a range or with a namespace, which are not
-  resolved member by member; Italian verdict cells compared with the English ones by keyword,
-  not by qualifier; a negative control that can pass on a failure other than the intended one;
-  depth evidence that is not bound to the premise it documents; legal rows whose country names or
-  exceptions are swapped while the verdict stays the same; the premise-coverage count, which can
-  miss a proof input; a `model:` entry in the control manifest, which is checked to exist but not to hold in the case it is credited for; and, under Git Bash with a native Windows Python, a valid control that may read WRONG-REASON because of a carriage return (a false alarm, never a false pass). Until then, a reader should not take a green `verify.sh` as proof that a
+  to be closed in the next release: a negative control that can pass on a failure other than the
+  intended one (a twin is not yet bound to each control block); a `model:` entry in the control
+  manifest, which is checked to exist but not to hold in the case it is credited for; the
+  premise-coverage count, which can miss a proof input. Until then, a reader should not take a green `verify.sh` as proof that a
   row's wording matches its theorem: the row and the snippet are both public, and can be compared.
 - Premise coverage is not measured. The coverage count finds 326 hypotheses of cited theorems whose
   names do not appear in the argument pages; in a sample of 15 of them, 2 were not stated in other
