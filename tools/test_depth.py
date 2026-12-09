@@ -12,6 +12,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEPTH = os.path.join(HERE, "depth.py")
+sys.path.insert(0, HERE)
+from depth import TOPICS  # noqa: E402  (every topic needs a page in the fixture)
 HEADER = "id\tkind\tthemes\tpath\ttitle\talias\n"
 
 
@@ -71,7 +73,7 @@ class Repo:
         for t in ("abortion", "economics", "social-choice"):
             page = "abortion/POSITIONS.md" if t == "abortion" else f"{t}/README.md"
             write(r, page, "# T\n")
-        for t in ("abortion", "classics", "economics", "social-choice", "vagueness", "end-of-life"):
+        for t in TOPICS:
             write(r, f"{t}/README.it.md", "# T\n\ntesto\n")
             if not os.path.exists(os.path.join(r, t, "README.md")):
                 write(r, f"{t}/README.md", "# T\n\ntext\n")

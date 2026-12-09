@@ -102,6 +102,7 @@ pagina dice "ampiezza: non ancora misurata".
   premesse, calibrati su una trattazione formale pubblicata e collegati alle righe sul gradualismo
   del dominio dell'aborto.
 - **Fine vita** - `end-of-life/README.md` (A0119-A0123, `Proofs/EndOfLife/`). Le premesse del dominio dell'aborto applicate invariate a eutanasia, sospensione dei trattamenti, sedazione palliativa e suicidio assistito, con gli insiemi di premesse coerenti nei due domini e quelli minimi che non lo sono.
+- **Libero arbitrio** - `free-will/README.md` (A0130-A0135, `Proofs/FreeWill/`). L'argomento della conseguenza di van Inwagen (regole Alpha e Beta), il contromodello pubblicato a Beta (McKay e Johnson) come modello Lean, la riparazione con Beta 2 e due repliche compatibiliste (il miracolo locale di Lewis; l'analisi condizionale con l'obiezione di Lehrer).
 - **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
   usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
 

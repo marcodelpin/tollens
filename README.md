@@ -93,6 +93,7 @@ follow; until then every page says "breadth: not yet measured".
   degrees of truth, contextualism, nihilism) as alternative premise sets, calibrated against a
   published formal treatment and linked to the gradualism rows of the abortion domain.
 - **End of life** - `end-of-life/README.md` (A0119-A0123, `Proofs/EndOfLife/`). The premises of the abortion domain applied unchanged to euthanasia, withdrawal of treatment, palliative sedation and assisted suicide, with the premise sets that are consistent across both domains and the minimal ones that are not.
+- **Free will** - `free-will/README.md` (A0130-A0135, `Proofs/FreeWill/`). Van Inwagen's consequence argument (rules Alpha and Beta), the published countermodel to Beta (McKay and Johnson) as a Lean model, the repair with Beta 2, and two compatibilist replies (Lewis's local miracle; the conditional analysis with Lehrer's objection).
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 

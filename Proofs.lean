@@ -46,3 +46,4 @@ import Proofs.SocialChoice.Arrow
 import Proofs.SocialChoice.Models
 import Proofs.Vagueness.Sorites
 import Proofs.EndOfLife.EndOfLife
+import Proofs.FreeWill.Consequence

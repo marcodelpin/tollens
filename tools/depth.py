@@ -59,7 +59,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import claims  # noqa: E402  (text-only helpers: declarations, theorem hypotheses)
 
 ROOT =os.environ.get("TOLLENS_IDS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOPICS = ["abortion", "classics", "economics", "social-choice", "vagueness", "end-of-life"]
+TOPICS = ["abortion", "classics", "economics", "social-choice", "vagueness", "end-of-life", "free-will"]
 TABLE_PAGE = {
     "abortion": "abortion/POSITIONS.md",
     "classics": "classics/README.md",
@@ -67,6 +67,7 @@ TABLE_PAGE = {
     "social-choice": "social-choice/README.md",
     "vagueness": "vagueness/README.md",
     "end-of-life": "end-of-life/README.md",
+    "free-will": "free-will/README.md",
 }
 DEPTHS = ("1", "2", "3", "4")
 REVIEWS = ("lean", "human", "peer")

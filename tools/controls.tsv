@@ -311,3 +311,15 @@ A0122	A0122.1	EL4_assistance_forbidden_control	tactic-assumption	proof-only
 A0122	A0122.2	EL4_assistance_permitted_control	tactic-assumption	proof-only
 A0123	A0123.1	EL5_equivalence_inconsistent_control	tactic-assumption	proof-only
 A0123	A0123.2	EL5_two_domain_model_control	decide	model:EL5_two_domain_model
+A0130	A0130.1	FW1_consequence_argument_control	app-type-mismatch	proof-only
+A0130	A0130.2	FW1_no_beta_control	unsolved-goals	model:FW2_argument_countermodel@A0131
+A0131	A0131.1	FW2_beta_countermodel_control	app-type-mismatch	model:FW2_beta_countermodel
+A0131	A0131.2	FW2_alpha_beta_agglomeration_control	app-type-mismatch	proof-only
+A0132	A0132.1	FW3_beta_valid_one_outcome_control	app-type-mismatch	model:FW2_beta_countermodel@A0131
+A0132	A0132.2	FW3_beta_valid_box_control	app-type-mismatch	proof-only
+A0133	A0133.1	FW4_repaired_argument_control	unsolved-goals	model:FW4_separate_fixity_countermodel
+A0133	A0133.2	FW4_beta2_valid_control	app-type-mismatch	proof-only
+A0134	A0134.1	FW5_laws_fixed_weak_control	type-mismatch	model:FW5_local_miracle_model
+A0134	A0134.2	FW5_bridge_restores_control	unsolved-goals	model:FW5_local_miracle_model
+A0135	A0135.1	FW6_lehrer_objection_control	unsolved-goals	model:FW6_analysis_model
+A0135	A0135.2	FW6_actually_raises_control	type-mismatch	model:FW6_conditional_model
