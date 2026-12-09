@@ -117,6 +117,11 @@ A0115	argument	vagueness,vagueness/sorites	vagueness/snippets/A0115.lean	context
 A0116	argument	vagueness,vagueness/sorites	vagueness/snippets/A0116.lean	nihilism: "heap" applies to nothing	V7	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
 A0117	argument	vagueness,vagueness/sorites	vagueness/snippets/A0117.lean	calibration: supervenience, tolerance and connectedness (Dzhafarov)	V8	2	lean	3 not met: no objection or reply formalized; 4 met: named in an agreeing calibration bullet
 A0118	argument	vagueness,vagueness/sorites,abortion/gradualism	vagueness/snippets/A0118.lean	the same tolerance structure in the gradualism rows of the abortion domain	V9	3	lean	4 not met: no calibration against a published formal result
+A0119	argument	end-of-life	end-of-life/snippets/A0119.lean	voluntary active euthanasia under the premises of the abortion domain		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0120	argument	end-of-life	end-of-life/snippets/A0120.lean	withdrawing life-sustaining treatment at the patient's request		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0121	argument	end-of-life	end-of-life/snippets/A0121.lean	palliative sedation with a foreseen hastening of death (double effect)		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0122	argument	end-of-life	end-of-life/snippets/A0122.lean	assisted suicide		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0123	argument	end-of-life,abortion	end-of-life/snippets/A0123.lean	one premise set across the abortion and the end-of-life domains		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
 F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
 F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
 F0003	source	abortion	abortion/POSITIONS.md	McMahan				
@@ -269,3 +274,6 @@ F0149	source	vagueness	vagueness/README.md	Unger 1979 (as reported in the SEP en
 F0150	source	vagueness	vagueness/README.md	Wheeler 1979 (as reported in the SEP entry "Sorites Paradox"; not read)				
 F0151	source	vagueness	vagueness/README.md	Dzhafarov 2019, A note on the reverse mathematics of the sorites, The Review of Symbolic Logic 12, 30-36 (arXiv 1610.00213)				
 F0152	source	vagueness	vagueness/README.md	Dzhafarov and Dzhafarov 2010, Theoria 76 (as restated in Dzhafarov 2019)				
+F0153	source	end-of-life	end-of-life/README.md	Rachels 1975, "Active and Passive Euthanasia", New England Journal of Medicine 292, 78-80 (not re-read for this page)				
+F0154	source	end-of-life,abortion	end-of-life/README.md	Marquis 1989, "Why Abortion Is Immoral", The Journal of Philosophy 86, 183-202 (not re-read for this page)				
+F0155	source	end-of-life	end-of-life/README.md	Stanford Encyclopedia of Philosophy, "Voluntary Euthanasia", https://plato.stanford.edu/entries/euthanasia-voluntary/ (not re-read for this page)				
