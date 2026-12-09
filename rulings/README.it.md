@@ -18,8 +18,12 @@ struttura in Svizzera dove F. A. pose fine alla propria vita, ha chiesto alla Co
 se l'art. 580 del codice penale (aiuto al suicidio) sia compatibile con la Costituzione. Con
 l'ordinanza n. 207 del 2018 la Corte ha esposto le sue ragioni e rinviato la trattazione per dare
 al Parlamento il tempo di legiferare; con la sentenza n. 242 del 2019 ha dichiarato l'art. 580
-costituzionalmente illegittimo "nella parte in cui non esclude la punibilita'" di chi agevola il
-suicidio di una persona in quattro condizioni, a condizioni procedurali (punto 8).
+costituzionalmente illegittimo "nella parte in cui non esclude la punibilita'" di chi, con le
+modalità previste dagli artt. 1 e 2 della legge n. 219/2017, agevola l'esecuzione del proposito
+di suicidio, "autonomamente e liberamente formatosi", di una persona in quattro condizioni, sempre
+che una struttura pubblica del servizio sanitario nazionale abbia verificato le condizioni e le
+modalità di esecuzione (punto 8 e dispositivo; per i fatti anteriori alla pubblicazione della
+sentenza, garanzie equivalenti, punto 7).
 
 **Non esiste un'opinione dissenziente.** Le decisioni della Corte costituzionale italiana sono
 pronunciate dalla Corte come collegio e non si pubblicano opinioni separate o dissenzienti. La
@@ -36,26 +40,39 @@ assolutamente intollerabili, la quale sia (c) tenuta in vita a mezzo di trattame
 vitale, ma resti (d) capace di prendere decisioni libere e consapevoli". In Lean: `Irreversible`,
 `Intolerable`, `Sustained`, `Capable`. Le condizioni procedurali (punto 8): le condizioni e le
 modalità di esecuzione verificate da una struttura pubblica del servizio sanitario nazionale,
-previo parere del comitato etico territorialmente competente (`Verified`).
+previo parere del comitato etico territorialmente competente (`Verified`). La declaratoria
+richiede inoltre un proposito formatosi autonomamente e liberamente e le modalità previste dagli
+artt. 1 e 2 della legge n. 219/2017 (`FreelyFormed`, `ByLaw219`, in A0129).
 
 ### L'argomento della Corte
 
 - **Il passaggio dalla legge n. 219/2017 (A0124).** La legge n. 219/2017 riconosce a ogni persona
   capace di agire il diritto di rifiutare qualsiasi trattamento, anche necessario alla
-  sopravvivenza (art. 1, c. 5), e consente la sedazione palliativa profonda continua in presenza
-  di sofferenze refrattarie ai trattamenti (art. 2, c. 2). La Corte legge queste disposizioni come
-  già tali da consentire a una persona nelle quattro condizioni di prendere "la decisione di
-  accogliere la morte" rifiutando i trattamenti di sostegno vitale con la sedazione (punto 2.3).
+  sopravvivenza (art. 1, c. 5), e consente al medico, con il consenso del paziente, la sedazione
+  palliativa profonda continua in associazione con la terapia del dolore in presenza di
+  sofferenze refrattarie ai trattamenti (art. 2, c. 2). La Corte, citando la 207/2018, legge
+  l'art. 2, c. 2 come disposizione che "non puo' non riferirsi anche alle sofferenze provocate al
+  paziente dal suo legittimo rifiuto di trattamenti di sostegno vitale", e conclude che il malato
+  può già prendere "la decisione di accogliere la morte" con la richiesta di interruzione dei
+  trattamenti di sostegno vitale e la contestuale sedazione profonda continua (punto 2.3). In Lean
+  la richiesta e il consenso sono condizioni interne a quel permesso (`lawfulDeath`); il passaggio
+  non usa né l'irreversibilità né le sofferenze intollerabili.
 - **La premessa di parità di trattamento (A0125).** Il passaggio della Corte dal rifiuto
   all'aiuto (punto 2.3): "non vi e' ragione per la quale il medesimo valore debba tradursi in un
   ostacolo assoluto, penalmente presidiato" all'accoglimento della richiesta di aiuto del malato.
   In Lean è la premessa `ratio`; con l'accertamento della Corte che il divieto assoluto limita la
   libertà di autodeterminazione del malato nella scelta delle terapie (`limits`) e con il criterio
-  costituzionale della 207/2018, punto 9 (`test`), dà la conclusione. Senza `ratio` la conclusione
-  non segue (controesempio).
-- **L'ambito dell'esenzione (A0129).** La disposizione come modificata esclude la punibilità
-  dell'aiuto solo quando le quattro condizioni e la verifica ricorrono tutte; fuori di esse l'art.
-  580 continua ad applicarsi. La Corte ha anche respinto la richiesta più ampia del giudice
+  costituzionale della 207/2018, punto 9 (`test`), dà il giudizio della Corte sul divieto assoluto:
+  nelle quattro condizioni il divieto è illegittimo in quella parte. Senza `ratio` quella
+  conclusione non segue (controesempio). Il teorema non è la declaratoria: le condizioni che la
+  declaratoria aggiunge (un proposito formatosi autonomamente e liberamente, le modalità della
+  legge n. 219/2017, la verifica) non vi compaiono.
+- **L'ambito dell'esenzione (A0129).** Per l'aiuto prestato dopo la pubblicazione della sentenza,
+  la disposizione come modificata esclude la punibilità solo quando ricorrono tutte le quattro
+  condizioni, un proposito formatosi autonomamente e liberamente, le modalità degli artt. 1 e 2
+  della legge n. 219/2017 e la verifica; fuori di esse l'art. 580 continua ad applicarsi. Per i
+  fatti anteriori la sentenza ammette garanzie "sostanzialmente equivalenti" (punto 7), che A0129
+  non formalizza. La Corte ha anche respinto la richiesta più ampia del giudice
   rimettente, che l'aiuto non incidente sulla decisione non fosse mai punibile (punto 2.2); la
   richiesta è qui riportata, non formalizzata.
 
@@ -65,9 +82,15 @@ previo parere del comitato etico territorialmente competente (`Verified`).
   fatto, punto 2): il diritto di rifiutare le cure "non implicherebbe affatto quello di ottenere
   un aiuto al suicidio", e la libertà di porre fine alla propria esistenza dovrebbe essere
   "assicurata usque ad vitae supremum exitum", con l'esecuzione riservata esclusivamente
-  all'interessato, così che un ripensamento resti possibile fino all'ultimo istante. Il primo
-  punto nega la `ratio` della Corte (il controesempio di A0125); il secondo è formalizzato in
-  A0126.
+  all'interessato, così che un ripensamento resti possibile fino all'ultimo istante; per queste
+  ragioni l'Avvocatura dice l'incriminazione "intrinsecamente ragionevole". Il primo punto nega
+  che il diritto di rifiutare le cure dia un diritto a ottenere un aiuto. La `ratio` della Corte
+  riguarda se un divieto assoluto sia richiesto, non un diritto a ottenere un aiuto, e la Corte
+  non crea alcun obbligo per i medici di prestarlo, lasciando ciascun medico libero di rifiutare
+  (punto 6): il primo punto e la conclusione della Corte possono valere insieme, e il primo punto
+  è qui riportato, non formalizzato. Il secondo punto è formalizzato in A0126, come
+  ricostruzione: leggere "ragionevole" come "richiesto", e il passaggio dall'esecuzione riservata
+  all'interessato al divieto (`rethink`), sono di questa formalizzazione.
 - **La vita come bene indisponibile (A0127, A0128).** Il giudice rimettente descrive l'art. 580
   nella forma del 1930 come fondato sul "principio di sacralita' e indisponibilita' della vita"
   (Ritenuto in fatto, punto 1). La sentenza stessa, citando la 207/2018, afferma che dall'art. 2
@@ -81,12 +104,12 @@ previo parere del comitato etico territorialmente competente (`Verified`).
 
 | id | argomento | verdetto (Lean) | premessa decisiva | fonte |
 |----|-----------|-----------------|-------------------|-------|
-| A0124 | il passaggio dalla legge n. 219/2017: una persona nelle quattro condizioni può già lecitamente prendere la decisione di accogliere la morte (`law219_step`) | VALIDO: dal diritto di rifiutare i trattamenti e dalla norma sulla sedazione, con la lettura che ne dà la Corte; l'irreversibilità non è usata da questo passaggio | la lettura della Corte `refractory`: la norma sulla sedazione copre anche le sofferenze causate da un rifiuto lecito | legge n. 219/2017, art. 1 c. 5 e art. 2 c. 2; 242/2019, punto 2.3 |
-| A0125 | la conclusione della Corte: art. 580 c.p. illegittimo nella parte in cui punisce l'aiuto nelle quattro condizioni (`unconstitutional_in_part`) | VALIDO: dalla conclusione di A0124, dalla premessa di parità di trattamento, dal limite all'autodeterminazione e dal criterio costituzionale; senza la premessa di parità di trattamento la conclusione fallisce in un controesempio (`without_ratio_countermodel`) | `ratio`, la premessa di parità di trattamento | 242/2019, punti 2.3 e 8; 207/2018, punto 9 |
-| A0126 | la posizione dell'Avvocatura generale dello Stato, un'obiezione riportata dalla sentenza: il divieto di aiuto è richiesto in ogni caso, comprese le quattro condizioni (`state_position`) | VALIDO: dalle sue due premesse; la risposta della Corte è la premessa di parità di trattamento di A0125 | `reserved`: l'esecuzione della decisione deve restare riservata all'interessato | 242/2019, Ritenuto in fatto, punto 2 |
-| A0127 | le premesse della Corte contro "la vita è un bene indisponibile", letta come divieto richiesto per ogni persona (`court_vs_indisponibility`) | INCONSISTENTE: il caso accertato dalla Corte, la conclusione di A0124, la premessa di parità di trattamento e l'indisponibilità implicano il falso; CONSISTENTE: tre qualsiasi delle quattro valgono in un modello, quindi l'insieme è minimo (`no_case_model`, `no_lawful_model`, `no_ratio_model`, `no_indisponible_model`) | una qualsiasi delle quattro; la Corte mantiene `ratio` e lascia `indisponible`, la lettura contraria mantiene `indisponible` e deve lasciare `ratio` o la conclusione di A0124 | 242/2019, punti 2.2 e 2.3; Ritenuto in fatto, punto 1 |
+| A0124 | il passaggio dalla legge n. 219/2017: una persona tenuta in vita da trattamenti di sostegno vitale e capace di decidere può già lecitamente prendere la decisione di accogliere la morte, chiedendo l'interruzione dei trattamenti con la sedazione profonda continua (`law219_step`) | VALIDO: dal diritto di rifiutare i trattamenti e dalla norma sulla sedazione con la sua condizione del consenso (`refusal`, `sedation`), con le letture della Corte `capacity`, `refractory` e `lawfulDeath`; la richiesta di interruzione e il consenso alla sedazione sono condizioni interne al permesso che `lawfulDeath` conclude; l'irreversibilità e le sofferenze intollerabili non sono usate da questo passaggio | la lettura della Corte `refractory`: la norma sulla sedazione copre anche le sofferenze causate dal rifiuto lecito dei trattamenti di sostegno vitale | legge n. 219/2017, art. 1 c. 5 e art. 2 c. 2; 242/2019, punto 2.3 |
+| A0125 | il giudizio della Corte sul divieto assoluto: nelle quattro condizioni il divieto penale assoluto di aiuto limita l'autodeterminazione senza essere richiesto ed è illegittimo in quella parte (`unconstitutional_in_part`); non è la declaratoria, le cui condizioni ulteriori (un proposito formatosi autonomamente e liberamente, le modalità della legge n. 219/2017, la verifica) qui non sono premesse | VALIDO: dalla conclusione di A0124, dalla premessa di parità di trattamento, dal limite all'autodeterminazione e dal criterio costituzionale; senza la premessa di parità di trattamento la conclusione fallisce in un controesempio (`without_ratio_countermodel`) | `ratio`, la premessa di parità di trattamento | 242/2019, punto 2.3; 207/2018, punto 9 |
+| A0126 | la posizione dell'Avvocatura generale dello Stato, un'obiezione riportata dalla sentenza, ricostruita: il divieto di aiuto è richiesto per ogni persona capace di decidere, quindi anche nelle quattro condizioni (`state_position`) | VALIDO: da `reserved` e dal ponte `rethink`, che è una ricostruzione (la sentenza riporta la conclusione come incriminazione intrinsecamente ragionevole); la risposta della Corte a questa conclusione è la `ratio` di A0125, che dà l'opposto per una persona nelle quattro condizioni | `rethink`: ciò che deve restare riservato all'interessato non può essere compiuto con l'aiuto di altri, quindi il divieto è richiesto (ricostruzione) | 242/2019, Ritenuto in fatto, punto 2 |
+| A0127 | le premesse della Corte contro "la vita è un bene indisponibile", letta come divieto richiesto per ogni persona (`court_vs_indisponibility`) | INCONSISTENTE: il caso accertato dalla Corte, la conclusione di A0124, la premessa di parità di trattamento e l'indisponibilità implicano il falso; CONSISTENTE: tre qualsiasi delle quattro valgono in un modello, quindi l'insieme è minimo (`no_case_model`, `no_lawful_model`, `no_ratio_model`, `no_indisponible_model`) | una qualsiasi delle quattro; la Corte mantiene `ratio` e lascia `indisponible`; la lettura contraria mantiene `indisponible` e, se accetta anche il caso `caseA`, deve lasciare `ratio` o la conclusione di A0124 | 242/2019, punti 2.2 e 2.3; Ritenuto in fatto, punto 1 |
 | A0128 | una lettura forte dell'indisponibilità: nessuna persona può lecitamente prendere la decisione di accogliere la morte (`strong_indisponibility_vs_law219`) | INCONSISTENTE: con la conclusione di A0124 e il caso, senza la premessa di parità di trattamento: questa lettura contrasta con la lettura che la Corte dà della legge n. 219/2017, non solo con la sentenza | `strongIndisponible` contro `lawful` | legge n. 219/2017; 242/2019, punto 2.3 |
-| A0129 | l'ambito dell'esenzione: l'art. 580 c.p. come modificato (`exemption_scope`) | VALIDO: l'aiuto a una persona non tenuta in vita da trattamenti di sostegno vitale, e l'aiuto senza la verifica di una struttura sanitaria pubblica, restano punibili | `amended`: l'esenzione richiede insieme le quattro condizioni e la verifica | art. 580 c.p. come modificato dalla 242/2019, punto 8 |
+| A0129 | l'ambito dell'esenzione: l'art. 580 c.p. come modificato, per l'aiuto prestato dopo la pubblicazione della 242/2019 (`exemption_scope`) | VALIDO: dal solo `amended`, due conseguenze per l'aiuto prestato dopo la pubblicazione: l'aiuto a una persona non tenuta in vita da trattamenti di sostegno vitale, e l'aiuto senza la verifica di una struttura sanitaria pubblica, restano punibili; i fatti anteriori, per i quali la sentenza ammette garanzie sostanzialmente equivalenti, non sono coperti | `amended`: dopo la pubblicazione l'esenzione richiede insieme le quattro condizioni, un proposito formatosi autonomamente e liberamente, le modalità della legge n. 219/2017 e la verifica | art. 580 c.p. come modificato dalla 242/2019, punti 7 e 8 |
 
 Ogni riga ha uno snippet autonomo `rulings/snippets/<id>.lean` e un controllo negativo
 `rulings/controls/<id>_control.lean`. Ogni controllo indebolisce la premessa indicata nella colonna
@@ -100,7 +123,8 @@ trattamento e l'indisponibilità sono giudizi di valore, contrassegnati come pre
 snippet. Non formalizzano l'intera sentenza: le questioni di ammissibilità, le ragioni del rinvio
 nella 207/2018, il riferimento all'art. 117 della Costituzione e alla Convenzione europea
 (assorbito, punto 8), la regola per i fatti anteriori alla pubblicazione ("modalita'
-equivalenti") e la questione del rimettente sulla pena restano fuori.
+equivalenti", punto 7), la negazione dell'Avvocatura di un diritto a ottenere un aiuto, la
+questione del rimettente sulla pena e le decisioni successive sull'art. 580 restano fuori.
 
 ## Premesse in parole e loro fonti
 
@@ -108,17 +132,23 @@ Ogni premessa è un'ipotesi del suo teorema in `Proofs/Rulings/Cappato.lean`, co
 etichetta: `[legal premise]` una disposizione di legge, `[fact]` un accertamento della Corte,
 `[Court's premise]` un passaggio della Corte (marcato `[interpretive premise]` dove è una lettura
 di un testo), `[Avvocatura's premise]` una premessa che la sentenza attribuisce all'Avvocatura
-generale dello Stato, `[moral premise]` un giudizio di valore. Ogni riga indica la fonte (id F
+generale dello Stato (`rethink`, come dice il suo commento, è la ricostruzione di un legame che la
+sentenza non enuncia), `[moral premise]` un giudizio di valore. Ogni riga indica la fonte (id F
 sotto) e il punto.
 
 - A0124: `refusal` e `sedation` (legge n. 219/2017, art. 1 c. 5, art. 2 c. 2, F0159); `capacity`,
-  `refractory`, `lawfulDeath` (242/2019, punto 2.3, F0156).
+  `refractory`, `lawfulDeath` (242/2019, punto 2.3, F0156). La richiesta di interruzione
+  (`RequestsWithdrawal`) e il consenso alla sedazione (`ConsentsSedation`) sono condizioni interne
+  a `lawfulDeath`.
 - A0125: `lawful` (A0124), `ratio`, `limits` (242/2019, punto 2.3, F0156), `test` (207/2018,
   punto 9, F0157).
-- A0126: `reserved`, `rethink` (242/2019, Ritenuto in fatto, punto 2, F0156).
+- A0126: `reserved` (242/2019, Ritenuto in fatto, punto 2, F0156); `rethink`, una ricostruzione
+  del legame tra `reserved` e la conclusione che la sentenza riporta (stesso punto).
 - A0127, A0128: `caseA` (242/2019, punto 2.3, F0156), `lawful`, `ratio` come sopra,
   `indisponible` e `strongIndisponible` (242/2019, Ritenuto in fatto, punto 1, F0156).
-- A0129: `amended` (art. 580 c.p., F0158, come modificato dalla 242/2019, punto 8, F0156).
+- A0129: `amended` (art. 580 c.p., F0158, come modificato dalla 242/2019, punto 8 e dispositivo,
+  F0156), per l'aiuto prestato dopo la pubblicazione (`After`; i fatti anteriori, punto 7, non sono
+  formalizzati).
 
 ## Fonti
 
