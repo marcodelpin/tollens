@@ -50,7 +50,7 @@ variable {Being Act : Type}
 --   ddeSide [moral premise]: an act good or indifferent in itself, whose bad effect is not intended, is not intended as the means of the good effect and is outweighed, is permissible (side-effect clause, four conditions modelled on Mangan's formulation in SEP "Doctrine of Double Effect", F0101; unlike his, they do not require that the good effect be intended, and the third is about the means, not about causation)
 --   goodAct [moral premise]: sedation to relieve suffering is, in itself, a good or indifferent act
 --   notIntended [interpretive premise]: the hastening of death is not intended, neither as an end nor otherwise
---   notMeans [interpretive premise]: the death is foreseen, not the means by which the suffering is relieved
+--   notMeans [interpretive premise]: the death is foreseen, not intended as the means by which the suffering is relieved
 --   proportionate [moral premise]: the relief outweighs the hastening of death
 /-- A0121 (VALID) The side-effect clause permits the sedation. -/
 theorem EL3_sedation_permitted (sedation : Act)
@@ -81,7 +81,7 @@ theorem EL3_vae_forbidden_as_means (vae : Act)
 --   hastens [case premise]: the case considered is one in which the sedation hastens the death of an innocent (whether it does in practice is an empirical question, not settled here)
 --   goodAct [moral premise]: the sedation is, in itself, a good or indifferent act
 --   notIntended [interpretive premise]: the hastening of death is not intended
---   notMeans [interpretive premise]: the death is not the means
+--   notMeans [interpretive premise]: the death is not intended as the means
 --   proportionate [moral premise]: the relief outweighs the hastening
 /-- A0121 (INCONSISTENT) Side-effect clause + hastening ban, by `IVF1_ivf_with_discarding`. -/
 theorem EL3_side_effect_vs_hastening_ban_inconsistent (sedation : Act)

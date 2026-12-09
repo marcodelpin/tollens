@@ -60,7 +60,9 @@ class A0121Mangan(Case):
                       "do not require that the good effect be intended", "given `deathIsMeans`",
                       "hastens the death of an innocent, by IVF1"],
                  ["the four conditions of the formulation reported in the SEP entry"])
+        self.assertIn("neither intended nor intended as the means of the relief", en)
         it = row("end-of-life/README.it.md", "A0121")
+        self.assertIn("n\u00e9 voluta n\u00e9 voluta come mezzo del sollievo", it)
         self.has(it, ["quattro condizioni modellate sulla formulazione di Mangan",
                       "non richiedono che l'effetto buono sia voluto", "data `deathIsMeans`",
                       "anticipa la morte di un innocente, con IVF1"],
@@ -190,6 +192,11 @@ class A0146A0147Inputs(Case):
     def test_snippet_header(self):
         head = read("editorials/snippets/A0146.lean")[:400]
         self.has(head, ["`mixShort` (RECONSTRUCTED"], ["(asserted"])
+
+    def test_mixshort_tag(self):
+        for rel in ("Proofs/Editorials/Nuclear.lean", "editorials/snippets/A0146.lean"):
+            self.has(read(rel), ["[Sola's premise] RECONSTRUCTED as a bound on annual totals"],
+                     ["[Sola's premise] the whole non-nuclear mix"])
 
     def test_pages(self):
         self.has(flat("editorials/README.md"), ["The inputs fixed for the comparison"],

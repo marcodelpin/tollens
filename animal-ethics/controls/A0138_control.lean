@@ -14,8 +14,8 @@ namespace AnimalEthics.KindObjection
 /-- A0138 (VALID) The objection of arbitrariness (Feinberg 1980, Sumner 1981, McMahan 2002, as
     reported in F0168 sec. 5.4, with McMahan's "Superchimps"): under the kind-based rule, a being
     whose own degree of P does not change, and which stays a member of the same species, gains
-    the status when only the NORM of its species changes (`norm1` before, `norm2` after other
-    members of the species are enhanced). Denying the status before the change uses the
+    the status when the NORM of its species, below t before (`norm1`), reaches t after other
+    members of the species are enhanced (`norm2`), its own degree staying below t. Denying the status before the change uses the
     exhaustiveness premise of A0137 (`onlyRoutes1`). -/
 theorem kind_view_status_moves_with_norm {Being : Type} (Status1 Status2 : Being -> Prop)
     (deg norm1 norm2 : Being -> Nat) (t : Nat) (c : Being)

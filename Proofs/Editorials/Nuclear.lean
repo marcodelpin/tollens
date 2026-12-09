@@ -195,7 +195,7 @@ theorem N4_nuclear_needed (D S N : Nat)
     (solarShort : S < D)
     -- [definition] solar is part of the non-nuclear mix
     (solarInMix : S <= N)
-    -- [Sola's premise] the whole non-nuclear mix does not cover demand (F0177, 2026; no figure given)
+    -- [Sola's premise] RECONSTRUCTED as a bound on annual totals: the whole non-nuclear mix does not cover demand (F0177, 2026; no figure given)
     (mixShort : N < D) :
     forall nuc : Nat, D <= N + nuc -> 0 < nuc := by
   intro nuc h
