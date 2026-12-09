@@ -141,6 +141,11 @@ A0139	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets
 A0140	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0140.lean	the potentiality reply and its limit: permanent impairment		3	lean	4 not met: no calibration against a published formal result
 A0141	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0141.lean	Singer's reply: status follows the being's own capacities		3	lean	4 not met: no calibration against a published formal result
 A0142	argument	animal-ethics,animal-ethics/marginal-cases,abortion	animal-ethics/snippets/A0142.lean	the same threshold criterion in the abortion domain (M1)		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0143	argument	editorials	editorials/snippets/A0143.lean	The 2011 referendum and the 2026 law: democracy argument and reply		3	lean	4 not met: no calibration against a published formal result
+A0144	argument	editorials	editorials/snippets/A0144.lean	The delay to the first reactor: same dates, two horizons		3	lean	4 not met: no calibration against a published formal result
+A0145	argument	editorials	editorials/snippets/A0145.lean	Renewables with storage are enough		3	lean	4 not met: no calibration against a published formal result
+A0146	argument	editorials	editorials/snippets/A0146.lean	Demand grows, solar alone is not enough		3	lean	4 not met: no calibration against a published formal result
+A0147	argument	editorials	editorials/snippets/A0147.lean	Where the two editorials disagree		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
 F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
 F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
 F0003	source	abortion	abortion/POSITIONS.md	McMahan				
@@ -316,3 +321,5 @@ F0172	source	animal-ethics	animal-ethics/README.md	Cohen 1986, "The Case for the
 F0173	source	animal-ethics	animal-ethics/README.md	Kittay 2005, "At the Margins of Moral Personhood", Ethics 116 (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
 F0174	source	animal-ethics	animal-ethics/README.md	Scanlon 1998, What We Owe to Each Other (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
 F0175	source	animal-ethics	animal-ethics/README.md	Singer 1974, as quoted in the SEP entry "The Moral Status of Animals" (not read)				
+F0176	source	editorials	editorials/README.md	Ambrosi 2026, C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare, Il Fatto Quotidiano, 25 September 2026				
+F0177	source	editorials	editorials/README.md	Sola 2026, Il nuovo nucleare? Un si' grande quanto l'Italia, L'Opinione delle Liberta', 25 September 2026				

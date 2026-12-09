@@ -3,7 +3,8 @@
 #
 # For each argument id of ids.tsv (A0001, A0002, ...), table by table: positions (abortion), classic
 # arguments (classics), economics (economics), social choice (social-choice), vagueness (vagueness), end
-# of life (end-of-life), free will (free-will), court rulings (rulings), animal ethics (animal-ethics);
+# of life (end-of-life), free will (free-will), court rulings (rulings), animal ethics (animal-ethics),
+# opposing editorials (editorials);
 # <topic> is the directory of the id's table:
 #   <topic>/snippets/<id>.lean           standalone Lean file (core only): MUST compile, no error, no sorry,
 #                                one `#print axioms` report per `#print axioms` command, and only the
@@ -88,6 +89,7 @@ EOL_IDS=$(topic_ids end-of-life)
 FREEWILL_IDS=$(topic_ids free-will)
 RULING_IDS=$(topic_ids rulings)
 ANIMAL_IDS=$(topic_ids animal-ethics)
+EDIT_IDS=$(topic_ids editorials)
 snip_ok=0; ctl_ok=0; total=0
 all_ok=1
 
@@ -135,8 +137,8 @@ trap 'rm -rf "$WORK"' EXIT
 "$PYTHON" tools/claims.py copies-prepare "$WORK" || { echo "COPY-CHECK FAIL: copies-prepare"; all_ok=0; }
 
 # --- the ID lists must match the files exactly, each table in its own topic directory ---
-TOPICS="abortion classics economics social-choice vagueness end-of-life free-will rulings animal-ethics"
-listed=$(printf '%s\n' $IDS $CLASSIC_IDS $ECON_IDS $SOC_IDS $VAGUE_IDS $EOL_IDS $FREEWILL_IDS $RULING_IDS $ANIMAL_IDS | sort)
+TOPICS="abortion classics economics social-choice vagueness end-of-life free-will rulings animal-ethics editorials"
+listed=$(printf '%s\n' $IDS $CLASSIC_IDS $ECON_IDS $SOC_IDS $VAGUE_IDS $EOL_IDS $FREEWILL_IDS $RULING_IDS $ANIMAL_IDS $EDIT_IDS | sort)
 dups=$(printf '%s\n' "$listed" | uniq -d | paste -sd' ' -)
 if [ -n "$dups" ]; then echo "ID-CHECK FAIL: duplicate ids in ids.tsv: $dups"; all_ok=0; fi
 for t in $TOPICS; do
@@ -283,6 +285,10 @@ echo "== Animal ethics =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $ANIMAL_IDS; do check_id "$id" animal-ethics; done
 echo "TOTAL $total animal ethics items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
+echo "== Editorials =="
+snip_ok=0; ctl_ok=0; total=0
+for id in $EDIT_IDS; do check_id "$id" editorials; done
+echo "TOTAL $total editorial items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
 { [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
 
 # --- every snippet declaration must be the library declaration it copies (elaborated, pp.all) ---

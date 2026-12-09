@@ -42,6 +42,7 @@ import Proofs.Classics.ChineseRoom
 import Proofs.Classics.Turing
 import Proofs.Classics.Wittgenstein
 import Proofs.Economics.Euro
+import Proofs.Editorials.Nuclear
 import Proofs.SocialChoice.Arrow
 import Proofs.SocialChoice.Models
 import Proofs.Vagueness.Sorites
