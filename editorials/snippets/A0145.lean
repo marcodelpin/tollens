@@ -16,7 +16,9 @@ namespace Editorials.Sufficiency
     disponibili grazie ai sistemi di accumulo" (availability, explicit). The conclusion that a
     supply meeting demand exists with no nuclear power needs the RECONSTRUCTED premise that the
     non-nuclear low-carbon sources with storage deliver at least the demand (`volume`): demand
-    `D` and non-nuclear supply `N` in TWh per year. The proof uses `volume`, not `available`. -/
+    `D` and non-nuclear supply `N` in TWh per year, for one year. F0176 names no year and no
+    figure, so `volume` is a reconstruction as a comparison of annual totals. The proof uses
+    `volume`, not `available`. -/
 theorem N3_no_nuclear_needed (Available : Prop) (D N : Nat)
     -- [fact] renewables are available when needed thanks to storage and smart grids (F0176, 2026; no source given)
     (available : Available)

@@ -36,8 +36,8 @@ end Phase2Criteria
 namespace AnimalEthics.CrossDomain
 
 /-- A0142 (VALID) One capacity criterion for both domains: if status depends on P through a
-    threshold t, the criterion that denies the status to an embryo below t grants it to every
-    animal whose degree of P reaches t. -/
+    threshold t, the criterion that denies the status to an embryo below t grants it, with the
+    SAME P and t, to every animal whose degree of P reaches t. -/
 theorem same_threshold_both_domains {Being : Type} (Status : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (embryo animal : Being)
     -- [moral premise] the capacity criterion of the abortion domain: status exactly when P reaches t
@@ -50,10 +50,12 @@ theorem same_threshold_both_domains {Being : Type} (Status : Being -> Prop)
   rw [criterion embryo, criterion animal]
   omega
 
-/-- A0142 (INCONSISTENT) The same criterion meets the marginal case of the abortion domain (M1,
-    imported): with a newborn below t (P = rationality or self-awareness, abortion M3), the
-    criterion and "the newborn has the status" cannot both hold. The argument from marginal cases
-    (A0136) and M1 are the same premise set applied to two populations. -/
+/-- A0142 (INCONSISTENT) A criterion of the same threshold FORM meets the marginal case of the
+    abortion domain (M1, imported): with a newborn below t (P = rationality or self-awareness,
+    abortion M3), the criterion and "the newborn has the status" cannot both hold. This theorem
+    quantifies its own P and t: it does not assume the P (sentience) or the t of
+    `same_threshold_both_domains`. The argument from marginal cases (A0136) and M1 are premise sets
+    of the same form applied to two populations. -/
 theorem same_threshold_newborn {Being : Type} (Status : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (newborn : Being)
     -- [moral premise] the capacity criterion: status exactly when P reaches t

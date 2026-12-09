@@ -43,6 +43,12 @@ theorem N2_delay_acceptable (delay H : Nat)
 theorem N2_dates_alone_countermodel : (8 : Nat) <= 8 /\ (8 : Nat) <= 8 :=
   And.intro (Nat.le_refl 8) (Nat.le_refl 8)
 
+/-- A0144 (countermodel) What `horizon` does for `N2_delay_acceptable`: with the delay at 8 and a
+    horizon of 7, the fact premise (`delay <= 8`) holds and the conclusion (`delay <= H`) fails:
+    the dates alone do not give Sola's conclusion either. -/
+theorem N2_dates_alone_countermodel_acceptable : (8 : Nat) <= 8 /\ Not ((8 : Nat) <= 7) :=
+  And.intro (Nat.le_refl 8) (by decide)
+
 /-- A0144 (CONSISTENT) The two editorials' dates overlap: a delay of 8 (2034) satisfies both
     fact premises at once. Their opposite conclusions come from the horizons, not from the dates. -/
 theorem N2_dates_overlap : Exists fun delay : Nat => 8 <= delay /\ delay <= 8 :=
@@ -54,4 +60,5 @@ end Editorials.Delay
 #print axioms Editorials.Delay.N2_delay_too_long
 #print axioms Editorials.Delay.N2_delay_acceptable
 #print axioms Editorials.Delay.N2_dates_alone_countermodel
+#print axioms Editorials.Delay.N2_dates_alone_countermodel_acceptable
 #print axioms Editorials.Delay.N2_dates_overlap

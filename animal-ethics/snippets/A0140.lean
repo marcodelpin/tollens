@@ -14,12 +14,16 @@ namespace AnimalEthics.Potentiality
 
 /-- A0140 (VALID) The potentiality reply (the "potential" account, F0168 sec. 5.2): a being has
     the status if its degree of P reaches t OR the degree it can develop without losing its
-    identity (`pot x`) does. An infant below t with that potential has the status; an animal of
-    the same degree without it has not. -/
+    identity (`pot x`) does (`routes`). To deny the status to the animal the proof also needs that
+    these are the ONLY routes (`onlyRoutes`), a RECONSTRUCTED premise of this formalization. An
+    infant below t with that potential has the status; an animal of the same degree without it
+    has not. -/
 theorem potentiality_covers_infant {Being : Type} (Status : Being -> Prop)
     (deg pot : Being -> Nat) (t : Nat) (infant animal : Being)
-    -- [moral premise] status by actual or potential degree of P (F0168 sec. 5.2)
-    (rule : forall y, Status y <-> t <= deg y \/ t <= pot y)
+    -- [moral premise] status if the actual or the potential degree of P reaches t (F0168 sec. 5.2)
+    (routes : forall y, t <= deg y \/ t <= pot y -> Status y)
+    -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= pot y)
     -- [fact] the infant will develop P to the threshold (F0168 sec. 5.2)
     (infantPotential : t <= pot infant)
     -- [fact] the animal will not (F0168 sec. 5.2)
@@ -27,17 +31,20 @@ theorem potentiality_covers_infant {Being : Type} (Status : Being -> Prop)
     -- [fact] equal degree now, below the threshold (F0167 sec. 1.3.1)
     (sameDegree : deg infant = deg animal) (lowDegree : deg infant < t) :
     Status infant /\ Not (Status animal) := by
-  rw [rule infant, rule animal]
+  refine And.intro (routes infant (by omega)) (fun h => ?_)
+  have hr := onlyRoutes animal h
   omega
 
 /-- A0140 (INCONSISTENT) The objection (F0168 sec. 5.2: the potentiality accounts are
     "underinclusive"): a human with severe and permanent cognitive impairment has no potential
-    beyond its present degree; with that degree below t, the potentiality rule and "every human
-    has the status" cannot both hold. -/
+    beyond its present degree; with that degree below t, the premise that actual and potential P
+    are the ONLY routes to the status (`onlyRoutes`, RECONSTRUCTED) and "every human has the
+    status" cannot both hold. The sufficient condition of the potentiality account alone does not
+    exclude another route for this human. -/
 theorem potentiality_vs_every_human {Being : Type} (Status : Being -> Prop)
     (deg pot : Being -> Nat) (t : Nat) (p : Being)
-    -- [moral premise] status by actual or potential degree of P (F0168 sec. 5.2)
-    (rule : forall y, Status y <-> t <= deg y \/ t <= pot y)
+    -- [moral premise] RECONSTRUCTED: actual or potential P reaching t are the only routes to the status (F0168 sec. 5.2, completed)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= pot y)
     -- [fact] the impairment is permanent: no potential beyond the present degree (F0168 sec. 5.2)
     (permanent : pot p <= deg p)
     -- [fact] the present degree is below the threshold (F0168 sec. 5.2)
@@ -45,7 +52,7 @@ theorem potentiality_vs_every_human {Being : Type} (Status : Being -> Prop)
     -- [moral premise] every human, so this one, has the status
     (everyHuman : Status p) :
     False := by
-  rw [rule p] at everyHuman
+  have hr := onlyRoutes p everyHuman
   omega
 
 end AnimalEthics.Potentiality

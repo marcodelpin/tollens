@@ -44,11 +44,11 @@ editoriali, e altri numeri compaiono solo nei controesempi.
 
 | id | argomento | verdetti | premessa che decide |
 |----|-----------|----------|---------------------|
-| A0143 | F0176, democrazia: gli elettori hanno respinto il nucleare nel referendum del 2011, da allora nessun voto, la legge del 2026 lo reintroduce; dunque la legge va contro la volontà popolare. Replica tratta da F0177: l'esito del 2011 fu dettato dalla paura | VALIDO solo con la premessa aggiunta `stands`; INVALIDO senza di essa (controesempio `N1_without_stands_countermodel`); VALIDO (la replica, `N1_reply_not_against`); INCONSISTENTE (le due letture insieme, `N1_readings_inconsistent`) | RICOSTRUITA, interpretativa: un rifiuto per referendum resta la volontà popolare fino a un nuovo voto popolare (`stands`); la replica lo nega per un esito dettato dalla paura (`noStand`) |
-| A0144 | Il ritardo: F0176 dice che il primo reattore arriva nel 2034-35 ed è troppo tardi per tagliare le emissioni; F0177 replica a quell'obiezione (`N2_delay_acceptable`): 2033, al massimo 2034, e otto anni passano in fretta | VALIDO solo con la premessa aggiunta (orizzonte di Ambrosi, `N2_delay_too_long`); VALIDO solo con la premessa aggiunta (orizzonte di Sola, `N2_delay_acceptable`); CONSISTENTE (le date si sovrappongono nel 2034, `N2_dates_overlap`) | RICOSTRUITA, un valore: l'orizzonte accettabile `H` (sotto gli 8 anni per F0176, almeno 8 per F0177); le date da sole non decidono (`N2_dates_alone_countermodel`) |
-| A0145 | F0176, sufficienza: le rinnovabili sono disponibili quando servono grazie agli accumuli e alle smart grid; dunque esiste un'offerta che copre la domanda senza nucleare | VALIDO solo con la premessa aggiunta `volume`; INVALIDO dalla sola disponibilità (controesempio `N3_availability_alone_countermodel`) | RICOSTRUITA, un fatto: l'offerta a basse emissioni non nucleare con accumuli copre l'intera domanda (`volume`); nessuna cifra indicata |
-| A0146 | F0177, domanda: la domanda sale a 391 TWh nel 2035 (Terna), il solare da solo non basta; dunque serve il nucleare. È la risposta di F0177 alla posizione delle sole rinnovabili di A0145 | VALIDO con `mixShort` (affermata, nessuna cifra indicata); INVALIDO senza di essa (controesempio `N4_solar_short_countermodel`) | un fatto affermato senza cifra: l'intero mix non nucleare (solare, eolico, idroelettrico, accumuli) non copre la domanda (`mixShort`); "il solare non basta" non lo dà |
-| A0147 | Dove i due articoli sono in disaccordo: l'insieme minimo di premesse su cui girano le loro conclusioni | INCONSISTENTE (sufficienza, `N5_sufficiency_inconsistent`); INCONSISTENTE (orizzonte, `N5_horizon_inconsistent`); CONSISTENTE (i fatti condivisi sono aperti a entrambe le parti, `N5_shared_facts_open`); VALIDO (le premesse contese decidono, `N5_disputed_premises_decide`) | un fatto (il mix non nucleare può coprire 391 TWh?) e due valori (il ritardo accettabile; se il referendum del 2011 vincola ancora); con A0143 |
+| A0143 | F0176, democrazia: gli elettori hanno respinto il nucleare nel referendum del 2011, da allora nessun voto, la legge del 2026 lo reintroduce; dunque la legge va contro la volontà popolare. Replica tratta da F0177: l'esito del 2011 fu dettato dalla paura | VALIDO solo con la premessa aggiunta `stands`; INVALIDO senza di essa (controesempio `N1_without_stands_countermodel`); VALIDO (la replica, da `fear`, `noStand` e dalla lettura `onlyIf`, `N1_reply_not_against`); INCONSISTENTE (le due letture insieme con i fatti `rejected` e `noVote` e con `fear`, `N1_readings_inconsistent`); CONSISTENTE (le due regole da sole, quando l'esito del 2011 non è dettato dalla paura, `N1_readings_without_fear_model`) | RICOSTRUITA, interpretativa: un rifiuto per referendum resta la volontà popolare fino a un nuovo voto popolare (`stands`); la replica lo nega per un esito dettato dalla paura (`noStand`), e richiede altre due premesse: che l'esito del 2011 sia stato dettato dalla paura (`fear`, F0177 lo dice dei referendum passati nel loro insieme) e che la legge vada contro la volontà popolare solo se il rifiuto vale ancora (`onlyIf`) |
+| A0144 | Il ritardo: F0176 dice che il primo reattore arriva nel 2034-35 ed è troppo tardi per tagliare le emissioni; F0177 replica a quell'obiezione (`N2_delay_acceptable`): 2033, al massimo 2034, e otto anni passano in fretta | VALIDO solo con la premessa aggiunta (orizzonte di Ambrosi, `N2_delay_too_long`); VALIDO solo con la premessa aggiunta (orizzonte di Sola, `N2_delay_acceptable`); CONSISTENTE (le date si sovrappongono nel 2034, `N2_dates_overlap`) | RICOSTRUITA, un valore: l'orizzonte accettabile `H` di ciascun articolo per il proprio obiettivo (sotto gli 8 anni per F0176, almeno 8 per F0177; i due teoremi sono separati, quindi i due `H` non devono essere uguali); le date da sole non decidono nessuna delle due conclusioni (`N2_dates_alone_countermodel` per quella di F0176, `N2_dates_alone_countermodel_acceptable` per quella di F0177) |
+| A0145 | F0176, sufficienza: le rinnovabili sono disponibili quando servono grazie agli accumuli e alle smart grid; dunque esiste un'offerta che copre la domanda senza nucleare | VALIDO solo con la premessa aggiunta `volume` (la dimostrazione non usa `available`); INVALIDO dalla sola disponibilità (controesempio `N3_availability_alone_countermodel`) | RICOSTRUITA, un fatto: l'offerta a basse emissioni non nucleare con accumuli copre l'intera domanda, confrontate come totali annui per un anno (`volume`); F0176 non indica né un anno né una cifra |
+| A0146 | F0177, domanda: la domanda sale a 391 TWh nel 2035 (Terna), il solare da solo non basta; dunque serve il nucleare. È la risposta di F0177 alla posizione delle sole rinnovabili di A0145 | VALIDO con `mixShort` (RICOSTRUITA, nessuna cifra indicata; la dimostrazione usa solo `mixShort`); INVALIDO senza di essa (controesempio `N4_solar_short_countermodel`) | RICOSTRUITA come limite sui totali annui: l'intero mix non nucleare (solare, eolico, idroelettrico, accumuli) non copre la domanda (`mixShort`); F0177 afferma l'importanza del nucleare senza una cifra per l'intero mix, e "il solare non basta" non lo dà |
+| A0147 | Dove i due articoli sono in disaccordo: le premesse su cui girano le loro conclusioni quantitative, con le premesse di confronto necessarie per contrapporle | INCONSISTENTE (sufficienza, con le premesse di confronto `sameDemand` e `sameSupply`, `N5_sufficiency_inconsistent`); INCONSISTENTE (orizzonte, solo con la premessa di confronto `sameHorizon`, `N5_horizon_inconsistent`); CONSISTENTE (due orizzonti diversi soddisfano entrambi gli articoli, `N5_two_horizons_model`); CONSISTENTE (i fatti quantitativi condivisi sono aperti a entrambe le parti, `N5_shared_facts_open`); VALIDO (le premesse contese decidono, `N5_disputed_premises_decide`) | un fatto (il mix non nucleare può coprire la domanda, una volta letti entrambi gli articoli come totali annui per lo stesso anno, la stessa domanda e la stessa offerta?) e un valore (il ritardo accettabile), il cui conflitto richiede la premessa che i due orizzonti siano uno solo; la lettura del referendum è in A0143, non in questi teoremi |
 
 ### Le premesse in parole e le loro fonti
 
@@ -60,13 +60,18 @@ editoriali, e altri numeri compaiono solo nei controesempi.
   rifiuto del 2011 è ancora la volontà popolare, perché da allora non si è votato (`stands`). La
   replica è tratta da F0177, che chiama i voti passati "qualche referendum ideologico ... dove la
   paura dell'olocausto nucleare l'ha fatta da padrona"; RICOSTRUITA da essa: un esito dettato dalla
-  paura non resta la volontà popolare (`noStand`). F0177 non sviluppa a lungo questo punto; la
-  replica è la sua premessa resa esplicita, non il suo argomento principale. Se l'esito di un
+  paura non resta la volontà popolare (`noStand`). F0177 lo dice dei referendum passati nel loro
+  insieme ("qualche referendum"); applicarlo al voto del 2011 (`fear`) è un'ulteriore
+  ricostruzione. La replica usa anche la lettura che la legge vada contro la volontà popolare solo
+  se il rifiuto vale ancora (`onlyIf`, `[definition]` nello snippet). Le due regole `stands` e
+  `noStand` sono in conflitto solo insieme ai fatti del 2011 e a `fear`: se l'esito del 2011 non fu
+  dettato dalla paura, valgono entrambe (`N1_readings_without_fear_model`). F0177 non sviluppa a
+  lungo questo punto; la replica è la sua premessa resa esplicita, non il suo argomento principale. Se l'esito di un
   referendum vincoli giuridicamente il legislatore è una questione giuridica che questa pagina non
   formalizza: richiederebbe i testi giuridici ufficiali e la giurisprudenza, e nessun verdetto qui
   si fonda su di essa.
-- **A0144.** F0176 cita la stima del ministro, "2034-35, probabilmente peccando per ottimismo", e
-  aggiunge "dieci anni per un clima che cambia velocemente e drammaticamente sono tantissimi". F0177
+- **A0144.** F0176 riporta la stima del ministro, "Lo stesso Pichetto Fratin parla di 2034-35",
+  vi aggiunge la propria valutazione, "probabilmente peccando per ottimismo", e poi "dieci anni per un clima che cambia velocemente e drammaticamente sono tantissimi". F0177
   riporta il cronoprogramma, "il 2033, massimo il 2034", e replica "otto anni passano in fretta".
   Le date sono fatti che ciascun articolo prende dal governo (non verificati qui); gli orizzonti
   sono premesse di valore, RICOSTRUITE dalle due frasi citate. La premessa d'orizzonte più debole
@@ -74,27 +79,39 @@ editoriali, e altri numeri compaiono solo nei controesempi.
   gli 8 anni"; "otto anni passano in fretta" di F0177 è letto come "8 anni sono accettabili". I due
   obiettivi differiscono: F0176 giudica il ritardo rispetto al taglio delle emissioni, F0177
   rispetto a un approvvigionamento senza fonti fossili; il predicato "il ritardo è accettabile per
-  l'obiettivo" ha la stessa forma per entrambi, non lo stesso obiettivo.
+  l'obiettivo" ha la stessa forma per entrambi, non lo stesso obiettivo, e ciascun articolo ha il
+  proprio orizzonte. Un ritardo di 8 con un orizzonte di 8 confuta la conclusione di F0176, e un
+  ritardo di 8 con un orizzonte di 7 quella di F0177: le date da sole non decidono nessuna delle due.
 - **A0145, F0176.** Esplicita: le rinnovabili "possono tranquillamente essere disponibili grazie
   ai sistemi di accumulo o alle 'smart grids'", un fatto, nessuna fonte indicata. Conclusione:
-  puntare sulle "rinnovabili da sole" è possibile. Aggiunta, RICOSTRUITA: l'offerta non nucleare con
-  accumuli fornisce almeno la domanda (`volume`), la quantità che l'affermazione sulla disponibilità
-  non dichiara.
+  puntare sulle "rinnovabili da sole" è possibile, "riducendo progressivamente la quota di
+  dipendenza dal gas". Aggiunta, RICOSTRUITA: l'offerta non nucleare con accumuli fornisce almeno la
+  domanda (`volume`), la quantità che l'affermazione sulla disponibilità non dichiara. L'articolo
+  non indica né un anno né una cifra; `volume` confronta totali annui per un anno, una lettura
+  dell'articolo, non un impegno che esso prenda a coprire una data domanda in un dato anno.
 - **A0146, F0177.** Esplicita, con fonte: il rapporto di Terna "Adeguatezza Italia" dà 311,3 TWh di
   domanda nel 2025 e 391 TWh nel 2035 (un fatto che l'editoriale cita; non verificato qui).
   Esplicita, senza cifra: "Non basta l'energia solare per coprire il fabbisogno energetico della
   Nazione". Esplicita, senza cifra: "senza il piatto forte, che è il nucleare, non si va da nessuna
-  parte", letta come `mixShort`. L'articolo stesso elenca il resto del mix ("solare, eolico,
+  parte", RICOSTRUITA come `mixShort`, un limite sul totale annuo dell'intero mix non nucleare che
+  l'articolo non dichiara. L'articolo stesso elenca il resto del mix ("solare, eolico,
   idroelettrico, accumuli"); lo snippet dichiara il solare come parte di esso (`[definition]`).
-- **A0147.** I fatti condivisi: la domanda di 391 TWh (citata da F0177, non contestata da F0176),
-  un primo reattore nel 2034 (dentro entrambi gli intervalli), l'esito del 2011. Le premesse
+- **A0147.** I fatti quantitativi condivisi: la domanda di 391 TWh (citata da F0177, non
+  contestata da F0176) e un primo reattore nel 2034 (dentro entrambi gli intervalli). Anche l'esito
+  del 2011 è condiviso, ma compare solo nei teoremi di A0143, non in quelli di A0147. Le premesse
   contese: `volume` contro `mixShort` (un fatto su quanto può fornire il mix non nucleare), i due
   orizzonti (un valore), e `stands` contro `noStand` (un'interpretazione del voto del 2011, A0143).
-  `N5_shared_facts_open` mostra che i fatti condivisi sono consistenti con le conclusioni di
-  entrambe le parti; `N5_disputed_premises_decide` mostra che, dati i fatti condivisi, le premesse
-  contese fissano le conclusioni. "Minimo" qui significa: i soli fatti condivisi non decidono
-  nessuna delle conclusioni, e ciascuna coppia contesa è inconsistente da sola; non significa che
-  nessun'altra ricostruzione dei due articoli possa collocare il disaccordo altrove.
+  Contrapporle richiede premesse di confronto che nessuno dei due articoli dichiara: per la
+  sufficienza, che entrambi parlino dello stesso anno e della stessa domanda e della stessa offerta
+  non nucleare (`sameDemand`, `sameSupply`); per gli orizzonti, che le due attese accettabili siano
+  una sola (`sameHorizon`), mentre gli articoli giudicano il ritardo rispetto a obiettivi diversi e
+  due orizzonti diversi li soddisfano entrambi (`N5_two_horizons_model`); per il referendum, i fatti
+  del 2011 e la lettura `fear` (A0143). `N5_shared_facts_open` mostra che i fatti quantitativi
+  condivisi sono consistenti con le conclusioni di entrambe le parti; `N5_disputed_premises_decide`
+  mostra che, dati quei fatti, le premesse contese fissano le conclusioni quantitative, ciascuna
+  coppia nel proprio ramo. Nessuna coppia contesa è inconsistente da sola: ogni conflitto richiede
+  le premesse di confronto o i fatti elencati sopra. Questo non significa che nessun'altra
+  ricostruzione dei due articoli possa collocare il disaccordo altrove.
 
 ## Che cosa dicono e non dicono i verdetti
 
