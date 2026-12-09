@@ -269,7 +269,7 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   non che valga nel caso per cui è citata; due codici o due numeri scambiati dentro una stessa
   cella; una voce del registro spostata in un commento HTML.
 - La copertura delle premesse non è misurata. Il conteggio di copertura
-  (`python3 tools/claims.py coverage`) trova 401 ipotesi dei teoremi citati il cui nome non compare
+  (`python3 tools/claims.py coverage`) trova 387 ipotesi dei teoremi citati il cui nome non compare
   nelle pagine degli argomenti; una pagina può enunciare una premessa con altre parole, quindi il
   conteggio non misura le premesse davvero omesse. Un campione di 15 di esse, preso su un conteggio
   precedente e più piccolo, ne ha trovate 2 non dette con altre parole e 1 detta in parte; sul

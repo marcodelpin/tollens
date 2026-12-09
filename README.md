@@ -245,7 +245,7 @@ Cite two things: the version of Tollens and the id of the element.
   in the case it is credited for; two codes or two numbers swapped inside one cell; a ledger entry
   moved into an HTML comment.
 - Premise coverage is not measured. The coverage count (`python3 tools/claims.py coverage`) finds
-  401 hypotheses of cited theorems whose names do not appear in the argument pages; a page may state
+  387 hypotheses of cited theorems whose names do not appear in the argument pages; a page may state
   a premise in other words, so the count is not a measure of premises actually left out. A sample
   of 15 of them, taken on an earlier and smaller count, found 2 not stated in other words and 1
   stated in part; on the current count no sample has been measured, and the share over all
