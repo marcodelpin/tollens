@@ -45,3 +45,4 @@ import Proofs.Economics.Euro
 import Proofs.SocialChoice.Arrow
 import Proofs.SocialChoice.Models
 import Proofs.Vagueness.Sorites
+import Proofs.FreeWill.Consequence
