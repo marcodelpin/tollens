@@ -129,6 +129,10 @@ for t in tools/test_*.py; do
   ntests=$((ntests + 1))
   if ! unitcheck=$("$PYTHON" -m unittest "$t" 2>&1); then
     printf '%s\n' "$unitcheck" | tail -n 30; echo "UNIT-TEST FAIL: $t"; all_ok=0
+  else
+    # a file that runs no test (empty module, every test skipped from setUpClass) proves nothing
+    ran=$(printf '%s\n' "$unitcheck" | tr -d '\r' | sed -n 's/^Ran \([0-9][0-9]*\) tests\{0,1\} in .*/\1/p' | tail -n 1)
+    if [ -z "$ran" ] || [ "$ran" -eq 0 ]; then echo "UNIT-TEST FAIL: $t ran no test"; all_ok=0; fi
   fi
 done
 if [ "$ntests" -eq 0 ]; then echo "UNIT-TEST FAIL: no tools/test_*.py found"; all_ok=0
@@ -281,18 +285,22 @@ echo "== End of life =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $EOL_IDS; do check_id "$id" end-of-life; done
 echo "TOTAL $total end-of-life items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
+{ [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
 echo "== Free will =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $FREEWILL_IDS; do check_id "$id" free-will; done
 echo "TOTAL $total free will items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
+{ [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
 echo "== Court rulings =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $RULING_IDS; do check_id "$id" rulings; done
 echo "TOTAL $total ruling items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
+{ [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
 echo "== Animal ethics =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $ANIMAL_IDS; do check_id "$id" animal-ethics; done
 echo "TOTAL $total animal ethics items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
+{ [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
 echo "== Editorials =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $EDIT_IDS; do check_id "$id" editorials; done
