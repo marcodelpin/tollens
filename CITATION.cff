@@ -1,8 +1,7 @@
 cff-version: 1.2.0
 message: >-
   If you use Tollens, please cite the version you used and the id of the
-  element (for example A0045); see "How to cite" in README.md. A DOI will be
-  added with the first release. Licences: the code (Lean sources,
+  element (for example A0045); see "How to cite" in README.md. Licences: the code (Lean sources,
   verify.sh, build files) is under MIT (LICENSE); the original texts
   (the Markdown documents) are under CC BY 4.0 (LICENSE-CONTENT); quotations
   from third-party works are under neither and keep their own terms. This
@@ -16,6 +15,14 @@ authors:
     given-names: Marco
 repository-code: "https://github.com/marcodelpin/tollens"
 version: 1.0.0
+doi: 10.5281/zenodo.25011866
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25011865
+    description: All versions of Tollens (concept DOI)
+  - type: doi
+    value: 10.5281/zenodo.25011866
+    description: Tollens 1.0
 abstract: >-
   Arguments from ethics, philosophy, law, economics, social choice and
   vagueness, each formalized in Lean 4 with its premises written out: a
