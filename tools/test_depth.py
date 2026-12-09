@@ -71,7 +71,7 @@ class Repo:
         for t in ("abortion", "economics", "social-choice"):
             page = "abortion/POSITIONS.md" if t == "abortion" else f"{t}/README.md"
             write(r, page, "# T\n")
-        for t in ("abortion", "classics", "economics", "social-choice", "vagueness"):
+        for t in ("abortion", "classics", "economics", "social-choice", "vagueness", "editorials"):
             write(r, f"{t}/README.it.md", "# T\n\ntesto\n")
             if not os.path.exists(os.path.join(r, t, "README.md")):
                 write(r, f"{t}/README.md", "# T\n\ntext\n")

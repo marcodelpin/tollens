@@ -92,6 +92,7 @@ follow; until then every page says "breadth: not yet measured".
   classical premise set (inconsistent) and the main responses (epistemicism, supervaluationism,
   degrees of truth, contextualism, nihilism) as alternative premise sets, calibrated against a
   published formal treatment and linked to the gradualism rows of the abortion domain.
+- **Editorials** - `editorials/README.md` (A0143-A0147, `Proofs/Editorials/`). Two opposing newspaper editorials on a return to nuclear power in Italy, each reconstructed as premises and conclusion with its implicit premises made explicit, and the minimal set of premises (one fact, two values) on which they disagree.
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 

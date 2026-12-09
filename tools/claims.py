@@ -86,13 +86,14 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOPICS = ["abortion", "classics", "economics", "social-choice", "vagueness"]
+TOPICS = ["abortion", "classics", "economics", "social-choice", "vagueness", "editorials"]
 TABLE_PAGES = {
     "abortion": ["abortion/POSITIONS.md", "abortion/POSITIONS.it.md"],
     "classics": ["classics/README.md", "classics/README.it.md"],
     "economics": ["economics/README.md", "economics/README.it.md"],
     "social-choice": ["social-choice/README.md", "social-choice/README.it.md"],
     "vagueness": ["vagueness/README.md", "vagueness/README.it.md"],
+    "editorials": ["editorials/README.md", "editorials/README.it.md"],
 }
 ROW_RE = re.compile(r"^\|\s*(A\d{4})\s*(?:\((?:was|era)\s+([A-Z]+\d+)\))?\s*\|")
 DECL_RE = re.compile(

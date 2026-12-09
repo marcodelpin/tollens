@@ -101,6 +101,7 @@ pagina dice "ampiezza: non ancora misurata".
   supervalutazionismo, gradi di verità, contestualismo, nichilismo) come insiemi alternativi di
   premesse, calibrati su una trattazione formale pubblicata e collegati alle righe sul gradualismo
   del dominio dell'aborto.
+- **Editoriali** - `editorials/README.md` (A0143-A0147, `Proofs/Editorials/`). Due editoriali di giornale opposti sul ritorno del nucleare in Italia, ciascuno ricostruito come premesse e conclusione con le premesse implicite rese esplicite, e l'insieme minimo di premesse (un fatto, due valori) su cui sono in disaccordo.
 - **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
   usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
 

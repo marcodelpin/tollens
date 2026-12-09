@@ -301,3 +301,13 @@ A0117	A0117.2	V8_induced_control	app-type-mismatch	proof-only
 A0117	A0117.3	V8_heap_instance_control	unsolved-goals	proof-only
 A0118	A0118.1	V9_continuum_control	app-type-mismatch,tactic-rewrite	proof-only
 A0118	A0118.2	V9_gradualism_control	omega	model:V9_gradualism_as_degrees
+A0143	A0143.1	N1_law_against_popular_will_control	unsolved-goals	model:N1_without_stands_countermodel
+A0143	A0143.2	N1_reply_not_against_control	unsolved-goals	proof-only
+A0143	A0143.3	N1_readings_inconsistent_control	unsolved-goals	proof-only
+A0144	A0144.1	N2_delay_too_long_control	omega	model:N2_dates_alone_countermodel
+A0144	A0144.2	N2_delay_acceptable_control	omega	proof-only
+A0145	A0145.1	N3_no_nuclear_needed_control	omega	model:N3_availability_alone_countermodel
+A0146	A0146.1	N4_nuclear_needed_control	omega	model:N4_solar_short_countermodel
+A0147	A0147.1	N5_sufficiency_inconsistent_control	omega	proof-only
+A0147	A0147.2	N5_horizon_inconsistent_control	omega	proof-only
+A0147	A0147.3	N5_disputed_premises_decide_control	omega	proof-only
