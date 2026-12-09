@@ -156,6 +156,69 @@ class DepthTest(unittest.TestCase):
             self.assertIn(want, note)
             self.assertNotIn("every fact sourced", note)
 
+    def premise_criterion(self, text):
+        """(depth, note) of A0003 (classics, no objection: depth 2 iff criterion 2 is met) with
+        `text` as its snippet."""
+        write(self.r.root, "classics/snippets/A0003.lean", text)
+        self.r.run("derive", "--write")
+        row = self.r.registry()["A0003"]
+        return row[6], row[8]
+
+    def test_modifier_does_not_hide_an_untagged_premise(self):
+        # a theorem behind a modifier or an attribute is checked like a plain one: deleting the
+        # comment of its unsourced fact leaves the premise untagged
+        for prefix in ("protected theorem", "@[simp] theorem", "@[simp]\ntheorem", "private theorem"):
+            text = ("--   rule [moral premise]: never permissible\n"
+                    f"{prefix} t (P : Prop) (rule : P -> False) (kills : P) : False := rule kills\n")
+            depth, note = self.premise_criterion(text)
+            self.assertEqual(depth, "1", prefix + ": " + note)
+            self.assertIn("without a tag line (kills)", note, prefix)
+
+    def test_same_short_name_in_two_namespaces_checked_on_its_own_binders(self):
+        # two `result` theorems in two namespaces: the second one's `claim` has no tag line and
+        # must not borrow the first one's
+        text = ("namespace N1\n"
+                "--   claim [fact]: the first claim, per F0001\n"
+                "theorem result (P : Prop) (claim : P) : P := claim\n"
+                "end N1\n"
+                "namespace N2\n"
+                "theorem result (P : Prop) (claim : P) : P := claim\n"
+                "end N2\n")
+        depth, note = self.premise_criterion(text)
+        self.assertEqual(depth, "1", note)
+        self.assertIn("without a tag line (claim)", note)
+
+    def test_tag_beside_its_binder_counts(self):
+        # a tag line written just above the binder it documents, inside the declaration
+        text = ("theorem t (P : Prop)\n"
+                "    -- rule [moral premise]: never permissible\n"
+                "    (rule : P -> False)\n"
+                "    --   kills [fact]: it kills, per F0001\n"
+                "    (kills : P) : False := rule kills\n")
+        depth, note = self.premise_criterion(text)
+        self.assertEqual(depth, "2", note)
+        self.assertNotIn("2 not met", note)
+
+    def test_tag_beside_a_binder_of_the_theorem_before_does_not_count(self):
+        # guard of the binder window: a tag beside the binders of `first` is not a tag of `second`
+        text = ("theorem first (P : Prop)\n"
+                "    --   claim [fact]: the first claim, per F0001\n"
+                "    (claim : P) : P := claim\n"
+                "theorem second (Q : Prop) (claim : Q) : Q := claim\n")
+        depth, note = self.premise_criterion(text)
+        self.assertEqual(depth, "1", note)
+        self.assertIn("without a tag line (claim)", note)
+
+    def test_unregistered_source_id_is_not_a_source(self):
+        # F0001 is registered in the miniature ids.tsv, F9999 is not
+        base = ("--   kills [fact]: it kills ({src})\n"
+                "theorem t (P : Prop) (kills : P) : P := kills\n")
+        depth, note = self.premise_criterion(base.format(src="F0001"))
+        self.assertEqual(depth, "2", note)
+        depth, note = self.premise_criterion(base.format(src="F9999"))
+        self.assertEqual(depth, "1", note)
+        self.assertIn("without a source on their line (kills)", note)
+
     def test_derive_detects_drift(self):
         self.r.run("derive", "--write")
         path = os.path.join(self.r.root, "ids.tsv")
@@ -242,6 +305,35 @@ class DepthTest(unittest.TestCase):
         self.assertIn("A0001: ids.tsv has depth=4 review=human, derived depth=4 review=lean", p.stdout)
         write(self.r.root, "tools/reviews.tsv", "id\treview\tevidence\nA0001\thuman\tsources read, 2026\n")
         self.assertEqual(self.r.run("derive").returncode, 0)
+
+
+class ReadmeSourceClaim(unittest.TestCase):
+    """The root README states what ids.tsv records: while a row's status note reports a premise
+    without a tag line or a fact without a source, the README does not say that every empirical
+    premise is tagged and sourced, and it says what depth 2 needs."""
+
+    def test_readme_matches_the_status_notes(self):
+        root = os.path.dirname(HERE)
+        with open(os.path.join(root, "ids.tsv"), encoding="utf-8") as f:
+            notes = [l.rstrip("\n").split("\t")[8] for l in f.readlines()[1:] if l.count("\t") >= 8]
+        gaps = [n for n in notes if re.search(r"without a source on their line|without a tag line"
+                                              r"|premises not tagged", n)]
+        if not gaps:
+            self.skipTest("no row records an untagged or unsourced premise")
+        overclaims = {"README.md": [r"(?i)empirical premises are tagged and sourced",
+                                    r"(?i)empirical premises carry their source"],
+                      "README.it.md": [r"(?i)premesse empiriche sono etichettate e corredate di fonte",
+                                       r"(?i)premesse empiriche riportano la loro fonte"]}
+        gap_named = {"README.md": ["not every one is tagged and sourced yet", "depth 2"],
+                     "README.it.md": ["non tutte sono ancora etichettate e corredate di fonte",
+                                      "profondit\u00e0 2"]}
+        for rel in overclaims:
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                text = " ".join(f.read().split())
+            for pat in overclaims[rel]:
+                self.assertNotRegex(text, pat, rel)
+            for phrase in gap_named[rel]:
+                self.assertIn(phrase, text, rel)
 
 
 class LiveRowsTest(unittest.TestCase):

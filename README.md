@@ -28,17 +28,19 @@ those are.
   `axiom` declaration fails the check, and the only axioms a proof may use are Lean's standard
   `propext`, `Quot.sound` and `Classical.choice`.
 - **Premises are graded.** Premises are tagged by kind in the Lean comments (`[definition]`,
-  `[fact]`, `[moral premise]`); empirical premises carry their source; interpretive readings of a
-  text are named in the theorem that needs them; legal provisions carry a verification grade in
-  `abortion/LAWS.md` (read at the primary source or not).
+  `[fact]`, `[moral premise]`); an empirical premise needs a source on its tag line before its row
+  can reach depth 2, and the status note of a row (`ids.tsv`) names a premise still untagged or
+  unsourced; interpretive readings of a text are named in the theorem that needs them; legal
+  provisions carry a verification grade in `abortion/LAWS.md` (read at the primary source or not).
 - **A value judgement is a premise like any other.** Moral or political principles are not
   smuggled in as facts and not ruled out either: they appear as named hypotheses, so a reader who
   rejects a conclusion can name the principle they reject.
 - **Every row has a negative control.** For each verdict, a control file removes a premise (or
   asserts the opposite form, or adds a premise the model violates) and must fail to compile, for a
-  proof reason, not a typo. This shows that the published proof uses the premise, not that the
-  premise is necessary; necessity is claimed only where a model or countermodel declaration is
-  named for it (`tools/controls.tsv`, column `claim`).
+  proof reason, not a typo. A `proof-only` control (`tools/controls.tsv`, column `claim`) shows
+  that the published proof uses the premise, not that the premise is necessary; a `model:` control
+  shows a property of the model or countermodel it names, and may remove no premise at all.
+  Necessity is claimed only where such a declaration is named.
 
 ## Verdict types
 
@@ -215,12 +217,18 @@ Cite two things: the version of Tollens and the id of the element.
   meant.
 - A formalization is one reading of an argument. Where a text admits several readings, the
   domain file names the one used, and other readings may give other verdicts.
-- Empirical premises are tagged and sourced, never proved; a verdict that depends on one is only
-  as good as that premise.
+- Empirical premises are never proved, and not every one is tagged and sourced yet: a row reaches
+  depth 2 only when each `[fact]` tag line of its snippet carries a source (a URL, a DOI, a year or
+  a source id registered in `ids.tsv`), and the status note of a row in `ids.tsv` names a premise
+  without a tag line or a fact without a source. A verdict that depends on an empirical premise is
+  only as good as that premise.
 - Lean 4 core has no real numbers: quantitative premises use whole numbers on a stated scale.
 - Three layers, three scopes (see `docs/adr/0002-verifier-scope.md`):
   - **Lean** checks the proofs: every snippet compiles with no `sorry`, so its theorems follow from
-    its premises, and every negative control is rejected, so the proof uses the premise it removes.
+    its premises, and every negative control is rejected. A rejected `proof-only` control shows
+    that the proof uses the premise the control removes; a rejected `model:` control shows a
+    property of the model or countermodel it names (`tools/controls.tsv`, column `claim`), and may
+    remove no premise at all.
   - **`verify.sh`** checks the bookkeeping against the honest mistakes of a careful author: ids,
     citations of theorems, verdict keywords and qualifiers in both languages, snippet header paths,
     control classes, depth evidence, and the provisions and numbers of the legal rows. It is not a
@@ -237,7 +245,7 @@ Cite two things: the version of Tollens and the id of the element.
   in the case it is credited for; two codes or two numbers swapped inside one cell; a ledger entry
   moved into an HTML comment.
 - Premise coverage is not measured. The coverage count (`python3 tools/claims.py coverage`) finds
-  414 hypotheses of cited theorems whose names do not appear in the argument pages; a page may state
+  401 hypotheses of cited theorems whose names do not appear in the argument pages; a page may state
   a premise in other words, so the count is not a measure of premises actually left out. A sample
   of 15 of them, taken on an earlier and smaller count, found 2 not stated in other words and 1
   stated in part; on the current count no sample has been measured, and the share over all

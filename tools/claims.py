@@ -224,11 +224,15 @@ def snippet_path(topic, aid):
 
 
 CODE = r"[A-Z][A-Za-z]*\d+[a-z]?"
+# the words that join two codes or two verdicts, in both languages ('TR1 and DR7', 'TR1 o DR7')
+CONNECTOR = r"\b(?:and|or|ed|e|o|oppure)\b"
+CODE_SEP = r"(?:,|/|" + CONNECTOR + r")"
+CONNECTOR_RE = re.compile(CONNECTOR)
 # a parenthesized group that opens with one or more codes, possibly followed by text:
 # '(ME1)', '(ME1, with the clinical premise ...)', '(M5 and EQ4 are separate VALID steps)'
-PAREN_CODES_RE = re.compile(r"^\s*(" + CODE + r"(?:\s*(?:,|and|ed|e|/)\s*" + CODE + r")*)(?=$|[\s,;:.])")
+PAREN_CODES_RE = re.compile(r"^\s*(" + CODE + r"(?:\s*" + CODE_SEP + r"\s*" + CODE + r")*)(?=$|[\s,;:.])")
 # a run of codes anywhere in a cell, with the connectors between them ('CN1', 'TR1 and DR7')
-CODE_RUN_RE = re.compile(r"\b" + CODE + r"(?:\s*(?:,|and|ed|e|/)\s*" + CODE + r")*\b")
+CODE_RUN_RE = re.compile(r"\b" + CODE + r"(?:\s*" + CODE_SEP + r"\s*" + CODE + r")*\b")
 # Lean names a row may cite that are not declared in this repository (Lean core); a cited name
 # that is neither here, nor in a snippet, nor in the library is an unknown name and fails.
 EXTERNAL = {"Classical.choice", "Function.cantor_injective", "Nat.succ",
@@ -244,7 +248,7 @@ def paren_codes(row):
     for group in re.findall(r"\(([^()]*)\)", row):
         m = PAREN_CODES_RE.match(group)
         if m:
-            out.update(t for t in re.split(r"\s*(?:,|\band\b|\bed?\b|/)\s*", m.group(1).strip()) if t
+            out.update(t for t in re.split(r"\s*" + CODE_SEP + r"\s*", m.group(1).strip()) if t
                        and not re.fullmatch(r"[AF]\d{4}", t))
     return out
 
@@ -384,8 +388,10 @@ def verdict_keywords(text):
 def verdict_signature(cell):
     """The language-independent content of a verdict cell, which the English and the Italian cell
     must share: the verdict keywords in order, the cited names (backticked names and codes in
-    parentheses), the numbers, and whether the cell qualifies its verdict with words at all (bare
-    `INCONSISTENT` against `INCONSISTENT with an added premise ... (CN1)` differs)."""
+    parentheses), the numbers, and, for each verdict keyword, whether its clause qualifies it with
+    words (bare `INCONSISTENT` against `INCONSISTENT with an added premise ... (CN1)` differs). A
+    clause runs from its keyword to the next one; the text before the first keyword belongs to the
+    first clause. Codes and the connectors between them (`and`/`e`, `or`/`o`) are not qualifiers."""
     kws = tuple(VERDICT_IT.get(k, k) for k in VERDICT_KW_RE.findall(cell))
     names = tuple(sorted(set(re.findall(r"`(" + IDENT + r")`", cell)) | paren_codes(cell)))
     plain = re.sub(r"`[^`]*`", " ", cell)
@@ -394,9 +400,12 @@ def verdict_signature(cell):
     nums = tuple(sorted(n.replace(",", ".") for n in
                         re.findall(r"(?<![A-Za-z_0-9.,'])\d+(?:[.,]\d+)?(?![A-Za-z_0-9'])", plain)))
     # the letters of a code ('CN1', 'TR1 and DR7') are not words that qualify the verdict: a cell
-    # reduced to `INCONSISTENT (CN1)` is bare
-    words = CODE_RUN_RE.sub(" ", VERDICT_KW_RE.sub(" ", plain))
-    qualified = bool(re.search(r"[^\W\d_]{2,}", words))
+    # reduced to `INCONSISTENT (CN1)` is bare. Each clause is judged on its own, so a qualifier
+    # left on one verdict does not cover another verdict of the cell cut to its code
+    parts = VERDICT_KW_RE.split(plain)  # [before, keyword, clause, keyword, clause, ...]
+    clauses = [(parts[0] if k == 1 else "") + parts[k + 1] for k in range(1, len(parts), 2)]
+    qualified = tuple(bool(re.search(r"[^\W\d_]{2,}", CONNECTOR_RE.sub(" ", CODE_RUN_RE.sub(" ", c))))
+                      for c in clauses)
     return {"keywords": kws, "names": names, "numbers": nums, "qualified": qualified}
 
 
@@ -518,8 +527,14 @@ def cmd_rows():
                 if page == pages[0]:  # the snippet headers are English: compared with the English row
                     problems.extend(header_problems(page, ln, aid, snip, read(snip), cell, theorems_col is not None))
                     en_signature[aid] = verdict_signature(cell or "")
+                    en_signature[aid]["theorems"] = theorems_of(cells, theorems_col)
                 elif aid in en_signature:
                     ours, theirs = verdict_signature(cell or ""), en_signature[aid]
+                    # the Theorems cells cite the same theorems in both languages (in any order)
+                    mine = theorems_of(cells, theorems_col)
+                    if mine != theirs["theorems"]:
+                        problems.append(f"{page}:{ln}: {aid} Theorems cell differs from the English row: "
+                                        f"{list(mine)} here, {list(theirs['theorems'])} in English")
                     for key in ("keywords", "names", "numbers", "qualified"):
                         if ours[key] != theirs[key]:
                             problems.append(f"{page}:{ln}: {aid} verdict cell differs from the English row in its "
@@ -552,15 +567,33 @@ def cmd_rows():
     return 1 if problems else 0
 
 
+def theorems_of(cells, theorems_col):
+    """The theorem names of the Theorems cell of a row, as a sorted tuple (empty where the table
+    has no Theorems column)."""
+    if theorems_col is None or theorems_col >= len(cells):
+        return ()
+    return tuple(sorted(set(theorem_tokens(cells[theorems_col]))))
+
+
+# the start of a theorem declaration, attributes and modifiers included (`@[simp] protected theorem`)
+THEOREM_PREFIX = r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+"
+
+
 def theorem_hypotheses(text, name):
     """Explicit binders `(h : T)` of theorem <name> (short name) of a Lean file that are hypotheses:
     T states something (it contains an arrow, a quantifier, a relation, or applies a predicate to
     arguments). Binders of a type, a predicate symbol (`(P : Act -> Prop)`) or a plain object
     (`(a : Act)`) are vocabulary, not hypotheses. Returns None if the theorem is not found."""
     text = strip_comments(text)
-    m = re.search(r"^(?:theorem|lemma)\s+(?:\S+\.)?" + re.escape(name) + r"\b", text, re.M)
+    m = re.search(THEOREM_PREFIX + r"(?:\S+\.)?" + re.escape(name) + r"\b", text, re.M)
     if not m:
         return None
+    return hypotheses_from(text, m.end())[0]
+
+
+def hypotheses_from(text, pos):
+    """(hypotheses, offset where the binders end) of the theorem whose name ends at offset pos of
+    text, a Lean file with its comments removed (see theorem_hypotheses)."""
     # the propositions in scope: a binder of type Prop of this theorem (`(Aborted : Prop)`) or a
     # file-level `def`/`axiom`/`opaque`/`variable` of type Prop; a binder whose type is one of them
     # is a proof the theorem uses (`(aborted : Aborted)`), a hypothesis, not vocabulary
@@ -570,7 +603,7 @@ def theorem_hypotheses(text, name):
     for group in re.finditer(r"^variable\b.*$", text, re.M):
         for names in re.findall(r"\(([^():]+):\s*Prop\s*\)", group.group(0)):
             props.update(names.split())
-    i, n, depth, hyps = m.end(), len(text), 0, []
+    i, n, depth, hyps = pos, len(text), 0, []
     while i < n:
         ch = text[i]
         if depth == 0 and (text.startswith(":=", i) or ch == ":"):
@@ -600,7 +633,7 @@ def theorem_hypotheses(text, name):
                     if not vocabulary and not typ.startswith("="):
                         hyps.extend(names.split())
         i += 1
-    return hyps
+    return hyps, i
 
 
 def cmd_coverage():
