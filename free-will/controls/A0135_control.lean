@@ -65,8 +65,8 @@ theorem FW6_lehrer_objection_twin (able ableToChoose conditional : Prop)
     (needsChoice : able -> ableToChoose)
     (cannotChoose : Not ableToChoose) :
     False := by
-  refine cannotChoose ?_
-  exact needsChoice (analysis.mpr holds)
+  have needsChoice : able -> ableToChoose := by assumption
+  exact cannotChoose (needsChoice (analysis.mpr holds))
 
 -- CONTROL A0135.1 FW6_lehrer_objection: "one is able to do only what one is able to choose" removed; FW6_analysis_model satisfies the other premises
 theorem FW6_lehrer_objection_control (able ableToChoose conditional : Prop)
@@ -74,7 +74,8 @@ theorem FW6_lehrer_objection_control (able ableToChoose conditional : Prop)
     (holds : conditional)
     (cannotChoose : Not ableToChoose) :
     False := by
-  refine cannotChoose ?_
+  have needsChoice : able -> ableToChoose := by assumption
+  exact cannotChoose (needsChoice (analysis.mpr holds))
 
 -- CONTROL A0135.2 FW6_conditional_model: the positive form, "the agent actually raises a hand", claimed against the model FW6_conditional_model
 theorem FW6_actually_raises_control : (fun w : Bool => w = true) false := by

@@ -45,8 +45,9 @@ theorem FW3_beta_valid_one_outcome {W Act : Type} (M : Model W Act)
     subst e
     exact Exists.intro v (And.intro hv.1 (hu.2 hv.2))
 
-/-- [definition] N as a normal box over one accessibility relation R (Kripke semantics): p holds
-    at every world R-accessible from w. -/
+/-- [definition] A separate reading of N, a normal box over one accessibility relation R (Kripke
+    semantics): p holds at every world R-accessible from w. Unlike the choice N, it does not ask
+    that p hold at w unless w is R-accessible from itself. -/
 def Box {W : Type} (R : W -> W -> Prop) (w : W) (p : W -> Prop) : Prop :=
   forall v, R w v -> p v
 

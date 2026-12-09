@@ -1,6 +1,6 @@
 /-
   A0123 - one premise set across the abortion and the end-of-life domains
-  Verdict: INCONSISTENT (the equivalence of killing and letting die with the ban and the refusal permission); INCONSISTENT ("it will die anyway" with the ban on killing a terminal patient); CONSISTENT (the premises of A0013, ME1, DR8, A0120 and A0121 in both domains)
+  Verdict: INCONSISTENT (the equivalence of killing and letting die with the ban, the refusal permission and the counterpart premise); INCONSISTENT ("it will die anyway" with the ban on killing a terminal patient); CONSISTENT (T2, ME1, DR8, A0120 and A0121 in both domains)
 
   STANDALONE: core Lean 4 only, no imports. The declarations below are copied
   unchanged from Proofs/Abortion/Phase2Remaining.lean and Proofs/EndOfLife/EndOfLife.lean of
@@ -65,7 +65,7 @@ variable {Being Act : Type}
 --   equivalence [moral premise]: if letting a patient die at request is permissible, so is killing the same patient at request in the same circumstances (Rachels 1975, F0153)
 --   withdraws [fact]: the act withdraws treatment
 --   requested [fact]: the patient requests it
---   counterpart [definition]: euthanasia is the killing counterpart of that withdrawal
+--   counterpart [case premise]: euthanasia is the killing counterpart of that withdrawal (the same patient, the circumstances otherwise alike, as in Rachels 1975, F0153)
 --   vaeKills [fact]: euthanasia kills an innocent
 /-- A0123 (INCONSISTENT) Equivalence + refusal + ban, by `IVF1_ivf_with_discarding`. -/
 theorem EL5_equivalence_inconsistent (withdrawal vae : Act)
@@ -97,10 +97,11 @@ theorem EL5_will_die_anyway_link (killTerminalPatient : Act)
 
 end General
 
--- EL5_two_domain_model (CONSISTENT): T2 (A0013), ensuring death is killing (ME1), the qualified
--- norm DR8 (A0001), the refusal permission (A0120), both clauses of double effect (A0121);
--- withdrawal of support, withdrawal of treatment and sedation permitted; feticide, euthanasia
--- and assisted suicide not; the equivalence of killing and letting die fails.
+-- EL5_two_domain_model (CONSISTENT): T2 in the form of B2 (A0013's own premises TR1, KS3, V4
+-- are not modelled), ensuring death is killing (ME1), the qualified norm DR8, the refusal
+-- permission (A0120), both clauses of double effect (A0121); withdrawal of support, withdrawal
+-- of treatment and sedation permitted; feticide, euthanasia and assisted suicide not; withdrawal
+-- of treatment and euthanasia are counterparts, and the equivalence fails for that pair.
 /-- A0123 (CONSISTENT) One premise set over both domains. -/
 theorem EL5_two_domain_model :
     let WithdrawsSupport := fun (c : Case) => c = Case.abortionWithdrawal
@@ -112,24 +113,34 @@ theorem EL5_two_domain_model :
     let KillsAnInnocent := fun (c : Case) => c = Case.feticide \/ c = Case.vae
       \/ c = Case.assistedSuicide
     let NecessaryToSaveALife := fun (_ : Case) => False
+    let GoodOrIndifferent := fun (c : Case) => c = Case.sedation
+    let BadEffectIntended := fun (c : Case) => c = Case.vae \/ c = Case.assistedSuicide
     let IntendedAsMeans := fun (c : Case) => c = Case.vae \/ c = Case.assistedSuicide
     let Proportionate := fun (c : Case) => c = Case.sedation
     let Permissible := fun (c : Case) => c = Case.abortionWithdrawal
       \/ c = Case.treatmentWithdrawal \/ c = Case.sedation
+    let Counterpart := fun (a b : Case) => a = Case.treatmentWithdrawal /\ b = Case.vae
     (forall a, WithdrawsSupport a -> Consent a -> Permissible a) /\
     (forall b, EnsuresDeath b -> KillsAnInnocent b) /\
     (forall b, KillsAnInnocent b -> Not (NecessaryToSaveALife b) -> Not (Permissible b)) /\
     (forall a, WithdrawsTreatment a -> Consent a -> Permissible a) /\
     (forall a, IntendedAsMeans a -> Not (Permissible a)) /\
-    (forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a) /\
+    (forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) -> Not (IntendedAsMeans a) ->
+      Proportionate a -> Permissible a) /\
     Permissible Case.abortionWithdrawal /\ Not (Permissible Case.feticide) /\
     Permissible Case.treatmentWithdrawal /\ Permissible Case.sedation /\
     Not (Permissible Case.vae) /\ Not (Permissible Case.assistedSuicide) /\
-    Not (Permissible Case.treatmentWithdrawal -> Permissible Case.vae) := by
+    Counterpart Case.treatmentWithdrawal Case.vae /\
+    Not (forall a b, Counterpart a b -> Permissible a -> Permissible b) := by
   dsimp only
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_
     (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_
-    ?_)))))))))))
+    (And.intro ?_ ?equivalenceFails))))))))))))
+  case equivalenceFails =>
+    intro h
+    have hv := h Case.treatmentWithdrawal Case.vae (And.intro rfl rfl) (Or.inr (Or.inl rfl))
+    revert hv
+    decide
   all_goals first | (intro a; cases a <;> decide) | decide
 
 end EndOfLife

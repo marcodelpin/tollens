@@ -47,17 +47,22 @@ section General
 variable {Being Act : Type}
 
 -- EL3_sedation_permitted (VALID). One line per hypothesis, what it means:
---   ddeSide [moral premise]: a bad effect not intended as a means and outweighed may be caused (side-effect clause; SEP "Doctrine of Double Effect", F0101)
+--   ddeSide [moral premise]: an act good or indifferent in itself, whose bad effect is not intended, is not the means of the good effect and is outweighed, is permissible (side-effect clause, the four conditions of Mangan's formulation in SEP "Doctrine of Double Effect", F0101)
+--   goodAct [moral premise]: sedation to relieve suffering is, in itself, a good or indifferent act
+--   notIntended [interpretive premise]: the hastening of death is not intended, neither as an end nor otherwise
 --   notMeans [interpretive premise]: the death is foreseen, not the means by which the suffering is relieved
 --   proportionate [moral premise]: the relief outweighs the hastening of death
 /-- A0121 (VALID) The side-effect clause permits the sedation. -/
 theorem EL3_sedation_permitted (sedation : Act)
-    (IntendedAsMeans Proportionate Permissible : Act -> Prop)
-    (ddeSide : forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (GoodOrIndifferent BadEffectIntended IntendedAsMeans Proportionate Permissible : Act -> Prop)
+    (ddeSide : forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) ->
+      Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (goodAct : GoodOrIndifferent sedation)
+    (notIntended : Not (BadEffectIntended sedation))
     (notMeans : Not (IntendedAsMeans sedation))
     (proportionate : Proportionate sedation) :
     Permissible sedation :=
-  ddeSide sedation notMeans proportionate
+  ddeSide sedation goodAct notIntended notMeans proportionate
 
 -- EL3_vae_forbidden_as_means (VALID). One line per hypothesis, what it means:
 --   doubleEffect [moral premise]: a death intended as a means is never permissible (DE1, row A0020; F0101)
@@ -72,21 +77,27 @@ theorem EL3_vae_forbidden_as_means (vae : Act)
 
 -- EL3_side_effect_vs_hastening_ban_inconsistent (INCONSISTENT). One line per hypothesis:
 --   hasteningBan [moral premise]: no act that hastens the death of an innocent, foreseen or intended, is permissible
---   ddeSide [moral premise]: the side-effect clause of double effect
+--   ddeSide [moral premise]: the side-effect clause of double effect, with its four conditions
 --   hastens [case premise]: the case considered is one in which the sedation hastens death (whether it does in practice is an empirical question, not settled here)
+--   goodAct [moral premise]: the sedation is, in itself, a good or indifferent act
+--   notIntended [interpretive premise]: the hastening of death is not intended
 --   notMeans [interpretive premise]: the death is not the means
 --   proportionate [moral premise]: the relief outweighs the hastening
 /-- A0121 (INCONSISTENT) Side-effect clause + hastening ban, by `IVF1_ivf_with_discarding`. -/
 theorem EL3_side_effect_vs_hastening_ban_inconsistent (sedation : Act)
-    (HastensDeathOfInnocent IntendedAsMeans Proportionate Permissible : Act -> Prop)
+    (HastensDeathOfInnocent GoodOrIndifferent BadEffectIntended IntendedAsMeans Proportionate
+      Permissible : Act -> Prop)
     (hasteningBan : forall b, HastensDeathOfInnocent b -> Not (Permissible b))
-    (ddeSide : forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (ddeSide : forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) ->
+      Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
     (hastens : HastensDeathOfInnocent sedation)
+    (goodAct : GoodOrIndifferent sedation)
+    (notIntended : Not (BadEffectIntended sedation))
     (notMeans : Not (IntendedAsMeans sedation))
     (proportionate : Proportionate sedation) :
     False :=
   Phase2Remaining.IVF1_ivf_with_discarding HastensDeathOfInnocent Permissible sedation
-    hasteningBan hastens (ddeSide sedation notMeans proportionate)
+    hasteningBan hastens (ddeSide sedation goodAct notIntended notMeans proportionate)
 
 end General
 
@@ -94,11 +105,14 @@ end General
 -- euthanasia forbidden.
 /-- A0121 (CONSISTENT) Both clauses of double effect. -/
 theorem EL3_double_effect_model :
+    let GoodOrIndifferent := fun (c : Case) => c = Case.sedation
+    let BadEffectIntended := fun (c : Case) => c = Case.vae
     let IntendedAsMeans := fun (c : Case) => c = Case.vae
     let Proportionate := fun (c : Case) => c = Case.sedation
     let Permissible := fun (c : Case) => c = Case.sedation
     (forall a, IntendedAsMeans a -> Not (Permissible a)) /\
-    (forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a) /\
+    (forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) -> Not (IntendedAsMeans a) ->
+      Proportionate a -> Permissible a) /\
     Permissible Case.sedation /\ Not (Permissible Case.vae) := by
   dsimp only
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))

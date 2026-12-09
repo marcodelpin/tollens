@@ -45,6 +45,18 @@ theorem FW1_consequence_argument_twin {W : Type} (N : (W -> Prop) -> Prop)
   beta L P fixedLaws
     (beta P0 (fun w => L w -> P w) fixedPast (alpha (fun w => P0 w -> L w -> P w) determinism))
 
+theorem FW1_no_beta_twin {W : Type} (N : (W -> Prop) -> Prop)
+    (alpha : forall p : W -> Prop, (forall w, p w) -> N p)
+    (beta : forall p q : W -> Prop, N p -> N (fun w => p w -> q w) -> N q)
+    (P0 L P : W -> Prop)
+    (fixedPast : N P0)
+    (fixedLaws : N L)
+    (determinism : forall w, P0 w -> L w -> P w) :
+    N P := by
+  have beta : forall p q : W -> Prop, N p -> N (fun w => p w -> q w) -> N q := by assumption
+  exact beta L P fixedLaws
+    (beta P0 (fun w => L w -> P w) fixedPast (alpha (fun w => P0 w -> L w -> P w) determinism))
+
 -- CONTROL A0130.1 FW1_consequence_argument: the fixity of the laws (N L) replaced by a second copy of N P0
 theorem FW1_consequence_argument_control {W : Type} (N : (W -> Prop) -> Prop)
     (alpha : forall p : W -> Prop, (forall w, p w) -> N p)
@@ -65,8 +77,8 @@ theorem FW1_no_beta_control {W : Type} (N : (W -> Prop) -> Prop)
     (fixedLaws : N L)
     (determinism : forall w, P0 w -> L w -> P w) :
     N P := by
-  refine alpha P ?_
-  intro w
-  refine determinism w ?_ ?_
+  have beta : forall p q : W -> Prop, N p -> N (fun w => p w -> q w) -> N q := by assumption
+  exact beta L P fixedLaws
+    (beta P0 (fun w => L w -> P w) fixedPast (alpha (fun w => P0 w -> L w -> P w) determinism))
 
 end FreeWill.Consequence

@@ -28,25 +28,30 @@ A verdict says what follows from which premises; it never says which premise is 
 
 | id | premise set | verdicts | premise that decides |
 |----|-------------|----------|----------------------|
-| A0119 | Voluntary active euthanasia: the ban on killing an innocent person (P5 of the abortion argument A1), the value of a future (M1, Marquis), and the other side's request premise | VALID: P5 forbids it, by the abortion theorem A1 (`EL1_vae_ban_from_substance`); VALID: M1 forbids it when the patient's future is valuable, by A2 (`EL1_vae_ban_from_future`); VALID: the request premise permits it (`EL1_vae_permitted_by_request`); INCONSISTENT: P5 with the permission, by the abortion theorem C1 (`EL1_ban_vs_permission_inconsistent`); CONSISTENT: M1 with the request premise and a permitted euthanasia (`EL1_future_account_model`) | for P5: whether the patient counts as innocent and the act as a killing; for M1: M2, whether the patient's future is valuable, which is where the two sides part |
-| A0120 | Withdrawing life-sustaining treatment at the patient's request: Thomson's T2 read for treatment, the categorical ban of IVF1, and the classification of the withdrawal | VALID: the refusal permission permits it, by the abortion theorem B2 (`EL2_withdrawal_permitted`); INCONSISTENT: the categorical ban + the refusal permission + "withdrawal at request kills an innocent", by IVF1 (`EL2_ban_refusal_killing_inconsistent`); CONSISTENT: the ban and the refusal permission together when withdrawal is letting die and euthanasia is killing (`EL2_letting_die_model`) | `withdrawalKills`: whether withdrawing treatment is a killing or a letting die (the doing/allowing distinction) |
-| A0121 | Palliative sedation with a foreseen hastening of death: both clauses of double effect (DE1 of the abortion domain, the means clause; the side-effect clause restated) | VALID: the side-effect clause permits the sedation (`EL3_sedation_permitted`); VALID: the means clause forbids euthanasia (`EL3_vae_forbidden_as_means`); INCONSISTENT: the side-effect clause with a ban on every act that hastens the death of an innocent, by IVF1 (`EL3_side_effect_vs_hastening_ban_inconsistent`); CONSISTENT: both clauses, sedation permitted and euthanasia forbidden (`EL3_double_effect_model`) | `notMeans`: whether the death is a side effect or the means of the relief |
-| A0122 | Assisted suicide: P5 read as covering self-killing, with complicity; against it, autonomy over self-regarding choices, with a permission to assist | VALID: P5 over self-killing and complicity forbid the assistance (`EL4_assistance_forbidden`); VALID: autonomy and the permission to assist permit it (`EL4_assistance_permitted`); INCONSISTENT: P5 over self-killing with autonomy, by the abortion theorem C1 (`EL4_self_killing_ban_vs_autonomy_inconsistent`) | `selfKilling`: whether P5 covers a killing whose victim is the agent |
-| A0123 | One premise set across both domains: the premises of A0013 (Thomson's T2), ME1 (ensuring death is killing), DR8 (the qualified norm of A0001), the refusal permission (A0120) and double effect (A0121); against it, the equivalence of killing and letting die (Rachels) | INCONSISTENT: the equivalence + the refusal permission + the categorical ban + "euthanasia kills an innocent", by IVF1 (`EL5_equivalence_inconsistent`); INCONSISTENT: "it will die anyway, so it may be killed" (the lethal-anomaly argument of the abortion domain) with a ban on killing a terminal patient, by LA1 (`EL5_will_die_anyway_link`); CONSISTENT: the premises of A0013, ME1, DR8, A0120 and A0121 in one model of both domains, with withdrawal of support, withdrawal of treatment and sedation permitted, feticide, euthanasia and assisted suicide not (`EL5_two_domain_model`) | `equivalence`: in the model it fails; a holder of the abortion premises named above gets consistent verdicts in both domains by rejecting it, and a holder of the equivalence must drop the ban, the refusal permission or "euthanasia kills an innocent" |
+| A0119 | Voluntary active euthanasia: the ban on killing an innocent person (P5 of the abortion argument A1), the value of a future (M1, Marquis), and the other side's request premise | VALID: P5 forbids it, with P1 (every human organism is a person) and the case premises that the patient is a human organism, is innocent and is killed, by the abortion theorem A1 (`EL1_vae_ban_from_substance`); VALID: M1 forbids it when the patient's future is valuable, by A2 (`EL1_vae_ban_from_future`); VALID: the request premise permits a requested killing of a patient whose future is not a good to them (`noGoodFuture`, a hypothesis of this proof) (`EL1_vae_permitted_by_request`); INCONSISTENT: P5 with the permission, given that the patient is a person, innocent and killed, by the abortion theorem C1 (`EL1_ban_vs_permission_inconsistent`); CONSISTENT: M1 with the request premise and a permitted euthanasia (`EL1_future_account_model`) | for P5: the universal premise P1, which agreement that this patient is a person does not establish, and whether the patient counts as innocent and the act as a killing; for M1: M2, whether the patient's future is valuable, which the permission proof denies for this patient |
+| A0120 | Withdrawing life-sustaining treatment at the patient's request: Thomson's T2 read for treatment, the categorical ban of IVF1, and the classification of the withdrawal | VALID: the refusal permission permits it, by the abortion theorem B2 (`EL2_withdrawal_permitted`); INCONSISTENT: the categorical ban + the refusal permission + "withdrawal at request kills an innocent", with the case premises that the act withdraws treatment and is requested, by IVF1 (`EL2_ban_refusal_killing_inconsistent`); CONSISTENT: the ban and the refusal permission together when withdrawal is letting die and euthanasia is killing (`EL2_letting_die_model`) | `withdrawalKills`: whether withdrawing treatment is a killing or a letting die (the doing/allowing distinction) |
+| A0121 | Palliative sedation with a foreseen hastening of death: both clauses of double effect (DE1 of the abortion domain, the means clause; the side-effect clause restated with the four conditions of the formulation reported in the SEP entry) | VALID: the side-effect clause permits the sedation, given that the sedation is a good or indifferent act, that the hastening of death is neither intended nor the means of the relief, and that the relief outweighs it (`EL3_sedation_permitted`); VALID: the means clause forbids euthanasia (`EL3_vae_forbidden_as_means`); INCONSISTENT: the side-effect clause with a ban on every act that hastens the death of an innocent, given the same four conditions for the sedation and that it hastens death, by IVF1 (`EL3_side_effect_vs_hastening_ban_inconsistent`); CONSISTENT: both clauses, sedation permitted and euthanasia forbidden (`EL3_double_effect_model`) | `notMeans` and `notIntended`: whether the death is a side effect, or intended, or the means of the relief; the other two conditions, `goodAct` and `proportionate`, are moral judgments the permission also needs |
+| A0122 | Assisted suicide: P5 applied to the suicide as a killing (that its victim is the agent is the page's reading, not part of the Lean statement), with complicity; against it, autonomy over self-regarding choices, with a permission to assist | VALID: P5 applied to the suicide and complicity forbid the assistance (`EL4_assistance_forbidden`); VALID: autonomy and the permission to assist permit it (`EL4_assistance_permitted`); INCONSISTENT: P5 applied to the suicide with autonomy, by the abortion theorem C1 (`EL4_self_killing_ban_vs_autonomy_inconsistent`) | `selfKilling`: whether the suicide is a killing that P5 covers; in Lean it says only `Kills suicide`, with no agent function, so reading the victim as the agent is the page's interpretation |
+| A0123 | One premise set across both domains: Thomson's T2 in the form of B2 (withdrawal of support with consent; the rape-case position A0013 relies on it, but its own premises TR1, KS3 and V4 are not modelled), ME1 (ensuring death is killing), DR8 (the qualified norm of A0001), the refusal permission (A0120) and double effect (A0121); against it, the equivalence of killing and letting die (Rachels) | INCONSISTENT: the equivalence + the refusal permission + the categorical ban + "euthanasia kills an innocent" + the premise that this euthanasia is the counterpart of this withdrawal (the same patient, the circumstances otherwise alike), with the case premises that the act withdraws treatment and is requested, by IVF1 (`EL5_equivalence_inconsistent`); INCONSISTENT: "it will die anyway, so it may be killed" (the lethal-anomaly argument of the abortion domain) with a ban on killing a terminal patient, by LA1 (`EL5_will_die_anyway_link`); CONSISTENT: T2, ME1, DR8, A0120 and A0121 in one model of both domains, with withdrawal of support, withdrawal of treatment and sedation permitted, feticide, euthanasia and assisted suicide not, and withdrawal of treatment and euthanasia counterparts (`EL5_two_domain_model`) | `equivalence`: in the model it fails for that counterpart pair; a holder of the premises named above gets consistent verdicts in both domains by rejecting it, and a holder of the equivalence must drop the ban, the refusal permission, "euthanasia kills an innocent" or the premise that the two acts are counterparts |
 
 ### What the rows show, and what they do not
 
-- **The same premises do give consistent verdicts** when they are the premises of A0013, ME1 and
+- **The same premises do give consistent verdicts** when they are T2 (in the form of B2), ME1 and
   DR8 together with the refusal permission and double effect: A0123 gives one model of all of them
   over both domains. In that model the line runs between withdrawing (support or treatment) and
-  ensuring death (feticide, euthanasia, assisted suicide).
-- **Minimal conflicting sets.** A categorical ban on killing innocents is inconsistent with a
-  permission to withdraw treatment at request only together with the premise that the withdrawal
-  is a killing (A0120): the three claims are the conflicting set, and the model of A0120 shows that
-  the ban and the permission alone are consistent. The equivalence of killing and letting die
-  turns the refusal permission into a permission to kill on request, which the ban forbids
-  (A0123). The "will die anyway" argument of the abortion domain is inconsistent with a ban on
-  killing a terminal patient (A0123, the abortion theorem LA1 applied unchanged).
+  ensuring death (feticide, euthanasia, assisted suicide). The premises that row A0013 cites (TR1,
+  KS3, V4) are not in that model.
+- **Conflicting sets.** A categorical ban on killing innocents conflicts with a permission to
+  withdraw treatment at request together with the premise that the withdrawal is a killing
+  (A0120); the proof also uses the case premises that the act withdraws treatment and is
+  requested. The model of A0120 removes only the classification and shows that the rest is
+  consistent without it; no other deletion is checked, so the set is not claimed to be minimal.
+  The equivalence of killing and letting die, applied to a euthanasia that is the counterpart of a
+  requested withdrawal (the same patient, the circumstances otherwise alike), turns the refusal
+  permission into a permission for that killing, which the ban forbids (A0123); without such a
+  counterpart pair these premises do not conflict. The "will die anyway" argument of the abortion
+  domain is inconsistent with a ban on killing a terminal patient (A0123, the abortion theorem LA1
+  applied unchanged).
 - **Which premise to drop is not decided here.** Each inconsistency names the premises that cannot
   all hold; Lean says nothing about which one is false.
 - **Not shown.** A model is given only where the row says CONSISTENT; no row claims that a premise
@@ -56,12 +61,17 @@ A verdict says what follows from which premises; it never says which premise is 
 ### Premises in words and their sources
 
 - **P5, the ban on killing an innocent person (A0119, A0122)**: the moral premise of the abortion
-  argument A1 (`Proofs/Abortion/Abortion.lean`), reused unchanged; for a patient, the premises that
-  a human organism is a person (P1, P2) are not disputed. Reading P5 as covering a killing whose
-  victim is the agent (A0122, `selfKilling`) is an interpretive premise, stated as such.
+  argument A1 (`Proofs/Abortion/Abortion.lean`), reused unchanged. The proof of A0119 also uses P1,
+  that every human organism is a person (a universal premise of A1), and P2, that the patient is a
+  human organism; that this patient is a person is commonly agreed, but that agreement does not
+  establish the universal P1. In A0122 `selfKilling` says only that the suicide is a killing
+  (`Kills suicide`): the theorem has a victim function and no agent function, so applying P5 to a
+  killing whose victim is the agent is an interpretation of this page, stated as such.
 - **M1, the value of a future (A0119)**: Marquis 1989 (F0154), premise M1 of A2, reused unchanged;
   Marquis's "prima facie" qualifier is dropped as in A2. M2, that the patient's future is valuable,
-  is the premise the request side denies.
+  is what the ban needs. The permission proof assumes the opposite for this patient
+  (`noGoodFuture`); that is a hypothesis of that proof, not a commitment of everyone who favours
+  honouring a request.
 - **The request premise (A0119), autonomy and the permission to assist (A0122)**: the positions
   surveyed in the Stanford Encyclopedia of Philosophy entry "Voluntary Euthanasia" (F0155),
   restated because no premise of the abortion domain speaks of a killing requested by the one
@@ -74,17 +84,24 @@ A verdict says what follows from which premises; it never says which premise is 
   a letting die is the doing/allowing question (SEP "Doing vs. Allowing Harm", F0103).
 - **Double effect (A0121, A0123)**: the means clause is `doubleEffect` of DE1 (abortion row A0020);
   the side-effect clause is restated in a general form (the trolley row A0074 states it over its
-  own fixed cases); both as in the SEP entry "Doctrine of Double Effect" (F0101). That the sedation
-  hastens death is a premise about the case considered, not an empirical claim made here.
+  own fixed cases), with the four conditions of Mangan's formulation as the SEP entry "Doctrine of
+  Double Effect" (F0101) reports it: the act is good or indifferent in itself, the bad effect is not
+  intended, the good effect is not produced by means of the bad one, and there is a proportionate
+  reason. Writing them as four Lean premises (`goodAct`, `notIntended`, `notMeans`,
+  `proportionate`) is this page's reconstruction. That the sedation hastens death is a premise
+  about the case considered, not an empirical claim made here.
 - **The categorical ban (A0120, A0121, A0123)**: `noKillingInnocents` of IVF1 (abortion row
   A0004), reused unchanged; in A0121 the same theorem is applied with "hastens the death of an
   innocent" in place of "kills an innocent".
 - **The equivalence of killing and letting die (A0123)**: Rachels 1975 (F0153), written as a premise
   (if letting a patient die at request is permissible, so is killing the same patient at request
-  in the same circumstances); a paraphrase, not a quotation.
+  in the same circumstances); a paraphrase, not a quotation. The premise `counterpart` says that
+  the euthanasia and the withdrawal are such a pair (the same patient, the circumstances otherwise
+  alike, which is what Rachels's comparison turns on); the conflict of A0123 needs it.
 - **"It will die anyway" (A0123)**: LA1 of `Proofs/Abortion/Phase2Remaining.lean`, reused unchanged.
-- **ME1, DR8 and T2 in the model (A0123)**: the premises of abortion rows A0001 and A0013, here
-  as clauses of the model.
+- **ME1, DR8 and T2 in the model (A0123)**: T2 in the form of B2, on which the abortion row A0013
+  relies (the premises A0013 cites, TR1, KS3 and V4, are not in the model), and ME1 and DR8 of the
+  abortion row A0001, here as clauses of the model.
 
 The works named above were not re-read for this page: their positions are taken as the abortion
 and classics pages state them, or as summarized in the SEP entries named.

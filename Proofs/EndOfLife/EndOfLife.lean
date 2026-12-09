@@ -41,7 +41,8 @@ variable {Being Act : Type}
 
 /-- A0119 (VALID) The ban on killing an innocent person (premise P5 of the abortion domain, A1)
     applied to voluntary active euthanasia: the proof is `Abortion.A1_substance` itself, with
-    the euthanasia act in place of the abortion. For a patient P1 and P2 are not disputed. -/
+    the euthanasia act in place of the abortion. P1 is the universal premise of A1 (every human
+    organism is a person); agreement that this patient is a person does not establish it. -/
 theorem EL1_vae_ban_from_substance (victim : Act -> Being) (vae : Act)
     (HumanOrganism Person Innocent : Being -> Prop) (Kills Permissible : Act -> Prop)
     (P1 : forall x, HumanOrganism x -> Person x)
@@ -122,17 +123,22 @@ theorem EL2_ban_refusal_killing_inconsistent (withdrawal : Act)
 
 /-! ### A0121 - palliative sedation with a foreseen hastening of death -/
 
-/-- A0121 (VALID) The side-effect clause of double effect: an act whose bad effect is not
-    intended as a means, and is outweighed (proportionality), is permissible. Restated, not
-    imported: the abortion row DE1 states only the means clause, and `dde_side` of the trolley
-    row A0074 is stated over the fixed trolley cases. -/
+/-- A0121 (VALID) The side-effect clause of double effect, with the four conditions of the
+    formulation reported in the SEP entry (Mangan): an act that is good or indifferent in itself,
+    whose bad effect is not intended (neither as an end nor otherwise), is not the means of the
+    good effect, and is outweighed (proportionality), is permissible. Restated, not imported: the
+    abortion row DE1 states only the means clause, and `dde_side` of the trolley row A0074 is
+    stated over the fixed trolley cases. -/
 theorem EL3_sedation_permitted (sedation : Act)
-    (IntendedAsMeans Proportionate Permissible : Act -> Prop)
-    (ddeSide : forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (GoodOrIndifferent BadEffectIntended IntendedAsMeans Proportionate Permissible : Act -> Prop)
+    (ddeSide : forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) ->
+      Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (goodAct : GoodOrIndifferent sedation)
+    (notIntended : Not (BadEffectIntended sedation))
     (notMeans : Not (IntendedAsMeans sedation))
     (proportionate : Proportionate sedation) :
     Permissible sedation :=
-  ddeSide sedation notMeans proportionate
+  ddeSide sedation goodAct notIntended notMeans proportionate
 
 /-- A0121 (VALID) The means clause of double effect (`doubleEffect` of DE1, abortion row A0020)
     applied to voluntary euthanasia, with the premise that the death is the means by which the
@@ -149,21 +155,27 @@ theorem EL3_vae_forbidden_as_means (vae : Act)
     proof is `Phase2Remaining.IVF1_ivf_with_discarding` with "hastens the death of an innocent"
     in place of "kills an innocent". -/
 theorem EL3_side_effect_vs_hastening_ban_inconsistent (sedation : Act)
-    (HastensDeathOfInnocent IntendedAsMeans Proportionate Permissible : Act -> Prop)
+    (HastensDeathOfInnocent GoodOrIndifferent BadEffectIntended IntendedAsMeans Proportionate
+      Permissible : Act -> Prop)
     (hasteningBan : forall b, HastensDeathOfInnocent b -> Not (Permissible b))
-    (ddeSide : forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (ddeSide : forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) ->
+      Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
     (hastens : HastensDeathOfInnocent sedation)
+    (goodAct : GoodOrIndifferent sedation)
+    (notIntended : Not (BadEffectIntended sedation))
     (notMeans : Not (IntendedAsMeans sedation))
     (proportionate : Proportionate sedation) :
     False :=
   Phase2Remaining.IVF1_ivf_with_discarding HastensDeathOfInnocent Permissible sedation
-    hasteningBan hastens (ddeSide sedation notMeans proportionate)
+    hasteningBan hastens (ddeSide sedation goodAct notIntended notMeans proportionate)
 
 /-! ### A0122 - assisted suicide -/
 
-/-- A0122 (VALID) Against: the ban P5 read as covering a killing whose victim is the agent
-    (`selfKilling`: the suicide kills a person who is innocent), and a complicity premise (to
-    assist an impermissible act is impermissible). -/
+/-- A0122 (VALID) Against: the ban P5 applied to the suicide, and a complicity premise (to
+    assist an impermissible act is impermissible). In Lean `selfKilling` says only that the
+    suicide is a killing (`Kills suicide`), of a victim who is a person and innocent; the
+    statement has a victim function and no agent function, so that the victim is the agent is
+    the reading of the page, not part of the theorem. -/
 theorem EL4_assistance_forbidden (victim : Act -> Being) (suicide assistance : Act)
     (Person Innocent : Being -> Prop) (Kills Permissible : Act -> Prop)
     (Assists : Act -> Act -> Prop)
@@ -206,7 +218,10 @@ theorem EL4_self_killing_ban_vs_autonomy_inconsistent (victim : Act -> Being) (s
     premise: if letting a patient die at their request is permissible, so is killing the same
     patient at their request in the same circumstances) + the refusal permission of A0120 + the
     categorical ban on killing innocents (IVF1, abortion row A0004) + "euthanasia kills an
-    innocent": the proof is `Phase2Remaining.IVF1_ivf_with_discarding`. -/
+    innocent" + the premise that this euthanasia is the counterpart of this withdrawal (the same
+    patient, the circumstances otherwise alike, on which Rachels's comparison turns): the proof is
+    `Phase2Remaining.IVF1_ivf_with_discarding`. With an empty counterpart relation the other
+    premises are compatible. -/
 theorem EL5_equivalence_inconsistent (withdrawal vae : Act)
     (KillsAnInnocent WithdrawsTreatment Requested Permissible : Act -> Prop)
     (Counterpart : Act -> Act -> Prop)
@@ -268,27 +283,34 @@ theorem EL2_letting_die_model :
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))))
   all_goals first | (intro a; cases a <;> decide) | decide
 
-/-- A0121 (CONSISTENT) Both clauses of double effect, with sedation (death foreseen, not a means,
-    proportionate) permitted and euthanasia (death the means) forbidden. -/
+/-- A0121 (CONSISTENT) Both clauses of double effect, with sedation (a good act, death foreseen,
+    neither intended nor a means, proportionate) permitted and euthanasia (death intended, the
+    means) forbidden. -/
 theorem EL3_double_effect_model :
+    let GoodOrIndifferent := fun (c : Case) => c = Case.sedation
+    let BadEffectIntended := fun (c : Case) => c = Case.vae
     let IntendedAsMeans := fun (c : Case) => c = Case.vae
     let Proportionate := fun (c : Case) => c = Case.sedation
     let Permissible := fun (c : Case) => c = Case.sedation
     (forall a, IntendedAsMeans a -> Not (Permissible a)) /\
-    (forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a) /\
+    (forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) -> Not (IntendedAsMeans a) ->
+      Proportionate a -> Permissible a) /\
     Permissible Case.sedation /\ Not (Permissible Case.vae) := by
   dsimp only
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ ?_))
   all_goals first | (intro a; cases a <;> decide) | decide
 
-/-- A0123 (CONSISTENT) One premise set over both domains: Thomson's T2 (withdrawal of support
-    with consent is permissible, A0013), her own limit (ensuring death is killing, ME1), the
-    qualified norm DR8 (killing an innocent not necessary to save a life is not permissible,
-    A0001), the refusal permission (A0120) and both clauses of double effect (A0121). In the
-    model, withdrawal of bodily support, withdrawal of treatment and palliative sedation are
-    permitted; feticide, euthanasia and assisted suicide are not. The equivalence of killing
-    and letting die fails in it: a holder of these premises gives consistent verdicts in both
-    domains by rejecting that equivalence. -/
+/-- A0123 (CONSISTENT) One premise set over both domains: Thomson's T2 in the form of B2
+    (withdrawal of support with consent is permissible; the rape-case position A0013 relies on
+    it, but its own premises TR1, KS3 and V4 are not in the model), the limit ME1 (ensuring death
+    is killing), the qualified norm DR8 (killing an innocent not necessary to save a life is not
+    permissible), the refusal permission (A0120) and both clauses of double effect (A0121). In
+    the model, withdrawal of bodily support, withdrawal of treatment and palliative sedation are
+    permitted; feticide, euthanasia and assisted suicide are not. The model also makes the
+    withdrawal of treatment and euthanasia counterparts (the same patient, the circumstances
+    otherwise alike), and the equivalence of killing and letting die fails for that pair: a
+    holder of these premises gives consistent verdicts in both domains by rejecting that
+    equivalence. -/
 theorem EL5_two_domain_model :
     let WithdrawsSupport := fun (c : Case) => c = Case.abortionWithdrawal
     let WithdrawsTreatment := fun (c : Case) => c = Case.treatmentWithdrawal
@@ -299,24 +321,34 @@ theorem EL5_two_domain_model :
     let KillsAnInnocent := fun (c : Case) => c = Case.feticide \/ c = Case.vae
       \/ c = Case.assistedSuicide
     let NecessaryToSaveALife := fun (_ : Case) => False
+    let GoodOrIndifferent := fun (c : Case) => c = Case.sedation
+    let BadEffectIntended := fun (c : Case) => c = Case.vae \/ c = Case.assistedSuicide
     let IntendedAsMeans := fun (c : Case) => c = Case.vae \/ c = Case.assistedSuicide
     let Proportionate := fun (c : Case) => c = Case.sedation
     let Permissible := fun (c : Case) => c = Case.abortionWithdrawal
       \/ c = Case.treatmentWithdrawal \/ c = Case.sedation
+    let Counterpart := fun (a b : Case) => a = Case.treatmentWithdrawal /\ b = Case.vae
     (forall a, WithdrawsSupport a -> Consent a -> Permissible a) /\
     (forall b, EnsuresDeath b -> KillsAnInnocent b) /\
     (forall b, KillsAnInnocent b -> Not (NecessaryToSaveALife b) -> Not (Permissible b)) /\
     (forall a, WithdrawsTreatment a -> Consent a -> Permissible a) /\
     (forall a, IntendedAsMeans a -> Not (Permissible a)) /\
-    (forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a) /\
+    (forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) -> Not (IntendedAsMeans a) ->
+      Proportionate a -> Permissible a) /\
     Permissible Case.abortionWithdrawal /\ Not (Permissible Case.feticide) /\
     Permissible Case.treatmentWithdrawal /\ Permissible Case.sedation /\
     Not (Permissible Case.vae) /\ Not (Permissible Case.assistedSuicide) /\
-    Not (Permissible Case.treatmentWithdrawal -> Permissible Case.vae) := by
+    Counterpart Case.treatmentWithdrawal Case.vae /\
+    Not (forall a b, Counterpart a b -> Permissible a -> Permissible b) := by
   dsimp only
   refine And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_
     (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_ (And.intro ?_
-    ?_)))))))))))
+    (And.intro ?_ ?equivalenceFails))))))))))))
+  case equivalenceFails =>
+    intro h
+    have hv := h Case.treatmentWithdrawal Case.vae (And.intro rfl rfl) (Or.inr (Or.inl rfl))
+    revert hv
+    decide
   all_goals first | (intro a; cases a <;> decide) | decide
 
 end EndOfLife

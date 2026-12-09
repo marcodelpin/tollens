@@ -92,6 +92,18 @@ end FreeWill.Lewis
 
 namespace FreeWill.Lewis
 
+theorem FW5_bridge_restores_twin {World Act : Type} (closest : Act -> World)
+    (past laws P : World -> Prop) (breaksLaw : Act -> Prop)
+    (fixedPast : forall a, past (closest a))
+    (noBreak : forall a, Not (breaksLaw a))
+    (bridge : forall a, Not (laws (closest a)) -> breaksLaw a)
+    (determinism : forall w, past w -> laws w -> P w) :
+    forall a, P (closest a) := by
+  have bridge : forall a, Not (laws (closest a)) -> breaksLaw a := by assumption
+  intro a
+  refine determinism (closest a) (fixedPast a) ?_
+  exact Classical.byContradiction (fun h => noBreak a (bridge a h))
+
 -- CONTROL A0134.1 FW5_local_miracle_model: the positive form, "every act's closest world keeps the laws", claimed against the model FW5_local_miracle_model
 theorem FW5_laws_fixed_weak_control : forall a, laws (closest a) := by
   intro a
@@ -106,7 +118,9 @@ theorem FW5_bridge_restores_control {World Act : Type} (closest : Act -> World)
     (noBreak : forall a, Not (breaksLaw a))
     (determinism : forall w, past w -> laws w -> P w) :
     forall a, P (closest a) := by
+  have bridge : forall a, Not (laws (closest a)) -> breaksLaw a := by assumption
   intro a
   refine determinism (closest a) (fixedPast a) ?_
+  exact Classical.byContradiction (fun h => noBreak a (bridge a h))
 
 end FreeWill.Lewis

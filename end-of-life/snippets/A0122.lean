@@ -1,6 +1,6 @@
 /-
   A0122 - assisted suicide
-  Verdict: VALID (P5 over self-killing and complicity forbid the assistance); VALID (autonomy and a permission to assist permit it); INCONSISTENT (P5 over self-killing with autonomy)
+  Verdict: VALID (P5 applied to the suicide and complicity forbid the assistance); VALID (autonomy and a permission to assist permit it); INCONSISTENT (P5 applied to the suicide with autonomy)
 
   STANDALONE: core Lean 4 only, no imports. The declarations below are copied
   unchanged from Proofs/Abortion/Abortion.lean and Proofs/EndOfLife/EndOfLife.lean of the
@@ -44,7 +44,7 @@ variable {Being Act : Type}
 
 -- EL4_assistance_forbidden (VALID). One line per hypothesis, what it means:
 --   P5 [moral premise]: killing an innocent person is never permissible (premise P5 of A1)
---   selfKilling [interpretive premise]: the suicide is a killing, its victim the agent (P5 read as covering self-killing)
+--   selfKilling [interpretive premise]: the suicide is a killing (`Kills suicide`; the statement has no agent function, so that the victim is the agent is the page's reading)
 --   hP [moral premise]: the one who dies is a person
 --   hI [moral premise]: the one who dies is innocent
 --   complicity [moral premise]: to assist an impermissible act is impermissible
@@ -78,7 +78,7 @@ theorem EL4_assistance_permitted (suicide assistance : Act)
 
 -- EL4_self_killing_ban_vs_autonomy_inconsistent (INCONSISTENT). One line per hypothesis:
 --   P5 [moral premise]: killing an innocent person is never permissible
---   selfKilling [interpretive premise]: the suicide is a killing, its victim the agent
+--   selfKilling [interpretive premise]: the suicide is a killing (that its victim is the agent is the page's reading)
 --   hP [moral premise]: the one who dies is a person
 --   hI [moral premise]: the one who dies is innocent
 --   autonomy [moral premise]: a competent person's self-regarding choice is permissible

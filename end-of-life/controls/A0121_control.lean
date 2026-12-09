@@ -25,20 +25,26 @@ section General
 variable {Act : Type}
 
 theorem EL3_sedation_permitted_twin (sedation : Act)
-    (IntendedAsMeans Proportionate Permissible : Act -> Prop)
-    (ddeSide : forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (GoodOrIndifferent BadEffectIntended IntendedAsMeans Proportionate Permissible : Act -> Prop)
+    (ddeSide : forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) ->
+      Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (goodAct : GoodOrIndifferent sedation)
+    (notIntended : Not (BadEffectIntended sedation))
     (notMeans : Not (IntendedAsMeans sedation))
     (proportionate : Proportionate sedation) :
     Permissible sedation := by
-  exact ddeSide sedation (by assumption) proportionate
+  exact ddeSide sedation goodAct notIntended (by assumption) proportionate
 
 -- CONTROL A0121.1 EL3_sedation_permitted: drop premise notMeans (the death is not the means)
 theorem EL3_sedation_permitted_control (sedation : Act)
-    (IntendedAsMeans Proportionate Permissible : Act -> Prop)
-    (ddeSide : forall a, Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (GoodOrIndifferent BadEffectIntended IntendedAsMeans Proportionate Permissible : Act -> Prop)
+    (ddeSide : forall a, GoodOrIndifferent a -> Not (BadEffectIntended a) ->
+      Not (IntendedAsMeans a) -> Proportionate a -> Permissible a)
+    (goodAct : GoodOrIndifferent sedation)
+    (notIntended : Not (BadEffectIntended sedation))
     (proportionate : Proportionate sedation) :
     Permissible sedation := by
-  exact ddeSide sedation (by assumption) proportionate
+  exact ddeSide sedation goodAct notIntended (by assumption) proportionate
 
 end General
 

@@ -84,7 +84,7 @@ section General
 variable {Being Act : Type}
 
 -- EL1_vae_ban_from_substance (VALID). One line per hypothesis, what it means:
---   P1 [moral premise]: every human organism is a person (not disputed for a patient)
+--   P1 [moral premise]: every human organism is a person (the universal premise of A1; agreement that this patient is a person does not establish it)
 --   P2 [fact]: the patient is a human organism
 --   P3 [moral premise]: the patient is innocent (has done nothing that forfeits protection)
 --   P4 [fact]: euthanasia kills the patient
@@ -117,7 +117,7 @@ theorem EL1_vae_ban_from_future (victim : Act -> Being) (vae : Act)
 --   request [moral premise]: a killing at the request of the one killed, whose future is not a good to them, is permissible (SEP "Voluntary Euthanasia", F0155)
 --   kills [fact]: euthanasia kills the patient
 --   requested [fact]: the patient requests it
---   noGoodFuture [moral premise]: the patient's future is not a good to them
+--   noGoodFuture [moral premise]: the patient's future is not a good to them (a hypothesis of this proof, not a premise every defender of honoring a request holds)
 /-- A0119 (VALID) The other side: the request premise (restated: see the library). -/
 theorem EL1_vae_permitted_by_request (victim : Act -> Being) (vae : Act)
     (HasValuableFuture : Being -> Prop) (Kills Requested Permissible : Act -> Prop)

@@ -197,6 +197,17 @@ theorem FW4_beta2_valid_twin {W Act : Type} (M : Model W Act)
     match hp.2 a with
     | Exists.intro v hv => Exists.intro v (And.intro hv.1 (entails v hv.2)))
 
+theorem FW4_repaired_argument_twin {W : Type} (N : (W -> Prop) -> Prop)
+    (beta2 : forall p q : W -> Prop, N p -> (forall w, p w -> q w) -> N q)
+    (P0 L P : W -> Prop)
+    (fixedPastAndLaws : N (fun w => P0 w /\ L w))
+    (fixedPast : N P0)
+    (fixedLaws : N L)
+    (determinism : forall w, P0 w -> L w -> P w) :
+    N P := by
+  have fixedPastAndLaws : N (fun w => P0 w /\ L w) := by assumption
+  exact beta2 (fun w => P0 w /\ L w) P fixedPastAndLaws (fun w h => determinism w h.1 h.2)
+
 -- CONTROL A0133.1 FW4_repaired_argument: the joint premise N (P0 and L) replaced by N P0 and N L taken one at a time; FW4_separate_fixity_countermodel satisfies them and falsifies the conclusion
 theorem FW4_repaired_argument_control {W : Type} (N : (W -> Prop) -> Prop)
     (beta2 : forall p q : W -> Prop, N p -> (forall w, p w -> q w) -> N q)
@@ -205,7 +216,8 @@ theorem FW4_repaired_argument_control {W : Type} (N : (W -> Prop) -> Prop)
     (fixedLaws : N L)
     (determinism : forall w, P0 w -> L w -> P w) :
     N P := by
-  refine beta2 (fun w => P0 w /\ L w) P ?_ (fun w h => determinism w h.1 h.2)
+  have fixedPastAndLaws : N (fun w => P0 w /\ L w) := by assumption
+  exact beta2 (fun w => P0 w /\ L w) P fixedPastAndLaws (fun w h => determinism w h.1 h.2)
 
 -- CONTROL A0133.2 FW4_beta2_valid: the entailment p -> q reversed to q -> p
 theorem FW4_beta2_valid_control {W Act : Type} (M : Model W Act)

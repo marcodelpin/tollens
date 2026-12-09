@@ -26,11 +26,16 @@ Worlds are a type, a proposition is a predicate on worlds, "necessarily p" is tr
 world. In the choice semantics (A0131-A0133) each act open to the agent is related to the worlds
 that may result from doing it (a relation between acts and worlds, Kripke-style); N p holds when p
 is actually true and no open act guarantees that p is false, that is, every act has a possible
-outcome where p holds. With exactly one outcome per act the relation is a Kripke accessibility
-relation and N is a normal box (A0132). The model has one agent: "no one" is read as "this agent",
-which is enough for a countermodel. Lewis's reply (A0134) and the conditional analysis (A0135) use
-the closest world where an act (or a choice) is made, a function of the act: a counterfactual
-"if the agent did a, then p" is true when p holds at that world.
+outcome where p holds. With exactly one outcome per act, N p says that p holds at the actual world
+and at the outcome of every act. That is a normal box over the act outcomes only when the actual
+world is among those outcomes: otherwise p can hold at every outcome and fail at the actual world,
+so the box is true and N p false. A0132 proves Beta separately for the two readings, unique
+outcomes and a normal box. The model has one agent: "no one" is read as "this agent", which is
+enough for a countermodel. Lewis's reply (A0134) uses the closest world where an act is done, a
+function of the act: a counterfactual "if the agent did a, then p" is true when p holds at that
+world. The model of the conditional analysis (A0135) names one world, the closest where the agent
+chooses to raise a hand, and checks that the agent raises it there; it gives no general
+counterfactual semantics.
 
 ## The premise sets
 
@@ -38,10 +43,10 @@ the closest world where an act (or a choice) is made, a function of the act: a c
 |----|----------|----------------|----------------------|
 | A0130 | The consequence argument (van Inwagen 1983, third argument): rule Alpha, rule Beta, N (remote past), N (laws), determinism (the remote past and the laws entail P) | VALID: N P, for any operator N obeying Alpha and Beta (`FW1_consequence_argument`); without Beta the coin model of A0131 satisfies every other premise and falsifies N P (`FW2_argument_countermodel`) | rule Beta, the target of the objection in A0131; the fixity of the laws, the target of the reply in A0134 |
 | A0131 | McKay and Johnson 1996: N in the choice semantics; the coin example (the agent does not toss a coin; a toss may give heads or tails, and nothing the agent does settles which) | VALID: Alpha and Beta give agglomeration, from N p and N q infer N (p and q) (`FW2_alpha_beta_agglomeration`); VALID: Alpha holds when every act has an outcome (`FW2_alpha_valid`); INVALID: agglomeration (`FW2_agglomeration_countermodel`), Beta (`FW2_beta_countermodel`) and the argument of A0130 without Beta (`FW2_argument_countermodel`) | an act with more than one possible outcome (the toss); this objection to A0130 has the replies of A0132 and A0133 |
-| A0132 | Reply on the incompatibilist side: N read with at most one outcome per act, or as a normal box over one accessibility relation | VALID: Beta when each act has at most one possible outcome (`FW3_beta_valid_one_outcome`); VALID: Beta for a normal box, the K axiom (`FW3_beta_valid_box`) | whether every act settles its outcome: a chancy act, as in A0131, is where Beta fails |
+| A0132 | Reply on the incompatibilist side: N read with at most one outcome per act, or, as a separate reading, a normal box over one accessibility relation (the box drops the condition that p holds at the actual world) | VALID: Beta when each act has at most one possible outcome (`FW3_beta_valid_one_outcome`); VALID: Beta for a normal box, the K axiom (`FW3_beta_valid_box`) | whether every act settles its outcome: a chancy act, as in A0131, is where Beta fails |
 | A0133 | The repair (Finch and Warfield 1998): rule Beta 2 (from N p and "necessarily p -> q" infer N q) and the joint premise N (remote past and laws) | VALID: Beta 2 in every choice model, chancy acts included (`FW4_beta2_valid`); VALID: the repaired argument (`FW4_repaired_argument`); INVALID: with N (remote past) and N (laws) taken one at a time in place of the joint premise (`FW4_separate_fixity_countermodel`) | the joint premise N (remote past and laws), which does not follow from the two separate premises without agglomeration; this is the reply to the objection of A0131 |
 | A0134 | Lewis 1981, compatibilist reply: a local miracle just before the act; the weak sense (able to act so that a law would have been broken) and the strong sense (able to break a law, or to do something that causes a breaking) | CONSISTENT: determinism, a fixed remote past, no act that breaks a law (the laws fixed in the strong sense), and an agent able in the weak sense to act so that P would be false; the laws are not fixed in the weak sense (`FW5_local_miracle_model`); VALID (the incompatibilist's answer): with the bridge premise "an act whose closest world breaks a law is or causes a breaking" the strong fixity gives the weak one, and no act would make P false (`FW5_bridge_restores`) | the bridge premise from the strong to the weak sense: the reply rejects it, the answer needs it |
-| A0135 | The conditional analysis (Moore 1912, Ayer 1954): "able to do otherwise" read as "would have done otherwise if they had chosen to"; Lehrer's objection (1968) | CONSISTENT: determinism with ability in the conditional sense (`FW6_conditional_model`); INCONSISTENT (the objection): the analysis, the conditional, "one is able to do only what one is able to choose" and an agent unable to choose (`FW6_lehrer_objection`); CONSISTENT: the same set without the premise about choosing (`FW6_analysis_model`) | "one is able to do only what one is able to choose", which the objection adds and the analysis does not grant |
+| A0135 | The conditional analysis (Moore 1912, Ayer 1954): "able to do otherwise" read as "would have done otherwise if they had chosen to"; Lehrer's objection (1968) | CONSISTENT: a past that entails that the agent does not raise a hand, with the agent choosing to raise it and raising it at the one designated closest world (`FW6_conditional_model`); INCONSISTENT (the objection): the analysis, the conditional, "one is able to do only what one is able to choose" and an agent unable to choose (`FW6_lehrer_objection`); CONSISTENT: the same set without the premise about choosing (`FW6_analysis_model`) | "one is able to do only what one is able to choose", which the objection adds and the analysis does not grant |
 
 ### Premises in words and their sources
 
