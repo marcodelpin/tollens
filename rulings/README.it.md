@@ -132,7 +132,8 @@ Ogni premessa è un'ipotesi del suo teorema in `Proofs/Rulings/Cappato.lean`, co
 etichetta: `[legal premise]` una disposizione di legge, `[fact]` un accertamento della Corte,
 `[Court's premise]` un passaggio della Corte (marcato `[interpretive premise]` dove è una lettura
 di un testo), `[Avvocatura's premise]` una premessa che la sentenza attribuisce all'Avvocatura
-generale dello Stato, `[moral premise]` un giudizio di valore. Ogni riga indica la fonte (id F
+generale dello Stato (`rethink`, come dice il suo commento, è la ricostruzione di un legame che la
+sentenza non enuncia), `[moral premise]` un giudizio di valore. Ogni riga indica la fonte (id F
 sotto) e il punto.
 
 - A0124: `refusal` e `sedation` (legge n. 219/2017, art. 1 c. 5, art. 2 c. 2, F0159); `capacity`,

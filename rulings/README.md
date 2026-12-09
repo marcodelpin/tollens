@@ -64,9 +64,9 @@ autonomously and freely and the manner provided by arts. 1 and 2 of law n. 219/2
   an absolute obstacle, protected by criminal law") to the patient's request for help. In Lean
   this is the premise `ratio`; with the court's finding that the absolute ban limits the
   patient's freedom of self-determination in the choice of therapies (`limits`) and the
-  constitutional test of 207/2018, par. 9 (`test`), it gives the court's finding against the absolute
-  ban: in the four conditions the ban is unconstitutional in that part. Without `ratio` that
-  conclusion does not follow (countermodel). The theorem is not the operative declaration: the
+  constitutional test of 207/2018, par. 9 (`test`), it gives the court's finding against the
+  absolute ban: in the four conditions the ban is unconstitutional in that part. Without `ratio`
+  that conclusion does not follow (countermodel). The theorem is not the operative declaration: the
   conditions that the declaration adds (a decision formed autonomously and freely, the manner of
   law n. 219/2017, the verification) are not in it.
 - **The scope of the exemption (A0129).** For aid given after the publication of the ruling, the
@@ -135,8 +135,9 @@ later decisions on art. 580 are left out.
 Every premise is a hypothesis of its theorem in `Proofs/Rulings/Cappato.lean`, with a tag line:
 `[legal premise]` a provision of law, `[fact]` a finding of the court, `[Court's premise]` a step
 the court takes (marked `[interpretive premise]` where it is a reading of a text), `[Avvocatura's
-premise]` a premise the ruling attributes to the Avvocatura generale dello Stato, `[moral premise]`
-a value judgement. Each line names its source (F id below) and the paragraph.
+premise]` a premise the ruling attributes to the Avvocatura generale dello Stato (`rethink`, whose
+comment says so, is a reconstruction of a link the ruling does not state), `[moral premise]` a
+value judgement. Each line names its source (F id below) and the paragraph.
 
 - A0124: `refusal` and `sedation` (law n. 219/2017, art. 1 c. 5, art. 2 c. 2, F0159); `capacity`,
   `refractory`, `lawfulDeath` (242/2019, par. 2.3, F0156). The request for the interruption
