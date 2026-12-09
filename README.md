@@ -223,8 +223,9 @@ Cite two things: the version of Tollens and the id of the element.
 - Empirical premises are never proved, and not every one is tagged and sourced yet. A row reaches
   depth 2 in one of two ways: a bullet of the section "Premises in words and their sources" of its
   topic page names the row, and then the `[fact]` lines of its snippet are not checked one by one;
-  or each `[fact]` tag line of its snippet carries a source (a URL, the prefix `doi:`, a year, or a
-  source id registered in `ids.tsv`: only the form is checked). For a row below depth 2, the status
+  or each `[fact]` tag line of its snippet carries a source (a URL, the prefix `doi:`, a year anywhere on
+  the line, also one that is part of the fact itself, or a source id registered in `ids.tsv`: only
+  the form is checked). For a row below depth 2, the status
   note in `ids.tsv` names a premise without a tag line or a fact without a source. A verdict that
   depends on an empirical premise is only as good as that premise.
 - Lean 4 core has no real numbers: quantitative premises use whole numbers on a stated scale.

@@ -246,8 +246,9 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   fonte. Una riga arriva alla profondità 2 in uno di due modi: un punto della sezione "Le premesse
   in parole e le loro fonti" della pagina del suo argomento nomina la riga, e allora le righe
   `[fact]` del suo snippet non sono verificate una per una; oppure ogni riga di etichetta `[fact]`
-  del suo snippet riporta una fonte (un URL, il prefisso `doi:`, un anno, o un id di fonte
-  registrato in `ids.tsv`: è verificata solo la forma). Per una riga sotto la profondità 2, la nota
+  del suo snippet riporta una fonte (un URL, il prefisso `doi:`, un anno in qualunque
+  punto della riga, anche uno che fa parte del fatto stesso, o un id di fonte registrato in
+  `ids.tsv`: è verificata solo la forma). Per una riga sotto la profondità 2, la nota
   di stato in `ids.tsv` nomina una premessa senza riga di etichetta o un fatto senza fonte. Un
   verdetto che dipende da una premessa empirica vale quanto quella premessa.
 - Il nucleo di Lean 4 non ha i numeri reali: le premesse quantitative usano numeri interi su una scala

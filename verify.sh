@@ -130,7 +130,7 @@ for t in tools/test_*.py; do
   if ! unitcheck=$("$PYTHON" -m unittest "$t" 2>&1); then
     printf '%s\n' "$unitcheck" | tail -n 30; echo "UNIT-TEST FAIL: $t"; all_ok=0
   else
-    # a file that runs no test (empty module, every test skipped from setUpClass) proves nothing
+    # a file that runs no test (empty module, every test skipped, also from setUpClass) proves nothing
     ran=$(printf '%s\n' "$unitcheck" | tr -d '\r' | sed -n 's/^Ran \([0-9][0-9]*\) tests\{0,1\} in .*/\1/p' | tail -n 1)
     skipped=$(printf '%s\n' "$unitcheck" | tr -d '\r' | sed -n 's/^OK (.*skipped=\([0-9][0-9]*\).*/\1/p' | tail -n 1)
     if [ -z "$ran" ] || [ "$ran" -eq 0 ] || [ "${skipped:-0}" -ge "$ran" ]; then

@@ -55,15 +55,18 @@ a Lean front end, and each closed pattern leaves the next one open.
    removed before the Italian and English qualifiers are compared; the tag lines of a theorem are
    the comment lines above it or between its binders, so a premise whose comment is deleted counts
    as untagged and does not raise the depth while a comment names its theorem or another of its
-   hypotheses is tagged; both ends of a range in a legal row are compared across the languages;
+   hypotheses is tagged; both ends of a numeric range in a legal row are compared across the
+   languages (a lettered range end is not, see decision 7);
    `verify.sh` runs every `tools/test_*.py` and fails on any red test. A later review found more
    slips of the same group, fixed the same way: every theorem is checked on its own binders, also
    behind an attribute or a modifier (`protected theorem`) and when two namespaces declare the same
    short name; a tag on a comment line of its own between the binders counts, and the binders of the
-   theorem before it close the window; each verdict of a cell is qualified on its own, and `or`/`o`
-   join codes in both languages; the Theorems cells of the two languages hold the same names,
+   theorem before it close the window; each verdict of a cell needs words of its own after it
+   (whether those words qualify it is not checked), and `or`/`o` join two codes in both languages
+   (a code after a serial comma is dropped); the Theorems cells of the two languages hold the same names,
    spelled the same way; a legal range that ends after a subsection (`312(1)-317`), a lettered
-   provision (`243B`) and an Italian ordinal (`13a-20a settimana`) are read in full; a source id
+   provision (`243B`; a letter-prefixed code such as `L2212-1` is compared only after its hyphen)
+   and an Italian ordinal (`13a-20a settimana`) are read in full; a source id
    counts only when `ids.tsv` registers it.
 5. **The patterns of group 2 are out of scope and recorded as deferred.** They are listed in the
    Limits section of the README as gap classes, with no release date.

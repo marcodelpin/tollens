@@ -61,16 +61,20 @@ Markdown e in un front end di Lean, e ogni schema chiuso lascia aperto il succes
    righe di etichetta di un teorema sono le righe di commento sopra di esso o fra i suoi binder,
    così una premessa il cui commento è cancellato conta come non etichettata e non alza la
    profondità finché un commento nomina il suo teorema o un'altra sua ipotesi è etichettata;
-   entrambi gli estremi di un intervallo in una riga giuridica vengono confrontati fra le lingue;
+   entrambi gli estremi di un intervallo numerico in una riga giuridica vengono confrontati fra le
+   lingue (un estremo con lettera no, vedi la decisione 7);
    `verify.sh` esegue ogni `tools/test_*.py` e fallisce su qualunque test rosso. Una revisione
    successiva ha trovato altre sviste dello stesso gruppo, corrette allo stesso modo: ogni teorema è
    controllato sui propri binder, anche dietro un attributo o un modificatore (`protected theorem`)
    e quando due namespace dichiarano lo stesso nome breve; un'etichetta su una riga di commento a sé
    fra i binder conta, e i binder del teorema precedente chiudono la finestra; ogni verdetto di una
-   cella è qualificato per conto suo, e `or`/`o` uniscono i codici nelle due lingue; le celle
+   cella deve avere parole proprie dopo di sé (se quelle parole lo qualifichino non è verificato), e
+   `or`/`o` uniscono due codici nelle due lingue (un codice dopo una virgola seguita da congiunzione
+   viene perso); le celle
    Teoremi delle due lingue riportano gli stessi nomi, scritti allo stesso modo; un intervallo
-   giuridico che termina dopo una sottosezione (`312(1)-317`), una disposizione con lettera (`243B`)
-   e un ordinale italiano (`13a-20a settimana`) sono letti per intero; un id di fonte conta solo se
+   giuridico che termina dopo una sottosezione (`312(1)-317`), una disposizione con lettera (`243B`;
+   un codice con prefisso letterale come `L2212-1` è confrontato solo dopo il trattino) e un ordinale
+   italiano (`13a-20a settimana`) sono letti per intero; un id di fonte conta solo se
    `ids.tsv` lo registra.
 5. **Gli schemi del gruppo 2 sono fuori ambito e registrati come rinviati.** Sono elencati nella
    sezione Limiti del README come classi di lacune, senza data di rilascio.
