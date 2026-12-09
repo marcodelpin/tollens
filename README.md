@@ -95,6 +95,7 @@ follow; until then every page says "breadth: not yet measured".
 - **End of life** - `end-of-life/README.md` (A0119-A0123, `Proofs/EndOfLife/`). The premises of the abortion domain applied unchanged to euthanasia, withdrawal of treatment, palliative sedation and assisted suicide, with the premise sets that are consistent across both domains and the minimal ones that are not.
 - **Free will** - `free-will/README.md` (A0130-A0135, `Proofs/FreeWill/`). Van Inwagen's consequence argument (rules Alpha and Beta), the published countermodel to Beta (McKay and Johnson) as a Lean model, the repair with Beta 2, and two compatibilist replies (Lewis's local miracle; the conditional analysis with Lehrer's objection).
 - **Court rulings** - `rulings/README.md` (A0124-A0129, `Proofs/Rulings/`). Corte costituzionale, ordinanza 207/2018 and sentenza 242/2019 (aid to suicide, the Cappato case): the court's argument from law n. 219/2017 to the partial unconstitutionality of art. 580 c.p., the positions the ruling reports against it, and a minimal conflicting set with "life is an indisponible good".
+- **Animal ethics** - `animal-ethics/README.md` (A0136-A0142, `Proofs/AnimalEthics/`). The argument from marginal cases, the kind-based, relational and potentiality replies with their objections, Singer's reply, and the same threshold criterion applied in the abortion domain (M1, M5 imported).
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 

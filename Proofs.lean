@@ -48,3 +48,4 @@ import Proofs.Vagueness.Sorites
 import Proofs.EndOfLife.EndOfLife
 import Proofs.FreeWill.Consequence
 import Proofs.Rulings.Cappato
+import Proofs.AnimalEthics.MarginalCases

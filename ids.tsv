@@ -134,6 +134,13 @@ A0132	argument	free-will,free-will/consequence	free-will/snippets/A0132.lean	Bet
 A0133	argument	free-will,free-will/consequence	free-will/snippets/A0133.lean	the repair: rule Beta 2 and the joint fixity of past and laws		3	lean	4 not met: no calibration against a published formal result
 A0134	argument	free-will,free-will/consequence	free-will/snippets/A0134.lean	Lewis: local miracle, weak and strong ability		3	lean	4 not met: no calibration against a published formal result
 A0135	argument	free-will,free-will/consequence	free-will/snippets/A0135.lean	the conditional analysis of ability and Lehrer's objection		3	lean	4 not met: no calibration against a published formal result
+A0136	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0136.lean	the argument from marginal cases: equal P, equal status		3	lean	4 not met: no calibration against a published formal result
+A0137	argument	animal-ethics,animal-ethics/marginal-cases,abortion	animal-ethics/snippets/A0137.lean	the kind-based (species-norm) view: status by the norm of the kind		3	lean	4 not met: no calibration against a published formal result
+A0138	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0138.lean	the objection of arbitrariness: status moves with the species norm		3	lean	4 not met: no calibration against a published formal result
+A0139	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0139.lean	the relational view: status by a relation, not by P alone		3	lean	4 not met: no calibration against a published formal result
+A0140	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0140.lean	the potentiality reply and its limit: permanent impairment		3	lean	4 not met: no calibration against a published formal result
+A0141	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0141.lean	Singer's reply: status follows the being's own capacities		3	lean	4 not met: no calibration against a published formal result
+A0142	argument	animal-ethics,animal-ethics/marginal-cases,abortion	animal-ethics/snippets/A0142.lean	the same threshold criterion in the abortion domain (M1)		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
 F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
 F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
 F0003	source	abortion	abortion/POSITIONS.md	McMahan				
@@ -300,3 +307,12 @@ F0163	source	free-will	free-will/README.md	Lewis 1981, Are we free to break the 
 F0164	source	free-will	free-will/README.md	Moore 1912, Ethics, chapter 6 (not read for this page)				
 F0165	source	free-will	free-will/README.md	Ayer 1954, Freedom and necessity, in Philosophical Essays (not read for this page)				
 F0166	source	free-will	free-will/README.md	Lehrer 1968, Cans without ifs, Analysis 29 (not read for this page)				
+F0167	source	animal-ethics	animal-ethics/README.md	Stanford Encyclopedia of Philosophy, "The Moral Status of Animals" (Gruen)				
+F0168	source	animal-ethics	animal-ethics/README.md	Stanford Encyclopedia of Philosophy, "The Grounds of Moral Status" (Jaworska and Tannenbaum)				
+F0169	source	animal-ethics	animal-ethics/README.md	Singer 1975, Animal Liberation (not read)				
+F0170	source	animal-ethics	animal-ethics/README.md	Singer 1993, Practical Ethics, 2nd edition (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
+F0171	source	animal-ethics	animal-ethics/README.md	Narveson 1977, "Animal Rights", Canadian Journal of Philosophy 7 (not read)				
+F0172	source	animal-ethics	animal-ethics/README.md	Cohen 1986, "The Case for the Use of Animals in Biomedical Research", New England Journal of Medicine 315 (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
+F0173	source	animal-ethics	animal-ethics/README.md	Kittay 2005, "At the Margins of Moral Personhood", Ethics 116 (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
+F0174	source	animal-ethics	animal-ethics/README.md	Scanlon 1998, What We Owe to Each Other (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
+F0175	source	animal-ethics	animal-ethics/README.md	Singer 1974, as quoted in the SEP entry "The Moral Status of Animals" (not read)				
