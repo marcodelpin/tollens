@@ -123,10 +123,12 @@ theorem EL2_ban_refusal_killing_inconsistent (withdrawal : Act)
 
 /-! ### A0121 - palliative sedation with a foreseen hastening of death -/
 
-/-- A0121 (VALID) The side-effect clause of double effect, with the four conditions of the
-    formulation reported in the SEP entry (Mangan): an act that is good or indifferent in itself,
-    whose bad effect is not intended (neither as an end nor otherwise), is not the means of the
-    good effect, and is outweighed (proportionality), is permissible. Restated, not imported: the
+/-- A0121 (VALID) The side-effect clause of double effect, with four conditions modelled on the
+    formulation reported in the SEP entry (Mangan); unlike his, they do not require that the good
+    effect be intended, and the third says the bad effect is not intended as a means: an act that
+    is good or indifferent in itself, whose bad effect is not intended (neither as an end nor
+    otherwise), is not intended as the means of the good effect, and is outweighed
+    (proportionality), is permissible. Restated, not imported: the
     abortion row DE1 states only the means clause, and `dde_side` of the trolley row A0074 is
     stated over the fixed trolley cases. -/
 theorem EL3_sedation_permitted (sedation : Act)
@@ -151,7 +153,7 @@ theorem EL3_vae_forbidden_as_means (vae : Act)
   doubleEffect vae deathIsMeans
 
 /-- A0121 (INCONSISTENT) The side-effect clause with a ban that covers every act that hastens
-    the death of an innocent, foreseen or intended, given that the sedation hastens death: the
+    the death of an innocent, foreseen or intended, given that the sedation hastens the death of an innocent: the
     proof is `Phase2Remaining.IVF1_ivf_with_discarding` with "hastens the death of an innocent"
     in place of "kills an innocent". -/
 theorem EL3_side_effect_vs_hastening_ban_inconsistent (sedation : Act)

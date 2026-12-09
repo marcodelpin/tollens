@@ -82,7 +82,8 @@ theorem kind_view_rejects_consistency {Being : Type} (Status : Being -> Prop)
 
 /-- A0137 (VALID) The kind-based rule is the root-capacity view of the abortion domain (M5,
     imported): the capacity for P rooted in the kind protects every member of the human kind,
-    whatever its own degree of P. Only the sufficient condition `routes` is used. -/
+    whatever its own degree of P. The sufficient condition `routes` and `humanNorm` are used, not
+    `onlyRoutes`. -/
 theorem kind_view_protects_every_human {Being : Type} (Status : Being -> Prop)
     (deg norm : Being -> Nat) (t : Nat) (Human : Being -> Prop) (x : Being)
     -- [Cohen's premise] status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)

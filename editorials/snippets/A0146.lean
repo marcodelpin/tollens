@@ -1,6 +1,6 @@
 /-
   A0146 - demand grows, solar alone is not enough (for)
-  Verdict: VALID with `mixShort` (asserted, no figure given); INVALID without it (countermodel `N4_solar_short_countermodel`)
+  Verdict: VALID with `mixShort` (RECONSTRUCTED, no figure given); INVALID without it (countermodel `N4_solar_short_countermodel`)
 
   STANDALONE: core Lean 4 only, no imports. The declarations below are copied
   unchanged from Proofs/Editorials/Nuclear.lean of the repository (same statements, same proofs).
