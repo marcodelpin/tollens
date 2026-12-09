@@ -574,6 +574,51 @@ class ReadmeAgreesWithTools(unittest.TestCase):
             self.assertNotIn("every negative control is rejected, so the proof uses", text, rel)
             self.assertNotIn("a rejected control shows that the proof uses", text, rel)
 
+    def test_a_proof_only_control_may_reverse_a_form(self):
+        # a proof-only block whose control states no hypothesis and whose marker names a published
+        # theorem with no hypothesis (a computed fact) removes no premise: the prose must say so
+        args, closed = claims.arguments(), []
+        for aid, blocks in sorted(claims.expected_controls().items()):
+            topic = args[aid][0]
+            ctl = claims.read(f"{topic}/controls/{aid}_control.lean")
+            snip = claims.read(claims.snippet_path(topic, aid))
+            names = {n.split(".")[-1] for _, n in claims.declarations(snip)}
+            for label, decl, _, claim in blocks:
+                if claim != "proof-only" or claims.theorem_hypotheses(ctl, decl.split(".")[-1]) != []:
+                    continue
+                cited = [w for w in re.findall(r"[A-Za-z_][A-Za-z0-9_']*", claims.marker_text(ctl, label) or "")
+                         if w in names]
+                if cited and claims.theorem_hypotheses(snip, cited[0]) == []:
+                    closed.append(label)
+        if not closed:
+            self.skipTest("every proof-only control removes a premise")
+        wording = {
+            "README.md": ("uses the premise the control removes", "the opposite form it asserts"),
+            "README.it.md": ("usa la premessa che il controllo toglie", "la forma opposta che afferma"),
+            "docs/adr/0002-verifier-scope.md": ("uses the premise it removes", "the opposite form it asserts"),
+            "docs/adr/0002-verifier-scope.it.md": ("usa la premessa che toglie", "la forma opposta che afferma"),
+        }
+        for rel, (gone, named) in wording.items():
+            self.assertNotIn(gone, live_text(rel), f"{rel}: {len(closed)} proof-only blocks remove no premise")
+            self.assertIn(named, live_text(rel), rel)
+
+    def test_the_known_limits_are_listed(self):
+        # one phrase per limit of the pattern checks (ADR 0002, decision 7), in both languages
+        limits = {
+            "README.md": ["spell each name the same way", "serial comma", "any word follows its keyword",
+                          "comment line of its own", "`[fcat]`", "`L2212-1`", "`243A-243C`",
+                          "`dalla 13a alla 20a settimana`", "at least one of its tests runs"],
+            "README.it.md": ["scrivere ogni nome allo stesso modo", "virgola seguita da congiunzione",
+                             "una parola qualsiasi segue la sua parola chiave", "riga di commento a s\u00e9",
+                             "`[fcat]`", "`L2212-1`", "`243A-243C`", "`dalla 13a alla 20a settimana`",
+                             "almeno uno dei suoi test viene eseguito"],
+        }
+        for rel, phrases in limits.items():
+            for phrase in phrases:
+                self.assertIn(phrase, live_text(rel), rel)
+        for rel in ("docs/adr/0002-verifier-scope.md", "docs/adr/0002-verifier-scope.it.md"):
+            self.assertIn("7. **", live_text(rel), rel)
+
 
 if __name__ == "__main__":
     unittest.main()

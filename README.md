@@ -28,19 +28,22 @@ those are.
   `axiom` declaration fails the check, and the only axioms a proof may use are Lean's standard
   `propext`, `Quot.sound` and `Classical.choice`.
 - **Premises are graded.** Premises are tagged by kind in the Lean comments (`[definition]`,
-  `[fact]`, `[moral premise]`); an empirical premise needs a source on its tag line before its row
-  can reach depth 2, and the status note of a row (`ids.tsv`) names a premise still untagged or
-  unsourced; interpretive readings of a text are named in the theorem that needs them; legal
-  provisions carry a verification grade in `abortion/LAWS.md` (read at the primary source or not).
+  `[fact]`, `[moral premise]`; a topic may use labels of its own); a row reaches depth 2 when its
+  topic page lists its premises with their sources, or when every `[fact]` premise has a source on
+  its tag line (see Limits), and the status note of a row below depth 2 (`ids.tsv`) names a premise
+  still untagged or unsourced; interpretive readings of a text are named in the theorem that needs
+  them; legal provisions carry a verification grade in `abortion/LAWS.md` (read at the primary
+  source or not).
 - **A value judgement is a premise like any other.** Moral or political principles are not
   smuggled in as facts and not ruled out either: they appear as named hypotheses, so a reader who
   rejects a conclusion can name the principle they reject.
 - **Every row has a negative control.** For each verdict, a control file removes a premise (or
   asserts the opposite form, or adds a premise the model violates) and must fail to compile, for a
-  proof reason, not a typo. A `proof-only` control (`tools/controls.tsv`, column `claim`) shows
-  that the published proof uses the premise, not that the premise is necessary; a `model:` control
-  shows a property of the model or countermodel it names, and may remove no premise at all.
-  Necessity is claimed only where such a declaration is named.
+  proof reason, not a typo. A `proof-only` control (`tools/controls.tsv`, column `claim`) shows that
+  the published proof depends on what the control changes (the premise it removes, or the form it
+  reverses where the theorem states a computed fact and has no premise), not that a premise is
+  necessary; a `model:` control shows a property of the model or countermodel it names, and may
+  remove no premise at all. Necessity is claimed only where such a declaration is named.
 
 ## Verdict types
 
@@ -217,26 +220,43 @@ Cite two things: the version of Tollens and the id of the element.
   meant.
 - A formalization is one reading of an argument. Where a text admits several readings, the
   domain file names the one used, and other readings may give other verdicts.
-- Empirical premises are never proved, and not every one is tagged and sourced yet: a row reaches
-  depth 2 only when each `[fact]` tag line of its snippet carries a source (a URL, a DOI, a year or
-  a source id registered in `ids.tsv`), and the status note of a row in `ids.tsv` names a premise
-  without a tag line or a fact without a source. A verdict that depends on an empirical premise is
-  only as good as that premise.
+- Empirical premises are never proved, and not every one is tagged and sourced yet. A row reaches
+  depth 2 in one of two ways: a bullet of the section "Premises in words and their sources" of its
+  topic page names the row, and then the `[fact]` lines of its snippet are not checked one by one;
+  or each `[fact]` tag line of its snippet carries a source (a URL, the prefix `doi:`, a year, or a
+  source id registered in `ids.tsv`: only the form is checked). For a row below depth 2, the status
+  note in `ids.tsv` names a premise without a tag line or a fact without a source. A verdict that
+  depends on an empirical premise is only as good as that premise.
 - Lean 4 core has no real numbers: quantitative premises use whole numbers on a stated scale.
 - Three layers, three scopes (see `docs/adr/0002-verifier-scope.md`):
   - **Lean** checks the proofs: every snippet compiles with no `sorry`, so its theorems follow from
-    its premises, and every negative control is rejected. A rejected `proof-only` control shows
-    that the proof uses the premise the control removes; a rejected `model:` control shows a
-    property of the model or countermodel it names (`tools/controls.tsv`, column `claim`), and may
-    remove no premise at all.
-  - **`verify.sh`** checks the bookkeeping against the honest mistakes of a careful author: ids,
-    citations of theorems, verdict keywords and qualifiers in both languages, snippet header paths,
-    control classes, depth evidence, and the provisions and numbers of the legal rows. It is not a
-    guard against edits crafted to pass it.
+    its premises, and every negative control is rejected. A rejected `proof-only` control shows that
+    the proof depends on what the control changes: the premise it removes or, where the theorem has
+    no premise (a computed fact, a countermodel), the opposite form it asserts; a rejected `model:`
+    control shows a property of the model or countermodel it names (`tools/controls.tsv`, column
+    `claim`), and may remove no premise at all.
+  - **`verify.sh`** runs a fixed list of text checks on the bookkeeping, written for the honest
+    mistakes of a careful author: ids, citations of theorems, verdict keywords and whether a
+    qualifier follows each of them in both languages, snippet header paths, control classes, depth
+    evidence, and the provisions and numbers of the legal rows. Each check reads text by pattern: it
+    catches the slips it was written for, not every slip (the known limits are listed below), and it
+    is not a guard against edits crafted to pass it.
   - **Nobody checks automatically** that a row's prose says what its theorem states: whether a
     position is described fairly, whether a qualifier, a negation or a number belongs to the claim
     it is attached to, whether a premise is worded as meant. That is reviewed by people; the row
     and its snippet are both public, and can be compared.
+- Known limits of the checks of `verify.sh`, for slips an author can make: the Theorems cells of the
+  two languages must spell each name the same way (a short code in one language and its qualified
+  name in the other are reported as a difference), and a code after a serial comma (`TR1, KS3, or
+  V4`) is not read; a verdict counts as qualified when any word follows its keyword, so what the
+  qualifier says is not compared and words placed before a later keyword are credited to the verdict
+  before it; a tag is read only on a comment line of its own, above the theorem or between its
+  binders, and a theorem that no comment names and none of whose hypotheses is tagged is not checked
+  for tags; a bracket that is not a listed kind (a misspelled `[fcat]`, or a label of the topic's
+  own such as `[tolerance]`) is not asked for a source; in a legal row a provision with a letter
+  prefix (`L2212-1`) is compared only after its hyphen, the end of a range of lettered provisions
+  (`243A-243C`) is not compared, and an Italian range written in words (`dalla 13a alla 20a
+  settimana`) is reported as a difference; a test file passes when at least one of its tests runs.
 - Gap classes of `verify.sh`, out of its scope: a row hidden in a fenced or HTML-wrapped block, or
   indented by hand; an escaped pipe inside a cell; a reversed or sparse range of theorem codes; a
   declaration placed before a control so that its error supplies the expected failure; a control

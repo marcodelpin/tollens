@@ -132,7 +132,9 @@ for t in tools/test_*.py; do
   else
     # a file that runs no test (empty module, every test skipped from setUpClass) proves nothing
     ran=$(printf '%s\n' "$unitcheck" | tr -d '\r' | sed -n 's/^Ran \([0-9][0-9]*\) tests\{0,1\} in .*/\1/p' | tail -n 1)
-    if [ -z "$ran" ] || [ "$ran" -eq 0 ]; then echo "UNIT-TEST FAIL: $t ran no test"; all_ok=0; fi
+    skipped=$(printf '%s\n' "$unitcheck" | tr -d '\r' | sed -n 's/^OK (.*skipped=\([0-9][0-9]*\).*/\1/p' | tail -n 1)
+    if [ -z "$ran" ] || [ "$ran" -eq 0 ] || [ "${skipped:-0}" -ge "$ran" ]; then
+      echo "UNIT-TEST FAIL: $t ran no test"; all_ok=0; fi
   fi
 done
 if [ "$ntests" -eq 0 ]; then echo "UNIT-TEST FAIL: no tools/test_*.py found"; all_ok=0

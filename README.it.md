@@ -29,21 +29,25 @@ dimostrazione formale mostra esattamente quali sono quelle premesse.
   assioma: una dichiarazione `axiom` del progetto fa fallire la verifica, e i soli assiomi che una
   dimostrazione può usare sono quelli standard di Lean, `propext`, `Quot.sound` e `Classical.choice`.
 - **Le premesse sono classificate.** Le premesse sono etichettate per tipo nei commenti Lean
-  (`[definition]`, `[fact]`, `[moral premise]`); una premessa empirica deve avere una fonte sulla sua
-  riga di etichetta perché la riga del suo argomento arrivi alla profondità 2, e la nota di stato di una riga
-  (`ids.tsv`) nomina una premessa ancora senza etichetta o senza fonte; le letture interpretative di
-  un testo sono nominate nel teorema che ne ha bisogno; le disposizioni normative riportano un grado
-  di verifica in `abortion/LAWS.md` (lette alla fonte primaria oppure no).
+  (`[definition]`, `[fact]`, `[moral premise]`; un argomento può usare etichette proprie); una riga
+  arriva alla profondità 2 quando la pagina del suo argomento elenca le sue premesse con le fonti,
+  oppure quando ogni premessa `[fact]` ha una fonte sulla sua riga di etichetta (vedere Limiti), e
+  la nota di stato di una riga sotto la profondità 2 (`ids.tsv`) nomina una premessa ancora senza
+  etichetta o senza fonte; le letture interpretative di un testo sono nominate nel teorema che ne ha
+  bisogno; le disposizioni normative riportano un grado di verifica in `abortion/LAWS.md` (lette
+  alla fonte primaria oppure no).
 - **Un giudizio di valore è una premessa come tutte le altre.** I principi morali o politici non
   vengono fatti passare di contrabbando come fatti né vengono esclusi: compaiono come ipotesi con un
   nome, così un lettore che respinge una conclusione può indicare il principio che respinge.
-- **Ogni riga ha un controllo negativo.** Per ogni verdetto, un file di controllo rimuove una premessa
-  (oppure afferma la forma opposta, o aggiunge una premessa che il modello viola) e deve fallire la
-  compilazione per una ragione di dimostrazione, non per un errore di battitura. Un controllo
-  `proof-only` (`tools/controls.tsv`, colonna `claim`) mostra che la dimostrazione pubblicata usa la
-  premessa, non che la premessa sia necessaria; un controllo `model:` mostra una proprietà del
-  modello o contromodello che nomina, e può non togliere alcuna premessa. La necessità è affermata
-  solo dove è indicata una tale dichiarazione.
+- **Ogni riga ha un controllo negativo.** Per ogni verdetto, un file di controllo rimuove una
+  premessa (oppure afferma la forma opposta, o aggiunge una premessa che il modello viola) e deve
+  fallire la compilazione per una ragione di dimostrazione, non per un errore di battitura. Un
+  controllo `proof-only` (`tools/controls.tsv`, colonna `claim`) mostra che la dimostrazione
+  pubblicata dipende da ciò che il controllo cambia (la premessa che toglie, o la forma che rovescia
+  dove il teorema enuncia un fatto calcolato e non ha premesse), non che una premessa sia
+  necessaria; un controllo `model:` mostra una proprietà del modello o contromodello che nomina, e
+  può non togliere alcuna premessa. La necessità è affermata solo dove è indicata una tale
+  dichiarazione.
 
 ## Tipi di verdetto
 
@@ -239,27 +243,49 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
 - Una formalizzazione è una lettura di un'argomentazione. Dove un testo ammette più letture, il file
   del dominio nomina quella usata, e altre letture possono dare altri verdetti.
 - Le premesse empiriche non sono mai dimostrate, e non tutte sono ancora etichettate e corredate di
-  fonte: una riga arriva alla profondità 2 solo quando ogni riga di etichetta `[fact]` del suo
-  snippet riporta una fonte (un URL, un DOI, un anno o un id di fonte registrato in `ids.tsv`), e la
-  nota di stato di una riga in `ids.tsv` nomina una premessa senza riga di etichetta o un fatto senza
-  fonte. Un verdetto che dipende da una premessa empirica vale quanto quella premessa.
+  fonte. Una riga arriva alla profondità 2 in uno di due modi: un punto della sezione "Le premesse
+  in parole e le loro fonti" della pagina del suo argomento nomina la riga, e allora le righe
+  `[fact]` del suo snippet non sono verificate una per una; oppure ogni riga di etichetta `[fact]`
+  del suo snippet riporta una fonte (un URL, il prefisso `doi:`, un anno, o un id di fonte
+  registrato in `ids.tsv`: è verificata solo la forma). Per una riga sotto la profondità 2, la nota
+  di stato in `ids.tsv` nomina una premessa senza riga di etichetta o un fatto senza fonte. Un
+  verdetto che dipende da una premessa empirica vale quanto quella premessa.
 - Il nucleo di Lean 4 non ha i numeri reali: le premesse quantitative usano numeri interi su una scala
   dichiarata.
 - Tre livelli, tre ambiti (vedere `docs/adr/0002-verifier-scope.it.md`):
   - **Lean** verifica le dimostrazioni: ogni snippet compila senza alcun `sorry`, quindi i suoi
     teoremi seguono dalle sue premesse, e ogni controllo negativo viene respinto. Un controllo
-    `proof-only` respinto mostra che la dimostrazione usa la premessa che il controllo toglie; un
-    controllo `model:` respinto mostra una proprietà del modello o contromodello che nomina
-    (`tools/controls.tsv`, colonna `claim`), e può non togliere alcuna premessa.
-  - **`verify.sh`** verifica la registrazione contro gli errori in buona fede di un autore attento:
-    id, citazioni dei teoremi, parole chiave e qualificatori del verdetto nelle due lingue, percorsi
-    nelle intestazioni degli snippet, classi dei controlli, prove della profondità, disposizioni e
-    numeri delle righe giuridiche. Non è una protezione contro modifiche costruite per superarlo.
+    `proof-only` respinto mostra che la dimostrazione dipende da ciò che il controllo cambia: la
+    premessa che toglie oppure, dove il teorema non ha premesse (un fatto calcolato, un
+    contromodello), la forma opposta che afferma; un controllo `model:` respinto mostra una
+    proprietà del modello o contromodello che nomina (`tools/controls.tsv`, colonna `claim`), e può
+    non togliere alcuna premessa.
+  - **`verify.sh`** esegue un elenco fisso di controlli testuali sulla registrazione, scritti per
+    gli errori in buona fede di un autore attento: id, citazioni dei teoremi, parole chiave del
+    verdetto e presenza di un qualificatore dopo ciascuna nelle due lingue, percorsi nelle
+    intestazioni degli snippet, classi dei controlli, prove della profondità, disposizioni e numeri
+    delle righe giuridiche. Ogni controllo legge il testo per schemi: coglie le sviste per cui è
+    stato scritto, non ogni svista (i limiti noti sono elencati sotto), e non è una protezione
+    contro modifiche costruite per superarlo.
   - **Nessuno verifica automaticamente** che il testo di una riga dica ciò che il suo teorema
     enuncia: se una posizione è descritta in modo equo, se un qualificatore, una negazione o un
     numero appartengono all'affermazione a cui sono legati, se una premessa è formulata come si
     intende. Lo verificano delle persone; riga e snippet sono entrambi pubblici e si possono
     confrontare.
+- Limiti noti dei controlli di `verify.sh`, per sviste che un autore può commettere: le celle
+  Teoremi delle due lingue devono scrivere ogni nome allo stesso modo (un codice breve in una lingua
+  e il suo nome qualificato nell'altra sono segnalati come differenza), e un codice dopo una virgola
+  seguita da congiunzione (`TR1, KS3, or V4`) non è letto; un verdetto conta come qualificato quando
+  una parola qualsiasi segue la sua parola chiave, quindi ciò che il qualificatore dice non è
+  confrontato e le parole poste prima di una parola chiave successiva sono attribuite al verdetto
+  precedente; un'etichetta è letta solo su una riga di commento a sé, sopra il teorema o fra i suoi
+  binder, e un teorema che nessun commento nomina e di cui nessuna ipotesi è etichettata non è
+  verificato per le etichette; una parentesi quadra che non è un tipo elencato (un `[fcat]` scritto
+  male, o un'etichetta propria dell'argomento come `[tolerance]`) non richiede una fonte; in una
+  riga giuridica una disposizione con prefisso letterale (`L2212-1`) è confrontata solo dopo il
+  trattino, la fine di un intervallo di disposizioni con lettera (`243A-243C`) non è confrontata, e
+  un intervallo italiano scritto in parole (`dalla 13a alla 20a settimana`) è segnalato come
+  differenza; un file di test passa quando almeno uno dei suoi test viene eseguito.
 - Classi di lacune di `verify.sh`, fuori dal suo ambito: una riga nascosta in un blocco recintato o
   racchiuso in HTML, o rientrata a mano; una barra verticale con escape dentro una cella; un
   intervallo di codici di teoremi rovesciato o lacunoso; una dichiarazione messa davanti a un

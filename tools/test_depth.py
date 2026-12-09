@@ -335,6 +335,34 @@ class ReadmeSourceClaim(unittest.TestCase):
             for phrase in gap_named[rel]:
                 self.assertIn(phrase, text, rel)
 
+    def test_readme_names_the_topic_page_path(self):
+        # a row credited by a source bullet of its topic page may keep a [fact] line with no source of
+        # its own: while such a row exists, the README states both ways to depth 2
+        sys.path.insert(0, HERE)
+        import depth
+        known, loose = depth.source_ids(), []
+        for aid, topic in sorted(depth.arguments().items()):
+            bullets = depth.section_bullets(topic, lambda h: "premises" in h and "source" in h)
+            if not depth.named_in(aid, bullets):
+                continue
+            for line in depth.snippet(aid, topic).splitlines():
+                m = depth.TAG_RE.search(line)
+                if m and (m.group(1) == "fact" or m.group(1).startswith("EMPIRICAL")) \
+                        and not depth.sourced(line, known):
+                    loose.append(aid)
+                    break
+        if not loose:
+            self.skipTest("no row credited by its topic page keeps an unsourced fact line")
+        root = os.path.dirname(HERE)
+        wording = {"README.md": ("only when each `[fact]` tag line", "Premises in words and their sources"),
+                   "README.it.md": ("solo quando ogni riga di etichetta `[fact]`",
+                                    "Le premesse in parole e le loro fonti")}
+        for rel, (gone, named) in wording.items():
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                text = " ".join(f.read().split())
+            self.assertNotIn(gone, text, f"{rel}: {len(loose)} rows at depth 2 keep an unsourced fact line")
+            self.assertIn(named, text, rel)
+
 
 class LiveRowsTest(unittest.TestCase):
     """The three rows of finding 11 on the repository itself (ADR 0001 rule 3)."""

@@ -1126,8 +1126,8 @@ def cmd_control_claims():
             problems += claim_problems(aid, args[aid][0], label, decl, claim)
     for p in problems:
         print("CONTROL-CLAIM FAIL: " + p)
-    print(f"control claims: {counts['proof-only']} blocks proof-only (the published proof uses the"
-          f" premise), {counts['model']} blocks model:<declaration> (a named model or countermodel)")
+    print(f"control claims: {counts['proof-only']} blocks proof-only (the published proof depends"
+          f" on what the block changes), {counts['model']} blocks model:<declaration> (a named model or countermodel)")
     return 1 if problems else 0
 
 

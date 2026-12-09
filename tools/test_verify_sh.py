@@ -106,6 +106,20 @@ class UnitTestsStep(unittest.TestCase):
         out = self.run_raw({"test_voice.py": body})
         self.assertIn("all_ok=0", out)
 
+    def test_a_file_whose_every_test_is_skipped_fails_the_run(self):
+        # WHY: fixture for the driver; the decorator is the input under test
+        body = ("import unittest\nclass T(unittest.TestCase):\n    @unittest." + "skip('off')\n"
+                "    def test_x(self):\n        self.fail('never runs')\n")
+        out = self.run_raw({"test_voice.py": body})
+        self.assertIn("all_ok=0", out)
+        self.assertIn("UNIT-TEST FAIL: tools/test_voice.py ran no test", out)
+
+    def test_a_file_with_one_skip_among_running_tests_keeps_the_run(self):
+        body = ("import unittest\nclass T(unittest.TestCase):\n    def test_a(self):\n        self." + "skipTest('n/a')\n"
+                "    def test_b(self):\n        pass\n")
+        out = self.run_raw({"test_voice.py": body})
+        self.assertIn("all_ok=1", out)
+
 
 class TopicTotalsGate(unittest.TestCase):
     """Every topic block's TOTAL line is followed by the gate that clears all_ok: a negative
