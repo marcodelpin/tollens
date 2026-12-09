@@ -13,14 +13,16 @@ namespace AnimalEthics.KindObjection
 
 /-- A0138 (VALID) The objection of arbitrariness (Feinberg 1980, Sumner 1981, McMahan 2002, as
     reported in F0168 sec. 5.4, with McMahan's "Superchimps"): under the kind-based rule, a being
-    whose own degree of P does not change gains the status when only the norm of its species
-    changes (`norm1` before, `norm2` after other members of the species are enhanced). -/
+    whose own degree of P does not change, and which stays a member of the same species, gains
+    the status when only the NORM of its species changes (`norm1` before, `norm2` after other
+    members of the species are enhanced). Denying the status before the change uses the
+    exhaustiveness premise of A0137 (`onlyRoutes1`). -/
 theorem kind_view_status_moves_with_norm {Being : Type} (Status1 Status2 : Being -> Prop)
     (deg norm1 norm2 : Being -> Nat) (t : Nat) (c : Being)
-    -- [Cohen's premise] the kind-based rule, before the change of the species norm
-    (rule1 : forall y, Status1 y <-> t <= deg y \/ t <= norm1 y)
-    -- [Cohen's premise] the same rule, after the change
-    (rule2 : forall y, Status2 y <-> t <= deg y \/ t <= norm2 y)
+    -- [moral premise] RECONSTRUCTED: before the change of the species norm, the kind-based routes are the only routes (A0137)
+    (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
+    -- [Cohen's premise] after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)
+    (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
     -- [fact, stipulated] the being's own degree of P is below t, and the same in both situations
     (lowDegree : deg c < t)
     -- [fact, stipulated] the species norm is below t before the change
@@ -28,24 +30,26 @@ theorem kind_view_status_moves_with_norm {Being : Type} (Status1 Status2 : Being
     -- [fact, stipulated] and reaches t after it (McMahan's example, as reported in F0168 sec. 5.4)
     (after : t <= norm2 c) :
     Not (Status1 c) /\ Status2 c := by
-  rw [rule1 c, rule2 c]
+  refine And.intro (fun h => ?_) (routes2 c (by omega))
+  have hr := onlyRoutes1 c h
   omega
 
-/-- A0138 (INCONSISTENT) The objection as a premise set: the kind-based rule, the case of
-    `kind_view_status_moves_with_norm`, and the premise that a being's status does not change when
-    nothing about the being itself changes, cannot all hold. -/
+/-- A0138 (INCONSISTENT) The objection as a premise set: the kind-based rule (with its
+    exhaustiveness premise), the case of `kind_view_status_moves_with_norm`, and the premise that a
+    being's status does not change when nothing about the being itself changes, cannot all hold. -/
 theorem kind_view_vs_own_properties {Being : Type} (Status1 Status2 : Being -> Prop)
     (deg norm1 norm2 : Being -> Nat) (t : Nat) (c : Being)
-    -- [Cohen's premise] the kind-based rule, before and after the change of the species norm
-    (rule1 : forall y, Status1 y <-> t <= deg y \/ t <= norm1 y)
-    (rule2 : forall y, Status2 y <-> t <= deg y \/ t <= norm2 y)
+    -- [moral premise] RECONSTRUCTED: before the change, the kind-based routes are the only routes (A0137)
+    (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
+    -- [Cohen's premise] after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)
+    (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
     -- [fact, stipulated] the case: own degree below t, species norm below t before and at t after
     (lowDegree : deg c < t) (before : norm1 c < t) (after : t <= norm2 c)
     -- [moral premise] status depends on the being itself: it does not change when only others change
     (ownProperties : Status1 c <-> Status2 c) :
     False := by
-  have moves := kind_view_status_moves_with_norm Status1 Status2 deg norm1 norm2 t c rule1 rule2
-    lowDegree before after
+  have moves := kind_view_status_moves_with_norm Status1 Status2 deg norm1 norm2 t c onlyRoutes1
+    routes2 lowDegree before after
   exact moves.1 (Iff.mpr ownProperties moves.2)
 
 end AnimalEthics.KindObjection
@@ -55,21 +59,23 @@ namespace AnimalEthics.KindObjection
 /-- Twin: the statement with all its premises and the proof of the control below. -/
 theorem kind_view_status_moves_with_norm_twin {Being : Type} (Status1 Status2 : Being -> Prop)
     (deg norm1 norm2 : Being -> Nat) (t : Nat) (c : Being)
-    (rule1 : forall y, Status1 y <-> t <= deg y \/ t <= norm1 y)
-    (rule2 : forall y, Status2 y <-> t <= deg y \/ t <= norm2 y)
+    (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
+    (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
     (lowDegree : deg c < t) (before : norm1 c < t) (after : t <= norm2 c) :
     Not (Status1 c) /\ Status2 c := by
-  rw [rule1 c, rule2 c]
+  refine And.intro (fun h => ?_) (routes2 c (by omega))
+  have hr := onlyRoutes1 c h
   omega
 
 -- CONTROL A0138.1 kind_view_status_moves_with_norm without the premise that the species norm reaches t after the change
 theorem kind_view_status_moves_with_norm_control {Being : Type} (Status1 Status2 : Being -> Prop)
     (deg norm1 norm2 : Being -> Nat) (t : Nat) (c : Being)
-    (rule1 : forall y, Status1 y <-> t <= deg y \/ t <= norm1 y)
-    (rule2 : forall y, Status2 y <-> t <= deg y \/ t <= norm2 y)
+    (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
+    (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
     (lowDegree : deg c < t) (before : norm1 c < t) :
     Not (Status1 c) /\ Status2 c := by
-  rw [rule1 c, rule2 c]
+  refine And.intro (fun h => ?_) (routes2 c (by omega))
+  have hr := onlyRoutes1 c h
   omega
 
 end AnimalEthics.KindObjection

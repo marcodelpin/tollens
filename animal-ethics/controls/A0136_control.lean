@@ -14,8 +14,10 @@ namespace AnimalEthics.Marginal
 /-- A0136 (VALID) The argument from marginal cases in its standard form (Singer 1975 and 1993;
     the name is Narveson's, 1977): if beings with P to the same degree have the same moral
     status, and some human has P to the same degree as some animal, then EITHER that human lacks
-    the status OR that animal has it. The disjunction uses excluded middle (`Classical.choice` in
-    the axiom report). -/
+    the status OR that animal has it. The theorem covers EQUAL degrees only: for a human with a
+    lower degree than the animal it says nothing, and extending it needs a further premise (status
+    is monotone in P) not formalized here. The disjunction uses excluded middle
+    (`Classical.choice` in the axiom report). -/
 theorem amc_dilemma {Being : Type} (Status : Being -> Prop) (deg : Being -> Nat)
     (human animal : Being)
     -- [moral premise] consistency: equal degree of P, equal moral status

@@ -23,8 +23,10 @@ namespace AnimalEthics.Marginal
 /-- A0136 (VALID) The argument from marginal cases in its standard form (Singer 1975 and 1993;
     the name is Narveson's, 1977): if beings with P to the same degree have the same moral
     status, and some human has P to the same degree as some animal, then EITHER that human lacks
-    the status OR that animal has it. The disjunction uses excluded middle (`Classical.choice` in
-    the axiom report). -/
+    the status OR that animal has it. The theorem covers EQUAL degrees only: for a human with a
+    lower degree than the animal it says nothing, and extending it needs a further premise (status
+    is monotone in P) not formalized here. The disjunction uses excluded middle
+    (`Classical.choice` in the axiom report). -/
 theorem amc_dilemma {Being : Type} (Status : Being -> Prop) (deg : Being -> Nat)
     (human animal : Being)
     -- [moral premise] consistency: equal degree of P, equal moral status
@@ -69,15 +71,20 @@ end AnimalEthics.Marginal
 
 namespace AnimalEthics.Kind
 
-/-- A0137 (VALID) The reply of the kind-based view (Cohen 1986, as reported in F0168 sec. 5.4;
-    possibly Scanlon 1998): a being has the status if its own degree of P reaches t OR the norm of
-    its kind (the degree typical of its species, `norm x`) does. Then a human below t whose
-    species norm reaches t has the status, and an animal of the same degree whose species norm is
-    below t has not. -/
+/-- A0137 (VALID) The reply of the kind-based view (Cohen 1986, as reported in F0168 sec. 5.4:
+    rights for members of a kind whose members are capable of moral judgment; possibly Scanlon
+    1998): a being has the status if its own degree of P reaches t OR the norm of its kind (the
+    degree typical of its species, `norm x`) does (`routes`, the sufficient condition the source
+    reports). To deny the status to the animal the proof also needs that these two routes are the
+    ONLY ones (`onlyRoutes`), a RECONSTRUCTED premise of this formalization, not a claim the source
+    attributes to Cohen. Then a human below t whose species norm reaches t has the status, and an
+    animal of the same degree whose species norm is below t has not. -/
 theorem kind_view_splits_equal_degree {Being : Type} (Status : Being -> Prop)
     (deg norm : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Cohen's premise] status by the being's own degree of P or by the norm of its kind
-    (rule : forall y, Status y <-> t <= deg y \/ t <= norm y)
+    -- [Cohen's premise] status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)
+    (routes : forall y, t <= deg y \/ t <= norm y -> Status y)
+    -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= norm y)
     -- [fact] the norm of the human species reaches the threshold (F0168 sec. 5.4)
     (humanNorm : t <= norm human)
     -- [fact] the norm of the animal's species is below the threshold (F0168 sec. 5.4: "most animals still lack FMS")
@@ -87,16 +94,20 @@ theorem kind_view_splits_equal_degree {Being : Type} (Status : Being -> Prop)
     -- [fact] that degree is below the threshold (F0167 sec. 1.3.1)
     (lowDegree : deg human < t) :
     Status human /\ Not (Status animal) := by
-  rw [rule human, rule animal]
+  refine And.intro (routes human (by omega)) (fun h => ?_)
+  have hr := onlyRoutes animal h
   omega
 
-/-- A0137 (VALID) The same premises contradict the consistency premise of the argument from marginal
-    cases (`amc_dilemma`, A0136): the kind-based view answers the argument by rejecting consistency on
-    the individual degree of P. -/
+/-- A0137 (VALID) The same premises, the exhaustiveness premise `onlyRoutes` included, contradict
+    the consistency premise of the argument from marginal cases (`amc_dilemma`, A0136): the
+    kind-based view, so completed, answers the argument by rejecting consistency on the individual
+    degree of P. -/
 theorem kind_view_rejects_consistency {Being : Type} (Status : Being -> Prop)
     (deg norm : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Cohen's premise] status by the being's own degree of P or by the norm of its kind
-    (rule : forall y, Status y <-> t <= deg y \/ t <= norm y)
+    -- [Cohen's premise] status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)
+    (routes : forall y, t <= deg y \/ t <= norm y -> Status y)
+    -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= norm y)
     -- [fact] the norm of the human species reaches the threshold (F0168 sec. 5.4)
     (humanNorm : t <= norm human)
     -- [fact] the norm of the animal's species is below the threshold (F0168 sec. 5.4)
@@ -105,24 +116,24 @@ theorem kind_view_rejects_consistency {Being : Type} (Status : Being -> Prop)
     (sameDegree : deg human = deg animal) (lowDegree : deg human < t) :
     Not (forall x y, deg x = deg y -> (Status x <-> Status y)) := by
   intro consistency
-  have split := kind_view_splits_equal_degree Status deg norm t human animal rule humanNorm
-    animalNorm sameDegree lowDegree
+  have split := kind_view_splits_equal_degree Status deg norm t human animal routes onlyRoutes
+    humanNorm animalNorm sameDegree lowDegree
   exact split.2 (Iff.mp (consistency human animal sameDegree) split.1)
 
 /-- A0137 (VALID) The kind-based rule is the root-capacity view of the abortion domain (M5,
     imported): the capacity for P rooted in the kind protects every member of the human kind,
-    whatever its own degree of P. -/
+    whatever its own degree of P. Only the sufficient condition `routes` is used. -/
 theorem kind_view_protects_every_human {Being : Type} (Status : Being -> Prop)
     (deg norm : Being -> Nat) (t : Nat) (Human : Being -> Prop) (x : Being)
-    -- [Cohen's premise] status by the being's own degree of P or by the norm of its kind
-    (rule : forall y, Status y <-> t <= deg y \/ t <= norm y)
+    -- [Cohen's premise] status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)
+    (routes : forall y, t <= deg y \/ t <= norm y -> Status y)
     -- [fact] the norm of the human species reaches the threshold (F0168 sec. 5.4)
     (humanNorm : forall y, Human y -> t <= norm y)
     -- [definition] x is a member of the human species
     (human : Human x) :
     Status x :=
   Phase2Criteria.M5_root_capacity_protects_every_marginal_case Human (fun y => t <= norm y)
-    Status x humanNorm (fun y hy => Iff.mpr (rule y) (Or.inr hy)) human
+    Status x humanNorm (fun y hy => routes y (Or.inr hy)) human
 
 /-- A0137 model data: a human (`true`) and an animal (`false`), both of degree 0, species norms
     1 and 0, threshold 1. -/
@@ -130,12 +141,13 @@ abbrev kDeg (_ : Bool) : Nat := 0
 abbrev kNorm (b : Bool) : Nat := if b then 1 else 0
 abbrev kStatus (b : Bool) : Prop := 1 <= kDeg b \/ 1 <= kNorm b
 
-/-- A0137 (model) The premises of `kind_view_splits_equal_degree` hold together: the kind-based
-    view is CONSISTENT with a human and an animal of equal degree. -/
+/-- A0137 (model) The premises of `kind_view_splits_equal_degree`, `onlyRoutes` included, hold
+    together: the kind-based view is CONSISTENT with a human and an animal of equal degree. -/
 theorem kind_view_model :
-    (forall y, kStatus y <-> 1 <= kDeg y \/ 1 <= kNorm y) /\ 1 <= kNorm true /\
+    (forall y, 1 <= kDeg y \/ 1 <= kNorm y -> kStatus y) /\
+      (forall y, kStatus y -> 1 <= kDeg y \/ 1 <= kNorm y) /\ 1 <= kNorm true /\
       kNorm false < 1 /\ kDeg true = kDeg false /\ kDeg true < 1 :=
-  And.intro (fun _ => Iff.rfl) (by decide)
+  And.intro (fun _ h => h) (And.intro (fun _ h => h) (by decide))
 
 end AnimalEthics.Kind
 
@@ -145,14 +157,16 @@ namespace AnimalEthics.KindObjection
 
 /-- A0138 (VALID) The objection of arbitrariness (Feinberg 1980, Sumner 1981, McMahan 2002, as
     reported in F0168 sec. 5.4, with McMahan's "Superchimps"): under the kind-based rule, a being
-    whose own degree of P does not change gains the status when only the norm of its species
-    changes (`norm1` before, `norm2` after other members of the species are enhanced). -/
+    whose own degree of P does not change, and which stays a member of the same species, gains
+    the status when only the NORM of its species changes (`norm1` before, `norm2` after other
+    members of the species are enhanced). Denying the status before the change uses the
+    exhaustiveness premise of A0137 (`onlyRoutes1`). -/
 theorem kind_view_status_moves_with_norm {Being : Type} (Status1 Status2 : Being -> Prop)
     (deg norm1 norm2 : Being -> Nat) (t : Nat) (c : Being)
-    -- [Cohen's premise] the kind-based rule, before the change of the species norm
-    (rule1 : forall y, Status1 y <-> t <= deg y \/ t <= norm1 y)
-    -- [Cohen's premise] the same rule, after the change
-    (rule2 : forall y, Status2 y <-> t <= deg y \/ t <= norm2 y)
+    -- [moral premise] RECONSTRUCTED: before the change of the species norm, the kind-based routes are the only routes (A0137)
+    (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
+    -- [Cohen's premise] after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)
+    (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
     -- [fact, stipulated] the being's own degree of P is below t, and the same in both situations
     (lowDegree : deg c < t)
     -- [fact, stipulated] the species norm is below t before the change
@@ -160,24 +174,26 @@ theorem kind_view_status_moves_with_norm {Being : Type} (Status1 Status2 : Being
     -- [fact, stipulated] and reaches t after it (McMahan's example, as reported in F0168 sec. 5.4)
     (after : t <= norm2 c) :
     Not (Status1 c) /\ Status2 c := by
-  rw [rule1 c, rule2 c]
+  refine And.intro (fun h => ?_) (routes2 c (by omega))
+  have hr := onlyRoutes1 c h
   omega
 
-/-- A0138 (INCONSISTENT) The objection as a premise set: the kind-based rule, the case of
-    `kind_view_status_moves_with_norm`, and the premise that a being's status does not change when
-    nothing about the being itself changes, cannot all hold. -/
+/-- A0138 (INCONSISTENT) The objection as a premise set: the kind-based rule (with its
+    exhaustiveness premise), the case of `kind_view_status_moves_with_norm`, and the premise that a
+    being's status does not change when nothing about the being itself changes, cannot all hold. -/
 theorem kind_view_vs_own_properties {Being : Type} (Status1 Status2 : Being -> Prop)
     (deg norm1 norm2 : Being -> Nat) (t : Nat) (c : Being)
-    -- [Cohen's premise] the kind-based rule, before and after the change of the species norm
-    (rule1 : forall y, Status1 y <-> t <= deg y \/ t <= norm1 y)
-    (rule2 : forall y, Status2 y <-> t <= deg y \/ t <= norm2 y)
+    -- [moral premise] RECONSTRUCTED: before the change, the kind-based routes are the only routes (A0137)
+    (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
+    -- [Cohen's premise] after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)
+    (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
     -- [fact, stipulated] the case: own degree below t, species norm below t before and at t after
     (lowDegree : deg c < t) (before : norm1 c < t) (after : t <= norm2 c)
     -- [moral premise] status depends on the being itself: it does not change when only others change
     (ownProperties : Status1 c <-> Status2 c) :
     False := by
-  have moves := kind_view_status_moves_with_norm Status1 Status2 deg norm1 norm2 t c rule1 rule2
-    lowDegree before after
+  have moves := kind_view_status_moves_with_norm Status1 Status2 deg norm1 norm2 t c onlyRoutes1
+    routes2 lowDegree before after
   exact moves.1 (Iff.mpr ownProperties moves.2)
 
 end AnimalEthics.KindObjection
@@ -189,12 +205,17 @@ namespace AnimalEthics.Relational
 /-- A0139 (VALID) The relational reply (Kittay 2005, as reported in F0168 sec. 5.5: the biosocial
     relation of being someone's child suffices; a community of the same species, Nozick 1997 and
     possibly Scanlon 1998): a being has the status if its degree of P reaches t OR it stands in
-    the relation. A human and an animal of equal degree below t then differ in status when only
-    the human stands in the relation. -/
+    the relation (`routes`, the sufficient condition the source reports). To deny the status to
+    the animal the proof also needs that these two routes are the ONLY ones (`onlyRoutes`), a
+    RECONSTRUCTED premise of this formalization, not a claim the source attributes to Kittay. A
+    human and an animal of equal degree below t then differ in status when only the human stands
+    in the relation. -/
 theorem relational_view_splits_equal_degree {Being : Type} (Status Related : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Kittay's premise] status by the degree of P or by the relation
-    (rule : forall y, Status y <-> t <= deg y \/ Related y)
+    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5)
+    (routes : forall y, t <= deg y \/ Related y -> Status y)
+    -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ Related y)
     -- [fact, stipulated] the human stands in the relation (is someone's child)
     (humanRelated : Related human)
     -- [fact, stipulated] the animal does not stand in it
@@ -202,28 +223,30 @@ theorem relational_view_splits_equal_degree {Being : Type} (Status Related : Bei
     -- [fact] equal degree of P, below the threshold (F0167 sec. 1.3.1)
     (sameDegree : deg human = deg animal) (lowDegree : deg human < t) :
     Status human /\ Not (Status animal) := by
-  rw [rule human, rule animal]
   constructor
-  . exact Or.inr humanRelated
+  . exact routes human (Or.inr humanRelated)
   . intro h
-    cases h with
+    cases onlyRoutes animal h with
     | inl d => omega
     | inr r => exact animalUnrelated r
 
-/-- A0139 (VALID) So the relational view, like the kind-based one (A0137), answers the argument of
-    A0136 by rejecting consistency on the individual degree of P. -/
+/-- A0139 (VALID) So the relational view, completed with the exhaustiveness premise `onlyRoutes`,
+    like the kind-based one (A0137), answers the argument of A0136 by rejecting consistency on the
+    individual degree of P. -/
 theorem relational_view_rejects_consistency {Being : Type} (Status Related : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Kittay's premise] status by the degree of P or by the relation
-    (rule : forall y, Status y <-> t <= deg y \/ Related y)
+    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5)
+    (routes : forall y, t <= deg y \/ Related y -> Status y)
+    -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ Related y)
     -- [fact, stipulated] only the human stands in the relation
     (humanRelated : Related human) (animalUnrelated : Not (Related animal))
     -- [fact] equal degree of P, below the threshold (F0167 sec. 1.3.1)
     (sameDegree : deg human = deg animal) (lowDegree : deg human < t) :
     Not (forall x y, deg x = deg y -> (Status x <-> Status y)) := by
   intro consistency
-  have split := relational_view_splits_equal_degree Status Related deg t human animal rule
-    humanRelated animalUnrelated sameDegree lowDegree
+  have split := relational_view_splits_equal_degree Status Related deg t human animal routes
+    onlyRoutes humanRelated animalUnrelated sameDegree lowDegree
   exact split.2 (Iff.mp (consistency human animal sameDegree) split.1)
 
 end AnimalEthics.Relational
@@ -234,12 +257,16 @@ namespace AnimalEthics.Potentiality
 
 /-- A0140 (VALID) The potentiality reply (the "potential" account, F0168 sec. 5.2): a being has
     the status if its degree of P reaches t OR the degree it can develop without losing its
-    identity (`pot x`) does. An infant below t with that potential has the status; an animal of
-    the same degree without it has not. -/
+    identity (`pot x`) does (`routes`). To deny the status to the animal the proof also needs that
+    these are the ONLY routes (`onlyRoutes`), a RECONSTRUCTED premise of this formalization. An
+    infant below t with that potential has the status; an animal of the same degree without it
+    has not. -/
 theorem potentiality_covers_infant {Being : Type} (Status : Being -> Prop)
     (deg pot : Being -> Nat) (t : Nat) (infant animal : Being)
-    -- [moral premise] status by actual or potential degree of P (F0168 sec. 5.2)
-    (rule : forall y, Status y <-> t <= deg y \/ t <= pot y)
+    -- [moral premise] status if the actual or the potential degree of P reaches t (F0168 sec. 5.2)
+    (routes : forall y, t <= deg y \/ t <= pot y -> Status y)
+    -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= pot y)
     -- [fact] the infant will develop P to the threshold (F0168 sec. 5.2)
     (infantPotential : t <= pot infant)
     -- [fact] the animal will not (F0168 sec. 5.2)
@@ -247,17 +274,20 @@ theorem potentiality_covers_infant {Being : Type} (Status : Being -> Prop)
     -- [fact] equal degree now, below the threshold (F0167 sec. 1.3.1)
     (sameDegree : deg infant = deg animal) (lowDegree : deg infant < t) :
     Status infant /\ Not (Status animal) := by
-  rw [rule infant, rule animal]
+  refine And.intro (routes infant (by omega)) (fun h => ?_)
+  have hr := onlyRoutes animal h
   omega
 
 /-- A0140 (INCONSISTENT) The objection (F0168 sec. 5.2: the potentiality accounts are
     "underinclusive"): a human with severe and permanent cognitive impairment has no potential
-    beyond its present degree; with that degree below t, the potentiality rule and "every human
-    has the status" cannot both hold. -/
+    beyond its present degree; with that degree below t, the premise that actual and potential P
+    are the ONLY routes to the status (`onlyRoutes`, RECONSTRUCTED) and "every human has the
+    status" cannot both hold. The sufficient condition of the potentiality account alone does not
+    exclude another route for this human. -/
 theorem potentiality_vs_every_human {Being : Type} (Status : Being -> Prop)
     (deg pot : Being -> Nat) (t : Nat) (p : Being)
-    -- [moral premise] status by actual or potential degree of P (F0168 sec. 5.2)
-    (rule : forall y, Status y <-> t <= deg y \/ t <= pot y)
+    -- [moral premise] RECONSTRUCTED: actual or potential P reaching t are the only routes to the status (F0168 sec. 5.2, completed)
+    (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= pot y)
     -- [fact] the impairment is permanent: no potential beyond the present degree (F0168 sec. 5.2)
     (permanent : pot p <= deg p)
     -- [fact] the present degree is below the threshold (F0168 sec. 5.2)
@@ -265,23 +295,26 @@ theorem potentiality_vs_every_human {Being : Type} (Status : Being -> Prop)
     -- [moral premise] every human, so this one, has the status
     (everyHuman : Status p) :
     False := by
-  rw [rule p] at everyHuman
+  have hr := onlyRoutes p everyHuman
   omega
 
 end AnimalEthics.Potentiality
 
-/-! ## A0141 - Singer's reply -/
+/-! ## A0141 - a reply reconstructed from Singer -/
 
 namespace AnimalEthics.Singer
 
-/-- A0141 (INCONSISTENT) Singer's reply to the kind-based and relational views (Singer 1974 as
-    quoted in F0167; Singer 1993 as reported in F0168): species membership, and any relation that
-    is not a difference in the being's own capacities, is not a morally relevant difference, so
-    status follows the being's own capacities. With that premise the split verdicts of A0137 and
-    A0139 (the human has the status, the animal of equal degree has not) are INCONSISTENT. -/
+/-- A0141 (INCONSISTENT) A reply RECONSTRUCTED from Singer to the kind-based and relational views
+    (Singer 1974, F0175; Singer 1993 as reported in F0168): species membership is not a morally
+    relevant difference. Singer's own principle is equal consideration of interests, which he says
+    "may lead to different treatment and different rights" (F0175); the premise used here is
+    STRONGER and is this formalization's, not Singer's: equality on the one selected capacity P
+    gives the same status (`ownCapacities`, the consistency premise of A0136). With that premise
+    the split verdicts of A0137 and A0139 (the human has the status, the animal of equal degree has
+    not) are INCONSISTENT. -/
 theorem singer_reply_vs_split_verdicts {Being : Type} (Status : Being -> Prop)
     (deg : Being -> Nat) (human animal : Being)
-    -- [Singer's premise] status follows the being's own capacities: equal degree, equal status
+    -- [moral premise] RECONSTRUCTED, stronger than Singer's equal consideration (F0175): equal degree of P, equal status
     (ownCapacities : forall x y, deg x = deg y -> (Status x <-> Status y))
     -- [fact] equal degree of P (F0167 sec. 1.3.1)
     (sameDegree : deg human = deg animal)
@@ -299,8 +332,8 @@ end AnimalEthics.Singer
 namespace AnimalEthics.CrossDomain
 
 /-- A0142 (VALID) One capacity criterion for both domains: if status depends on P through a
-    threshold t, the criterion that denies the status to an embryo below t grants it to every
-    animal whose degree of P reaches t. -/
+    threshold t, the criterion that denies the status to an embryo below t grants it, with the
+    SAME P and t, to every animal whose degree of P reaches t. -/
 theorem same_threshold_both_domains {Being : Type} (Status : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (embryo animal : Being)
     -- [moral premise] the capacity criterion of the abortion domain: status exactly when P reaches t
@@ -313,10 +346,12 @@ theorem same_threshold_both_domains {Being : Type} (Status : Being -> Prop)
   rw [criterion embryo, criterion animal]
   omega
 
-/-- A0142 (INCONSISTENT) The same criterion meets the marginal case of the abortion domain (M1,
-    imported): with a newborn below t (P = rationality or self-awareness, abortion M3), the
-    criterion and "the newborn has the status" cannot both hold. The argument from marginal cases
-    (A0136) and M1 are the same premise set applied to two populations. -/
+/-- A0142 (INCONSISTENT) A criterion of the same threshold FORM meets the marginal case of the
+    abortion domain (M1, imported): with a newborn below t (P = rationality or self-awareness,
+    abortion M3), the criterion and "the newborn has the status" cannot both hold. This theorem
+    quantifies its own P and t: it does not assume the P (sentience) or the t of
+    `same_threshold_both_domains`. The argument from marginal cases (A0136) and M1 are premise sets
+    of the same form applied to two populations. -/
 theorem same_threshold_newborn {Being : Type} (Status : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (newborn : Being)
     -- [moral premise] the capacity criterion: status exactly when P reaches t

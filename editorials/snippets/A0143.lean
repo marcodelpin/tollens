@@ -1,6 +1,6 @@
 /-
   A0143 - the democracy argument (against): the 2011 referendum and the 2026 law
-  Verdict: VALID only with the added premise `stands`; INVALID without it (countermodel `N1_without_stands_countermodel`); VALID (the reply, `N1_reply_not_against`); INCONSISTENT (the two readings together)
+  Verdict: VALID only with the added premise `stands`; INVALID without it (countermodel `N1_without_stands_countermodel`); VALID (the reply, `N1_reply_not_against`); INCONSISTENT (the two readings together, with the 2011 facts and `fear`); CONSISTENT (the two rules alone, without `fear`)
 
   STANDALONE: core Lean 4 only, no imports. The declarations below are copied
   unchanged from Proofs/Editorials/Nuclear.lean of the repository (same statements, same proofs).
@@ -40,13 +40,14 @@ theorem N1_without_stands_countermodel :
   And.intro trivial (And.intro trivial (And.intro trivial
     (And.intro (fun h _ => h) (fun h => h))))
 
-/-- A0143 (VALID) The reply drawn from Sola: the 2011 result was driven by fear ("qualche
-    referendum ideologico ... dove la paura ... l'ha fatta da padrona", F0177) and, RECONSTRUCTED,
-    a result driven by fear does not stay the popular will; with the reading that the law goes
-    against the popular will only if the rejection still stands, the law does NOT go against it. -/
+/-- A0143 (VALID) The reply drawn from Sola: the 2011 result was driven by fear (F0177 says of
+    the past referendums collectively "qualche referendum ideologico ... dove la paura ... l'ha
+    fatta da padrona"; applying it to 2011 is RECONSTRUCTED) and, RECONSTRUCTED, a result driven
+    by fear does not stay the popular will; with the reading `onlyIf` (the law goes against the
+    popular will only if the rejection still stands), the law does NOT go against it. -/
 theorem N1_reply_not_against
     (FearDriven StillTheWill Contrary : Prop)
-    -- [Sola's premise] the 2011 result was driven by fear, an interpretation (F0177, 2026)
+    -- [Sola's premise] RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011
     (fear : FearDriven)
     -- [Sola's premise] RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will
     (noStand : FearDriven -> Not StillTheWill)
@@ -55,9 +56,10 @@ theorem N1_reply_not_against
     Not Contrary :=
   fun c => noStand fear (onlyIf c)
 
-/-- A0143 (INCONSISTENT) The two readings together, with the shared facts: Ambrosi's `stands`
-    and Sola's `noStand` cannot both hold. The disagreement is on whether the 2011 result still
-    binds (an interpretive premise), not on what happened in 2011. -/
+/-- A0143 (INCONSISTENT) The two readings together with the facts `rejected` and `noVote` and
+    Sola's reading `fear`: Ambrosi's `stands` and Sola's `noStand` cannot all hold with them. The
+    two rules alone are compatible (`N1_readings_without_fear_model`): the conflict needs the 2011
+    facts and the premise that the 2011 result was driven by fear. -/
 theorem N1_readings_inconsistent
     (Rejected2011 NoVoteSince FearDriven StillTheWill : Prop)
     -- [fact] in the 2011 referendum the voters rejected nuclear power (F0176, 2026; no source given)
@@ -66,12 +68,19 @@ theorem N1_readings_inconsistent
     (noVote : NoVoteSince)
     -- [Ambrosi's premise] RECONSTRUCTED (implicit): the rejection stands until a new vote
     (stands : Rejected2011 -> NoVoteSince -> StillTheWill)
-    -- [Sola's premise] the 2011 result was driven by fear (F0177, 2026)
+    -- [Sola's premise] RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011
     (fear : FearDriven)
     -- [Sola's premise] RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will
     (noStand : FearDriven -> Not StillTheWill) :
     False :=
   noStand fear (stands rejected noVote)
+
+/-- A0143 (model) Without `fear` the two rules are compatible: with the 2011 rejection, no vote
+    since and the rejection still the popular will (all true) and the 2011 result NOT driven by
+    fear (false), both `stands` and `noStand` hold. -/
+theorem N1_readings_without_fear_model :
+    (True -> True -> True) /\ (False -> Not True) :=
+  And.intro (fun _ _ => trivial) (fun h => False.elim h)
 
 end Editorials.Referendum
 
@@ -80,3 +89,4 @@ end Editorials.Referendum
 #print axioms Editorials.Referendum.N1_without_stands_countermodel
 #print axioms Editorials.Referendum.N1_reply_not_against
 #print axioms Editorials.Referendum.N1_readings_inconsistent
+#print axioms Editorials.Referendum.N1_readings_without_fear_model

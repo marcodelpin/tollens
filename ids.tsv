@@ -139,7 +139,7 @@ A0137	argument	animal-ethics,animal-ethics/marginal-cases,abortion	animal-ethics
 A0138	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0138.lean	the objection of arbitrariness: status moves with the species norm		3	lean	4 not met: no calibration against a published formal result
 A0139	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0139.lean	the relational view: status by a relation, not by P alone		3	lean	4 not met: no calibration against a published formal result
 A0140	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0140.lean	the potentiality reply and its limit: permanent impairment		3	lean	4 not met: no calibration against a published formal result
-A0141	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0141.lean	Singer's reply: status follows the being's own capacities		3	lean	4 not met: no calibration against a published formal result
+A0141	argument	animal-ethics,animal-ethics/marginal-cases	animal-ethics/snippets/A0141.lean	a reply reconstructed from Singer: equal P, equal status		3	lean	4 not met: no calibration against a published formal result
 A0142	argument	animal-ethics,animal-ethics/marginal-cases,abortion	animal-ethics/snippets/A0142.lean	the same threshold criterion in the abortion domain (M1)		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
 A0143	argument	editorials	editorials/snippets/A0143.lean	The 2011 referendum and the 2026 law: democracy argument and reply		3	lean	4 not met: no calibration against a published formal result
 A0144	argument	editorials	editorials/snippets/A0144.lean	The delay to the first reactor: same dates, two horizons		3	lean	4 not met: no calibration against a published formal result
@@ -320,6 +320,6 @@ F0171	source	animal-ethics	animal-ethics/README.md	Narveson 1977, "Animal Rights
 F0172	source	animal-ethics	animal-ethics/README.md	Cohen 1986, "The Case for the Use of Animals in Biomedical Research", New England Journal of Medicine 315 (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
 F0173	source	animal-ethics	animal-ethics/README.md	Kittay 2005, "At the Margins of Moral Personhood", Ethics 116 (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
 F0174	source	animal-ethics	animal-ethics/README.md	Scanlon 1998, What We Owe to Each Other (as reported in the SEP entry "The Grounds of Moral Status"; not read)				
-F0175	source	animal-ethics	animal-ethics/README.md	Singer 1974, as quoted in the SEP entry "The Moral Status of Animals" (not read)				
+F0175	source	animal-ethics	animal-ethics/README.md	Singer 1974, All Animals Are Equal, Philosophic Exchange (read in a reprint; also quoted in the SEP entry "The Moral Status of Animals")				
 F0176	source	editorials	editorials/README.md	Ambrosi 2026, C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare, Il Fatto Quotidiano, 25 September 2026				
 F0177	source	editorials	editorials/README.md	Sola 2026, Il nuovo nucleare? Un si' grande quanto l'Italia, L'Opinione delle Liberta', 25 September 2026				

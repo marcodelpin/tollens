@@ -6,6 +6,8 @@
   25 September 2026 (AGAINST the return).
   F0177: Cristofaro Sola, "Il nuovo nucleare? Un si' grande quanto l'Italia", L'Opinione delle
   Liberta' (editorials section of its site), 25 September 2026 (FOR the return).
+  (Titles are transliterated to ASCII in this source file; the topic pages give the exact
+  spelling, accents included.)
 
   Each piece's main argument is reconstructed as premises and a conclusion. Explicit premises
   are quoted short in the topic pages; implicit premises are added and tagged as RECONSTRUCTED.
@@ -54,13 +56,14 @@ theorem N1_without_stands_countermodel :
   And.intro trivial (And.intro trivial (And.intro trivial
     (And.intro (fun h _ => h) (fun h => h))))
 
-/-- A0143 (VALID) The reply drawn from Sola: the 2011 result was driven by fear ("qualche
-    referendum ideologico ... dove la paura ... l'ha fatta da padrona", F0177) and, RECONSTRUCTED,
-    a result driven by fear does not stay the popular will; with the reading that the law goes
-    against the popular will only if the rejection still stands, the law does NOT go against it. -/
+/-- A0143 (VALID) The reply drawn from Sola: the 2011 result was driven by fear (F0177 says of
+    the past referendums collectively "qualche referendum ideologico ... dove la paura ... l'ha
+    fatta da padrona"; applying it to 2011 is RECONSTRUCTED) and, RECONSTRUCTED, a result driven
+    by fear does not stay the popular will; with the reading `onlyIf` (the law goes against the
+    popular will only if the rejection still stands), the law does NOT go against it. -/
 theorem N1_reply_not_against
     (FearDriven StillTheWill Contrary : Prop)
-    -- [Sola's premise] the 2011 result was driven by fear, an interpretation (F0177, 2026)
+    -- [Sola's premise] RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011
     (fear : FearDriven)
     -- [Sola's premise] RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will
     (noStand : FearDriven -> Not StillTheWill)
@@ -69,9 +72,10 @@ theorem N1_reply_not_against
     Not Contrary :=
   fun c => noStand fear (onlyIf c)
 
-/-- A0143 (INCONSISTENT) The two readings together, with the shared facts: Ambrosi's `stands`
-    and Sola's `noStand` cannot both hold. The disagreement is on whether the 2011 result still
-    binds (an interpretive premise), not on what happened in 2011. -/
+/-- A0143 (INCONSISTENT) The two readings together with the facts `rejected` and `noVote` and
+    Sola's reading `fear`: Ambrosi's `stands` and Sola's `noStand` cannot all hold with them. The
+    two rules alone are compatible (`N1_readings_without_fear_model`): the conflict needs the 2011
+    facts and the premise that the 2011 result was driven by fear. -/
 theorem N1_readings_inconsistent
     (Rejected2011 NoVoteSince FearDriven StillTheWill : Prop)
     -- [fact] in the 2011 referendum the voters rejected nuclear power (F0176, 2026; no source given)
@@ -80,12 +84,19 @@ theorem N1_readings_inconsistent
     (noVote : NoVoteSince)
     -- [Ambrosi's premise] RECONSTRUCTED (implicit): the rejection stands until a new vote
     (stands : Rejected2011 -> NoVoteSince -> StillTheWill)
-    -- [Sola's premise] the 2011 result was driven by fear (F0177, 2026)
+    -- [Sola's premise] RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011
     (fear : FearDriven)
     -- [Sola's premise] RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will
     (noStand : FearDriven -> Not StillTheWill) :
     False :=
   noStand fear (stands rejected noVote)
+
+/-- A0143 (model) Without `fear` the two rules are compatible: with the 2011 rejection, no vote
+    since and the rejection still the popular will (all true) and the 2011 result NOT driven by
+    fear (false), both `stands` and `noStand` hold. -/
+theorem N1_readings_without_fear_model :
+    (True -> True -> True) /\ (False -> Not True) :=
+  And.intro (fun _ _ => trivial) (fun h => False.elim h)
 
 end Editorials.Referendum
 
@@ -124,6 +135,12 @@ theorem N2_delay_acceptable (delay H : Nat)
 theorem N2_dates_alone_countermodel : (8 : Nat) <= 8 /\ (8 : Nat) <= 8 :=
   And.intro (Nat.le_refl 8) (Nat.le_refl 8)
 
+/-- A0144 (countermodel) What `horizon` does for `N2_delay_acceptable`: with the delay at 8 and a
+    horizon of 7, the fact premise (`delay <= 8`) holds and the conclusion (`delay <= H`) fails:
+    the dates alone do not give Sola's conclusion either. -/
+theorem N2_dates_alone_countermodel_acceptable : (8 : Nat) <= 8 /\ Not ((8 : Nat) <= 7) :=
+  And.intro (Nat.le_refl 8) (by decide)
+
 /-- A0144 (CONSISTENT) The two editorials' dates overlap: a delay of 8 (2034) satisfies both
     fact premises at once. Their opposite conclusions come from the horizons, not from the dates. -/
 theorem N2_dates_overlap : Exists fun delay : Nat => 8 <= delay /\ delay <= 8 :=
@@ -139,7 +156,9 @@ namespace Editorials.Sufficiency
     disponibili grazie ai sistemi di accumulo" (availability, explicit). The conclusion that a
     supply meeting demand exists with no nuclear power needs the RECONSTRUCTED premise that the
     non-nuclear low-carbon sources with storage deliver at least the demand (`volume`): demand
-    `D` and non-nuclear supply `N` in TWh per year. The proof uses `volume`, not `available`. -/
+    `D` and non-nuclear supply `N` in TWh per year, for one year. F0176 names no year and no
+    figure, so `volume` is a reconstruction as a comparison of annual totals. The proof uses
+    `volume`, not `available`. -/
 theorem N3_no_nuclear_needed (Available : Prop) (D N : Nat)
     -- [fact] renewables are available when needed thanks to storage and smart grids (F0176, 2026; no source given)
     (available : Available)
@@ -166,8 +185,9 @@ namespace Editorials.Demand
     as cited by F0177); solar alone is not enough ("Non basta l'energia solare"); so a supply that
     meets demand needs nuclear power (`nuc > 0`). From these premises it follows only with the
     premise that the WHOLE non-nuclear mix `N` (solar, wind, hydro, storage) falls short of
-    demand (`mixShort`), asserted in F0177 ("senza il piatto forte, che e' il nucleare, non si va
-    da nessuna parte") with no figure. -/
+    demand (`mixShort`), RECONSTRUCTED as a bound on annual totals from F0177 ("senza il piatto
+    forte ... non si va da nessuna parte"), which gives no figure for the whole mix. The proof
+    uses only `mixShort`. -/
 theorem N4_nuclear_needed (D S N : Nat)
     -- [fact] demand in 2035 is 391 TWh per year: Terna, "Adeguatezza Italia", as cited by F0177 (2026); not checked here
     (demand : D = 391)
@@ -196,33 +216,49 @@ end Editorials.Demand
 
 namespace Editorials.Disagreement
 
-/-- A0147 (INCONSISTENT) The two sufficiency premises contradict each other: Ambrosi's `volume`
-    (the non-nuclear supply covers demand, A0145) and Sola's `mixShort` (it does not, A0146).
-    This is a disagreement on an EMPIRICAL quantity, the supply the non-nuclear mix can deliver. -/
-theorem N5_sufficiency_inconsistent (D N : Nat)
-    -- [Ambrosi's premise] RECONSTRUCTED: non-nuclear supply covers demand (F0176, 2026)
-    (volume : D <= N)
-    -- [Sola's premise] the non-nuclear mix does not cover demand (F0177, 2026)
-    (mixShort : N < D) :
+/-- A0147 (INCONSISTENT) The two sufficiency premises contradict each other once the two pieces
+    are compared on the same terms: Ambrosi's `volume` (the non-nuclear supply covers demand,
+    A0145) and Sola's `mixShort` (it does not, A0146), with the comparison premises that both
+    speak of the same year and demand (`sameDemand`) and of the same non-nuclear supply
+    (`sameSupply`). Neither piece states these; they are added to compare them. On those terms the
+    disagreement is on an EMPIRICAL quantity, the supply the non-nuclear mix can deliver. -/
+theorem N5_sufficiency_inconsistent (DA NA DS NS : Nat)
+    -- [Ambrosi's premise] RECONSTRUCTED: non-nuclear supply covers demand, annual totals (F0176, 2026; no year or figure given)
+    (volume : DA <= NA)
+    -- [Sola's premise] RECONSTRUCTED: the non-nuclear mix does not cover demand (F0177, 2026; no figure given)
+    (mixShort : NS < DS)
+    -- [definition] RECONSTRUCTED, a comparison premise: the two pieces speak of the same year and the same demand
+    (sameDemand : DA = DS)
+    -- [definition] RECONSTRUCTED, a comparison premise: and of the same non-nuclear supply
+    (sameSupply : NA = NS) :
     False := by
   omega
 
-/-- A0147 (INCONSISTENT) The two horizon premises contradict each other: Ambrosi's (under eight
-    years, A0144) and Sola's (eight years acceptable, A0144). A disagreement on a VALUE: how long
-    a wait is acceptable, for goals the two pieces name differently. -/
-theorem N5_horizon_inconsistent (H : Nat)
-    -- [Ambrosi's premise] RECONSTRUCTED: the acceptable horizon is under eight years (F0176, 2026)
-    (hA : H < 8)
-    -- [Sola's premise] RECONSTRUCTED: an eight-year horizon is acceptable (F0177, 2026)
-    (hS : 8 <= H) :
+/-- A0147 (INCONSISTENT) The two horizon premises contradict each other only if the two horizons
+    are one: Ambrosi's (under eight years, A0144, for emission cuts) and Sola's (eight years
+    acceptable, A0144, for a supply without fossil fuels), with the comparison premise that the two
+    acceptable waits are the same (`sameHorizon`). The pieces judge the delay against different
+    goals, and two different horizons satisfy both (`N5_two_horizons_model`). -/
+theorem N5_horizon_inconsistent (HA HS : Nat)
+    -- [Ambrosi's premise] RECONSTRUCTED: the acceptable horizon for emission cuts is under eight years (F0176, 2026)
+    (hA : HA < 8)
+    -- [Sola's premise] RECONSTRUCTED: an eight-year horizon is acceptable for a supply without fossil fuels (F0177, 2026)
+    (hS : 8 <= HS)
+    -- [moral premise] RECONSTRUCTED, a comparison premise: the two horizons are one and the same
+    (sameHorizon : HA = HS) :
     False := by
   omega
 
-/-- A0147 (CONSISTENT) The facts the two pieces share do not decide between them: with demand at
-    391 TWh, the first reactor eight years away and the 2011 rejection, one choice of the
-    disputed quantities (non-nuclear supply `N`, horizon `H`) gives both of Ambrosi's
-    conclusions (no nuclear needed, delay too long) and another gives both of Sola's (nuclear
-    needed, delay acceptable). -/
+/-- A0147 (model) Without `sameHorizon` the two horizon premises are compatible: a horizon of 7
+    years for Ambrosi's goal and one of 8 years for Sola's satisfy both. -/
+theorem N5_two_horizons_model : Exists fun HA : Nat => Exists fun HS : Nat => HA < 8 /\ 8 <= HS :=
+  Exists.intro 7 (Exists.intro 8 (And.intro (by decide) (by decide)))
+
+/-- A0147 (CONSISTENT) The quantitative facts the two pieces share do not decide between them:
+    with demand at 391 TWh and the first reactor eight years away, one choice of the disputed
+    quantities (non-nuclear supply `N`, horizon `H`) gives both of Ambrosi's conclusions (no
+    nuclear needed, delay too long) and another gives both of Sola's (nuclear needed, delay
+    acceptable). The referendum is not in this theorem (see A0143). -/
 theorem N5_shared_facts_open :
     (Exists fun N : Nat => Exists fun H : Nat =>
       (391 <= N + 0) /\ Not (8 <= H)) /\
@@ -232,11 +268,12 @@ theorem N5_shared_facts_open :
     (Exists.intro 400 (Exists.intro 5 (And.intro (by decide) (by decide))))
     (Exists.intro 300 (Exists.intro 10 (And.intro (fun nuc h => by omega) (by decide))))
 
-/-- A0147 (VALID) The shared facts plus the disputed premises decide everything: for ANY values,
-    with demand 391 and the delay 8, the pair (`D <= N`, `H < 8`) gives Ambrosi's two
-    conclusions and the pair (`N < D`, `8 <= H`) gives Sola's. The verdicts of the two pieces
-    turn on these two quantities and on the referendum reading (A0143), on nothing else that
-    the reconstruction found. -/
+/-- A0147 (VALID) The shared quantitative facts plus the disputed premises decide the
+    quantitative conclusions: for ANY values, with demand 391 and the delay 8, the pair
+    (`D <= N`, `H < 8`) gives Ambrosi's two conclusions and the pair (`N < D`, `8 <= H`) gives
+    Sola's. The two pairs are separate hypotheses, so `N` and `H` may stand for different values
+    in each; the theorem compares annual totals for one year and demand. The referendum is not in
+    this theorem (see A0143). -/
 theorem N5_disputed_premises_decide (D N delay H : Nat)
     -- [fact] demand in 2035 is 391 TWh: Terna as cited by F0177 (2026); not contested by F0176
     (demand : D = 391)
