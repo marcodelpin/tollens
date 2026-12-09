@@ -6,6 +6,7 @@ cover the parts that decide a verdict from text: declaration scanning, error rea
 JSON-to-text conversion, statement normalisation and the control comparison."""
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -322,6 +323,45 @@ class StrictRows(unittest.TestCase):
             self.assertEqual(rc, 1, cut + ": " + out)
             self.assertIn("qualified", out)
 
+    # each verdict of a cell carries its own qualifier: a qualifier left on the first verdict does
+    # not cover a second verdict cut to its code
+    def test_one_qualifier_does_not_cover_another_verdict(self):
+        verdict = "VALID with an added premise (X1); INVALID from incidence alone (X2)"
+        snippet = self.SNIPPET.replace("Verdict: VALID", "Verdict: " + verdict) \
+            + "theorem X2_fails (kills : True) : True := kills\n"
+        en = "| A0001 (was L1) | A position | %s | X1, X2 | none |" % verdict
+        it = "| A0001 (era L1) | Una posizione | %s | X1, X2 | nessuno |"
+        ok = it % "VALIDO con una premessa aggiunta (X1); INVALIDO dalla sola incidenza (X2)"
+        rc, out = self.run_rows([en], snippet, rows_it=[ok])
+        self.assertEqual(rc, 0, out)
+        rc, out = self.run_rows([en], snippet, rows_it=[it % "VALIDO con una premessa aggiunta (X1); INVALID (X2)"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("qualified", out)
+
+    # `or` between two codes is the Italian `o` / `oppure`: neither is a qualifier, both join codes
+    def test_or_between_codes_matches_in_both_languages(self):
+        snippet = self.SNIPPET.replace("Verdict: VALID", "Verdict: VALID (X1 or X2)") \
+            + "theorem X2_holds (kills : True) : True := kills\n"
+        en = "| A0001 (was L1) | A position | VALID (X1 or X2) | X1, X2 | none |"
+        for cell in ("VALIDO (X1 o X2)", "VALIDO (X1 oppure X2)"):
+            it = "| A0001 (era L1) | Una posizione | %s | X1, X2 | nessuno |" % cell
+            rc, out = self.run_rows([en], snippet, rows_it=[it])
+            self.assertEqual(rc, 0, cell + ": " + out)
+        self.assertEqual(claims.verdict_signature("VALID (X1 or X2)")["names"], ("X1", "X2"))
+        self.assertEqual(claims.verdict_signature("VALID or INVALID"),
+                         claims.verdict_signature("VALIDO o INVALIDO"))
+
+    # the Theorems cells of the two languages cite the same theorems (order aside)
+    def test_italian_theorems_cell_differs_fails(self):
+        snippet = self.SNIPPET + "theorem ME1_feticide (kills : True) : True := kills\n"
+        en = "| A0001 (was L1) | A position | VALID | X1, ME1 | none |"
+        it = "| A0001 (era L1) | Una posizione | VALIDO | %s | nessuno |"
+        rc, out = self.run_rows([en], snippet, rows_it=[it % "ME1, X1"])
+        self.assertEqual(rc, 0, out)
+        rc, out = self.run_rows([en], snippet, rows_it=[it % "ME1"])
+        self.assertEqual(rc, 1, out)
+        self.assertIn("Theorems cell differs from the English row", out)
+
     def test_renamed_verdict_and_theorems_headers_fail(self):
         head = ["| # | Position | Outcome | Proofs | Price or condition |", "|---|---|---|---|---|"]
         rc, out = self.run_rows(["| A0001 (was L1) | A position |  | X1 | none |"], head=head)
@@ -478,6 +518,61 @@ class Hypotheses(unittest.TestCase):
         # a function symbol is vocabulary; an implication between propositions in scope is not
         text = "theorem T4 (P Q : Prop) (f : Act -> Nat) (pq : P -> Q) (np : P -> False) : True := trivial\n"
         self.assertEqual(claims.theorem_hypotheses(text, "T4"), ["pq", "np"])
+
+    def test_theorem_behind_a_modifier_or_attribute(self):
+        for prefix in ("protected theorem", "@[simp] theorem", "noncomputable theorem"):
+            text = f"{prefix} T5 (P : Prop) (p : P) : P := p\n"
+            self.assertEqual(claims.theorem_hypotheses(text, "T5"), ["p"], prefix)
+
+
+def live_output(command):
+    """stdout of a claims.py command run on the repository itself."""
+    import io
+    from contextlib import redirect_stdout
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        command()
+    return buf.getvalue()
+
+
+def live_text(rel):
+    with open(os.path.join(claims.ROOT, rel), encoding="utf-8") as f:
+        return " ".join(f.read().split())
+
+
+def between(text, start, end):
+    i = text.index(start)
+    return text[i:text.index(end, i + len(start))]
+
+
+class ReadmeAgreesWithTools(unittest.TestCase):
+    """The README and ADR 0002 state what the tools print on the repository itself."""
+
+    def test_coverage_count_is_the_tool_output(self):
+        out = live_output(claims.cmd_coverage)
+        n = re.search(r"premise coverage total: .*?(\d+) never named", out).group(1)
+        self.assertIn(f"finds {n} hypotheses of cited theorems", live_text("README.md"))
+        self.assertIn(f"trova {n} ipotesi dei teoremi citati", live_text("README.it.md"))
+
+    def test_both_kinds_of_control_are_described(self):
+        out = live_output(claims.cmd_control_claims)
+        models = int(re.search(r"(\d+) blocks model:", out).group(1))
+        if not models:
+            self.skipTest("no model: control block")
+        # with model: blocks present, a rejected control is not said to show premise use in general
+        parts = {
+            "README.md": between(live_text("README.md"), "**Lean** checks", "**`verify.sh`**"),
+            "README.it.md": between(live_text("README.it.md"), "**Lean** verifica", "**`verify.sh`**"),
+            "docs/adr/0002-verifier-scope.md":
+                between(live_text("docs/adr/0002-verifier-scope.md"), "2. **Lean", "3. **"),
+            "docs/adr/0002-verifier-scope.it.md":
+                between(live_text("docs/adr/0002-verifier-scope.it.md"), "2. **Lean", "3. **"),
+        }
+        for rel, text in parts.items():
+            self.assertIn("`proof-only`", text, rel)
+            self.assertIn("`model:`", text, rel)
+            self.assertNotIn("every negative control is rejected, so the proof uses", text, rel)
+            self.assertNotIn("a rejected control shows that the proof uses", text, rel)
 
 
 if __name__ == "__main__":

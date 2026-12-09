@@ -29,18 +29,21 @@ dimostrazione formale mostra esattamente quali sono quelle premesse.
   assioma: una dichiarazione `axiom` del progetto fa fallire la verifica, e i soli assiomi che una
   dimostrazione può usare sono quelli standard di Lean, `propext`, `Quot.sound` e `Classical.choice`.
 - **Le premesse sono classificate.** Le premesse sono etichettate per tipo nei commenti Lean
-  (`[definition]`, `[fact]`, `[moral premise]`); le premesse empiriche riportano la loro fonte; le
-  letture interpretative di un testo sono nominate nel teorema che ne ha bisogno; le disposizioni
-  normative riportano un grado di verifica in `abortion/LAWS.md` (lette alla fonte primaria oppure no).
+  (`[definition]`, `[fact]`, `[moral premise]`); una premessa empirica deve avere una fonte sulla sua
+  riga di etichetta perché la riga del suo argomento arrivi alla profondità 2, e la nota di stato di una riga
+  (`ids.tsv`) nomina una premessa ancora senza etichetta o senza fonte; le letture interpretative di
+  un testo sono nominate nel teorema che ne ha bisogno; le disposizioni normative riportano un grado
+  di verifica in `abortion/LAWS.md` (lette alla fonte primaria oppure no).
 - **Un giudizio di valore è una premessa come tutte le altre.** I principi morali o politici non
   vengono fatti passare di contrabbando come fatti né vengono esclusi: compaiono come ipotesi con un
   nome, così un lettore che respinge una conclusione può indicare il principio che respinge.
 - **Ogni riga ha un controllo negativo.** Per ogni verdetto, un file di controllo rimuove una premessa
   (oppure afferma la forma opposta, o aggiunge una premessa che il modello viola) e deve fallire la
-  compilazione per una ragione di dimostrazione, non per un errore di battitura. Questo mostra che la
-  dimostrazione pubblicata usa la premessa, non che la premessa sia necessaria; la necessità è
-  affermata solo dove è indicata una dichiarazione di modello o di contromodello
-  (`tools/controls.tsv`, colonna `claim`).
+  compilazione per una ragione di dimostrazione, non per un errore di battitura. Un controllo
+  `proof-only` (`tools/controls.tsv`, colonna `claim`) mostra che la dimostrazione pubblicata usa la
+  premessa, non che la premessa sia necessaria; un controllo `model:` mostra una proprietà del
+  modello o contromodello che nomina, e può non togliere alcuna premessa. La necessità è affermata
+  solo dove è indicata una tale dichiarazione.
 
 ## Tipi di verdetto
 
@@ -235,14 +238,19 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   ciò che si intende.
 - Una formalizzazione è una lettura di un'argomentazione. Dove un testo ammette più letture, il file
   del dominio nomina quella usata, e altre letture possono dare altri verdetti.
-- Le premesse empiriche sono etichettate e corredate di fonte, mai dimostrate; un verdetto che dipende
-  da una di esse vale quanto quella premessa.
+- Le premesse empiriche non sono mai dimostrate, e non tutte sono ancora etichettate e corredate di
+  fonte: una riga arriva alla profondità 2 solo quando ogni riga di etichetta `[fact]` del suo
+  snippet riporta una fonte (un URL, un DOI, un anno o un id di fonte registrato in `ids.tsv`), e la
+  nota di stato di una riga in `ids.tsv` nomina una premessa senza riga di etichetta o un fatto senza
+  fonte. Un verdetto che dipende da una premessa empirica vale quanto quella premessa.
 - Il nucleo di Lean 4 non ha i numeri reali: le premesse quantitative usano numeri interi su una scala
   dichiarata.
 - Tre livelli, tre ambiti (vedere `docs/adr/0002-verifier-scope.it.md`):
   - **Lean** verifica le dimostrazioni: ogni snippet compila senza alcun `sorry`, quindi i suoi
-    teoremi seguono dalle sue premesse, e ogni controllo negativo viene respinto, quindi la
-    dimostrazione usa la premessa che toglie.
+    teoremi seguono dalle sue premesse, e ogni controllo negativo viene respinto. Un controllo
+    `proof-only` respinto mostra che la dimostrazione usa la premessa che il controllo toglie; un
+    controllo `model:` respinto mostra una proprietà del modello o contromodello che nomina
+    (`tools/controls.tsv`, colonna `claim`), e può non togliere alcuna premessa.
   - **`verify.sh`** verifica la registrazione contro gli errori in buona fede di un autore attento:
     id, citazioni dei teoremi, parole chiave e qualificatori del verdetto nelle due lingue, percorsi
     nelle intestazioni degli snippet, classi dei controlli, prove della profondità, disposizioni e
@@ -261,7 +269,7 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   non che valga nel caso per cui è citata; due codici o due numeri scambiati dentro una stessa
   cella; una voce del registro spostata in un commento HTML.
 - La copertura delle premesse non è misurata. Il conteggio di copertura
-  (`python3 tools/claims.py coverage`) trova 414 ipotesi dei teoremi citati il cui nome non compare
+  (`python3 tools/claims.py coverage`) trova 401 ipotesi dei teoremi citati il cui nome non compare
   nelle pagine degli argomenti; una pagina può enunciare una premessa con altre parole, quindi il
   conteggio non misura le premesse davvero omesse. Un campione di 15 di esse, preso su un conteggio
   precedente e più piccolo, ne ha trovate 2 non dette con altre parole e 1 detta in parte; sul

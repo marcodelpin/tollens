@@ -73,13 +73,20 @@ COUNTRY_IT = {
 }
 # a provision or number of a row (`s.313`, `art. 14(2)`, `20` weeks): the same in both languages.
 # Both ends of a range count (`13-20` gives 13 and 20, so `13-29` differs); a number glued to a word
-# by a hyphen (`a1-08`, `C-13`) is part of a name, not a number of the row
-PROVISION_RE = re.compile(r"(?<![\w,])(?<!\D-)\d+(?:\.\d+)?(?:\([0-9a-z]+\))*")
+# by a hyphen (`a1-08`, `C-13`) is part of a name, not a number of the row. A range may end after a
+# subsection or an ordinal (`312(1)-317`, `13a-20a` with the feminine ordinal sign), and a
+# provision may carry a letter (`243B`)
+PROVISION_RE = re.compile(r"(?<![\w,])(?<![^\d)\u00aa\u00ba]-)\d+(?:\.\d+)?"
+                          r"(?:[A-Za-z](?![A-Za-z0-9\u00aa\u00ba]))?(?:\([0-9a-z]+\))*")
+# an Italian ordinal of a week (`12a settimana`, `13a-20a settimana`) is the number, not a provision
+# with a letter
+ORDINAL_IT_RE = re.compile(r"(\d)[a\u00aa](?=\s*-\s*\d|\s+settiman)")
 
 
 def provisions(text):
     """The provisions and numbers of a text, the Italian decimal comma read as a point."""
-    return sorted(PROVISION_RE.findall(re.sub(r"(\d),(\d)", r"\1.\2", text)))
+    text = ORDINAL_IT_RE.sub(r"\1", re.sub(r"(\d),(\d)", r"\1.\2", text))
+    return sorted(PROVISION_RE.findall(text))
 LEDGER_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\b")
 
 

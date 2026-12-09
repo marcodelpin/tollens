@@ -42,8 +42,10 @@ Markdown e in un front end di Lean, e ogni schema chiuso lascia aperto il succes
    concordino fra i file e fra le due lingue. Non è una protezione contro modifiche costruite per
    superarlo.
 2. **Lean verifica le dimostrazioni.** Uno snippet che compila dimostra i suoi teoremi dalle sue
-   premesse, e un controllo respinto mostra che la dimostrazione usa la premessa che toglie. Questa
-   parte non dipende dai controllori in `tools/`.
+   premesse. Un controllo `proof-only` respinto mostra che la dimostrazione usa la premessa che
+   toglie; un controllo `model:` respinto mostra una proprietà del modello o contromodello che
+   nomina, e può non togliere alcuna premessa (la colonna `claim` di `tools/controls.tsv` dice di
+   quale tipo è un controllo). Questa parte non dipende dai controllori in `tools/`.
 3. **Nulla di automatico verifica che il testo di una riga dica ciò che il suo teorema enuncia.**
    Se una posizione è descritta in modo equo, se un qualificatore, una negazione o un numero in una
    frase appartengono all'affermazione a cui sono legati, e se una premessa è formulata come si
@@ -52,10 +54,18 @@ Markdown e in un front end di Lean, e ogni schema chiuso lascia aperto il succes
 4. **Le sviste del gruppo 1 sono corrette ora**, ciascuna con un test unitario che fallisce sulla
    svista e passa dopo la correzione: un nome qualificato deve essere un suffisso contiguo del nome
    dichiarato; i codici vengono tolti prima di confrontare i qualificatori italiani e inglesi; le
-   righe di etichetta di un teorema sono quelle sopra di esso, così una premessa il cui commento è
-   cancellato conta come non etichettata e non alza mai la profondità; entrambi gli estremi di un
-   intervallo in una riga giuridica vengono confrontati fra le lingue; `verify.sh` esegue ogni
-   `tools/test_*.py` e fallisce su qualunque test rosso.
+   righe di etichetta di un teorema sono quelle sopra di esso o accanto ai suoi binder, così una
+   premessa il cui commento è cancellato conta come non etichettata e non alza mai la profondità;
+   entrambi gli estremi di un intervallo in una riga giuridica vengono confrontati fra le lingue;
+   `verify.sh` esegue ogni `tools/test_*.py` e fallisce su qualunque test rosso. Una revisione
+   successiva ha trovato altre sviste dello stesso gruppo, corrette allo stesso modo: ogni teorema
+   è controllato sui propri binder, anche dietro un attributo o un modificatore (`protected
+   theorem`) e quando due namespace dichiarano lo stesso nome breve; una riga di etichetta accanto
+   a un binder conta, e i binder del teorema precedente chiudono la finestra; ogni verdetto di una
+   cella è qualificato per conto suo, e `or`/`o` uniscono i codici nelle due lingue; le celle
+   Teoremi delle due lingue citano gli stessi teoremi; un intervallo giuridico che termina dopo una
+   sottosezione (`312(1)-317`), una disposizione con lettera (`243B`) e un ordinale italiano
+   (`13a-20a settimana`) sono letti per intero; un id di fonte conta solo se `ids.tsv` lo registra.
 5. **Gli schemi del gruppo 2 sono fuori ambito e registrati come rinviati.** Sono elencati nella
    sezione Limiti del README come classi di lacune, senza data di rilascio.
 6. **Una riprogettazione successiva è registrata con il suo innesco.** La riprogettazione genera le

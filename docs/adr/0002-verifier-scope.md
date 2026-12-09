@@ -37,9 +37,11 @@ a Lean front end, and each closed pattern leaves the next one open.
    checks that ids, citations, verdict keywords, snippet header paths, control classes, depth
    evidence and the bindings of the legal rows agree across the files and across the two languages.
    It is not a guard against edits crafted to pass it.
-2. **Lean checks the proofs.** A snippet that compiles proves its theorems from its premises, and a
-   rejected control shows that the proof uses the premise it removes. This part does not depend on
-   the checkers in `tools/`.
+2. **Lean checks the proofs.** A snippet that compiles proves its theorems from its premises. A
+   rejected `proof-only` control shows that the proof uses the premise it removes; a rejected
+   `model:` control shows a property of the model or countermodel it names, and may remove no
+   premise at all (the `claim` column of `tools/controls.tsv` says which kind a control is). This
+   part does not depend on the checkers in `tools/`.
 3. **Nothing automatic checks that a row's prose says what its theorem states.** Whether a
    position is described fairly, whether a qualifier, a negation or a number in a sentence belongs
    to the claim it is attached to, and whether a premise is worded as meant are reviewed by people.
@@ -47,9 +49,17 @@ a Lean front end, and each closed pattern leaves the next one open.
 4. **The slips of group 1 are fixed now**, each with a unit test that fails on the slip and passes
    after the fix: a qualified name must be a contiguous suffix of the declared name; codes are
    removed before the Italian and English qualifiers are compared; the tag lines of a theorem are
-   the ones above it, so a premise whose comment is deleted counts as untagged and never raises the
-   depth; both ends of a range in a legal row are compared across the languages; `verify.sh` runs
-   every `tools/test_*.py` and fails on any red test.
+   the ones above it or beside its binders, so a premise whose comment is deleted counts as
+   untagged and never raises the depth; both ends of a range in a legal row are compared across
+   the languages; `verify.sh` runs every `tools/test_*.py` and fails on any red test. A later
+   review found more slips of the same group, fixed the same way: every theorem is checked on its
+   own binders, also behind an attribute or a modifier (`protected theorem`) and when two
+   namespaces declare the same short name; a tag line beside a binder counts, and the binders of
+   the theorem before it close the window; each verdict of a cell is qualified on its own, and
+   `or`/`o` join codes in both languages; the Theorems cells of the two languages cite the same
+   theorems; a legal range that ends after a subsection (`312(1)-317`), a lettered provision
+   (`243B`) and an Italian ordinal (`13a-20a settimana`) are read in full; a source id counts only
+   when `ids.tsv` registers it.
 5. **The patterns of group 2 are out of scope and recorded as deferred.** They are listed in the
    Limits section of the README as gap classes, with no release date.
 6. **A later redesign is recorded with its trigger.** The redesign generates the table rows from

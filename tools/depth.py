@@ -19,9 +19,12 @@ established from the files, it counts as not met and `status_note` says why. The
      words and their sources") names the row; or the snippet tags its premises by kind (`[definition]`, `[moral premise]`, `[legal premise]`,
      `[fact]`, `[fact, stipulated]`, `[fact, by computation]`, `[EMPIRICAL ...]`, `[<author>'s
      premise]`), and every `[fact]` or `[EMPIRICAL ...]` tag carries a source on its own line (a URL,
-     a DOI, a year, a source id F0001..). A snippet with no tag does not meet it, even when the row
-     has a source column: that column cites the text, not each premise. Tags are counted per line;
-     a hypothesis without a tag line is not detected.
+     a DOI, a year, a source id F0001.. that ids.tsv registers). A snippet with no tag does not
+     meet it, even when the row has a source column: that column cites the text, not each premise.
+     Tags are counted per line. The tag lines of a theorem are those above it or beside its
+     binders; once one of its hypotheses is tagged (or a comment names it), a hypothesis of that
+     theorem without a tag line of its own does not meet it. Hypotheses declared by `variable`
+     are not checked.
   3  The row (in the English table of its topic) names an objection, reply, answer or response
      together with something Lean checks (a backticked name, a code such as BC1, another row id);
      or another row of the same table names this row in such a sentence; or (economics) the row
@@ -76,7 +79,8 @@ DEPTHS = ("1", "2", "3", "4")
 REVIEWS = ("lean", "human", "peer")
 ROW_RE = re.compile(r"^\|\s*(A\d{4})\b")
 TAG_RE = re.compile(r"\[(definition|moral premise|legal premise|fact(?:, [a-z ]+)?|EMPIRICAL[^\]]*|[A-Z][a-z]+'s premise)\]")
-SOURCE_RE = re.compile(r"https?://|doi:|\b(1[5-9]\d\d|20\d\d)\b|\bF\d{4}\b")
+SOURCE_RE = re.compile(r"https?://|doi:|\b(1[5-9]\d\d|20\d\d)\b")
+SOURCE_ID_RE = re.compile(r"\bF\d{4}\b")
 OBJ_RE = re.compile(r"\b(objections?|repl(?:y|ies|ied)|answer(?:s|ed)?|respons(?:e|es)|rebuttals?)\b", re.I)
 FORMAL_RE = re.compile(r"`[A-Za-z_][A-Za-z0-9_.']*`|\b[A-Z]{1,4}\d+[a-z]?\b|\bA\d{4}\b")
 PAIR_RE = re.compile(r"\bE\d+\s*/\s*C\d+\b")
@@ -225,12 +229,12 @@ def premises(aid, topic):
     if page:
         return True, "premises sourced on the topic page (premises and their sources)"
     text = snippet(aid, topic)
-    tags, unsourced = 0, []
+    tags, unsourced, known = 0, [], source_ids()
     for ln, line in enumerate(text.splitlines(), 1):
         for m in TAG_RE.finditer(line):
             tags += 1
             t = m.group(1)
-            if (t == "fact" or t.startswith("EMPIRICAL")) and not SOURCE_RE.search(line):
+            if (t == "fact" or t.startswith("EMPIRICAL")) and not sourced(line, known):
                 name = re.match(r"^\s*-*\s*([A-Za-z0-9_']+)\s*\[", line)
                 unsourced.append(name.group(1) if name else f"line {ln}")
     if tags == 0:
@@ -238,24 +242,24 @@ def premises(aid, topic):
     # a tag is bound to its premise: every hypothesis of a theorem the tag lines document (one of
     # its hypotheses is tagged by name, or a comment names the theorem) needs its own tag line, so
     # deleting the comment of an unsourced [fact] leaves an untagged premise, never a better result.
-    # The tag lines of a theorem are those between the declaration before it and the theorem
-    # itself: a binder of the same name tagged above another theorem (`claim`) does not count.
+    # The tag lines of a theorem are those above it, after the declaration before it, and those
+    # beside its binders; the binders of the theorem before it close that window, so a binder of
+    # the same name tagged for another theorem (`claim`) does not count. Every theorem is found by
+    # its position, so two theorems of one short name (in two namespaces) and a theorem behind an
+    # attribute or a modifier (`protected theorem`) are each checked on their own binders.
     lines = text.splitlines()
-    starts = [i for i, l in enumerate(lines) if DECL_LINE_RE.match(l)]
+    code = claims.strip_comments(text)  # the same lines, comments removed
+    starts = [i for i, l in enumerate(code.splitlines()) if DECL_LINE_RE.match(l)]
     any_tags = set(re.findall(r"^\s*--\s*([A-Za-z0-9_']+)\s*\[", text, re.M))
     comments = "\n".join(l for l in lines if l.lstrip().startswith("--"))
-    untagged = []
-    for kind, full in claims.declarations(text):
-        if kind not in ("theorem", "lemma"):
-            continue
-        short = full.split(".")[-1]
-        hyps = claims.theorem_hypotheses(text, short) or []
-        at = next((i for i, l in enumerate(lines)
-                   if re.match(r"^\s*(?:private\s+)?(?:theorem|lemma)\s+(?:\S+\.)?" + re.escape(short) + r"(?![\w'])", l)), None)
-        if at is None:
-            continue
-        prev = max([i for i in starts if i < at], default=-1)
-        own = set(re.findall(r"^\s*--\s*([A-Za-z0-9_']+)\s*\[", "\n".join(lines[prev + 1:at]), re.M))
+    untagged, floor = [], -1
+    for m in re.finditer(claims.THEOREM_PREFIX + r"([^\s(:{\[]+)", code, re.M):
+        short = m.group(1).split(".")[-1]
+        hyps, end = claims.hypotheses_from(code, m.end())
+        at, last = code.count("\n", 0, m.start()), code.count("\n", 0, end)
+        prev = max([i for i in starts if i < at] + [floor])
+        floor = last
+        own = set(re.findall(r"^\s*--\s*([A-Za-z0-9_']+)\s*\[", "\n".join(lines[prev + 1:last + 1]), re.M))
         if any(h in any_tags for h in hyps) or re.search(r"\b" + re.escape(short) + r"\b", comments):
             untagged += [h for h in hyps if h not in own and h not in untagged]
     if unsourced:
@@ -265,6 +269,24 @@ def premises(aid, topic):
         shown = ", ".join(untagged[:4]) + (", ..." if len(untagged) > 4 else "")
         return False, f"{len(untagged)} premise(s) without a tag line ({shown})"
     return True, f"{tags} premise tags, every fact sourced"
+
+
+_SOURCE_IDS = {}
+
+
+def source_ids():
+    """The source ids (F0001, ...) that ids.tsv registers."""
+    if ROOT not in _SOURCE_IDS:
+        _SOURCE_IDS[ROOT] = {r[0] for r in registry()[1] if len(r) > 1 and r[1] == "source"}
+    return _SOURCE_IDS[ROOT]
+
+
+def sourced(line, known):
+    """A tag line carries a source: a URL, a DOI, a year, or a source id that ids.tsv registers
+    (an F-id the registry does not hold, such as a typo, is not a source)."""
+    if SOURCE_RE.search(line):
+        return True
+    return any(f in known for f in SOURCE_ID_RE.findall(line))
 
 
 def objections(aid, topic, rows):

@@ -244,6 +244,30 @@ class PublishedRows(unittest.TestCase):
         self.assertRegex(lean, r"theorem CS1_classification_differs_with_consent\b")
 
 
+class Provisions(unittest.TestCase):
+    """The provisions and numbers of a row, compared across the two languages."""
+
+    def test_range_end_after_a_subsection_counts(self):
+        self.assertEqual(laws_check.provisions("ss.312(1)-317"), ["312(1)", "317"])
+        self.assertNotEqual(laws_check.provisions("ss.312(1)-317"), laws_check.provisions("ss.312(1)-319"))
+
+    def test_letter_of_a_provision_counts(self):
+        self.assertNotEqual(laws_check.provisions("art. 243B (2023)"), laws_check.provisions("art. 243A (2023)"))
+        self.assertEqual(laws_check.provisions("art. 243B (2023)"), ["2023", "243B"])
+
+    def test_italian_ordinal_range_is_the_same_range(self):
+        ordinal = "\u00aa"  # the feminine ordinal sign of `13a-20a settimana`
+        self.assertEqual(laws_check.provisions("weeks 13-20"),
+                         laws_check.provisions("13%s-20%s settimana" % (ordinal, ordinal)))
+        self.assertEqual(laws_check.provisions("weeks 13-20"), laws_check.provisions("13a-20a settimana"))
+
+    def test_italian_ordinal_week_is_its_number(self):
+        # guard: the ordinal letter is not read as a lettered provision
+        self.assertEqual(laws_check.provisions("week 12"), laws_check.provisions("12a settimana"))
+        self.assertEqual(laws_check.provisions("week 12"),
+                         laws_check.provisions("12\u00aa settimana"))
+
+
 class RowBinding(unittest.TestCase):
     """Mutations of the published pages that keep the verdict labels, the theorem cell and the
     verification level, and so must be caught by binding names, provisions and evidence per row."""
@@ -298,6 +322,11 @@ class RowBinding(unittest.TestCase):
             return "\n".join(lines)
         probs = self.check_mutated(it=edit)
         self.assertTrue(any("South Africa" in p and "29" in p for p in probs), probs)
+
+    def test_changed_letter_of_an_italian_provision_fails(self):
+        # Malta's art. 243B written 243A in Italian alone: the letter is part of the provision
+        probs = self.check_mutated(it=lambda t: t.replace("art. 243B (2023)", "art. 243A (2023)", 1))
+        self.assertTrue(any("Malta" in p and "243" in p for p in probs), probs)
 
     def test_removed_ledger_entry_of_a_p_row_fails(self):
         def drop(t):
