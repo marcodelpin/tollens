@@ -13,6 +13,9 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEPTH = os.path.join(HERE, "depth.py")
 HEADER = "id\tkind\tthemes\tpath\ttitle\talias\n"
+# the topics depth.py knows (read from its source, not imported: the import fixes its ROOT)
+with open(DEPTH, encoding="utf-8") as _f:
+    TOPICS = re.findall(r'"([^"]+)"', re.search(r"^TOPICS = \[(.*)\]$", _f.read(), re.M).group(1))
 
 
 def write(root, rel, text=""):
@@ -68,10 +71,10 @@ class Repo:
             "- **SEP** (informal): A0004 again. Agrees.",
             "",
         ]))
-        for t in ("abortion", "economics", "social-choice"):
+        for t in [x for x in TOPICS if x not in ("classics", "vagueness")]:
             page = "abortion/POSITIONS.md" if t == "abortion" else f"{t}/README.md"
             write(r, page, "# T\n")
-        for t in ("abortion", "classics", "economics", "social-choice", "vagueness"):
+        for t in TOPICS:
             write(r, f"{t}/README.it.md", "# T\n\ntesto\n")
             if not os.path.exists(os.path.join(r, t, "README.md")):
                 write(r, f"{t}/README.md", "# T\n\ntext\n")

@@ -92,6 +92,7 @@ follow; until then every page says "breadth: not yet measured".
   classical premise set (inconsistent) and the main responses (epistemicism, supervaluationism,
   degrees of truth, contextualism, nihilism) as alternative premise sets, calibrated against a
   published formal treatment and linked to the gradualism rows of the abortion domain.
+- **Court rulings** - `rulings/README.md` (A0124-A0129, `Proofs/Rulings/`). Corte costituzionale, ordinanza 207/2018 and sentenza 242/2019 (aid to suicide, the Cappato case): the court's argument from law n. 219/2017 to the partial unconstitutionality of art. 580 c.p., the positions the ruling reports against it, and a minimal conflicting set with "life is an indisponible good".
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 

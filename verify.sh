@@ -83,6 +83,7 @@ CLASSIC_IDS=$(topic_ids classics)
 ECON_IDS=$(topic_ids economics)
 SOC_IDS=$(topic_ids social-choice)
 VAGUE_IDS=$(topic_ids vagueness)
+RULING_IDS=$(topic_ids rulings)
 snip_ok=0; ctl_ok=0; total=0
 all_ok=1
 
@@ -130,8 +131,8 @@ trap 'rm -rf "$WORK"' EXIT
 "$PYTHON" tools/claims.py copies-prepare "$WORK" || { echo "COPY-CHECK FAIL: copies-prepare"; all_ok=0; }
 
 # --- the ID lists must match the files exactly, each table in its own topic directory ---
-TOPICS="abortion classics economics social-choice vagueness"
-listed=$(printf '%s\n' $IDS $CLASSIC_IDS $ECON_IDS $SOC_IDS $VAGUE_IDS | sort)
+TOPICS="abortion classics economics social-choice vagueness rulings"
+listed=$(printf '%s\n' $IDS $CLASSIC_IDS $ECON_IDS $SOC_IDS $VAGUE_IDS $RULING_IDS | sort)
 dups=$(printf '%s\n' "$listed" | uniq -d | paste -sd' ' -)
 if [ -n "$dups" ]; then echo "ID-CHECK FAIL: duplicate ids in ids.tsv: $dups"; all_ok=0; fi
 for t in $TOPICS; do
@@ -259,6 +260,13 @@ echo "== Vagueness =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $VAGUE_IDS; do check_id "$id" vagueness; done
 echo "TOTAL $total vagueness items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
+{ [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
+
+echo
+echo "== Court rulings =="
+snip_ok=0; ctl_ok=0; total=0
+for id in $RULING_IDS; do check_id "$id" rulings; done
+echo "TOTAL $total ruling items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
 { [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
 
 # --- every snippet declaration must be the library declaration it copies (elaborated, pp.all) ---

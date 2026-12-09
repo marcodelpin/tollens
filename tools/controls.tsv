@@ -301,3 +301,14 @@ A0117	A0117.2	V8_induced_control	app-type-mismatch	proof-only
 A0117	A0117.3	V8_heap_instance_control	unsolved-goals	proof-only
 A0118	A0118.1	V9_continuum_control	app-type-mismatch,tactic-rewrite	proof-only
 A0118	A0118.2	V9_gradualism_control	omega	model:V9_gradualism_as_degrees
+A0124	A0124.1	law219_step_control	app-type-mismatch	proof-only
+A0125	A0125.1	unconstitutional_in_part_control	app-type-mismatch	proof-only
+A0125	A0125.2	without_ratio_control	decide	model:without_ratio_countermodel
+A0126	A0126.1	state_position_control	type-mismatch	proof-only
+A0127	A0127.1	court_vs_indisponibility_control	app-type-mismatch	proof-only
+A0127	A0127.2	no_case_control	decide	model:no_case_model
+A0127	A0127.3	no_lawful_control	decide	model:no_lawful_model
+A0127	A0127.4	no_ratio_control	decide	model:no_ratio_model
+A0127	A0127.5	no_indisponible_control	decide	model:no_indisponible_model
+A0128	A0128.1	strong_indisponibility_vs_law219_control	app-type-mismatch	proof-only
+A0129	A0129.1	exemption_scope_control	app-type-mismatch	proof-only

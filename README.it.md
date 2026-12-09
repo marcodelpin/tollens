@@ -101,6 +101,7 @@ pagina dice "ampiezza: non ancora misurata".
   supervalutazionismo, gradi di verità, contestualismo, nichilismo) come insiemi alternativi di
   premesse, calibrati su una trattazione formale pubblicata e collegati alle righe sul gradualismo
   del dominio dell'aborto.
+- **Sentenze** - `rulings/README.it.md` (A0124-A0129, `Proofs/Rulings/`). Corte costituzionale, ordinanza 207/2018 e sentenza 242/2019 (aiuto al suicidio, caso Cappato): l'argomento della Corte dalla legge n. 219/2017 all'illegittimità parziale dell'art. 580 c.p., le posizioni contrarie riportate dalla sentenza, e un insieme minimo in contrasto con "la vita è un bene indisponibile".
 - **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
   usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
 

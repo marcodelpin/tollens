@@ -117,6 +117,12 @@ A0115	argument	vagueness,vagueness/sorites	vagueness/snippets/A0115.lean	context
 A0116	argument	vagueness,vagueness/sorites	vagueness/snippets/A0116.lean	nihilism: "heap" applies to nothing	V7	2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
 A0117	argument	vagueness,vagueness/sorites	vagueness/snippets/A0117.lean	calibration: supervenience, tolerance and connectedness (Dzhafarov)	V8	2	lean	3 not met: no objection or reply formalized; 4 met: named in an agreeing calibration bullet
 A0118	argument	vagueness,vagueness/sorites,abortion/gradualism	vagueness/snippets/A0118.lean	the same tolerance structure in the gradualism rows of the abortion domain	V9	3	lean	4 not met: no calibration against a published formal result
+A0124	argument	rulings	rulings/snippets/A0124.lean	Cappato ruling: the step from law 219/2017 to a lawful decision to accept death		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0125	argument	rulings	rulings/snippets/A0125.lean	Cappato ruling: art. 580 c.p. unconstitutional in part, the equal-treatment premise		3	lean	4 not met: no calibration against a published formal result
+A0126	argument	rulings	rulings/snippets/A0126.lean	Cappato ruling: the position of the Avvocatura generale dello Stato		3	lean	4 not met: no calibration against a published formal result
+A0127	argument	rulings	rulings/snippets/A0127.lean	Cappato ruling: the court's premises against indisponibility of life, minimal conflicting set		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0128	argument	rulings	rulings/snippets/A0128.lean	Cappato ruling: strong indisponibility against law 219/2017		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0129	argument	rulings	rulings/snippets/A0129.lean	Cappato ruling: the scope of the exemption from punishment		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
 F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
 F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
 F0003	source	abortion	abortion/POSITIONS.md	McMahan				
@@ -269,3 +275,7 @@ F0149	source	vagueness	vagueness/README.md	Unger 1979 (as reported in the SEP en
 F0150	source	vagueness	vagueness/README.md	Wheeler 1979 (as reported in the SEP entry "Sorites Paradox"; not read)				
 F0151	source	vagueness	vagueness/README.md	Dzhafarov 2019, A note on the reverse mathematics of the sorites, The Review of Symbolic Logic 12, 30-36 (arXiv 1610.00213)				
 F0152	source	vagueness	vagueness/README.md	Dzhafarov and Dzhafarov 2010, Theoria 76 (as restated in Dzhafarov 2019)				
+F0156	source	rulings	rulings/README.md	Corte costituzionale, sentenza n. 242/2019, Gazzetta Ufficiale 1a Serie Speciale n. 48 of 27-11-2019 (official text, read)				
+F0157	source	rulings	rulings/README.md	Corte costituzionale, ordinanza n. 207/2018, Gazzetta Ufficiale 1a Serie Speciale n. 46 of 21-11-2018 (official text, read)				
+F0158	source	rulings	rulings/README.md	Codice penale, art. 580, text in force on Normattiva (read)				
+F0159	source	rulings	rulings/README.md	Law 22 December 2017 n. 219, arts. 1 and 2, text in force on Normattiva (read)				
