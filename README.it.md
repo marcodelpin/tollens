@@ -11,8 +11,8 @@ conclusione viene respinta, almeno una delle premesse che la implicano deve cade
 dimostrazione formale mostra esattamente quali sono quelle premesse.
 
 > **Stato e livello di validazione.** Scritto con l'assistenza dell'IA. Che cosa è verificato da
-> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (118
-> snippet autonomi compilano, 118 controlli negativi vengono respinti per la ragione prevista). Che
+> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (147
+> snippet autonomi compilano, 147 controlli negativi vengono respinti per la ragione prevista). Che
 > cosa NON è verificato da una macchina: se una premessa è vera, se una formalizzazione è una lettura
 > fedele della sua fonte, e se una citazione o un riferimento normativo è esatto. Il lavoro non è
 > stato sottoposto a revisione paritaria. Uso previsto: materiale di consultazione e di ricerca,
@@ -132,7 +132,8 @@ per ogni riga.
 
 Tutto può essere ricontrollato senza fidarsi di questo testo. Per ogni riga il repository contiene,
 nella directory `<topic>` del suo dominio (`abortion/`, `classics/`, `economics/`,
-`social-choice/`, `vagueness/`):
+`social-choice/`, `vagueness/`, `end-of-life/`, `free-will/`, `rulings/`, `animal-ethics/`,
+`editorials/`):
 
 - `<topic>/snippets/<id>.lean` - un file Lean autonomo (solo il nucleo, nessun import) con le
   dichiarazioni che la riga cita, copiate senza modifiche da `Proofs/` (con incorporate le
@@ -151,8 +152,9 @@ lean abortion/snippets/A0001.lean   # one row
 ```
 
 `verify.sh` stampa una riga per ogni riga della tabella, per esempio
-`A0001 snippet=OK control=REJECTED axioms=propext`, chiude ciascuna delle sue cinque tabelle (posizioni,
-argomentazioni classiche, economia, scelta sociale, vaghezza) con un totale, ed esce con 0 solo se ogni verifica passa.
+`A0001 snippet=OK control=REJECTED axioms=propext`, chiude ciascuna delle sue dieci tabelle (posizioni,
+argomentazioni classiche, economia, scelta sociale, vaghezza, fine vita, libero arbitrio, sentenze,
+etica animale, editoriali) con un totale, ed esce con 0 solo se ogni verifica passa.
 `snippet=OK`: il file autonomo compila senza errori e senza alcun `sorry`, e ogni `#print axioms` al
 suo interno ha prodotto un resoconto. `control=REJECTED`: i gemelli compilano senza alcun `sorry`, e
 ogni blocco di controllo fallisce la compilazione per un fallimento di dimostrazione (obiettivi non
@@ -185,7 +187,7 @@ una riga riceve un'altra etichetta o compare in un secondo dominio.
 | Lettera | Tipo | Esempio |
 |---|---|---|
 | A | argomento: una riga verificata (uno snippet, un controllo negativo, un verdetto) | A0045 |
-| F | fonte: un libro, un articolo, una sentenza, una legge, una formalizzazione citata da una riga (registrate finora per le pagine di aborto, argomentazioni classiche, scelta sociale e vaghezza; le fonti di economia sono citate con titolo e link sulla riga della loro premessa, non ancora come id F) | F0014 |
+| F | fonte: un libro, un articolo, una sentenza, una legge, una formalizzazione citata da una riga (registrate finora per tutte le pagine tranne economia; le fonti di economia sono citate con titolo e link sulla riga della loro premessa, non ancora come id F) | F0014 |
 | P | premessa (riservata, non ancora assegnata) | |
 | C | concetto (riservata, non ancora assegnata) | |
 
@@ -246,7 +248,7 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   input della dimostrazione. Fino ad
   allora un `verify.sh` verde non garantisce che la formulazione di una riga corrisponda al suo
   teorema: riga e snippet sono entrambi pubblici e si possono confrontare.
-- La copertura delle premesse non è misurata. Il conteggio di copertura trova 326 ipotesi dei teoremi
+- La copertura delle premesse non è misurata. Il conteggio di copertura trova 414 ipotesi dei teoremi
   citati il cui nome non compare nelle pagine degli argomenti; in un campione di 15 di esse, 2 non
   erano dette con altre parole e 1 lo era in parte. La quota sul totale delle ipotesi non è nota.
 

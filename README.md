@@ -11,8 +11,8 @@ least one of the premises that entail it has to go, and a formal proof shows exa
 those are.
 
 > **Status and validation level.** Written with AI assistance. What is machine-checked: every
-> theorem compiles with no `sorry`, and `verify.sh` re-checks every row (118 standalone snippets
-> compile, 118 negative controls are rejected for the intended reason). What is NOT checked by a
+> theorem compiles with no `sorry`, and `verify.sh` re-checks every row (147 standalone snippets
+> compile, 147 negative controls are rejected for the intended reason). What is NOT checked by a
 > machine: whether a premise is true, whether a formalization is a faithful reading of its source,
 > and whether a quotation or a legal reference is exact. The work has not been peer-reviewed.
 > Intended use: reference and research material, open to review; report an error by naming the
@@ -120,7 +120,8 @@ every row.
 ## How to verify
 
 Everything can be re-checked without trusting this text. For every row the repository holds, in the directory `<topic>` of its domain (`abortion/`,
-`classics/`, `economics/`, `social-choice/`, `vagueness/`):
+`classics/`, `economics/`, `social-choice/`, `vagueness/`, `end-of-life/`, `free-will/`, `rulings/`,
+`animal-ethics/`, `editorials/`):
 
 - `<topic>/snippets/<id>.lean` - a standalone Lean file (core only, no imports) with the declarations the
   row cites, copied unchanged from `Proofs/` (with the `Proofs/Core/` definitions they use inlined),
@@ -137,7 +138,8 @@ lean abortion/snippets/A0001.lean   # one row
 ```
 
 `verify.sh` prints one line per row, for example `A0001 snippet=OK control=REJECTED axioms=propext`,
-ends each of its five tables (positions, classic arguments, economics, social choice, vagueness) with a total, and exits 0
+ends each of its ten tables (positions, classic arguments, economics, social choice, vagueness, end of life,
+free will, court rulings, animal ethics, editorials) with a total, and exits 0
 only if every check passes. `snippet=OK`: the standalone file compiles with no error and no `sorry`,
 and every `#print axioms` in it produced a report. `control=REJECTED`: the twins compile with no
 `sorry`, and every control block fails to compile because of a proof failure (unsolved goals, a type
@@ -168,7 +170,7 @@ relabelled or appears in a second domain.
 | Letter | Kind | Example |
 |---|---|---|
 | A | argument: a verified row (a snippet, a negative control, a verdict) | A0045 |
-| F | source: a book, an article, a ruling, a statute, a formalization a row cites (registered so far for the abortion, classics, social-choice and vagueness pages; the economics sources are cited with title and link on the line of their premise, not yet as F ids) | F0014 |
+| F | source: a book, an article, a ruling, a statute, a formalization a row cites (registered so far for every page except economics; the economics sources are cited with title and link on the line of their premise, not yet as F ids) | F0014 |
 | P | premise (reserved, not yet assigned) | |
 | C | concept (reserved, not yet assigned) | |
 
@@ -222,7 +224,7 @@ Cite two things: the version of Tollens and the id of the element.
   manifest, which is checked to exist but not to hold in the case it is credited for; the
   premise-coverage count, which can miss a proof input. Until then, a reader should not take a green `verify.sh` as proof that a
   row's wording matches its theorem: the row and the snippet are both public, and can be compared.
-- Premise coverage is not measured. The coverage count finds 326 hypotheses of cited theorems whose
+- Premise coverage is not measured. The coverage count finds 414 hypotheses of cited theorems whose
   names do not appear in the argument pages; in a sample of 15 of them, 2 were not stated in other
   words and 1 was stated in part. The share over all hypotheses is not known.
 
