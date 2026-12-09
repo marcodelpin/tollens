@@ -92,6 +92,7 @@ follow; until then every page says "breadth: not yet measured".
   classical premise set (inconsistent) and the main responses (epistemicism, supervaluationism,
   degrees of truth, contextualism, nihilism) as alternative premise sets, calibrated against a
   published formal treatment and linked to the gradualism rows of the abortion domain.
+- **End of life** - `end-of-life/README.md` (A0119-A0123, `Proofs/EndOfLife/`). The premises of the abortion domain applied unchanged to euthanasia, withdrawal of treatment, palliative sedation and assisted suicide, with the premise sets that are consistent across both domains and the minimal ones that are not.
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 

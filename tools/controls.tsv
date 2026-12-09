@@ -301,3 +301,13 @@ A0117	A0117.2	V8_induced_control	app-type-mismatch	proof-only
 A0117	A0117.3	V8_heap_instance_control	unsolved-goals	proof-only
 A0118	A0118.1	V9_continuum_control	app-type-mismatch,tactic-rewrite	proof-only
 A0118	A0118.2	V9_gradualism_control	omega	model:V9_gradualism_as_degrees
+A0119	A0119.1	EL1_vae_ban_from_future_control	tactic-assumption	proof-only
+A0119	A0119.2	EL1_future_model_control	decide	model:EL1_future_account_model
+A0120	A0120.1	EL2_ban_refusal_killing_inconsistent_control	tactic-assumption	proof-only
+A0120	A0120.2	EL2_letting_die_model_control	decide	model:EL2_letting_die_model
+A0121	A0121.1	EL3_sedation_permitted_control	tactic-assumption	proof-only
+A0121	A0121.2	EL3_double_effect_model_control	decide	model:EL3_double_effect_model
+A0122	A0122.1	EL4_assistance_forbidden_control	tactic-assumption	proof-only
+A0122	A0122.2	EL4_assistance_permitted_control	tactic-assumption	proof-only
+A0123	A0123.1	EL5_equivalence_inconsistent_control	tactic-assumption	proof-only
+A0123	A0123.2	EL5_two_domain_model_control	decide	model:EL5_two_domain_model
