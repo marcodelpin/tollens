@@ -213,7 +213,7 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   ripartizione delle licenze nel suo messaggio, repository, versione); GitHub lo mostra come "Cite this repository". La prima release
   riceverà un DOI; quando esiste, si cita il DOI della versione usata invece dell'indirizzo del
   repository.
-- L'elemento: il suo id, per esempio "Tollens 1.0.0-rc, A0045". Un vecchio codice (K12, L8, ...) si
+- L'elemento: il suo id, per esempio "Tollens 1.0.0, A0045". Un vecchio codice (K12, L8, ...) si
   risolve ancora: si cerca nella colonna `alias` di `ids.tsv` oppure si esegue
   `python3 tools/ids.py resolve K12`.
 - Un file esatto: quando una citazione deve indicare un singolo file così com'era (uno snippet, un

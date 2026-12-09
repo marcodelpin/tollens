@@ -15,7 +15,7 @@ authors:
   - family-names: Del Pin
     given-names: Marco
 repository-code: "https://github.com/marcodelpin/tollens"
-version: 1.0.0-rc
+version: 1.0.0
 abstract: >-
   Arguments from ethics, philosophy, law, economics, social choice and
   vagueness, each formalized in Lean 4 with its premises written out: a
