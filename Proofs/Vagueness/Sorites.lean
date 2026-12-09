@@ -13,7 +13,7 @@
   of the literature are represented by their finite sub-scales (see the README of the topic for
   what this does and does not capture).
 
-  Each block below (one per id) is self-contained: the snippet `vagueness/snippets/V<n>.lean` is
+  Each block below (one per id) is self-contained: the snippet `vagueness/snippets/<id>.lean` is
   the block copied unchanged.
 -/
 

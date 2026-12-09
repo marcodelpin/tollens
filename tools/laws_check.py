@@ -71,8 +71,10 @@ COUNTRY_IT = {
     "Malta": "Malta", "Ireland": "Irlanda", "Canada": "Canada", "New Zealand": "Nuova Zelanda",
     "Israel": "Israele", "Russia": "Russia", "South Korea": "Corea del Sud", "South Africa": "Sudafrica",
 }
-# a provision or number of a row (`s.313`, `art. 14(2)`, `20` weeks): the same in both languages
-PROVISION_RE = re.compile(r"(?<![\w,-])\d+(?:\.\d+)?(?:\([0-9a-z]+\))*")
+# a provision or number of a row (`s.313`, `art. 14(2)`, `20` weeks): the same in both languages.
+# Both ends of a range count (`13-20` gives 13 and 20, so `13-29` differs); a number glued to a word
+# by a hyphen (`a1-08`, `C-13`) is part of a name, not a number of the row
+PROVISION_RE = re.compile(r"(?<![\w,])(?<!\D-)\d+(?:\.\d+)?(?:\([0-9a-z]+\))*")
 
 
 def provisions(text):

@@ -47,8 +47,9 @@
 # a verdict has a P-only verification cell, the census and summary counts match the table, the two
 # editions carry the same labels and verification status, listed rows keep their qualified terms,
 # and no reference to unpublished working documents remains.
-# Voice (`python3 -m unittest tools/test_voice.py`): no page and no Lean comment tells a side which
-# argument to use, and the withdrawn sentences stay withdrawn.
+# Unit tests (`python3 -m unittest tools/test_<name>.py`, every such file): the tests of the
+# checkers, each failing on the mistake it was written for; among them the voice test: no page and
+# no Lean comment tells a side which argument to use, and the withdrawn sentences stay withdrawn.
 # Depth and review (`python3 tools/depth.py derive` and `lines`): the depth, review and status_note
 # columns of ids.tsv must equal the values derived from the files, and each topic page (EN and IT)
 # must open with the status line generated from them.
@@ -121,10 +122,17 @@ printf '%s\n' "$claimcheck"
 if ! lawscheck=$("$PYTHON" tools/laws_check.py 2>&1); then all_ok=0; fi
 printf '%s\n' "$lawscheck"
 
-# --- voice and scope: no advice to a side, no withdrawn sentence, in any page or Lean comment ---
-if ! voicecheck=$("$PYTHON" -m unittest tools/test_voice.py 2>&1); then
-  printf '%s\n' "$voicecheck"; echo "VOICE-CHECK FAIL: tools/test_voice.py"; all_ok=0
-else echo "voice: OK"; fi
+# --- unit tests of the checkers, voice included (no advice to a side, no withdrawn sentence) ---
+ntests=0
+for t in tools/test_*.py; do
+  [ -f "$t" ] || continue
+  ntests=$((ntests + 1))
+  if ! unitcheck=$("$PYTHON" -m unittest "$t" 2>&1); then
+    printf '%s\n' "$unitcheck" | tail -n 30; echo "UNIT-TEST FAIL: $t"; all_ok=0
+  fi
+done
+if [ "$ntests" -eq 0 ]; then echo "UNIT-TEST FAIL: no tools/test_*.py found"; all_ok=0
+else echo "unit tests: $ntests file(s) run"; fi
 
 # --- depth and review: ids.tsv holds the derived values, each topic page the generated status line ---
 if ! depthcheck=$("$PYTHON" tools/depth.py derive 2>&1); then

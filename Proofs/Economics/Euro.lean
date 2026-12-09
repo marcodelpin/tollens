@@ -15,7 +15,7 @@
   type that satisfies a short list of algebraic laws, declared as explicit hypotheses, and
   the integers are shown to satisfy them.
 
-  Each block below (one per id) is self-contained: the snippet `economics/snippets/X<n>.lean` is the
+  Each block below (one per id) is self-contained: the snippet `economics/snippets/<id>.lean` is the
   block copied unchanged.
 -/
 

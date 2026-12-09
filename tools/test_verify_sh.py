@@ -48,5 +48,40 @@ class CrlfFromPython(unittest.TestCase):
         self.assertEqual(self.run_bash(body, "x: depends on axioms: [propext]\r\n").strip(), "CLEAN")
 
 
+@unittest.skipUnless(shutil.which("bash"), "bash not found")
+class UnitTestsStep(unittest.TestCase):
+    """verify.sh runs every tools/test_*.py, not only the voice test: a red test in any of them
+    makes ALL VERIFIED impossible."""
+
+    def step(self):
+        with open(VERIFY, encoding="utf-8") as f:
+            text = f.read()
+        start = text.index("# --- unit tests of the checkers")
+        end = text.index("\n# ---", start + 1)
+        return text[start:end]
+
+    def run_step(self, tests):
+        import sys
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "tools"))
+            for name, body in tests.items():
+                with open(os.path.join(d, "tools", name), "w", encoding="utf-8") as f:
+                    f.write("import unittest\nclass T(unittest.TestCase):\n    def test_x(self):\n"
+                            "        %s\n" % body)
+            script = 'PYTHON="%s"; all_ok=1\n%s\necho "all_ok=$all_ok"\n' % (sys.executable, self.step())
+            r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, cwd=d)
+            return r.stdout
+
+    def test_a_red_test_other_than_voice_fails_the_run(self):
+        out = self.run_step({"test_voice.py": "pass", "test_claims.py": "self.fail('red')"})
+        self.assertIn("all_ok=0", out)
+        self.assertIn("UNIT-TEST FAIL: tools/test_claims.py", out)
+
+    def test_all_green_keeps_the_run(self):
+        out = self.run_step({"test_voice.py": "pass", "test_claims.py": "pass"})
+        self.assertIn("all_ok=1", out)
+        self.assertIn("unit tests: 2 file(s) run", out)
+
+
 if __name__ == "__main__":
     unittest.main()

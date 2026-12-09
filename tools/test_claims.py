@@ -284,6 +284,18 @@ class StrictRows(unittest.TestCase):
         rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | Ns.X1 | none |"], snippet)
         self.assertEqual(rc, 0, out)
 
+    # a qualified name is a contiguous suffix of the declared one: `Classics.spinoza_p7` does not
+    # name `Classics.Spinoza.spinoza_p7`, which needs `Spinoza.` or `Classics.Spinoza.`
+    def test_qualifier_skipping_a_namespace_fails(self):
+        snippet = self.SNIPPET.replace("theorem X1_holds", "namespace Outer\nnamespace Inner\ntheorem X1_holds") \
+            + "end Inner\nend Outer\n"
+        rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | Outer.X1 | none |"], snippet)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("Outer.X1", out)
+        for good in ("Inner.X1", "Outer.Inner.X1", "X1"):
+            rc, out = self.run_rows(["| A0001 (was L1) | A position | VALID | %s | none |" % good], snippet)
+            self.assertEqual(rc, 0, good + ": " + out)
+
     # the Italian verdict says what the English one says, qualifiers included
     def test_italian_verdict_without_qualifier_fails(self):
         snippet = self.SNIPPET.replace("Verdict: VALID", "Verdict: VALID with an added premise (X1)")
@@ -295,6 +307,20 @@ class StrictRows(unittest.TestCase):
         ok = "| A0001 (era L1) | Una posizione | VALIDO con una premessa aggiunta (X1) | X1 | nessuno |"
         rc, out = self.run_rows([en], snippet, rows_it=[ok])
         self.assertEqual(rc, 0, out)
+
+    # the letters of a code are not a qualifier: an Italian cell cut to `VALID (CN1)` is bare
+    def test_italian_verdict_cut_to_its_code_fails(self):
+        snippet = self.SNIPPET.replace("Verdict: VALID", "Verdict: VALID with an added premise (CN1)") \
+            .replace("X1_holds", "CN1_holds")
+        en = "| A0001 (was L1) | A position | VALID with an added premise (CN1) | CN1 | none |"
+        ok = "| A0001 (era L1) | Una posizione | VALIDO con una premessa aggiunta (CN1) | CN1 | nessuno |"
+        rc, out = self.run_rows([en], snippet, rows_it=[ok])
+        self.assertEqual(rc, 0, out)
+        for cut in ("VALID (CN1)", "VALID (CN1 e CN1)"):
+            it = "| A0001 (era L1) | Una posizione | %s | CN1 | nessuno |" % cut
+            rc, out = self.run_rows([en], snippet, rows_it=[it])
+            self.assertEqual(rc, 1, cut + ": " + out)
+            self.assertIn("qualified", out)
 
     def test_renamed_verdict_and_theorems_headers_fail(self):
         head = ["| # | Position | Outcome | Proofs | Price or condition |", "|---|---|---|---|---|"]

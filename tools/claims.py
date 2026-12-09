@@ -227,6 +227,8 @@ CODE = r"[A-Z][A-Za-z]*\d+[a-z]?"
 # a parenthesized group that opens with one or more codes, possibly followed by text:
 # '(ME1)', '(ME1, with the clinical premise ...)', '(M5 and EQ4 are separate VALID steps)'
 PAREN_CODES_RE = re.compile(r"^\s*(" + CODE + r"(?:\s*(?:,|and|ed|e|/)\s*" + CODE + r")*)(?=$|[\s,;:.])")
+# a run of codes anywhere in a cell, with the connectors between them ('CN1', 'TR1 and DR7')
+CODE_RUN_RE = re.compile(r"\b" + CODE + r"(?:\s*(?:,|and|ed|e|/)\s*" + CODE + r")*\b")
 # Lean names a row may cite that are not declared in this repository (Lean core); a cited name
 # that is neither here, nor in a snippet, nor in the library is an unknown name and fails.
 EXTERNAL = {"Classical.choice", "Function.cantor_injective", "Nat.succ",
@@ -302,8 +304,10 @@ def markdown_tables(lines):
 def resolves(name, fulls):
     """True if name (a short or qualified name, or a code such as DR8 standing for `DR8_...`) names
     one of the fully qualified declarations fulls: the last component matches, and the qualifier,
-    if any, is a run of namespaces of that declaration (`Abortion.C3` for
-    `Abortion.Arguments.C3_viability_vs_intrinsic_status`; `TypoNamespace.C3` names nothing)."""
+    if any, is the run of namespaces directly above it, so that the name is a contiguous suffix of
+    the declared one (`Arguments.C3` and `Abortion.Arguments.C3` for
+    `Abortion.Arguments.C3_viability_vs_intrinsic_status`; `Abortion.C3`, which skips a namespace,
+    and `TypoNamespace.C3` name nothing)."""
     parts = name.split(".")
     qual, last = parts[:-1], parts[-1]
     is_code = re.fullmatch(CODE, last) is not None
@@ -312,7 +316,7 @@ def resolves(name, fulls):
         if not (fp[-1] == last or (is_code and fp[-1].startswith(last + "_"))):
             continue
         ns = fp[:-1]
-        if not qual or any(ns[k:k + len(qual)] == qual for k in range(len(ns) - len(qual) + 1)):
+        if not qual or (len(qual) <= len(ns) and ns[len(ns) - len(qual):] == qual):
             return True
     return False
 
@@ -389,7 +393,10 @@ def verdict_signature(cell):
     # digit run inside a word or a decade ('1970s', "'70") is not a number of the claim
     nums = tuple(sorted(n.replace(",", ".") for n in
                         re.findall(r"(?<![A-Za-z_0-9.,'])\d+(?:[.,]\d+)?(?![A-Za-z_0-9'])", plain)))
-    qualified = bool(re.search(r"[^\W\d_]{2,}", VERDICT_KW_RE.sub(" ", plain)))
+    # the letters of a code ('CN1', 'TR1 and DR7') are not words that qualify the verdict: a cell
+    # reduced to `INCONSISTENT (CN1)` is bare
+    words = CODE_RUN_RE.sub(" ", VERDICT_KW_RE.sub(" ", plain))
+    qualified = bool(re.search(r"[^\W\d_]{2,}", words))
     return {"keywords": kws, "names": names, "numbers": nums, "qualified": qualified}
 
 

@@ -287,6 +287,18 @@ class RowBinding(unittest.TestCase):
         probs = self.check_mutated(it=lambda t: t.replace("Legge penale s.313:", "Legge penale s.312:", 1))
         self.assertTrue(any("Israel" in p for p in probs), probs)
 
+    def test_changed_end_of_an_italian_range_fails(self):
+        # South Africa's gestational range: both ends are numbers of the row, so 13-20 becoming
+        # 13-29 in Italian alone fails
+        def edit(t):
+            lines = t.split("\n")
+            k = next(k for k, l in enumerate(lines) if l.startswith("| Sudafrica |"))
+            self.assertIn("settimane 13-20", lines[k])
+            lines[k] = lines[k].replace("settimane 13-20", "settimane 13-29", 1)
+            return "\n".join(lines)
+        probs = self.check_mutated(it=edit)
+        self.assertTrue(any("South Africa" in p and "29" in p for p in probs), probs)
+
     def test_removed_ledger_entry_of_a_p_row_fails(self):
         def drop(t):
             return "\n".join(l for l in t.split("\n")

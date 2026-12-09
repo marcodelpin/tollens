@@ -82,6 +82,9 @@ FORMAL_RE = re.compile(r"`[A-Za-z_][A-Za-z0-9_.']*`|\b[A-Z]{1,4}\d+[a-z]?\b|\bA\
 PAIR_RE = re.compile(r"\bE\d+\s*/\s*C\d+\b")
 DOC_THM_RE = re.compile(r"/--((?:(?!-/).)*)-/\s*(?:@\[[^\]]*\]\s*)*(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_.']*)", re.S)
 ID_RANGE_RE = re.compile(r"\bA(\d{4})(?:\s*-\s*A(\d{4}))?\b")
+# the first line of a declaration (theorem, def, structure, ...), which closes the tag block above it
+DECL_LINE_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
+                          r"(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque|example)\b")
 INFORMAL_RE = re.compile(r"\binformal\b|\bno machine-checked formali[sz]ation\b[^.;]*\bfound\b", re.I)
 REVIEW_FILE = "tools/reviews.tsv"
 STATUS_PREFIX = {"en": "Status of the analysis:", "it": "Stato dell'analisi:"}
@@ -234,17 +237,27 @@ def premises(aid, topic):
         return False, "premises not tagged by kind in the snippet"
     # a tag is bound to its premise: every hypothesis of a theorem the tag lines document (one of
     # its hypotheses is tagged by name, or a comment names the theorem) needs its own tag line, so
-    # deleting the comment of an unsourced [fact] leaves an untagged premise, never a better result
-    named_tags = set(re.findall(r"^\s*--\s*([A-Za-z0-9_']+)\s*\[", text, re.M))
-    comments = "\n".join(l for l in text.splitlines() if l.lstrip().startswith("--"))
+    # deleting the comment of an unsourced [fact] leaves an untagged premise, never a better result.
+    # The tag lines of a theorem are those between the declaration before it and the theorem
+    # itself: a binder of the same name tagged above another theorem (`claim`) does not count.
+    lines = text.splitlines()
+    starts = [i for i, l in enumerate(lines) if DECL_LINE_RE.match(l)]
+    any_tags = set(re.findall(r"^\s*--\s*([A-Za-z0-9_']+)\s*\[", text, re.M))
+    comments = "\n".join(l for l in lines if l.lstrip().startswith("--"))
     untagged = []
     for kind, full in claims.declarations(text):
         if kind not in ("theorem", "lemma"):
             continue
         short = full.split(".")[-1]
         hyps = claims.theorem_hypotheses(text, short) or []
-        if any(h in named_tags for h in hyps) or re.search(r"\b" + re.escape(short) + r"\b", comments):
-            untagged += [h for h in hyps if h not in named_tags and h not in untagged]
+        at = next((i for i, l in enumerate(lines)
+                   if re.match(r"^\s*(?:private\s+)?(?:theorem|lemma)\s+(?:\S+\.)?" + re.escape(short) + r"(?![\w'])", l)), None)
+        if at is None:
+            continue
+        prev = max([i for i in starts if i < at], default=-1)
+        own = set(re.findall(r"^\s*--\s*([A-Za-z0-9_']+)\s*\[", "\n".join(lines[prev + 1:at]), re.M))
+        if any(h in any_tags for h in hyps) or re.search(r"\b" + re.escape(short) + r"\b", comments):
+            untagged += [h for h in hyps if h not in own and h not in untagged]
     if unsourced:
         shown = ", ".join(unsourced[:4]) + (", ..." if len(unsourced) > 4 else "")
         return False, f"{len(unsourced)} [fact] premise(s) without a source on their line ({shown})"

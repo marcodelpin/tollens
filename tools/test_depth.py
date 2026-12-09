@@ -134,6 +134,28 @@ class DepthTest(unittest.TestCase):
             self.r.run("derive", "--write")
             self.assertIn(want, self.r.registry()["A0003"][8])
 
+    def test_fact_tag_of_another_theorem_does_not_cover_a_deleted_one(self):
+        # two theorems share the binder name `claim`; the first one's facts are sourced, the
+        # second one's `claim` is not. Deleting only the second `claim` comment must leave the
+        # premise untagged, not borrow the first theorem's tag line and read "every fact sourced"
+        base = ("-- a (INCONSISTENT). One line per hypothesis, what it means:\n"
+                "--   claim [fact]: the first claim, per F0001\n"
+                "--   no [moral premise]: the first claim is never permissible\n"
+                "theorem a (P : Prop) (claim : P) (no : P -> False) : False := no claim\n"
+                "-- b (INCONSISTENT). One line per hypothesis, what it means:\n"
+                "--   fetus [fact]: the fetus grows, per F0001\n"
+                "--   claim [fact]: the second claim\n"
+                "theorem b (Q : Prop) (fetus : Q) (claim : Q -> False) : False := claim fetus\n")
+        path = os.path.join(self.r.root, "classics/snippets/A0003.lean")
+        cut = base.replace("--   claim [fact]: the second claim\n", "")
+        for text, want in ((base, "without a source on their line (claim)"), (cut, "without a tag line (")):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            self.r.run("derive", "--write")
+            note = self.r.registry()["A0003"][8]
+            self.assertIn(want, note)
+            self.assertNotIn("every fact sourced", note)
+
     def test_derive_detects_drift(self):
         self.r.run("derive", "--write")
         path = os.path.join(self.r.root, "ids.tsv")
