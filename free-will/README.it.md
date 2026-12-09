@@ -83,7 +83,7 @@ formulazione esatta di una regola nella sua fonte può differire. Non si usano c
 
 ## Che cosa Lean core non può esprimere fedelmente
 
-- **Controfattuali.** A0134 e A0135 usano un solo mondo più vicino per atto; una semantica di
+- **Controfattuali.** A0134 usa un solo mondo più vicino per atto e A0135 un solo mondo designato; una semantica di
   Lewis-Stalnaker con ordinamenti di somiglianza e pareggi non è formalizzata, né lo è l'argomento
   di Lewis che un miracolo di divergenza rende il mondo più vicino di uno con un passato diverso.
 - **"Nessuno" e il tempo.** Il modello ha un solo agente e nessun indice temporale; "ha, o ha mai

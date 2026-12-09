@@ -81,7 +81,7 @@ its source may differ. No quotation is used.
 
 ## What core Lean cannot express faithfully
 
-- **Counterfactuals.** A0134 and A0135 use one closest world per act; a Lewis-Stalnaker semantics with
+- **Counterfactuals.** A0134 uses one closest world per act and A0135 one designated world; a Lewis-Stalnaker semantics with
   similarity orderings and ties is not formalized, and nor is Lewis's argument that a divergence
   miracle makes the closest world closer than one with a different past.
 - **"No one" and time.** The model has one agent and no time index; "has, or ever had" is read as

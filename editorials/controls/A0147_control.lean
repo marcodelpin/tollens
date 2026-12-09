@@ -62,7 +62,7 @@ theorem N5_shared_facts_open :
     (Exists.intro 400 (Exists.intro 5 (And.intro (by decide) (by decide))))
     (Exists.intro 300 (Exists.intro 10 (And.intro (fun nuc h => by omega) (by decide))))
 
-/-- A0147 (VALID) The shared quantitative facts plus the disputed premises decide the
+/-- A0147 (VALID) The inputs fixed for the comparison plus the disputed premises decide the
     quantitative conclusions: for ANY values, with demand 391 and the delay 8, the pair
     (`D <= N`, `H < 8`) gives Ambrosi's two conclusions and the pair (`N < D`, `8 <= H`) gives
     Sola's. The two pairs are separate hypotheses, so `N` and `H` may stand for different values

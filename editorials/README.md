@@ -45,11 +45,11 @@ only in countermodels.
 
 | id | argument | verdicts | premise that decides |
 |----|----------|----------|----------------------|
-| A0143 | F0176, democracy: the voters rejected nuclear power in the 2011 referendum, no vote since, the 2026 law reintroduces it; so the law goes against the popular will. Reply drawn from F0177: the 2011 result was driven by fear | VALID only with the added premise `stands`; INVALID without it (countermodel `N1_without_stands_countermodel`); VALID (the reply, from `fear`, `noStand` and the reading `onlyIf`, `N1_reply_not_against`); INCONSISTENT (the two readings together with the facts `rejected` and `noVote` and with `fear`, `N1_readings_inconsistent`); CONSISTENT (the two rules alone, when the 2011 result is not driven by fear, `N1_readings_without_fear_model`) | RECONSTRUCTED, interpretive: a rejection by referendum stays the popular will until a new popular vote (`stands`); the reply denies it for a result driven by fear (`noStand`), and needs two more premises: that the 2011 result was driven by fear (`fear`, F0177 says it of the past referendums collectively) and that the law goes against the popular will only if the rejection still stands (`onlyIf`) |
+| A0143 | F0176, democracy: the voters rejected nuclear power in the 2011 referendum, no vote since, the 2026 law reintroduces it; so the law goes against the popular will. Reply drawn from F0177: the 2011 result was driven by fear | VALID only with the added premise `stands` (and the bridge `against`: if the rejection is still the popular will, the law goes against it); INVALID without `stands` (countermodel `N1_without_stands_countermodel`); VALID (the reply, from `fear`, `noStand` and the reading `onlyIf`, `N1_reply_not_against`); INCONSISTENT (the two readings together with the facts `rejected` and `noVote` and with `fear`, `N1_readings_inconsistent`); CONSISTENT (the two rules can both hold, in one model where the 2011 result is not driven by fear, `N1_readings_without_fear_model`) | RECONSTRUCTED, interpretive: a rejection by referendum stays the popular will until a new popular vote (`stands`); the reply denies it for a result driven by fear (`noStand`), and needs two more premises: that the 2011 result was driven by fear (`fear`, F0177 says it of the past referendums collectively) and that the law goes against the popular will only if the rejection still stands (`onlyIf`) |
 | A0144 | The delay: F0176 says the first reactor comes in 2034-35 and that is too late for cutting emissions; F0177 replies to that objection (`N2_delay_acceptable`): 2033, at most 2034, and eight years pass quickly | VALID only with the added premise (Ambrosi's horizon, `N2_delay_too_long`); VALID only with the added premise (Sola's horizon, `N2_delay_acceptable`); CONSISTENT (the dates overlap at 2034, `N2_dates_overlap`) | RECONSTRUCTED, a value: each piece's acceptable horizon `H` for its own goal (under 8 years for F0176, at least 8 for F0177; the two theorems are separate, so the two `H` need not be equal); the dates alone decide neither conclusion (`N2_dates_alone_countermodel` for F0176's, `N2_dates_alone_countermodel_acceptable` for F0177's) |
 | A0145 | F0176, sufficiency: renewables are available when needed thanks to storage and smart grids; so a supply that meets demand exists with no nuclear power | VALID only with the added premise `volume` (the proof does not use `available`); INVALID from availability alone (countermodel `N3_availability_alone_countermodel`) | RECONSTRUCTED, a fact: the non-nuclear low-carbon supply with storage covers the whole demand, compared as annual totals for one year (`volume`); F0176 gives no year and no figure |
 | A0146 | F0177, demand: demand grows to 391 TWh in 2035 (Terna), solar alone is not enough; so nuclear power is needed. It is F0177's answer to the renewables-only position of A0145 | VALID with `mixShort` (RECONSTRUCTED, no figure given; the proof uses only `mixShort`); INVALID without it (countermodel `N4_solar_short_countermodel`) | RECONSTRUCTED as a bound on annual totals: the whole non-nuclear mix (solar, wind, hydro, storage) falls short of demand (`mixShort`); F0177 asserts the importance of nuclear power with no figure for the whole mix, and "solar is not enough" does not give it |
-| A0147 | Where the two pieces disagree: the premises on which their quantitative conclusions turn, with the comparison premises needed to set them against each other | INCONSISTENT (sufficiency, with the comparison premises `sameDemand` and `sameSupply`, `N5_sufficiency_inconsistent`); INCONSISTENT (horizon, only with the comparison premise `sameHorizon`, `N5_horizon_inconsistent`); CONSISTENT (two different horizons satisfy both pieces, `N5_two_horizons_model`); CONSISTENT (the shared quantitative facts are open to both sides, `N5_shared_facts_open`); VALID (the disputed premises decide, `N5_disputed_premises_decide`) | one fact (can the non-nuclear mix cover the demand, once both pieces are read as annual totals for the same year, demand and supply?) and one value (the acceptable delay), whose conflict needs the premise that the two horizons are one; the referendum reading is in A0143, not in these theorems |
+| A0147 | Where the two pieces disagree: the premises on which their quantitative conclusions turn, with the comparison premises needed to set them against each other | INCONSISTENT (sufficiency, with the comparison premises `sameDemand` and `sameSupply`, `N5_sufficiency_inconsistent`); INCONSISTENT (horizon, only with the comparison premise `sameHorizon`, `N5_horizon_inconsistent`); CONSISTENT (two different horizons satisfy both pieces, `N5_two_horizons_model`); CONSISTENT (the inputs fixed for the comparison are open to both sides, `N5_shared_facts_open`); VALID (the disputed premises decide, `N5_disputed_premises_decide`) | one fact (can the non-nuclear mix cover the demand, once both pieces are read as annual totals for the same year, demand and supply?) and one value (the acceptable delay), whose conflict needs the premise that the two horizons are one; the referendum reading is in A0143, not in these theorems |
 
 ### Premises in words and their sources
 
@@ -68,7 +68,8 @@ only in countermodels.
   vote (`fear`) is a further reconstruction. The reply also uses the reading that the law goes
   against the popular will only if the rejection still stands (`onlyIf`, `[definition]` in the
   snippet). The two rules `stands` and `noStand` conflict only together with the 2011 facts and
-  `fear`: if the 2011 result was not driven by fear, both hold (`N1_readings_without_fear_model`).
+  `fear`: without `fear` both can hold: one model has both rules and a 2011 result not driven by fear
+  (`N1_readings_without_fear_model`).
   F0177 does not argue this point at length; the reply is its premise made explicit, not its main
   argument. Whether a referendum result binds the legislator in law is a legal question this page
   does not formalize: it would need the official legal texts and the case law, and no verdict here
@@ -106,8 +107,9 @@ only in countermodels.
   bound on the annual total of the whole non-nuclear mix that the piece does not state. The piece itself
   lists the rest of the mix ("solare, eolico, idroelettrico, accumuli"); the snippet declares solar
   as part of it (`[definition]`).
-- **A0147.** The shared quantitative facts: demand of 391 TWh (cited by F0177, not contested by
-  F0176) and a first reactor in 2034 (inside both ranges). The 2011 result is shared too, but it
+- **A0147.** The inputs fixed for the comparison: demand of 391 TWh (F0177's figure, not
+  contested by F0176) and a first reactor in 2034 (inside both ranges; neither piece fixes that
+  date). The 2011 result is shared too, but it
   appears only in the theorems of A0143, not in those of A0147. The disputed premises: `volume`
   against `mixShort` (a fact about how much the non-nuclear mix can deliver), the two horizons (a
   value), and `stands` against `noStand` (an interpretation of the 2011 vote, A0143). Setting them
@@ -116,7 +118,7 @@ only in countermodels.
   `sameSupply`); for the horizons, that the two acceptable waits are one (`sameHorizon`), while
   the pieces judge the delay against different goals and two different horizons satisfy both
   (`N5_two_horizons_model`); for the referendum, the 2011 facts and the reading `fear` (A0143).
-  `N5_shared_facts_open` shows that the shared quantitative facts are consistent with both sides'
+  `N5_shared_facts_open` shows that the inputs fixed for the comparison are consistent with both sides'
   conclusions; `N5_disputed_premises_decide` shows that, given those facts, the disputed premises
   fix the quantitative conclusions, each pair on its own branch. None of the disputed pairs is
   inconsistent on its own: each conflict needs the comparison premises or facts listed above. This

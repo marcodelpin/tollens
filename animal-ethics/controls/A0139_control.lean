@@ -21,7 +21,7 @@ namespace AnimalEthics.Relational
     in the relation. -/
 theorem relational_view_splits_equal_degree {Being : Type} (Status Related : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5)
+    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5 attributes the relation to Kittay; the capacity route is the other disjunct of the accounts of that section)
     (routes : forall y, t <= deg y \/ Related y -> Status y)
     -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
     (onlyRoutes : forall y, Status y -> t <= deg y \/ Related y)
@@ -44,7 +44,7 @@ theorem relational_view_splits_equal_degree {Being : Type} (Status Related : Bei
     individual degree of P. -/
 theorem relational_view_rejects_consistency {Being : Type} (Status Related : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5)
+    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5 attributes the relation to Kittay; the capacity route is the other disjunct of the accounts of that section)
     (routes : forall y, t <= deg y \/ Related y -> Status y)
     -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
     (onlyRoutes : forall y, Status y -> t <= deg y \/ Related y)

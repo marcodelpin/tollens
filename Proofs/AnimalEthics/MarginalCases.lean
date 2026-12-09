@@ -122,7 +122,8 @@ theorem kind_view_rejects_consistency {Being : Type} (Status : Being -> Prop)
 
 /-- A0137 (VALID) The kind-based rule is the root-capacity view of the abortion domain (M5,
     imported): the capacity for P rooted in the kind protects every member of the human kind,
-    whatever its own degree of P. Only the sufficient condition `routes` is used. -/
+    whatever its own degree of P. The sufficient condition `routes` and `humanNorm` are used, not
+    `onlyRoutes`. -/
 theorem kind_view_protects_every_human {Being : Type} (Status : Being -> Prop)
     (deg norm : Being -> Nat) (t : Nat) (Human : Being -> Prop) (x : Being)
     -- [Cohen's premise] status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)
@@ -212,7 +213,7 @@ namespace AnimalEthics.Relational
     in the relation. -/
 theorem relational_view_splits_equal_degree {Being : Type} (Status Related : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5)
+    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5 attributes the relation to Kittay; the capacity route is the other disjunct of the accounts of that section)
     (routes : forall y, t <= deg y \/ Related y -> Status y)
     -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
     (onlyRoutes : forall y, Status y -> t <= deg y \/ Related y)
@@ -235,7 +236,7 @@ theorem relational_view_splits_equal_degree {Being : Type} (Status Related : Bei
     individual degree of P. -/
 theorem relational_view_rejects_consistency {Being : Type} (Status Related : Being -> Prop)
     (deg : Being -> Nat) (t : Nat) (human animal : Being)
-    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5)
+    -- [Kittay's premise] status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5 attributes the relation to Kittay; the capacity route is the other disjunct of the accounts of that section)
     (routes : forall y, t <= deg y \/ Related y -> Status y)
     -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
     (onlyRoutes : forall y, Status y -> t <= deg y \/ Related y)
@@ -258,14 +259,15 @@ namespace AnimalEthics.Potentiality
 /-- A0140 (VALID) The potentiality reply (the "potential" account, F0168 sec. 5.2): a being has
     the status if its degree of P reaches t OR the degree it can develop without losing its
     identity (`pot x`) does (`routes`). To deny the status to the animal the proof also needs that
-    these are the ONLY routes (`onlyRoutes`), a RECONSTRUCTED premise of this formalization. An
+    these are the ONLY routes (`onlyRoutes`), the necessary half of the account as F0168 sec. 5.2
+    states it (necessary and sufficient). An
     infant below t with that potential has the status; an animal of the same degree without it
     has not. -/
 theorem potentiality_covers_infant {Being : Type} (Status : Being -> Prop)
     (deg pot : Being -> Nat) (t : Nat) (infant animal : Being)
     -- [moral premise] status if the actual or the potential degree of P reaches t (F0168 sec. 5.2)
     (routes : forall y, t <= deg y \/ t <= pot y -> Status y)
-    -- [moral premise] RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)
+    -- [moral premise] these are the only routes to the status: the necessary half of the potentiality account, which F0168 sec. 5.2 states as necessary and sufficient
     (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= pot y)
     -- [fact] the infant will develop P to the threshold (F0168 sec. 5.2)
     (infantPotential : t <= pot infant)
@@ -281,12 +283,12 @@ theorem potentiality_covers_infant {Being : Type} (Status : Being -> Prop)
 /-- A0140 (INCONSISTENT) The objection (F0168 sec. 5.2: the potentiality accounts are
     "underinclusive"): a human with severe and permanent cognitive impairment has no potential
     beyond its present degree; with that degree below t, the premise that actual and potential P
-    are the ONLY routes to the status (`onlyRoutes`, RECONSTRUCTED) and "every human has the
+    are the ONLY routes to the status (`onlyRoutes`, the necessary half of the account) and "every human has the
     status" cannot both hold. The sufficient condition of the potentiality account alone does not
     exclude another route for this human. -/
 theorem potentiality_vs_every_human {Being : Type} (Status : Being -> Prop)
     (deg pot : Being -> Nat) (t : Nat) (p : Being)
-    -- [moral premise] RECONSTRUCTED: actual or potential P reaching t are the only routes to the status (F0168 sec. 5.2, completed)
+    -- [moral premise] actual or potential P reaching t are the only routes to the status: the necessary half of the potentiality account, which F0168 sec. 5.2 states as necessary and sufficient
     (onlyRoutes : forall y, Status y -> t <= deg y \/ t <= pot y)
     -- [fact] the impairment is permanent: no potential beyond the present degree (F0168 sec. 5.2)
     (permanent : pot p <= deg p)
