@@ -15,11 +15,14 @@ authors:
     given-names: Marco
 repository-code: "https://github.com/marcodelpin/tollens"
 version: 1.1.0
-doi: 10.5281/zenodo.25011866
+doi: 10.5281/zenodo.25031240
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25011865
     description: All versions of Tollens (concept DOI)
+  - type: doi
+    value: 10.5281/zenodo.25031240
+    description: Tollens 1.1
   - type: doi
     value: 10.5281/zenodo.25011866
     description: Tollens 1.0

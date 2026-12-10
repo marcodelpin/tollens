@@ -225,7 +225,7 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
 - La versione: `CITATION.cff` nella radice del repository contiene i metadati (titolo, autore,
   ripartizione delle licenze nel suo messaggio, repository, versione); GitHub lo mostra come "Cite this repository". Ogni release
   ha un DOI su Zenodo: si cita il DOI della versione usata invece dell'indirizzo del repository.
-  Versione 1.0: https://doi.org/10.5281/zenodo.25011866. Tutte le versioni (porta all'ultima): https://doi.org/10.5281/zenodo.25011865.
+  Versione 1.1: https://doi.org/10.5281/zenodo.25031240. Versione 1.0: https://doi.org/10.5281/zenodo.25011866. Tutte le versioni (porta all'ultima): https://doi.org/10.5281/zenodo.25011865.
 - L'elemento: il suo id, per esempio "Tollens 1.1.0, A0045". Un vecchio codice (K12, L8, ...) si
   risolve ancora: si cerca nella colonna `alias` di `ids.tsv` oppure si esegue
   `python3 tools/ids.py resolve K12`.
