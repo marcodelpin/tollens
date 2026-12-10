@@ -20,6 +20,9 @@ dimostrazione formale mostra esattamente quali sono quelle premesse.
 
 ## Metodo
 
+Il procedimento per analizzare un testo con Tollens (raccogliere, mappare, formalizzare, presentare
+e rivedere) è nella guida al metodo, [`docs/METHOD.it.md`](docs/METHOD.it.md), raffinata nel tempo.
+
 - **Lean decide la forma, mai la verità.** Lean 4 (solo il nucleo per ogni dimostrazione; nessun
   import di Mathlib) verifica che una conclusione segua dalle sue premesse, che un controesempio
   soddisfi le sue premesse, o che un insieme di affermazioni sia contraddittorio. Non dice nulla

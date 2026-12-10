@@ -20,6 +20,9 @@ those are.
 
 ## Method
 
+The process for analysing a text with Tollens (collecting, mapping, formalizing, presenting and
+reviewing) is in the method guide, [`docs/METHOD.md`](docs/METHOD.md), refined over time.
+
 - **Lean decides form, never truth.** Lean 4 (core only for every proof; no Mathlib import) checks
   that a conclusion follows from its premises, that a countermodel satisfies its premises, or that a
   set of claims is contradictory. It says nothing about whether a premise is true.

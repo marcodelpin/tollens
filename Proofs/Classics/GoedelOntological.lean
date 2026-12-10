@@ -15,7 +15,11 @@ import Proofs.Core.Modal
   - C. Benzmueller, B. Woltzenlogel Paleo, "The Inconsistency in Goedel's Ontological
     Argument: A Success Story for AI in Metaphysics", IJCAI 2016, pp. 936-942.
   - J. H. Sobel, "Goedel's ontological proof", in On Being and Saying, MIT Press 1987,
-    pp. 241-261 (modal collapse; cited through the two papers above, not read directly).
+    pp. 241-261 (modal collapse; not obtained, a lending copy only). Its derivation is read in
+    J. H. Sobel, Logic and Theism, Cambridge UP 2004, ch. IV sec. 6, which also transcribes
+    Goedel's and Scott's notes (Appendices A and B).
+  - K. Goedel, "Ontological proof" (1970), Collected Works III, Oxford UP 1995, p. 403, with
+    R. M. Adams' introductory note and Appendix B (earlier notes).
 
   Main declarations: G1_necessary_existence (VALID, KB), G2_scott_model (CONSISTENT),
   G3_goedel_original_inconsistent (INCONSISTENT, K), G4_modal_collapse (VALID, KB),
@@ -123,8 +127,9 @@ theorem G1_necessary_existence (ax : ScottAxioms R P) (symm : forall w v, R w v 
   | intro u hu => exact god_exists_then_necessarily ax u hu.2 v (symm v u hu.1)
 
 /-- G4 (VALID, logic KB) Modal collapse: every true proposition is necessarily true.
-    Hypotheses: as G1. Reproduces the published verdict: Sobel 1987 (as reported by
-    Benzmueller and Woltzenlogel Paleo, ECAI 2014 finding 6 and IJCAI 2016 Sec. 2).
+    Hypotheses: as G1. Reproduces the published verdict: Sobel 1987 (its derivation read in
+    the later form, Sobel 2004, Logic and Theism, ch. IV sec. 6); also ECAI 2014 finding 6 and
+    IJCAI 2016 Sec. 2.
     In plain words: under these axioms nothing is contingent; whatever is the case could not
     have been otherwise. Proof: God exists at the current world; the property "being such that
     p" is one of God's properties, so, God-likeness being an essence (T2), it necessarily

@@ -1,0 +1,33 @@
+# AGENTS.md
+
+Instructions for an AI agent that works in this repository.
+
+## Analysing a text
+
+- Any analysis of a text (a published piece or a discussion) follows the current version of
+  [`docs/METHOD.md`](docs/METHOD.md), the method guide. Read it whole before starting; its rules are
+  numbered `stage.number` and are cited by number.
+- Build the page from [`docs/ANALYSIS-TEMPLATE.md`](docs/ANALYSIS-TEMPLATE.md), state the guide
+  version beside the Lean version line, and fill the checklist of rule 5.3.
+- Lean decides form, never truth: the meaning of the verdict words and what the checks of this
+  repository do and do not cover are in `README.md` ("Method", "Verdict types", "Limits").
+
+## Refining the method
+
+A refinement is one commit that, in both `docs/METHOD.md` and `docs/METHOD.it.md`:
+
+1. edits the rule (or adds one with the next free number of its stage; numbers are never reused);
+2. raises the guide version on the version line;
+3. appends one row to the refinement log (version, date, trigger in generic words, rules, rationale,
+   whether it applies to pages already written).
+
+A refinement that changes a contract (the verdict vocabulary, the depth criteria, what a checker
+accepts) also gets an ADR in `docs/adr/`.
+
+## Text rules
+
+- English files are ASCII only; each has an Italian twin `.it.md` in proper Italian.
+- No private content in any file: no names of participants, no quotations of private exchanges.
+- `python3 -m unittest tools/test_voice.py` scans every `.md` page for advice phrases addressed to
+  one side; keep it green, and do not quote those phrases.
+- `bash verify.sh` re-checks every row (it needs Lean, see `README.md`, "How to verify").
