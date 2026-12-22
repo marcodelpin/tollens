@@ -152,6 +152,10 @@ A0151	argument	is-ought,is-ought/logic	is-ought/snippets/A0151.lean	the logical 
 A0153	argument	personal-identity,personal-identity/locke	personal-identity/snippets/A0153.lean	Reid's brave officer against Locke's criterion of personal identity		3	lean	4 not met: no calibration against a published formal result
 A0154	argument	personal-identity,personal-identity/locke	personal-identity/snippets/A0154.lean	the amendment by overlapping chains of memory		3	lean	4 not met: no calibration against a published formal result
 A0155	argument	personal-identity,personal-identity/locke	personal-identity/snippets/A0155.lean	same person and same man in Locke		3	lean	4 not met: no calibration against a published formal result
+A0156	argument	knowledge,knowledge/induction	knowledge/snippets/A0156.lean	Hume, from the observed cases to an unobserved one, without and with uniformity		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0157	argument	knowledge,knowledge/induction	knowledge/snippets/A0157.lean	Hume, no argument for uniformity; Reichenbach's reply		3	lean	4 not met: no calibration against a published formal result
+A0158	argument	knowledge,knowledge/descartes	knowledge/snippets/A0158.lean	the Cartesian circle: Arnauld's objection		3	lean	4 not met: no calibration against a published formal result
+A0159	argument	knowledge,knowledge/descartes	knowledge/snippets/A0159.lean	Descartes's reply to Arnauld: what is perceived now and what is remembered		3	lean	4 not met: no calibration against a published formal result
 F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
 F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
 F0003	source	abortion	abortion/POSITIONS.md	McMahan				
@@ -339,3 +343,9 @@ F0185	source	personal-identity	personal-identity/README.md	Reid 1785, Essays on 
 F0186	source	personal-identity	personal-identity/README.md	Butler 1736, The Analogy of Religion, dissertation I, Of Personal Identity (https://www.gutenberg.org/ebooks/53346)				
 F0187	source	personal-identity	personal-identity/README.md	Olson 2023, Personal Identity, The Stanford Encyclopedia of Philosophy (https://plato.stanford.edu/entries/identity-personal/)				
 F0188	source	personal-identity	personal-identity/README.md	Grice 1941, Personal Identity, Mind 50 (archive.org)				
+F0189	source	knowledge	knowledge/README.md	Hume 1739, A Treatise of Human Nature, 1.3.6 (https://davidhume.org/texts/t/1/3/6)				
+F0190	source	knowledge	knowledge/README.md	Hume 1748, An Enquiry concerning Human Understanding, section 4 (https://davidhume.org/texts/e/4)				
+F0191	source	knowledge	knowledge/README.md	Reichenbach 1938, Experience and Prediction, sections 38-39 (archive.org)				
+F0192	source	knowledge	knowledge/README.md	Descartes 1641, Meditations III and V (Haldane and Ross, volume I; Adam and Tannery, volume VII; archive.org)				
+F0193	source	knowledge	knowledge/README.md	Arnauld 1641, Fourth Objections to the Meditations (Haldane and Ross, volume II; Adam and Tannery, volume VII; archive.org)				
+F0194	source	knowledge	knowledge/README.md	Descartes 1641, Second and Fourth Replies (Haldane and Ross, volume II; Adam and Tannery, volume VII; archive.org)				

@@ -368,3 +368,12 @@ A0154	A0154.4	SP2_unrecalled_stage_control	tactic-assumption	proof-only
 A0155	A0155.1	SP3_prince_in_cobbler_control	tactic-assumption	proof-only
 A0155	A0155.2	SP3_same_man_other_person_control	tactic-assumption	proof-only
 A0155	A0155.3	SP3_presumption_control	tactic-assumption	model:SP3_exchange_model
+A0156	A0156.1	KN1_with_uniformity_control	tactic-assumption	model:KN1_observed_countermodel
+A0156	A0156.2	KN1_uniformity_for_every_feature_control	tactic-assumption	model:KN1_two_of_three_models
+A0157	A0157.1	KN2_no_argument_for_uniformity_control	tactic-assumption	model:KN2_circle_allowed_model
+A0157	A0157.2	KN2_rule_finds_limit_control	tactic-assumption	proof-only
+A0158	A0158.1	KN3_no_certainty_control	tactic-assumption	model:KN3_one_left_out_models
+A0158	A0158.2	KN3_circle_control	tactic-assumption	model:KN3_sure_of_theorem_model
+A0159	A0159.1	KN4_present_without_rule_control	tactic-assumption	proof-only
+A0159	A0159.2	KN4_remembered_after_god_control	tactic-assumption	proof-only
+A0159	A0159.3	KN4_true_with_rule_control	tactic-assumption	model:KN4_sure_not_true_countermodel
