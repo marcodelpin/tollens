@@ -9,7 +9,7 @@ sotto sono relativi alla radice del repository. Lean: `Proofs/IsOught/Hume.lean`
 (A0149-A0151); ogni riga ha uno snippet autonomo `is-ought/snippets/<id>.lean` e un controllo negativo
 `is-ought/controls/<id>_control.lean`.
 
-Lean 4.36.0, solo core. Guida al metodo v8. Livello di ricerca: 1 (ogni fonte qui sotto è stata aperta,
+Solo core di Lean 4 (versione fissata in `lean-toolchain`). Guida al metodo v8. Livello di ricerca: 1 (ogni fonte qui sotto è stata aperta,
 oppure è indicata come non letta). Il paragrafo di Hume, il passo di Reid che gli risponde e le
 sezioni di Restall e Russell usate qui sono stati letti per intero; due repliche molto note, Prior 1960 e
 Searle 1964, non sono state ottenute, perciò non hanno né riga né verdetto.

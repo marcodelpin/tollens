@@ -9,7 +9,7 @@ relative to the repository root. Lean: `Proofs/IsOught/Hume.lean`, one block per
 each row has a standalone snippet `is-ought/snippets/<id>.lean` and a negative control
 `is-ought/controls/<id>_control.lean`.
 
-Lean 4.36.0, core only. Method guide v8. Search level: 1 (each source below was opened, or is named
+Core Lean 4 only (version pinned in `lean-toolchain`). Method guide v8. Search level: 1 (each source below was opened, or is named
 as not read). Hume's paragraph, the passage of Reid that answers it and the sections of Restall and
 Russell used here were read whole; two well-known replies, Prior 1960 and Searle 1964, were not obtained, so they
 have no row and no verdict.
