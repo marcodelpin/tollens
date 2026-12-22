@@ -41,7 +41,7 @@ theorem SP1_general_is_boy {S : Type} (Conscious Same : S -> S -> Prop) (boy off
 
 -- SP1_general_is_not_boy (VALID). One line per hypothesis, what it means:
 --   noFurther [Locke's premise]: x is the same person as y only if x is, or can become, conscious of y's actions (Essay II.xxvii.21, F0184: personal identity cannot "reach any further than that does"; II.xxvii.17: "as far as that consciousness reaches, and no further")
---   forgotten [fact, stipulated]: the general is not, and cannot become, conscious of the boy's flogging: he "had absolutely lost the consciousness" of it (Reid 1785, F0185)
+--   forgotten [fact, stipulated]: the general "had absolutely lost the consciousness" of the boy's flogging (Reid 1785, F0185), read here as: he is not, and cannot become, conscious of it
 /-- A0153 (VALID) Second half of Reid's objection: the general is not the same person as the boy. -/
 theorem SP1_general_is_not_boy {S : Type} (Conscious Same : S -> S -> Prop) (boy general : S)
     (noFurther : forall x y, Same x y -> Conscious x y)
@@ -193,7 +193,7 @@ theorem SP2_transitivity_follows {S : Type} (Conscious Same : S -> S -> Prop)
 --   chainReaches [Grice's premise]: as in SP2_general_is_boy_by_chain (Grice 1941, F0188)
 --   officerRecalls [fact, stipulated]: the officer is conscious of the boy's flogging (Reid 1785, F0185)
 --   generalRecalls [fact, stipulated]: the general is conscious of the officer's taking the standard (Reid 1785, F0185)
---   forgotten [fact, stipulated]: the general is not, and cannot become, conscious of the boy's flogging (Reid 1785, F0185)
+--   forgotten [fact, stipulated]: the general had lost the consciousness of the boy's flogging (Reid 1785, F0185), read here as: he is not, and cannot become, conscious of it
 /-- A0154 (VALID) What the chain criterion no longer says: on the chain criterion and the facts of the
     story, Locke's limit, "as far as that consciousness reaches, and no further", is false when read of
     direct consciousness. -/

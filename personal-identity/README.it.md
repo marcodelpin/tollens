@@ -140,7 +140,7 @@ non è oggetto di scelta; è una ragione esterna al verdetto, che in sé non ind
 **A0154.** *Domanda*: il criterio sopravvive se i ricordi possono essere legati attraverso stadi intermedi?
 *Argomento*: il generale ricorda l'ufficiale, l'ufficiale ricordava il ragazzo, e questa è una catena. *Mostra*:
 il generale è la stessa persona del ragazzo senza il passaggio di Reid come premessa; la transitività ora ne
-segue. Il prezzo è enunciato da `SP2_direct_limit_fails`: il criterio emendato non dice più che una persona si
+segue. Il prezzo è enunciato da `SP2_direct_limit_fails`: il criterio della catena non dice più che una persona si
 estende all'indietro soltanto fin dove arriva la coscienza diretta. Locke usa quel limite per la responsabilità:
 ciò che non può richiamare alla mente, dice, non gli apparterrà più che se fosse stato pensato o compiuto da
 qualunque altro essere immateriale (sezione 24); e del Gran Giorno, che può essere ragionevole pensare che

@@ -136,7 +136,7 @@ the verdict, which itself points at no premise in particular.
 **A0154.** *Question*: does the criterion survive if memories may be linked through intermediate stages?
 *Argument*: the general remembers the officer, the officer remembered the boy, and that is a chain. *Shows*: the
 general is the same person as the boy without Reid's step as a premise; transitivity now follows. The price is
-stated by `SP2_direct_limit_fails`: the amended criterion no longer says that a person reaches back only as far
+stated by `SP2_direct_limit_fails`: the chain criterion no longer says that a person reaches back only as far
 as direct consciousness does. Locke uses that limit for responsibility: what he "cannot recollect", he says,
 "will no more belong to me, whether a part of me thought or did it, than if it had been thought or done by any
 other immaterial being anywhere existing" (section 24); and of the Great Day, "it may be reasonable to think, no

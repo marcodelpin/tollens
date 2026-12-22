@@ -73,7 +73,7 @@ theorem SP2_transitivity_follows {S : Type} (Conscious Same : S -> S -> Prop)
 --   chainReaches [Grice's premise]: as in SP2_general_is_boy_by_chain (Grice 1941, F0188)
 --   officerRecalls [fact, stipulated]: the officer is conscious of the boy's flogging (Reid 1785, F0185)
 --   generalRecalls [fact, stipulated]: the general is conscious of the officer's taking the standard (Reid 1785, F0185)
---   forgotten [fact, stipulated]: the general is not, and cannot become, conscious of the boy's flogging (Reid 1785, F0185)
+--   forgotten [fact, stipulated]: the general had lost the consciousness of the boy's flogging (Reid 1785, F0185), read here as: he is not, and cannot become, conscious of it
 /-- A0154 (VALID) What the chain criterion no longer says: on the chain criterion and the facts of the
     story, Locke's limit, "as far as that consciousness reaches, and no further", is false when read of
     direct consciousness. -/
