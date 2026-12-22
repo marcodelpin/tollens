@@ -2,7 +2,7 @@
 
 # What we can know - Hume on induction and the Cartesian circle
 
-Status of the analysis: in progress.
+Status of the analysis: depth 3: 3 rows, 2: 1 (criteria met on their own, of 4 rows: every premise sourced 4, objections and replies 3, calibrated against a published result 0); review: machine-checked; human review: none yet; peer review: none; breadth: not yet measured.
 
 One domain of Tollens (see `README.md` for the method and the verdict types). Paths below are
 relative to the repository root. Lean: `Proofs/Knowledge/Classics.lean`, one block per row
@@ -59,7 +59,7 @@ premises; it never says which side is right.
 - **Uniformity of every feature (A0156)**: `everyFeature` is RECONSTRUCTED. It is the widest reading of the words
   "must resemble"; Hume does not state it. He writes of some similarities that no one relies on
   them: "Nothing so like as eggs; yet no one, on account of this appearing similarity, expects the same taste
-  and relish in all of them" (E 4.20).
+  and relish in all of them" (E 4.20). `seen` and `unseen` say only that one thing has been observed and one has not.
 - **Hume's fork (A0157)**: `twoKinds` is E 4.18: "All reasonings may be divided into two kinds, namely demonstrative reasoning,
   or that concerning relations of ideas, and moral reasoning, or that concerning matter of fact and
   existence"; for the second kind E 4.19 says that "all our experimental conclusions proceed upon the supposition,
@@ -91,7 +91,8 @@ premises; it never says which side is right.
   this fact; but afterwards it is enough for us to remember that we have perceived something clearly, in order to be sure that it is true; but this
   would not suffice, unless we knew that God existed and that he did not deceive us." `presentSure` also
   has the Second Replies, where of matters perceived very clearly "when we attend sufficiently closely to the reasons on
-  which our knowledge of them depends" Descartes says that "we cannot then be in doubt about them".
+  which our knowledge of them depends" Descartes says that "we cannot then be in doubt about them". `attended`, `later` and `recalled` are the
+  situation the reply describes; `ruleNotYet` is Arnauld's: the meditator is not yet sure of the rule when he comes to God.
 - **Once, or at that moment (A0159)**: "unless we knew" does not say when. `rememberedSure` reads it as "once, at an earlier stage"; this
   clause is RECONSTRUCTED from Meditation V: "after I have recognised that there is a God" (Latin "Postquam vero percepi Deum esse"),
   "although I no longer pay attention to the reasons for which I have judged this to be true, provided that
@@ -128,20 +129,20 @@ assumption he finds in Hume, that "any justified application of the inductive in
 own example is a physician who says: "I do not know whether an operation will save the man, but if there is any
 remedy, it is an operation." In the same way the rule of induction finds the limit of a frequency if any method does. *Open*: the price, which he states. There may be no limit: "The
 world may be so disorderly that it is impossible for us to construct series with a limit." The value held today may be far from it, as the
-countermodel shows: "we do not know whether this" number of cases "is sufficiently large". And the rule is not alone: he says that other
+countermodel shows: we do not know, he writes, whether the number of cases reached is already large enough. And the rule is not alone: he says that other
 methods converge as well, and prefers this one as "the value of the smallest risk". Whether a rule justified in this sense answers what Hume asks, the
 "foundation of this inference" (E 4.21), is the point where the two part.
 
 **A0158.** *Question*: do the two claims of Descartes make a circle? *Argument*: to be sure of God one must first be sure of the rule, to be
 sure of the rule one must first be sure of God, and an inquiry has a first stage. *Shows*: on the three premises nobody ever
 arrives at either; with the premise that Descartes did arrive, a contradiction. The two claims of Descartes alone make no contradiction:
-the third model of `KN3_one_left_out_models` has God first, by clear perception, and then the rule. The circle needs the third premise, the
-one Arnauld draws with "therefore". *Open*: whether Descartes is committed to it. The sentence of Meditation III quoted
+the third model of `KN3_one_left_out_models` has God first, by clear perception, and then the rule. The circle needs all four premises;
+the third is the one Arnauld draws with "therefore". *Open*: whether Descartes is committed to it. The sentence of Meditation III quoted
 above, that without the two truths he does not see that he can ever be certain of anything, speaks for it; the
 reply of A0159 speaks against it.
 
 **A0159.** *Question*: does the distinction of the reply avoid the circle, and at what price? *Argument*: while the
-proofs of God are attended to, no rule is needed to be sure; the rule is needed for what is only remembered, and by then God is known.
+proofs of God are attended to, no rule is needed to be sure; the knowledge of God is needed for what is only remembered, and by then he is known.
 *Shows*: on this reading the contradiction of A0158 does not arise, because `perceptionThroughRule` is not granted for present
 perception. Two things remain to be paid. The first is about memory: if the certainty of God that memory needs had to be renewed at each moment, then once the proofs are no longer attended to
 it would itself be something remembered, and the certainty of the theorem would not follow; it follows if having once known God is enough. The
@@ -150,10 +151,11 @@ missing unless the rule is assumed. Descartes takes up a doubt of this kind in t
 feigns that that, of the truth of which we are so firmly persuaded, appears false to God or to an Angel, and hence is, absolutely speaking, false?" A
 conviction that nothing can remove, he says there, "is clearly the same as perfect certitude". On that
 reading certainty is all that is asked, and the second price is not one. *Open*: whether that is
-enough, and whether memory is all the rule is needed for. In the Second Replies he also says of an atheist that "he cannot be sure that he is not
-deceived in the things that seem most evident to him", and the words do not mention memory.
+enough, and whether memory is all that the knowledge of God is needed for. In the Second Replies he also says of an atheist that "he cannot be sure that he is not
+deceived in the things that seem most evident to him", and that sentence does not mention memory, though number 3 opens
+with the conclusions that "can recur in memory".
 
-**What each reply answers.** Descartes's words in the Fourth Replies answer Arnauld's scruple by name ("to prove that I have not argued in a
+**What each reply answers.** Descartes's words in the Fourth Replies answer Arnauld's scruple and say so ("to prove that I have not argued in a
 circle"), and refer for the rest to numbers 3 and 4 of the Second Replies. Those answer other critics: number 3 the
 objection that he could not have been sure of being a thinking thing before knowing God, number 4 the
 question whether God could deceive. The passage on the Angel comes from number 4; this page applies it to the circle, as his
