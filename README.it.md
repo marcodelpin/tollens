@@ -174,7 +174,7 @@ standard. Le righe che `verify.sh` controlla sono gli id di tipo argomento di `i
 come citare" più sotto); prima viene eseguito `tools/ids.py check`, poi gli id di ogni tabella sono
 confrontati con `<topic>/snippets/` e `<topic>/controls/`.
 
-Toolchain: la versione di Lean fissata in `lean-toolchain` (v4.36.0), installata con
+Toolchain: la versione di Lean fissata in `lean-toolchain` (v4.37.1), installata con
 [elan](https://github.com/leanprover/elan). `verify.sh` richiede l'eseguibile `lean` (impostare
 `LEAN=/path/to/lean` se non è nel PATH), bash, coreutils, `grep`, `sed`, `awk` e `python3` (solo
 libreria standard, per gli script in `tools/`); il suo controllo delle copie, che confronta ogni

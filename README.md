@@ -157,7 +157,7 @@ identifier or field, or on a syntax error, is reported as `control=BAD-REASON` a
 `ids.tsv` (see "Ids and how to cite" below); `tools/ids.py check` runs first, and each table's ids are
 checked against `<topic>/snippets/` and `<topic>/controls/`.
 
-Toolchain: the Lean version pinned in `lean-toolchain` (v4.36.0), installed with
+Toolchain: the Lean version pinned in `lean-toolchain` (v4.37.1), installed with
 [elan](https://github.com/leanprover/elan). `verify.sh` needs the `lean` binary (set
 `LEAN=/path/to/lean` if it is not on the PATH), bash, coreutils, `grep`, `sed`, `awk` and `python3`
 (standard library only, for the scripts in `tools/`); its copy check, which compares each snippet
