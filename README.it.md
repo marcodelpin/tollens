@@ -11,8 +11,8 @@ conclusione viene respinta, almeno una delle premesse che la implicano deve cade
 dimostrazione formale mostra esattamente quali sono quelle premesse.
 
 > **Stato e livello di validazione.** Scritto con l'assistenza dell'IA. Che cosa è verificato da
-> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (150
-> snippet autonomi compilano, 150 controlli negativi vengono respinti per la ragione prevista). Che
+> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (153
+> snippet autonomi compilano, 153 controlli negativi vengono respinti per la ragione prevista). Che
 > cosa NON è verificato da una macchina: se una premessa è vera, se una formalizzazione è una lettura
 > fedele della sua fonte, e se una citazione o un riferimento normativo è esatto. Il lavoro non è
 > stato sottoposto a revisione paritaria. Uso previsto: materiale di consultazione e di ricerca,
@@ -117,6 +117,7 @@ pagina dice "ampiezza: non ancora misurata".
 - **Etica animale** - `animal-ethics/README.md` (A0136-A0142, `Proofs/AnimalEthics/`). L'argomento dei casi marginali, le risposte per specie, relazionale e della potenzialità con le loro obiezioni, la replica di Singer, e lo stesso criterio a soglia applicato nel dominio aborto (M1, M5 importati).
 - **Editoriali** - `editorials/README.md` (A0143-A0147, `Proofs/Editorials/`). Due editoriali di giornale opposti sul ritorno del nucleare in Italia, ciascuno ricostruito come premesse e conclusione con le premesse implicite rese esplicite, e l'insieme minimo di premesse (un fatto, due valori) su cui sono in disaccordo.
 - **Essere e dover essere** - `is-ought/README.md` (A0149-A0151, `Proofs/IsOught/`). Il paragrafo di Hume su "è" e "deve" (Treatise 3.1.1): il passaggio dai soli fatti e quello con la premessa ponte dichiarata, la replica di Reid sui primi principi della morale, e il teorema di barriera di Restall e Russell con gli enunciati misti che non copre.
+- **Identità personale** - `personal-identity/README.md` (A0153-A0155, `Proofs/PersonalIdentity/`). Il criterio di Locke, la stessa persona per la stessa coscienza (Essay II.xxvii), con il valoroso ufficiale di Reid; la riparazione di Grice con i ricordi sovrapposti e ciò che non dice più; la stessa persona e lo stesso uomo in Locke. Il circolo di Butler è dato in parole.
 - **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
   usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
 
@@ -143,7 +144,7 @@ per ogni riga.
 Tutto può essere ricontrollato senza fidarsi di questo testo. Per ogni riga il repository contiene,
 nella directory `<topic>` del suo dominio (`abortion/`, `classics/`, `economics/`,
 `social-choice/`, `vagueness/`, `end-of-life/`, `free-will/`, `rulings/`, `animal-ethics/`,
-`editorials/`, `is-ought/`):
+`editorials/`, `is-ought/`, `personal-identity/`):
 
 - `<topic>/snippets/<id>.lean` - un file Lean autonomo (solo il nucleo, nessun import) con le
   dichiarazioni che la riga cita, copiate senza modifiche da `Proofs/` (con incorporate le

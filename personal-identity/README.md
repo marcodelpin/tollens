@@ -2,7 +2,7 @@
 
 # Personal identity - Locke's consciousness, Reid's brave officer and the chain of memories
 
-Status of the analysis: in preparation: sources and statements in words; the Lean files follow.
+Status of the analysis: depth 3: 3 rows (criteria met on their own, of 3 rows: every premise sourced 3, objections and replies 3, calibrated against a published result 0); review: machine-checked; human review: none yet; peer review: none; breadth: not yet measured.
 
 One domain of Tollens (see `README.md` for the method and the verdict types). Paths below are
 relative to the repository root. Lean: `Proofs/PersonalIdentity/Locke.lean`, one block per row

@@ -11,8 +11,8 @@ least one of the premises that entail it has to go, and a formal proof shows exa
 those are.
 
 > **Status and validation level.** Written with AI assistance. What is machine-checked: every
-> theorem compiles with no `sorry`, and `verify.sh` re-checks every row (150 standalone snippets
-> compile, 150 negative controls are rejected for the intended reason). What is NOT checked by a
+> theorem compiles with no `sorry`, and `verify.sh` re-checks every row (153 standalone snippets
+> compile, 153 negative controls are rejected for the intended reason). What is NOT checked by a
 > machine: whether a premise is true, whether a formalization is a faithful reading of its source,
 > and whether a quotation or a legal reference is exact. The work has not been peer-reviewed.
 > Intended use: reference and research material, open to review; report an error by naming the
@@ -106,6 +106,7 @@ follow; until then every page says "breadth: not yet measured".
 - **Animal ethics** - `animal-ethics/README.md` (A0136-A0142, `Proofs/AnimalEthics/`). The argument from marginal cases, the kind-based, relational and potentiality replies with their objections, Singer's reply, and the same threshold criterion applied in the abortion domain (M1, M5 imported).
 - **Editorials** - `editorials/README.md` (A0143-A0147, `Proofs/Editorials/`). Two opposing newspaper editorials on a return to nuclear power in Italy, each reconstructed as premises and conclusion with its implicit premises made explicit, and the minimal set of premises (one fact, two values) on which they disagree.
 - **Is and ought** - `is-ought/README.md` (A0149-A0151, `Proofs/IsOught/`). Hume's paragraph on "is" and "ought" (Treatise 3.1.1): the step from facts alone and with its bridge premise named, Reid's reply on the first principles of morals, and the barrier theorem of Restall and Russell with the mixed sentences it does not cover.
+- **Personal identity** - `personal-identity/README.md` (A0153-A0155, `Proofs/PersonalIdentity/`). Locke's criterion, the same person by the same consciousness (Essay II.xxvii), with Reid's brave officer; Grice's repair by overlapping memories and what it no longer says; the same person and the same man in Locke. Butler's circle is given in words.
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 
@@ -130,7 +131,7 @@ every row.
 
 Everything can be re-checked without trusting this text. For every row the repository holds, in the directory `<topic>` of its domain (`abortion/`,
 `classics/`, `economics/`, `social-choice/`, `vagueness/`, `end-of-life/`, `free-will/`, `rulings/`,
-`animal-ethics/`, `editorials/`, `is-ought/`):
+`animal-ethics/`, `editorials/`, `is-ought/`, `personal-identity/`):
 
 - `<topic>/snippets/<id>.lean` - a standalone Lean file (core only, no imports) with the declarations the
   row cites, copied unchanged from `Proofs/` (with the `Proofs/Core/` definitions they use inlined),
