@@ -16,7 +16,7 @@ inductive Being where
   | cobbler
   | after
 
-/-- Each is conscious of its own actions; the one after the exchange also of the prince's. -/
+/-- Each is, or can become, conscious of its own actions; the one after the exchange also of the prince's. -/
 inductive Carries : Being -> Being -> Prop where
   | own (x : Being) : Carries x x
   | soul : Carries Being.after Being.prince
@@ -27,7 +27,7 @@ inductive Lives : Being -> Being -> Prop where
   | body : Lives Being.after Being.cobbler
 
 -- SP3_prince_in_cobbler (VALID). One line per hypothesis, what it means:
---   reaches [Locke's premise]: whoever is conscious of an action of y is the same person as y (Essay II.xxvii.16, F0184)
+--   reaches [Locke's premise]: whoever is, or can become, conscious of an action of y is the same person as y (Essay II.xxvii.16 and 17, F0184)
 --   manNoFurther [Locke's premise]: x is the same man as y only if x shares the same continued life of the same organized body (Essay II.xxvii.6, F0184: "in nothing but a participation of the same continued life")
 --   carries [fact, stipulated]: the one after the exchange has "the consciousness of the prince's past life" (Essay II.xxvii.15, F0184)
 --   otherLife [fact, stipulated]: the one after the exchange does not share the continued life of the prince's body (Essay II.xxvii.15, F0184, speaks of the body only; the clause on the life is RECONSTRUCTED)
@@ -45,8 +45,8 @@ theorem SP3_prince_in_cobbler {S : Type} (Conscious SameLife SamePerson SameMan 
 
 -- SP3_same_man_other_person (VALID). One line per hypothesis, what it means:
 --   manReaches [Locke's premise]: whoever shares the same continued life of the same organized body is the same man (Essay II.xxvii.6, F0184)
---   noFurther [Locke's premise]: x is the same person as y only if x is conscious of y's actions (Essay II.xxvii.17 and 21, F0184)
---   sameLife [fact, stipulated]: the one who has forgotten shares the continued life of the one who acted (the objection of Essay II.xxvii.20, F0184, where "I" stands for "the man only")
+--   noFurther [Locke's premise]: x is the same person as y only if x is, or can become, conscious of y's actions (Essay II.xxvii.17 and 21, F0184)
+--   sameLife [fact, stipulated]: the one who has forgotten shares the continued life of the one who acted (Essay II.xxvii.20, F0184, says only that "I" is applied to "the MAN only"; the clause on the life is RECONSTRUCTED from II.xxvii.6)
 --   forgotten [fact, stipulated]: the memory is lost "beyond a possibility of retrieving" (Essay II.xxvii.20, F0184)
 /-- A0155 (VALID) Locke's answer to the objection from lost memory: the same man, not the same person. -/
 theorem SP3_same_man_other_person {S : Type}
@@ -64,7 +64,7 @@ theorem SP3_same_man_other_person {S : Type}
 --   presumption [definition]: whoever is the same man is the same person (the presumption Locke reports, "the same man being presumed to be the same person", Essay II.xxvii.20, F0184)
 --   manReaches [Locke's premise]: as in SP3_same_man_other_person (Essay II.xxvii.6, F0184)
 --   noFurther [Locke's premise]: as in SP3_same_man_other_person (Essay II.xxvii.17 and 21, F0184)
---   sameLife [fact, stipulated]: as in SP3_same_man_other_person (Essay II.xxvii.20, F0184)
+--   sameLife [fact, stipulated]: as in SP3_same_man_other_person (Essay II.xxvii.20, F0184); the clause on the life is RECONSTRUCTED
 --   forgotten [fact, stipulated]: as in SP3_same_man_other_person (Essay II.xxvii.20, F0184)
 /-- A0155 (INCONSISTENT) The presumption behind the objection, that the same man is the same person,
     with Locke's two accounts and one lost memory. -/
