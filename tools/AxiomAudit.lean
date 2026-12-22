@@ -14,8 +14,11 @@ through other constants, and fails when one of them is not among the three stand
 (`propext`, `Classical.choice`, `Quot.sound`). A proof by `native_decide`, a `sorry` and a project
 `axiom` all fail here.
 
-* The modules are the files on disk: `Proofs.lean` and every `.lean` file under `Proofs/`. A file
-  that `Proofs.lean` does not reach through its imports is neither built nor audited, so it fails.
+* The modules are those compiled in this repository, whatever their name: the packages under
+  `.lake/packages` and the Lean toolchain are left out. A `.lean` file under `Proofs/` that
+  `Proofs.lean` does not reach through its imports is neither built nor audited, so it fails.
+* A file that starts with the `module` keyword hides its private declarations from the files that
+  import it, this one included, so it fails too.
 * A constant is selected by the module that declares it, not by its name, so private declarations
   and declarations outside any project namespace are included.
 * The audit reports which axioms are used. It does not say that a statement means what the page
@@ -37,13 +40,19 @@ run_cmd do
   let missing := onDisk.filter (fun m => !env.header.moduleNames.contains m)
   unless files.size > 0 && missing.isEmpty do
     throwError "axiom audit: {files.size} file(s) under Proofs/, not reached by Proofs.lean: {missing}"
+  -- compiled here: the .olean lies in this repository's build directory, not in a package's
+  let compiledHere (m : Name) : IO Bool := do
+    let path := (<- findOLean m).toString
+    return (path.splitOn "/.lake/build/").length > 1 && (path.splitOn "/.lake/packages/").length == 1
   let mut modules : Nat := 0
   let mut theorems : Nat := 0
   let mut definitions : Nat := 0
   let mut others : Nat := 0
   let mut bad : Array MessageData := #[]
   for name in env.header.moduleNames, data in env.header.moduleData do
-    unless onDisk.contains name do continue
+    unless (<- compiledHere name) do continue
+    if data.isModule then
+      throwError "axiom audit: {name} uses the module system, its private declarations are not visible"
     modules := modules + 1
     for c in data.constNames, info in data.constants do
       match info with
@@ -53,7 +62,8 @@ run_cmd do
       let extra <- outside c
       unless extra.isEmpty do
         bad := bad.push m!"{name}: {privateToUserName c} rests on {extra}"
-  if theorems == 0 then throwError "axiom audit: no theorem found, nothing was audited"
+  if modules < onDisk.length || theorems == 0 then
+    throwError "axiom audit: {modules} modules and {theorems} theorems seen, {onDisk.length} files on disk"
   unless bad.isEmpty do
     throwError "axiom audit: {bad.size} declaration(s) rest on an axiom outside {allowed}:\
       {indentD (MessageData.joinSep bad.toList Format.line)}"

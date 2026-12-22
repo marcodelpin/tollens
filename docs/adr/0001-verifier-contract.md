@@ -92,12 +92,12 @@ The output `ALL VERIFIED` means exactly what the following rules check; a page m
 
 ## Update 2026-12-22: axiom audit of the whole library
 
-`verify.sh` reads axiom reports only for the theorems its snippets name, so a library theorem that
+`verify.sh` reads axiom reports only for the declarations its snippets name, so a library theorem that
 no snippet names could rest on `native_decide` without a failure. `tools/AxiomAudit.lean`, a
 separate step of the CI (`lake env lean tools/AxiomAudit.lean`, after `lake build`), now collects
 the axioms of every declaration of every library module, private ones included, and fails when one
 is not `propext`, `Classical.choice` or `Quot.sound`, or when a file under `Proofs/` is not reached
-by `Proofs.lean`. What this does not add: the audit says which axioms a proof uses, not that a
+by `Proofs.lean`. What this does not add: the audit says that no proof uses another axiom, not that a
 theorem states what its row or its source says, and it is not a second check of the proofs.
 `ALL VERIFIED` itself comes from `verify.sh`, which does not run the audit: the two are separate
 results, and the CI requires both.
