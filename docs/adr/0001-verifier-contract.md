@@ -101,3 +101,19 @@ by `Proofs.lean`. What this does not add: the audit says that no proof uses anot
 theorem states what its row or its source says, and it is not a second check of the proofs.
 `ALL VERIFIED` itself comes from `verify.sh`, which does not run the audit: the two are separate
 results, and the CI requires both.
+
+## Update 2026-12-22: the library accepted by external checkers
+
+Lean 4.37 can export a project and have the export replayed by checkers other than its own kernel
+(`lake check --paranoid`). On 2026-12-22, with Lean 4.37.1, the whole library was accepted by Lean's
+kernel, by its `paranoid` variant and by four external checkers: `lean4lean`, `nanoda`, `con-leche` and
+`con-ron`, with no axiom beyond `propext`, `Classical.choice` and `Quot.sound`. The run covers about
+63,500 declarations, most of them from the Lean core that the library imports.
+
+Command, from the repository root after `lake build`, on a machine without `bubblewrap`:
+`lake check --paranoid --inadvisably-no-sandbox`. It takes about 12 minutes and 1.6 GB of memory; with
+`bubblewrap` installed, leave the last option out. It is run by hand before a release, not in the CI.
+
+What this adds: a proof accepted because of a defect in one checker would have to pass the others too.
+What it does not add: it says nothing about whether a statement is a faithful reading of its source, and
+the snippets are covered through the library declarations they copy, not on their own.

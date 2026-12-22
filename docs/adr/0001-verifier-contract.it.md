@@ -112,3 +112,20 @@ aggiunge: la verifica dice che nessuna dimostrazione usa altri assiomi, non che 
 dice la sua riga o la sua fonte, e non è un secondo controllo delle dimostrazioni. `ALL VERIFIED`
 viene da `verify.sh`, che non esegue questa verifica: sono due risultati separati, e la CI li
 richiede entrambi.
+
+## Aggiornamento 2026-12-22: la libreria accettata da verificatori esterni
+
+Lean 4.37 può esportare un progetto e far ripercorrere l'esportazione a verificatori diversi dal proprio
+kernel (`lake check --paranoid`). Il 22 dicembre 2026, con Lean 4.37.1, l'intera libreria è stata accettata
+dal kernel di Lean, dalla sua variante `paranoid` e da quattro verificatori esterni: `lean4lean`, `nanoda`,
+`con-leche` e `con-ron`, senza assiomi oltre a `propext`, `Classical.choice` e `Quot.sound`. L'esecuzione
+copre circa 63.500 dichiarazioni, per la maggior parte del nucleo di Lean che la libreria importa.
+
+Comando, dalla radice del repository dopo `lake build`, su una macchina senza `bubblewrap`:
+`lake check --paranoid --inadvisably-no-sandbox`. Richiede circa 12 minuti e 1,6 GB di memoria; con
+`bubblewrap` installato si omette l'ultima opzione. Si esegue a mano prima di una pubblicazione, non nella
+CI.
+
+Che cosa aggiunge: una dimostrazione accettata per un difetto di un verificatore dovrebbe superare anche
+gli altri. Che cosa non aggiunge: non dice nulla sulla fedeltà di un enunciato alla sua fonte, e gli
+snippet sono coperti attraverso le dichiarazioni della libreria che copiano, non da soli.
