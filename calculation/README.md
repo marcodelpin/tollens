@@ -1,0 +1,173 @@
+**English** | [Italiano](README.it.md)
+
+# The socialist calculation debate - Mises, Hayek, and the reply of Taylor and Lange
+
+Status of the analysis: pending
+
+One domain of Tollens (see `README.md` for the method and the verdict types). Paths below are
+relative to the repository root. Lean: `Proofs/Calculation/Debate.lean`, one block per row
+(A0160-A0163); each row has a standalone snippet `calculation/snippets/<id>.lean` and a negative
+control `calculation/controls/<id>_control.lean`.
+
+Core Lean 4 only (version pinned in `lean-toolchain`). Method guide v8. Search level: 1 (each source
+below was opened). Passages analysed: Mises 1920, the Introduction, sections 1 and 2, the opening of section 3 (to page 115) and
+the Conclusion; Hayek 1945, whole; Lange, pages 59-90 of the 1938 reprint; Taylor, pages 48-54 of the same volume. Barone (pages 287-289) and
+Hayek 1935 (pages 207-209) were read only for the pages named.
+
+Can an economy whose means of production are common property calculate, that is, compare the ways of using its resources? Mises
+said in 1920 that it cannot, since it has no market prices for them. Lange answered that the prices calculation needs are not only
+market prices, and, with Taylor, that a board can find them by trial and error. Hayek
+wrote in 1945 that the knowledge involved cannot be given to any single mind. This page sets out what each argument assumes
+and where they part. A verdict says what follows from which premises; it never says which side is right, and
+nothing here is a judgement on socialism or on markets. Mises writes of his own result that it "cannot, of course, be used as an argument either for or
+against socialism" (page 130). What happened after the debate is not used as an argument.
+
+## How to read this page
+
+- `KC1` to `KC4`: the theorems of A0160, A0161, A0162 and A0163, in page order. F-numbers are sources. M, L and T with a number are pages of
+  Mises 1920, Lange 1938 and Taylor 1929 in the volumes named under "Sources"; H with a roman number is a section of Hayek 1945.
+- VALID means "follows from the premises", not "true". INVALID means that a countermodel makes the premises true and the
+  conclusion false. INCONSISTENT means that the premises together imply False; it does not say which one
+  has to go. CONSISTENT means that a model makes them all true together; it does not say that they are true.
+- `[Mises's premise]`, `[Hayek's premise]`, `[Lange's premise]`, `[Taylor's premise]`, `[definition]`: the holder or
+  the kind of a premise, in the comments of the snippets. `[fact, stipulated]`: a fact the case assumes, not
+  asserted by this page.
+- RECONSTRUCTED: added by this page so that the argument follows, or a clause added to an author's premise; no source
+  states it in those words. A verdict that rests on such a premise carries the mark `+`.
+- A witness is a model in which all the premises of a VALID theorem hold together, so that the verdict
+  does not rest on premises that contradict each other.
+- "Order": any conceivable order of an economy. The premises of A0160 speak of all of them, which gives the "can" and "impossible" of the text.
+- "Socialist", as in the authors: the means of production are common property. "Market price": the exchange ratio of two goods on
+  a market. "Index of alternatives": the terms on which one thing can be had instead of another, market price or not.
+
+## Premises and statements in words
+
+### Premises in words and their sources
+
+- **Ownership and market (A0160)**: M 89 (F0195): "Under socialism all the means of production are the property of the community." This gives
+  `socialism`. `ownership` is M 112: "Exchange relations between production-goods can only be established on the basis of private
+  ownership of the means of production." Mises says it against a plan in which the branches of a socialist economy pay each other.
+- **Market, prices, calculation (A0160)**: M 111: "Where there is no free market, there is no pricing mechanism; without a pricing mechanism, there is
+  no economic calculation." The two halves are `noMarket` and `noPricing`. That the free market of this sentence is the
+  exchange of production-goods of the other is RECONSTRUCTED; a socialist order may have a market and money for consumption-goods (M 91-92).
+- **Calculation and economy (A0160)**: M 105: "Without economic calculation there can be no economy." `noEconomy` keeps this for orders whose data change,
+  since M 109 says: "The static state can dispense with economic calculation", and that one "might at all events conceive of a socialist production system
+  which is rationally controlled from an economic point of view. But this is only conceptually possible." `everyOrder` reads the
+  sentence without the limit, which is RECONSTRUCTED; `staticCase` is M 109. He also exempts simple conditions,
+  such as a household (M 102), and "trivial and secondary matters" (M 105).
+- **Dispersed knowledge (A0161)**: H I (F0196): the data "are never for the whole society 'given' to a single mind which could work
+  out the implications and can never be so given". This is `dispersed`. `onlyIfAll` is H VII, on the values of the factors of production: "Only to a mind to which all these facts were
+  simultaneously known would the answer necessarily follow from the facts given to it."
+- **A board that fixes prices (A0161)**: `settingNeedsAll` is RECONSTRUCTED. Lange (F0197) denies something close to it: "Neither is there needed any knowledge
+  of the demand and supply functions" (L 89).
+- **Two senses of price (A0162)**: L 59-60: price may mean "the exchange ratio of two commodities on a market", or it "may have the generalized meaning of
+  'terms on which alternatives are offered.'" `needsIndex` is L 61: "It is only in the latter sense that 'prices' are indispensable for the allocation of
+  resources". `noMarketPrice` is also L 61: "there are obviously no prices of capital goods in the sense of exchange ratios on a market".
+- **What Lange reports of Mises (A0162)**: `onlyMarket` is L 61-62: "according to him, without private ownership of the means of production no determinate index of alternatives exists (at least
+  in the sphere of capital goods)". The words are Lange's; Mises speaks of prices and of exchange relations. The premise is stated with the market in place of ownership, which L 61 allows: from there being no market for capital goods,
+  "Professor Mises argues, there is no 'index of alternatives' available in the sphere of capital goods."
+- **The three data (A0162)**: L 60: "To solve the problem three data are needed", a preference scale, the terms on which alternatives are offered, and the amount of
+  resources. "Those three data being given, the problem of choice is soluble." This is `threeData`. `sameData`: a socialist economy may regard the
+  first and the third as given, "at least in as great a degree as they are given in a capitalist economy" (L 60). `termsFromRest`: these being given, the terms "are determined ultimately
+  by the technical possibilities of transformation of one commodity into another, i.e., by the production functions" (L 61). `sameTechnique`: the administrators "will have exactly the same knowledge, or lack of knowledge, of
+  the production functions as the capitalist entrepreneurs have" (L 61).
+- **What is added to them (A0162)**: Lange says that the terms are determined; that whoever is given the rest is given the terms is
+  RECONSTRUCTED. So is `capitalistCase`, that in a capitalist economy the data are given: he only compares. `indexGiven` is L 61: "they are also
+  given in a socialist economy". `indexEnough` is RECONSTRUCTED from the sentence on the three data, the other two taken as given.
+- **Signs of a wrong valuation (A0163)**: T 53 (F0198): "a too-high valuation of any factor would cause the stock of that factor to show a surplus at the end of the productive
+  period"; "a too-low valuation of any factor in the tables would be certain to cause a deficit in the stock of that factor". These are `tooHigh` and `tooLow`.
+- **Corrections (A0163)**: T 54: the authorities "would now proceed to lower valuations which had proved too high and raise those which had proved too low", and would repeat this "until neither a surplus nor
+  a deficit appeared, when they would rightly conclude that the valuation which was then attached to any particular factor correctly expressed the effective importance of that
+  factor". Lange: the price "has to be raised if demand exceeds supply and lowered if the reverse is the case" (L 86). The step
+  of one unit is RECONSTRUCTED.
+- **A right valuation that does not move (A0163)**: `still` is RECONSTRUCTED. Taylor takes the quantity of each factor in a period to be "substantially determinate" (T 52); Lange says that in general "each successive
+  set of prices is nearer to satisfying the objective equilibrium condition than the preceding one" (L 71, note 20), and names cases in which it
+  is not so.
+
+### Witnesses
+
+- A0160: `KC1_mises_model`, with an order of private ownership that calculates, a socialist one that does not, and a static one.
+- A0161: `KC2_hayek_model`, two people who each know what the other does not; it satisfies the premises of both VALID theorems.
+- A0162: `KC3_only_market_index_model` and `KC3_lange_model`, one for each VALID theorem.
+- A0163: `KC4_trials_model` satisfies the premises of both VALID theorems.
+
+## What each row answers
+
+**A0160.** *Question*: does the impossibility of calculation follow from common ownership? *Argument*: with common ownership production-goods are not
+exchanged; what is not exchanged has no price; without prices there is no calculation; without calculation, where the data change, no rational economy. *Shows*:
+the conclusion follows for every conceivable socialist order, and not only for those that have existed. It takes four links, and the one from prices to calculation is a claim
+about what calculating requires, not about ownership. The last sentence of the chain has a limit, which Mises states himself: taken of every order without exception it
+contradicts what he says of the static state. *Open*: whether something other than a market price can do the work of one. Mises considers calculation in kind and
+calculation in labour time and rejects both (M 104, M 113-115). He grants that the administration may "be able to calculate the value of any means of production by calculating the
+consequence of its withdrawal in relation to the satisfaction of needs", and adds that "it cannot reduce this value to the uniform expression of a money price" (M 107-108). An index fixed for accounting is Lange's proposal.
+
+**A0161.** *Question*: is Hayek's argument the same as Mises's, and does it reach a board that fixes prices? *Argument*: working the answer out from the facts takes all the relevant facts; no mind
+can be given them all. *Shows*: no single mind can do it. The premises do not mention ownership, markets or prices, and the two arguments do not contain each other: each set of premises has a model in which the
+conclusion of the other fails. They meet elsewhere. Mises too writes that "the mind of one man alone - be it never so cunning, is too weak to grasp the importance of any single one among the countlessly many goods of a higher
+order" (M 102), and adds that no one can make such judgements "without the aid of some system of computation"; and Hayek recalls
+the thesis of Mises on the price system and the difficulties "which some still find in accepting it" (H VII). What Hayek adds is a reason: prices carry to each person the little that person needs of what others know (H VI). *Open*: the step to a board that only fixes
+prices and corrects them. It needs `settingNeedsAll`, or another premise in its place. Hayek writes that a central planner "will have to find some way or other in which the decisions
+depending on them can be left to the 'man on the spot'" (H IV); in Lange's scheme the managers decide output and method, and the board the prices. Whether that
+is enough of what Hayek asks is not settled by the row.
+
+**A0162.** *Question*: does calculation need market prices, or only an index of alternatives? *Argument*: choosing takes preferences, resources and the terms on which one thing can be had for another; the
+terms depend on technique, and administrators know as much of it as entrepreneurs do. *Shows*: with "price" in the wide sense the conclusion of A0160 needs one more premise, that only a market gives an index; and
+on Lange's premises a socialist economy can solve the problem if a capitalist one can. His conclusion is a comparison: he
+claims the same knowledge "or lack of knowledge", not that anyone knows everything. The premises of the two sides cannot all be held of one socialist order, and
+any four of the five can. *Open*: what it takes for the terms to be given. Lange passes from their being determined to their being accessible; Hayek writes of a step of this kind, in Schumpeter, that to assume
+"all the knowledge to be given to a single mind" is "to assume the problem away" (H VII).
+
+**A0163.** *Question*: can the right valuations be found without knowing them beforehand? *Argument*: a wrong valuation leaves a surplus or a deficit; lower it
+after the first, raise it after the second, and stop when there is neither. *Shows*: whoever stops there has the right valuation, and whoever continues gets there, with no knowledge but the
+two signs, if the right valuation stays where it is. If it moves by one unit at each trial, the signs are all there, the corrections are all made, and the right valuation is never
+reached, though the error never exceeds one unit. No premise says who corrects. Lange describes the same procedure for a competitive market (L 70-72), so that the theorem
+and the countermodel hold of both. *Open*: how fast the data change compared with the trials, which is a question of fact. Hayek writes that
+"economic problems arise always and only in consequence of change" (H IV), and says of the price system too that its adjustments "are probably never 'perfect'" (H VI). Lange
+thinks the board could need fewer trials than a market does (L 89).
+
+**What each reply answers.** Lange's pages 59-62 answer Mises and name him; page 80 comes back to him, on whether prices fixed by a board
+must be arbitrary. The rest of pages 62-90 answers Hayek and Robbins as they wrote in 1935 and 1934, not Hayek's article of 1945, which is later; this page sets that article beside the reply, Lange does not. Taylor wrote
+before both: he meets a doubt that he expects from "more than one economist" (T 51), and it is Lange who says that his paper "provides in substance the answer to Professor
+Hayek's and Professor Robbins' argument" (L 64-65).
+
+**In principle and in practice.** Mises says "impossible" of every socialist order. Hayek in 1935 (F0200) says that fixing values from complete data "is not an impossibility in the sense that it is logically
+contradictory", and goes on that whoever takes this for an answer has not perceived "the real nature of the problem": in practice it is "humanly impracticable and impossible" (pages 207-208). Lange quotes the first half and reads it as giving up "the essential point of
+Professor Mises' position" (L 62-63). Barone (F0199), whom Lange cites for the view that the equations "must be solved also in a socialist society by trial and error" (L 64), writes that they "are not soluble *a priori*, on paper" (page 288) and that experiments on a large scale are needed. Hayek's note on
+him in 1945 says that stating the conditions of a rational allocation is "something altogether different from knowing how the allocation of resources satisfying these conditions can be found in practice". A0162 is about the
+first question, A0163 about the second.
+
+## Where the two sides part
+
+- *Price* (definition): whether calculation needs the exchange ratio of a market or any index of alternatives. Settled only by agreeing on what calculation has to do. Hayek uses the wide sense
+  too: even a single mind in possession of all the data would need "a numerical index" for each resource (H V).
+- *Given* (definition): whether data are given when they determine the answer, or when someone has them.
+- *Signs and speed* (fact): whether surplus and deficit show for every good, and whether corrections keep up with change. Settled by observing the procedures at work; no such study is used here.
+- *Agreed*: under common ownership capital goods have no market price; a choice between uses needs some measure of what is given up; not every decision is taken
+  at the centre (H V; L 75-79, on the managers).
+
+## Existing rows
+
+The rows on economics (`economics/`) are about the euro and share no premise with these.
+
+## What core Lean cannot express faithfully
+
+- **One valuation at a time.** A0163 follows one factor. Taylor's tables hold many, and correcting one price can move the right value of another. Lange names cases, as with crops, in which
+  trials approach equilibrium "only under special conditions" (L 71-72, note 20). There is no row for them.
+- **More or less rational.** Calculation and rational economy are here yes or no. Hayek's comparison is of degree: which system can be expected to make "fuller use" of the existing knowledge (H II).
+- **Knowledge that cannot be stated.** Hayek speaks of knowledge that "by its nature cannot enter into statistics" (H IV). The row says only that some relevant fact cannot be given to a mind, not why.
+- **Incentives.** Whether managers would follow the rules is discussed by both sides and is not in these rows.
+
+## Sources
+
+- F0195: Mises 1920, Economic Calculation in the Socialist Commonwealth, English of S. Adler in Hayek (ed.), Collectivist Economic Planning, 1935, pages
+  87-130, read at https://archive.org/details/in.ernet.dli.2015.274950 ; the German original was not read
+- F0196: Hayek 1945, The Use of Knowledge in Society, American Economic Review 35, 4, pages 519-530, read at
+  https://www.econlib.org/library/Essays/hykKnw.html (in the copy of the Internet Archive)
+- F0197: Lange 1936-37, On the Economic Theory of Socialism, as printed in Lippincott (ed.), On the Economic Theory of Socialism, 1938, pages 55-143,
+  read at https://archive.org/details/in.ernet.dli.2015.263328 ; the version in the Review of Economic Studies was not read
+- F0198: Taylor 1929, The Guidance of Production in a Socialist State, American Economic Review 19, 1, reprinted in the same volume of 1938, pages 41-54
+- F0199: Barone 1908, The Ministry of Production in the Collectivist State, English in Collectivist Economic Planning, 1935, pages 245-290 (same copy as F0195)
+- F0200: Hayek 1935, The Present State of the Debate, in Collectivist Economic Planning, 1935, pages 201-243 (same copy)
+
+Not read, and given no verdict: Hayek 1940, Socialist Calculation: The Competitive "Solution", his direct reply to Lange, named in the note of F0196; Robbins 1934, The Great Depression, known here through Lange's
+quotation. In the quotations spacing and line-end hyphens are normalized and errors of the scanned text corrected.
