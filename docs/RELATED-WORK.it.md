@@ -18,8 +18,8 @@ effetti di una modifica prima che venga applicata.
 
 Il motore non chiede di essere creduto. Le derivazioni del suo ragionatore a regole
 possono essere scritte in un file, il certificato, che indica la regola e le premesse di ogni passo. Il
-progetto stesso dice quali risultati non hanno un certificato, come quelli del validatore SHACL e del
-ragionatore a tableau. Un verificatore separato, scritto in
+progetto stesso dice quali risultati non hanno un certificato, come le risposte di
+insoddisfacibilità del suo ragionatore a tableau. Un verificatore separato, scritto in
 Lean, legge il certificato e lo rifiuta se un passo è sbagliato.
 
 | Domanda | Che cosa dice il progetto |
@@ -119,7 +119,7 @@ trovato:
   tedesche con l'edizione critica; Common Ground e Ipsissima confrontano le citazioni con il testo
   della fonte. Le nostre sono controllate leggendo.
 - **Mappe degli argomenti**: Argdown, Ipsissima, Argunauts.
-- **L'intera libreria nel browser**: Lean Init IDE esegue Lean senza un server. Una singola riga di Tollens
+- **Lean nel browser, sul dispositivo di chi legge**: Lean Init IDE, senza inviare il codice a un server. Una singola riga di Tollens
   si può incollare in https://live.lean-lang.org; per verificare l'intera libreria serve Lean.
 - **Una seconda formalizzazione**: Open Ontologies ha formalizzazioni parallele in Isabelle e Rocq. Tollens
   ne ha una, in Lean; prima di una pubblicazione quattro verificatori esterni ne ripercorrono le

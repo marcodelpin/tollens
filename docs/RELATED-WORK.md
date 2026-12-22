@@ -18,8 +18,8 @@ effects of a change before the change is applied.
 
 Its engine does not ask to be trusted. The derivations of its rule-based reasoner can
 be written to a file, a certificate, which names the rule and the premises of every step. The project
-itself says which results carry no certificate, such as those of its SHACL validator and of its tableaux
-reasoner. A separate checker, written in Lean, reads the
+itself says which results carry no certificate, such as the unsatisfiability
+answers of its tableaux reasoner. A separate checker, written in Lean, reads the
 certificate and refuses it if one step is wrong.
 
 | Question | What the project says |
@@ -115,7 +115,7 @@ OpenAlex, GitHub and a general search engine; PhilPapers could not be read. We d
   with the critical edition; Common Ground and Ipsissima compare quotations with the source text. Ours
   are checked by reading.
 - **Argument maps**: Argdown, Ipsissima, Argunauts.
-- **The whole library in the browser**: Lean Init IDE runs Lean without a server. A single row of Tollens
+- **Lean on the reader's own device, in the browser**: Lean Init IDE, without sending the code to a server. A single row of Tollens
   can be pasted into https://live.lean-lang.org; checking the whole library needs Lean.
 - **A second formalization**: Open Ontologies has parallel formalizations in Isabelle and Rocq. Tollens has
   one, in Lean; before a release four external checkers replay its proofs
