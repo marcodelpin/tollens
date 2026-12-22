@@ -14,7 +14,8 @@ dimostrazione formale mostra esattamente quali sono quelle premesse.
 > una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (161
 > snippet autonomi compilano, 161 controlli negativi vengono respinti per la ragione prevista). Che
 > cosa NON è verificato da una macchina: se una premessa è vera, se una formalizzazione è una lettura
-> fedele della sua fonte, e se una citazione o un riferimento normativo è esatto. Il lavoro non è
+> fedele della sua fonte, se un riferimento normativo o una citazione è esatto (su quattro temi le
+> parole di 256 citazioni sono state trovate nelle fonti; vedi Limiti). Il lavoro non è
 > stato sottoposto a revisione paritaria. Uso previsto: materiale di consultazione e di ricerca,
 > aperto alla revisione; per segnalare un errore indicare il file, l'id della riga e la premessa.
 
@@ -252,7 +253,15 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
 ## Limiti
 
 - Nessuna revisione paritaria. Le dimostrazioni sono verificate a macchina; la scelta delle premesse,
-  le letture delle fonti e le citazioni no.
+  le letture delle fonti, l'esattezza e la lealtà delle citazioni no.
+- Su quattro temi (is-ought, personal-identity, knowledge, calculation) un programma ha cercato le citazioni
+  nelle fonti, e `tools/quotes.tsv` conserva il risultato. Il file contiene 603 testi tra virgolette: 256 sono
+  stati trovati in una fonte, 143 sono traduzioni fatte da questo repository, 14 non sono stati trovati dalla
+  macchina, 1 ha una fonte che la macchina non sa leggere e 189 non sono citazioni (una parola menzionata, una
+  glossa, un titolo). Il programma confronta le parole, non la punteggiatura né il significato; le etichette e
+  i motivi scritti nel file sono giudizi. `verify.sh` controlla soltanto che le pagine abbiano ancora i testi
+  di quel file; la ricerca nelle fonti richiede la rete e si esegue a mano (`tools/quotes.py --fetch`). Le
+  citazioni delle altre cartelle sono contate, non cercate.
 - Un teorema compila anche quando una premessa è formulata male: controllare che ogni premessa dica
   ciò che si intende.
 - Una formalizzazione è una lettura di un'argomentazione. Dove un testo ammette più letture, il file

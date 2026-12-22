@@ -49,6 +49,10 @@
 # a verdict has a P-only verification cell, the census and summary counts match the table, the two
 # editions carry the same labels and verification status, listed rows keep their qualified terms,
 # and no reference to unpublished working documents remains.
+# Quotations (`python3 tools/quotes.py`): on the topics it covers, every text in double quotation marks
+# has its line in tools/quotes.tsv, so a changed word or a new quotation fails, and so does a label or a
+# cut with no reason and a source that is not named beside the quotation; the other folders are counted,
+# not checked. It uses no network: `--fetch` looks the words up in the sources, by hand.
 # Unit tests (`python3 -m unittest tools/test_<name>.py`, every such file): the tests of the
 # checkers, each failing on the mistake it was written for; among them the voice test: no page and
 # no Lean comment tells a side which argument to use, and the withdrawn sentences stay withdrawn.
@@ -127,6 +131,10 @@ printf '%s\n' "$claimcheck"
 # --- the legal-systems page: verification levels, census, twins, terms, no internal references ---
 if ! lawscheck=$("$PYTHON" tools/laws_check.py 2>&1); then all_ok=0; fi
 printf '%s\n' "$lawscheck"
+
+# --- quotations: every one of a covered topic has its line in the ledger (no network) ---
+if ! quotecheck=$("$PYTHON" tools/quotes.py 2>&1); then all_ok=0; fi
+printf '%s\n' "$quotecheck"
 
 # --- unit tests of the checkers, voice included (no advice to a side, no withdrawn sentence) ---
 ntests=0

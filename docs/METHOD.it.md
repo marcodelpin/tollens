@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **8** (2026-12-10)
+Versione della guida al metodo: **10** (2026-12-22)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -373,6 +373,41 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   oppure è nominata come non ottenuta con ciò che si è tentato; nessuna affermazione poggia sul
   riassunto di una fonte che un archivio aperto contiene.
 
+### 2.11 Cercare ogni citazione nella sua fonte, e leggere fino alla fine della frase (G)
+
+- **Regola.** Ogni citazione, nella pagina e nei commenti degli snippet, è cercata parola per parola
+  nella fonte che indica. Chi fa l'analisi legge fino alla fine della frase della fonte. Quando la
+  fonte prosegue con "ma", "se", "solo", "salvo" o una parola simile, la pagina cita anche quella
+  parte, oppure dice accanto alla citazione che cosa è stato lasciato fuori. Lo stesso vale per ciò
+  che nella frase precede la citazione: una negazione o una condizione ("è falso che", "non", "se",
+  "salvo che") va citata o detta. La fonte è indicata accanto alla citazione. Le virgolette servono per le
+  parole di una fonte, per una parola menzionata, per una glossa o un termine della pagina e per un
+  titolo; una parafrasi di una fonte non le porta.
+- **Perché.** Revisioni indipendenti di pagine nuove hanno trovato citazioni interrotte prima di una
+  condizione e parole che non erano della fonte. Lean non vede né le une né le altre: la
+  dimostrazione resta valida.
+- **Esempio.** Hayek scrive che gli aggiustamenti del sistema dei prezzi "probabilmente non sono mai 'perfetti'
+  nel senso in cui l'economista li concepisce nella sua analisi dell'equilibrio". Interrotta a "perfetti",
+  sembra dire che non lo sono secondo alcun criterio.
+- **Controllo.** Meccanico sui temi elencati in `tools/quotes.py`: `verify.sh` fallisce su una
+  citazione senza riga in `tools/quotes.tsv`; `tools/quotes.py --fetch` scarica le fonti, trova le
+  parole e stampa ciò che nella frase le precede e le segue. Il registro contiene impronte (hash), mai
+  il testo di una fonte. Un taglio, una negazione o una condizione prima della citazione, e una fonte che
+  non è fra quelle indicate accanto, richiedono ciascuno un motivo nel registro. Due etichette tolgono un
+  testo dalla ricerca: "translation" (traduzione), solo in una pagina italiana e con il testo inglese che
+  traduce; e "not a quotation" (non è una citazione), con un motivo che nessun altro testo della pagina ha.
+  `--fetch` cerca anche le parole di questi testi, e stampa quelli che una fonte della pagina contiene,
+  perché una persona li legga.
+- **Limiti del controllo.** Confronta le parole, non la punteggiatura, le maiuscole o gli accenti, e non
+  vede se una citazione è leale, se una traduzione è giusta o se un motivo è vero. "Indicata accanto" è
+  inteso in senso largo: gli id e gli autori nominati nel paragrafo o, se non ce ne sono, nell'ultimo che
+  ne ha. Le parole che contano come negazione o condizione sono un elenco nello strumento. Non legge un
+  testo tra virgolette semplici, in un blocco senza virgolette, tra apici inversi o in un blocco di codice.
+  Un motivo dato per una fonte vale per ogni ricorrenza delle stesse parole nella pagina. I segni non sono
+  confrontati: "-5" e "5" risultano uguali.
+  Una riga "not found" (non trovata), "not fetched" (non scaricata) o "unreadable" (illeggibile) non è un
+  controllo superato, e non lo è nemmeno un'etichetta.
+
 ## 3. Formalizzare
 
 ### 3.1 Un solo schema di codici per analisi (G)
@@ -735,3 +770,5 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 6 | 2026-12-10 | una riga della fonte elencava i messaggi rimasti fuori dalla discussione e chi li aveva scritti, un dettaglio che non appartiene a nessun risultato | 4.11 | le unità fuori dal tema non fanno parte del testo e non si nominano | no; pagine scritte da ora in poi |
 | 7 | 2026-12-10 | chi ha in mano la chat originale non poteva capire dove comincia e dove finisce la discussione analizzata | 4.11 | la riga della fonte può dare data e intervallo orario, nient'altro | no |
 | 8 | 2026-12-10 | una pagina citava un manoscritto originale, un'obiezione e una prima variante solo attraverso articoli successivi; gli originali erano in archivi aperti e hanno cambiato una data, un'attribuzione e una questione aperta | 2.10 | leggere gli originali; cercare negli archivi aperti prima di dire che una fonte manca | solo dove una pagina attribuisce un'affermazione a una fonte che non ha aperto |
+| 9 | 2026-12-22 | revisioni indipendenti di pagine nuove hanno trovato citazioni tagliate prima di una condizione e parole che non erano della fonte | 2.11 | una macchina può confrontare le parole e leggere fino alla fine di una frase; se la citazione è leale resta un giudizio del lettore | i quattro temi più recenti sono coperti; le citazioni degli altri sono contate, non controllate |
+| 10 | 2026-12-22 | una revisione del controllo delle citazioni ha trovato che un'etichetta poteva nascondere una citazione sbagliata, che una negazione prima della citazione non era vista e che una fonte diversa da quella indicata passava | 2.11 | ciò che un controllo mette da parte ha bisogno di un motivo quanto ciò che segnala | i quattro temi del controllo sono stati ripercorsi; una citazione è stata completata con la condizione che apre la sua frase |

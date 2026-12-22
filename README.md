@@ -14,7 +14,8 @@ those are.
 > theorem compiles with no `sorry`, and `verify.sh` re-checks every row (161 standalone snippets
 > compile, 161 negative controls are rejected for the intended reason). What is NOT checked by a
 > machine: whether a premise is true, whether a formalization is a faithful reading of its source,
-> and whether a quotation or a legal reference is exact. The work has not been peer-reviewed.
+> whether a legal reference or a quotation is exact (on four topics the words of 256 quotations were
+> found in their sources; see Limits). The work has not been peer-reviewed.
 > Intended use: reference and research material, open to review; report an error by naming the
 > file, the row id (for example A0045) and the premise.
 
@@ -229,7 +230,14 @@ Cite two things: the version of Tollens and the id of the element.
 ## Limits
 
 - Not peer-reviewed. The proofs are machine-checked; the choice of premises, the readings of the
-  sources and the quotations are not.
+  sources and the exactness and fairness of the quotations are not.
+- On four topics (is-ought, personal-identity, knowledge, calculation) a program looked the quotations up in
+  their sources, and `tools/quotes.tsv` keeps the result. The file has 603 quoted texts: 256 were found in a
+  source, 143 are translations made by this repository, 14 were not found by the machine, 1 has a source
+  that it cannot read, and 189 are not quotations (a word that is mentioned, a gloss, a title). The program
+  compares words, not punctuation or meaning; the labels and the reasons in the file are judgements.
+  `verify.sh` checks only that the pages still have the texts of that file; the look-up needs the network and
+  is run by hand (`tools/quotes.py --fetch`). The quotations of the other folders are counted, not looked up.
 - A theorem compiles even when a premise is badly worded: check that each premise says what is
   meant.
 - A formalization is one reading of an argument. Where a text admits several readings, the

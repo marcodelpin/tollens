@@ -112,8 +112,9 @@ OpenAlex, GitHub and a general search engine; PhilPapers could not be read. We d
 
 - **Countermodels found automatically**: lean-countermodel and Common Ground. Ours are written by hand.
 - **Quotations checked by machine**: Eternal Recurrence has a script, run by hand, that compares its German quotations
-  with the critical edition; Common Ground and Ipsissima compare quotations with the source text. Ours
-  are checked by reading.
+  with the critical edition; Common Ground and Ipsissima compare quotations with the source text. The idea of
+  our own check comes from them (`tools/quotes.py`, written anew): it covers four topics; in the others
+  quotations are checked by reading.
 - **Argument maps**: Argdown, Ipsissima, Argunauts.
 - **Lean on the reader's own device, in the browser**: Lean Init IDE, without sending the code to a server. A single row of Tollens
   can be pasted into https://live.lean-lang.org; checking the whole library needs Lean.

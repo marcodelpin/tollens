@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **8** (2026-12-10)
+Method guide version: **10** (2026-12-22)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -340,6 +340,37 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
   1987 paper (a library loan only)."
 - **Check.** Written: every source the page attributes a claim to was opened, or is named as not
   obtained with what was tried; no claim rests on a summary of a source that an open archive holds.
+
+### 2.11 Look up every quotation in its source, and read on to the end of the sentence (G)
+
+- **Rule.** Every quotation, in the page and in the comments of the snippets, is looked up word by
+  word in the source it cites. The analyst reads on to the end of the sentence of the source. When
+  the source goes on with "but", "if", "only", "unless" or a like word, the page quotes that part
+  too, or says beside the quotation what was left out. The same holds for what stands before the
+  quotation in its sentence: a denial or a condition ("it is false that", "not", "if", "unless") is
+  quoted or stated. The source is named beside the quotation. Quotation marks are for the words of a
+  source, for a word that is mentioned, for a gloss or a term of the page, and for a title; a paraphrase
+  of a source carries none.
+- **Why.** Independent reviews of new pages found quotations that stopped before a condition and
+  words that were not the source's. Lean cannot see either: the proof stays green.
+- **Example.** Hayek writes that the adjustments of the price system "are probably never 'perfect' in the
+  sense in which the economist conceives of them in his equilibrium analysis". Stopped at "perfect", it
+  seems to say that they fail by any standard.
+- **Check.** Mechanical on the topics listed in `tools/quotes.py`: `verify.sh` fails on a quotation
+  with no line in `tools/quotes.tsv`; `tools/quotes.py --fetch` downloads the sources, finds the
+  words and prints what stands before and after them in the sentence. The ledger holds hashes, never
+  the text of a source. A cut, a denial or condition before the quotation, and a source that is not one
+  named beside it each need a reason in the ledger. Two labels take a text out of the look-up:
+  "translation", only on an Italian page, with the English text it translates; and "not a quotation",
+  with a reason that no other text of the page has. `--fetch` looks the words of both up too, and
+  prints those that a source of the page has, for a person to read.
+- **Limits of the check.** It compares words, not punctuation, capitals or accents, and does not see
+  whether a quotation is fair, a translation right or a reason true. "Named beside" is loose: the ids and the
+  authors named in the paragraph or, when it has none, in the last one that has. The words that count as a
+  denial or a condition are a list in the tool. Text in single quotation marks, in a block with no marks,
+  inside backticks or in a code block is not read. A reason given for a source covers every occurrence of
+  the same words on a page. Signs are not compared: "-5" and "5" read alike. A line "not found", "not fetched" or "unreadable" is
+  not a check passed, and neither is a label.
 
 ## 3. Formalize
 
@@ -679,3 +710,5 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 6 | 2026-12-10 | a source line listed the messages left outside the discussion and who wrote them, detail that belongs to no finding | 4.11 | units outside the subject are not part of the text and are not mentioned | no; pages written from now on |
 | 7 | 2026-12-10 | a reader holding the original chat could not tell where the analysed discussion starts and ends | 4.11 | the source line may give the date and time span, nothing more | no |
 | 8 | 2026-12-10 | a page cited an original manuscript, an objection and a first variant only through later papers; the originals were in open archives and changed a date, an attribution and an open question | 2.10 | read the originals; search the open archives before calling a source unobtained | only where a page attributes a claim to a source it did not open |
+| 9 | 2026-12-22 | independent reviews of new pages found quotations cut before a condition and words that were not the source's | 2.11 | a machine can compare words and read on to the end of a sentence; whether the quotation is fair stays with the reader | the four newest topics are covered; the quotations of the others are counted, not checked |
+| 10 | 2026-12-22 | a review of the quotation check found that a label could hide a wrong quotation, that a denial before the quotation was not seen, and that a source other than the one named passed | 2.11 | what a check sets aside needs a reason as much as what it reports | the four topics of the check were gone through again; one quotation was completed with the condition that opens its sentence |

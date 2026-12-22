@@ -117,7 +117,8 @@ trovato:
 - **Contromodelli trovati automaticamente**: lean-countermodel e Common Ground. I nostri sono scritti a mano.
 - **Citazioni controllate a macchina**: Eternal Recurrence ha uno script, lanciato a mano, che confronta le sue citazioni
   tedesche con l'edizione critica; Common Ground e Ipsissima confrontano le citazioni con il testo
-  della fonte. Le nostre sono controllate leggendo.
+  della fonte. L'idea del nostro controllo viene da loro (`tools/quotes.py`, scritto da capo): copre quattro
+  temi; negli altri le citazioni sono controllate leggendo.
 - **Mappe degli argomenti**: Argdown, Ipsissima, Argunauts.
 - **Lean nel browser, sul dispositivo di chi legge**: Lean Init IDE, senza inviare il codice a un server. Una singola riga di Tollens
   si può incollare in https://live.lean-lang.org; per verificare l'intera libreria serve Lean.
