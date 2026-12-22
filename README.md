@@ -129,6 +129,12 @@ time. Directions under consideration:
 The method stays the same: premises declared, verdicts machine-checked, a negative control for
 every row.
 
+## Related work
+
+Projects near Tollens (ontologies with checked certificates, philosophy in Lean, argument maps, checking
+tools, law and social choice), read on 22 December 2026, and what they do that Tollens does not:
+[`docs/RELATED-WORK.md`](docs/RELATED-WORK.md).
+
 ## How to verify
 
 Everything can be re-checked without trusting this text. For every row the repository holds, in the directory `<topic>` of its domain (`abortion/`,

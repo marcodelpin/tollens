@@ -141,6 +141,12 @@ non il confine del progetto, che crescerà nel tempo. Direzioni allo studio:
 Il metodo resta lo stesso: premesse dichiarate, verdetti verificati a macchina, un controllo negativo
 per ogni riga.
 
+## Lavori affini
+
+I progetti vicini a Tollens (ontologie con certificati verificati, filosofia in Lean, mappe di
+argomenti, strumenti di verifica, diritto e scelta sociale), letti il 22 dicembre 2026, e che cosa fanno
+che Tollens non fa: [`docs/RELATED-WORK.it.md`](docs/RELATED-WORK.it.md).
+
 ## Come verificare
 
 Tutto può essere ricontrollato senza fidarsi di questo testo. Per ogni riga il repository contiene,
