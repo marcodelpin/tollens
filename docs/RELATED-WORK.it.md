@@ -16,8 +16,10 @@ abbiamo eseguito nessuno. Se una riga è sbagliata o superata, aprite una issue.
 ontologie in OWL e RDFS. Ricava conseguenze, verifica i dati rispetto a vincoli SHACL e mostra gli
 effetti di una modifica prima che venga applicata.
 
-Il motore non chiede di essere creduto. Ogni derivazione può essere scritta in un file, il
-certificato, che indica la regola e le premesse di ogni passo. Un verificatore separato, scritto in
+Il motore non chiede di essere creduto. Le derivazioni del suo ragionatore a regole
+possono essere scritte in un file, il certificato, che indica la regola e le premesse di ogni passo. Il
+progetto stesso dice quali risultati non hanno un certificato, come quelli del validatore SHACL e del
+ragionatore a tableau. Un verificatore separato, scritto in
 Lean, legge il certificato e lo rifiuta se un passo è sbagliato.
 
 | Domanda | Che cosa dice il progetto |
@@ -35,7 +37,8 @@ Dopo la lettura di questo progetto Tollens ne ha ripreso due pratiche:
 - **Il controllo degli assiomi su tutta la libreria**, in uso dal 22 dicembre 2026.
   [`tools/AxiomAudit.lean`](../tools/AxiomAudit.lean) verifica su quali assiomi poggia ogni
   dimostrazione della libreria, comprese quelle che nessuna pagina cita.
-- **La coerenza delle premesse**, ancora in costruzione. Da premesse che si contraddicono segue
+- **La coerenza delle premesse**, ancora in costruzione. Là è una dimostrazione che la semantica del
+  verificatore ha modelli; qui riguarda le premesse di ogni argomento. Da premesse che si contraddicono segue
   qualunque cosa. Alcune righe danno già un modello in cui tutte le premesse valgono; un controllo su
   tutte le righe non esiste ancora.
 
@@ -54,14 +57,14 @@ compiuto".
 |---|---|---|
 | La fonte | Autore, opera, paragrafo (Treatise 3.1.1.27) e il legame con la replica di Reid (A0150) | Se la versione formale è fedele al paragrafo |
 | I termini | Un identificativo e una definizione per "atto", "caratteristica osservata", "deve" | Se l'autore usa la parola in quel senso |
-| I due fatti | L'affermazione che un dato atto ha la caratteristica, con la sua fonte | Se l'affermazione è vera |
+| I due fatti | L'affermazione che esiste un Dio e quella che un dato atto ha la caratteristica, ciascuna con la sua fonte | Se ciascuna affermazione è vera |
 | Il ponte | Un'etichetta: premessa morale, ricostruita, non enunciata da alcuna fonte | Se accettarla |
 
 Il [Catholic Semantic Canon](https://github.com/CatholicOS/ontology-semantic-canon) (Apache-2.0)
 mostra come può presentarsi, in un campo preciso, la colonna di mezzo. Il suo README descrive
 un'ontologia formale di Scrittura, Tradizione e Magistero, che registra i rapporti tra le fonti per
 autorità, cronologia e peso teologico ("in terms of authority, chronology, and theological weight").
-Un argomento che cita una di quelle fonti potrebbe rimandare alla sua voce nell'ontologia, e chi legge
+Un argomento che cita una di quelle fonti potrebbe rimandare alla sua voce nell'ontologia, se c'è, e chi legge
 vedrebbe quali premesse poggiano su quale documento. Se una premessa sia vera resterebbe fuori dalla
 dimostrazione. Tollens non prende posizione sulla religione, e questa idea impegna soltanto noi.
 
@@ -83,14 +86,14 @@ dichiarazione di licenza.
 | **Mappe e ricostruzione degli argomenti** | | | |
 | [Argdown](https://github.com/argdown/argdown) | Una sintassi semplice per gli argomenti, trasformata in mappa mentre si scrive | Mostra come gli argomenti si sostengono e si attaccano | MIT |
 | [Argunauts](https://github.com/debatelab/argunauts-starter) | Agenti di IA mappano un testo, ne ricostruiscono gli argomenti e ne controllano la validità con il risolutore Z3 | Copre il percorso dal testo alle premesse | AGPL-3.0 |
-| [Ipsissima](https://github.com/jgsw/ipsissima) | Apre mappe Argdown accanto ai passi da cui provengono | Mostra che cosa perde sostegno se un'affermazione è falsa | MIT |
+| [Ipsissima](https://github.com/jgsw/ipsissima) | Apre mappe Argdown accanto ai passi da cui provengono | Mostra che cosa perde sostegno se un'affermazione è falsa | MIT; il suo server MCP GPL-3.0-or-later |
 | **Strumenti di verifica** | | | |
 | [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | Il dimostratore Vampire trova un contromodello finito; Lean lo verifica | Automatizza un passo che noi facciamo a mano | MIT |
 | [Common Ground](https://github.com/ysmouhib/common-ground) | Controlla argomenti in logica del primo ordine e trova dove le posizioni sono in conflitto | Stesso interesse per il punto in cui le parti si dividono | MIT |
 | [formal](https://github.com/yamafaktory/formal) | Verifica proprietà di programmi enunciate in Lean | Stessa avvertenza: la dimostrazione riguarda la versione formale | MIT |
-| [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Esegue Lean dentro il browser | Potrebbe permettere a chi legge di verificare una riga | Apache-2.0 |
+| [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Esegue Lean dentro il browser | Un altro modo per verificare una riga senza installare Lean | Apache-2.0 o MulanPSL-2.0 |
 | **Diritto e scelta sociale** | | | |
-| [lean-us-law](https://github.com/lexifina/lean-us-law) | Codifica il diritto degli Stati Uniti ed elenca i difetti, segnalando quali sono dimostrati | La nostra [pagina sulle leggi sull'aborto](../abortion/LAWS.it.md) confronta le leggi con i principi proclamati | CC0-1.0 |
+| [lean-us-law](https://github.com/lexifina/lean-us-law) | Codifica il diritto federale degli Stati Uniti ed elenca i difetti, segnalando quali sono dimostrati | La nostra [pagina sulle leggi sull'aborto](../abortion/LAWS.it.md) confronta le leggi con i principi proclamati | CC0-1.0 |
 | [EconCSLib](https://github.com/gametheoryinlean/EconCSLib) | Una libreria di teoria dei giochi e scelta sociale | Dimostra il teorema di Arrow per qualunque numero finito di votanti; la nostra riga A0100 ne ha due | Apache-2.0 |
 | **L'argomento ontologico di Goedel** | | | |
 | [C. Benzmueller, versione in Lean 4](https://arxiv.org/abs/2609.26806) | Porta in Lean 4 lo studio in Isabelle/HOL delle varianti di Goedel e di Scott | Copre più delle nostre righe A0028 e A0029, scritte in modo indipendente | articolo CC BY 4.0 |
@@ -111,12 +114,13 @@ trovato:
 
 ## Che cosa fanno altri progetti e Tollens no
 
-- **Contromodelli trovati automaticamente**: lean-countermodel. I nostri sono scritti a mano.
-- **Citazioni controllate a macchina**: Eternal Recurrence ha uno script che confronta le sue citazioni
+- **Contromodelli trovati automaticamente**: lean-countermodel e Common Ground. I nostri sono scritti a mano.
+- **Citazioni controllate a macchina**: Eternal Recurrence ha uno script, lanciato a mano, che confronta le sue citazioni
   tedesche con l'edizione critica; Common Ground e Ipsissima confrontano le citazioni con il testo
   della fonte. Le nostre sono controllate leggendo.
 - **Mappe degli argomenti**: Argdown, Ipsissima, Argunauts.
-- **Verifica nel browser**: Lean Init IDE non richiede installazione; Tollens richiede Lean.
-- **Una seconda verifica indipendente**: Open Ontologies ha formalizzazioni parallele in Isabelle e
-  Rocq, e formal ripete le dimostrazioni in un kernel indipendente. Tollens si affida al solo kernel di
-  Lean.
+- **L'intera libreria nel browser**: Lean Init IDE esegue Lean senza un server. Una singola riga di Tollens
+  si può incollare in https://live.lean-lang.org; per verificare l'intera libreria serve Lean.
+- **Una seconda formalizzazione**: Open Ontologies ha formalizzazioni parallele in Isabelle e Rocq. Tollens
+  ne ha una, in Lean; prima di una pubblicazione quattro verificatori esterni ne ripercorrono le
+  dimostrazioni ([come](adr/0001-verifier-contract.it.md)), come fa formal con un kernel indipendente.

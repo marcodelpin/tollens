@@ -16,8 +16,10 @@ If a line is wrong or out of date, please open an issue.
 ontologies in OWL and RDFS. It derives consequences, checks data against SHACL shapes, and shows the
 effects of a change before the change is applied.
 
-Its engine does not ask to be trusted. Each derivation can be written to a file, a certificate, which
-names the rule and the premises of every step. A separate checker, written in Lean, reads the
+Its engine does not ask to be trusted. The derivations of its rule-based reasoner can
+be written to a file, a certificate, which names the rule and the premises of every step. The project
+itself says which results carry no certificate, such as those of its SHACL validator and of its tableaux
+reasoner. A separate checker, written in Lean, reads the
 certificate and refuses it if one step is wrong.
 
 | Question | What the project says |
@@ -36,7 +38,8 @@ Tollens took up two practices after reading this project:
 - **An audit of the whole library**, in use since 22 December 2026.
   [`tools/AxiomAudit.lean`](../tools/AxiomAudit.lean) checks which axioms every proof in the library
   rests on, including the proofs that no page cites.
-- **The consistency of premises**, still being built. Anything follows from
+- **The consistency of premises**, still being built. There, it is a proof that the semantics of the
+  checker has models; here, it concerns the premises of each argument. Anything follows from
   premises that contradict each other. Some rows already give a model in which all the premises hold;
   a check over all the rows does not exist yet.
 
@@ -54,14 +57,14 @@ bridge, is named: "if a God exists, every act with the observed feature ought to
 |---|---|---|
 | The source | Author, work, paragraph (Treatise 3.1.1.27), and the link to Reid's reply (A0150) | Whether the formal version is faithful to the paragraph |
 | The terms | One identifier and one definition for "act", "observed feature", "ought" | Whether the author uses the word in that sense |
-| The two facts | The statement that a given act has the feature, with its source | Whether the statement is true |
+| The two facts | The statement that a God exists and the statement that a given act has the feature, each with its source | Whether each statement is true |
 | The bridge | A label: moral premise, reconstructed, stated by no source | Whether to accept it |
 
 The [Catholic Semantic Canon](https://github.com/CatholicOS/ontology-semantic-canon) (Apache-2.0)
 shows what the middle column can look like in one field. Its README describes a formal ontology of
 Scripture, Tradition and the Magisterium, which records how the sources relate "in terms of authority,
-chronology, and theological weight". An argument that cites such a source could point to its entry
-there, and a reader could see which premises rest on which document. Whether a premise is true would
+chronology, and theological weight". An argument that cites such a source could point to its
+entry there, if it has one, and a reader could see which premises rest on which document. Whether a premise is true would
 remain outside the proof. Tollens takes no position on religion, and this idea speaks only for us.
 
 ## Other projects
@@ -81,14 +84,14 @@ remain outside the proof. Tollens takes no position on religion, and this idea s
 | **Argument maps and reconstruction** | | | |
 | [Argdown](https://github.com/argdown/argdown) | A simple syntax for arguments, turned into a map while you type | Shows how arguments support and attack each other | MIT |
 | [Argunauts](https://github.com/debatelab/argunauts-starter) | AI agents map a text, rebuild its arguments and check validity with the solver Z3 | Covers the path from text to premises | AGPL-3.0 |
-| [Ipsissima](https://github.com/jgsw/ipsissima) | Opens Argdown maps beside the passages they come from | Shows what loses support if a claim is false | MIT |
+| [Ipsissima](https://github.com/jgsw/ipsissima) | Opens Argdown maps beside the passages they come from | Shows what loses support if a claim is false | MIT; its MCP server GPL-3.0-or-later |
 | **Checking tools** | | | |
 | [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | The prover Vampire finds a finite countermodel; Lean checks it | Automates a step we do by hand | MIT |
 | [Common Ground](https://github.com/ysmouhib/common-ground) | Checks arguments in first-order logic and finds where positions conflict | Same interest in where the sides part | MIT |
 | [formal](https://github.com/yamafaktory/formal) | Checks properties of program code stated in Lean | Same warning: a proof concerns the formal version | MIT |
-| [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Runs Lean inside the browser | Could let readers check a row | Apache-2.0 |
+| [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Runs Lean inside the browser | Another way for readers to check a row without installing Lean | Apache-2.0 or MulanPSL-2.0 |
 | **Law and social choice** | | | |
-| [lean-us-law](https://github.com/lexifina/lean-us-law) | Encodes United States law and lists faults, marking which are proved | Our [abortion laws page](../abortion/LAWS.md) compares laws with proclaimed principles | CC0-1.0 |
+| [lean-us-law](https://github.com/lexifina/lean-us-law) | Encodes United States federal law and lists faults, marking which are proved | Our [abortion laws page](../abortion/LAWS.md) compares laws with proclaimed principles | CC0-1.0 |
 | [EconCSLib](https://github.com/gametheoryinlean/EconCSLib) | A library for game theory and social choice | Proves Arrow's theorem for any finite number of voters; our row A0100 has two | Apache-2.0 |
 | **Goedel's ontological argument** | | | |
 | [C. Benzmueller, Lean 4 port](https://arxiv.org/abs/2609.26806) | Carries the Isabelle/HOL study of Goedel's and Scott's variants to Lean 4 | Covers more than our rows A0028 and A0029, written independently | paper CC BY 4.0 |
@@ -107,11 +110,13 @@ OpenAlex, GitHub and a general search engine; PhilPapers could not be read. We d
 
 ## What other projects do and Tollens does not
 
-- **Countermodels found automatically**: lean-countermodel. Ours are written by hand.
-- **Quotations checked by machine**: Eternal Recurrence has a script that compares its German quotations
+- **Countermodels found automatically**: lean-countermodel and Common Ground. Ours are written by hand.
+- **Quotations checked by machine**: Eternal Recurrence has a script, run by hand, that compares its German quotations
   with the critical edition; Common Ground and Ipsissima compare quotations with the source text. Ours
   are checked by reading.
 - **Argument maps**: Argdown, Ipsissima, Argunauts.
-- **Checking in the browser**: Lean Init IDE needs no installation; Tollens needs Lean.
-- **A second, independent check**: Open Ontologies has parallel formalizations in Isabelle and Rocq, and
-  formal replays proofs in an independent kernel. Tollens relies on Lean's kernel alone.
+- **The whole library in the browser**: Lean Init IDE runs Lean without a server. A single row of Tollens
+  can be pasted into https://live.lean-lang.org; checking the whole library needs Lean.
+- **A second formalization**: Open Ontologies has parallel formalizations in Isabelle and Rocq. Tollens has
+  one, in Lean; before a release four external checkers replay its proofs
+  ([how](adr/0001-verifier-contract.md)), as formal does with an independent kernel.
