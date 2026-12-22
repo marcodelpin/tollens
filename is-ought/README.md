@@ -42,7 +42,7 @@ is right.
 | id | argument | verdict (Lean) | premise that decides |
 |----|----------|----------------|----------------------|
 | A0149 | Hume 1740, Treatise 3.1.1.27: from the being of a God and an observation concerning human affairs to "this act ought to be done" | INVALID from the facts alone: the same two facts about the same act are compatible with its being one that ought to be done and with its not being one (`IO1_facts_alone_countermodel`); VALID with the bridge premise named, mark `+` (`IO1_with_bridge`) | the bridge premise "if a God exists, every act with the observed feature ought to be done", a moral premise RECONSTRUCTED here; the reply of A0150 says where such premises may come from |
-| A0150 | Reid 1788, essay V, chapter VII, reply to the second consequence Hume draws, that vice and virtue are not perceived by reason | VALID: Hume's conclusion from his premises (`IO2_hume_not_by_reason`); INVALID: the same conclusion without the premise on what reason discovers (`IO2_first_principles_countermodel`); VALID: Reid's conclusion that moral truths are perceived by reason, from his premises, mark `+` (`IO2_reid_by_reason`); INCONSISTENT: Hume's three premises with one self-evident first principle of morals (`IO2_where_they_part`) | `twoKinds`, "reason discovers only relations, matters of fact, and what is deduced from them", which Hume states and the reply rejects; `selfEvident`, "the first principles of morals are perceived without deduction", which Reid states and Hume's premises exclude |
+| A0150 | Reid 1788, essay V, chapter VII, reply to Hume's demand for a reason why "ought" should be a deduction from other relations; applied here to the second consequence Hume draws, that vice and virtue are not perceived by reason | VALID: Hume's conclusion from his premises, mark `+` (`IO2_hume_not_by_reason`); INVALID: the same conclusion without the premise on what reason discovers (`IO2_first_principles_countermodel`); VALID: Reid's conclusion that moral truths are perceived by reason, from his premises, mark `+` (`IO2_reid_by_reason`); INCONSISTENT: Hume's three premises with one self-evident first principle of morals, mark `+` (`IO2_where_they_part`); both take "reason" in one sense, which Reid says Hume does not | `twoKinds`, "reason discovers only relations, matters of fact, and what is deduced from them", which Hume states without the last clause and which the reply is incompatible with; `selfEvident`, "the first principles of morals are perceived without deduction", which Reid states and Hume's premises exclude |
 | A0151 | Restall and Russell 2010, answer to the objection that logic itself crosses from "is" to "ought": sentences sorted by what happens when a model is extended with further worlds | VALID: the barrier theorem (`IO3_barrier`); VALID: no set of fact sentences that can be true together entails an "ought" sentence (`IO3_facts_never_give_ought`); VALID with no premise: the mixed sentence "fact, or ought" is neither preserved nor fragile (`IO3_mixed_outside_barrier`), and the bridge sentence "if fact, then ought" is not a fact sentence (`IO3_bridge_not_factual`) | the definitions of "fact sentence" and of "fragile", and the condition that the premises can be true together; the definition of a model carries one more condition, that at least one world is ideal |
 
 ### Premises in words and their sources
@@ -52,15 +52,20 @@ is right.
   case. He names no bridge: the bridge premise is RECONSTRUCTED, the simplest one that makes the step
   valid. Other bridges would do as well; the row does not say that this one is the bridge of any author.
 - **Hume's premises (A0150)**: `twoKinds` is 3.1.1.18 (F0178): "the operations of human understanding
-  divide themselves into two kinds, the comparing of ideas, and the inferring of matter of fact";
-  `newRelation` is 3.1.1.26 and 3.1.1.27, where morality "consists not in any matter of fact" and
+  divide themselves into two kinds, the comparing of ideas, and the inferring of matter of fact", "nor is there any third operation"; the
+  clause "and what is deduced from them" is RECONSTRUCTED: it lets reason reach more than Hume's words do,
+  and it is why `noDeduction` is needed;
+  `newRelation` is 3.1.1.26 and 3.1.1.27, where morality "consists not in any matter of fact,
+  which can be discover'd by the understanding" (Hume adds that vice is a matter of fact as "the object of
+  feeling, not of reason"), and
   "ought" is a relation "entirely different" from the others; `noDeduction` is 3.1.1.27, stated there as
   what "seems altogether inconceivable" and here without the "seems".
 - **Reid's premises (A0150)**: Reid 1788 (F0179), essay V, chapter VII: "The first principles of morals are
   not deductions. They are self-evident; and their truth, like that of other axioms, is perceived
   without reasoning or deduction. And moral truths, that are not self-evident, are deduced, not from
-  relations quite different from them, but from the first principles of morals." These give
-  `selfEvident` and `deduced`; `carries`, that deduction carries what reason perceives from premise to
+  relations quite different from them, but from the first principles of morals." That it is
+  reason which perceives them comes a few lines later: "by reason, we are to judge of what we ought to do,
+  as well as of what we ought to believe". These give `selfEvident` and `deduced`; `carries`, that deduction carries what reason perceives from premise to
   conclusion, is RECONSTRUCTED.
 - **Preserved, fragile, fact sentence, ideal world (A0151)**: Restall and Russell 2010 (F0180),
   Definitions 3 and 4, Theorem 5 and section 5.4, first version of Hume's law. The models here are a
@@ -84,19 +89,22 @@ is right.
 an "ought"; the second theorem adds the bridge. *Shows*: without a premise that contains "ought", the
 same facts go with either answer; with the bridge the step follows, and rests on two stipulated facts
 and one reconstructed moral premise (mark `+`). *Open*: whether any bridge is true, and how it would
-be known. The systems Hume describes may hold a bridge and leave it unsaid; his request, that it be
-"observ'd and explain'd", is met by naming it, which is not the same as justifying it.
+be known. The systems Hume describes may hold a bridge and leave it unsaid; he asks that it
+be "observ'd and explain'd", and "that a reason should be given". Naming the bridge meets only the first
+point; it neither explains nor justifies it.
 
 **A0150.** *Question*: if no "ought" is deduced from an "is", does it follow that reason does not perceive
 right and wrong? *Argument*: Hume's three premises on one side, Reid's three on the other. *Shows*:
 each conclusion follows from its own premises; Reid grants that the first principles of morals are not
-deduced from anything else, so the two sides part on `twoKinds` against `selfEvident`, and not on the
-step of A0149. *Open*: whether any moral principle is self-evident (the reply needs this), and whether
+deduced from anything else, so he refuses Hume's demand for a reason for the step of A0149
+("This is to demand a reason for what does not exist"), and the two sides part on `twoKinds` against
+`selfEvident`. Reid does not discuss `twoKinds` in this passage; that it is what gives way is the result of
+the formalization. *Open*: whether any moral principle is self-evident (the reply needs this), and whether
 reason has only the two operations Hume lists (his conclusion needs this). Hume argues for his
 premises in the rest of 3.1.1; those arguments are not formalized.
 
 **A0151.** *Question*: is "no ought from an is" a truth of logic? *Argument*: a sentence is preserved if it
-stays true when worlds are added, fragile if some addition always makes it false; facts are
+stays true when worlds are added, fragile if, whenever it is true, some addition makes it false; facts are
 preserved, "it ought to be that p" is fragile, because an ideal world without p can be added. *Shows*:
 for sentences sorted this way the barrier is a theorem, and rests on definitions only. *Open*: whether
 the sorting captures what Hume means by "is" and "ought"; see the next section.
@@ -128,7 +136,8 @@ verdict is given, because the text was not read.
 ## The bridge role in other domains
 
 In these existing rows a `[moral premise]` does the work of the bridge in A0149: it joins a factual
-premise to a verdict on an act or to a moral status. Checked in the snippets; nothing is changed there.
+premise, sometimes together with moral ones, to a verdict on an act or to a moral status. The conditions
+are abridged here. Checked in the snippets; nothing is changed there.
 
 - Abortion: A0001 (`qualifiedNorm`: from "kills an innocent" and "not necessary to save a life" to "not
   permissible").
@@ -159,8 +168,9 @@ statements above were written; nothing was copied from it.
 - **"Deduction" in Hume.** A0150 treats "deduced from" as a relation between single claims, left
   undefined; Hume's word may cover any inference, not only a logical one. Deduction from a principle
   together with facts is written as deduction from the principle.
-- **"Perceived by reason".** It is one predicate for both authors. If they mean different things by
-  "reason", the inconsistency of `IO2_where_they_part` is about words.
+- **"Perceived by reason".** It is one predicate for both authors. Reid says in the same chapter that Hume
+  "limits that word to signify only the power of judging in matters merely speculative". If that is right,
+  the inconsistency of `IO2_where_they_part` is in part about the word "reason".
 - **Other readings of the paragraph.** On some readings Hume asks only for an explanation and does not
   deny that one can be given. A0149 fits that reading too; `noDeduction` in A0150 does not.
 - **Obligation.** "Ought" in A0151 is truth at every ideal world, about states of affairs; duties of a
@@ -200,7 +210,7 @@ statements above were written; nothing was copied from it.
 | 4.6 | n/a: no count of a group is claimed |
 | 4.7 | yes: A0150 names the crux, `twoKinds` against `selfEvident`; it is a claim about reason, argued, and may stay open |
 | 4.8, 4.10 | n/a: plain Markdown page, no colour and no print layout |
-| 4.9 | yes: mark `+` on the two theorems with a reconstructed premise |
+| 4.9 | yes: mark `+` on the four verdicts with a reconstructed premise or clause |
 | 5.1 | human review: none yet; the authors cannot be asked, or were not |
 | 5.3 | yes |
 

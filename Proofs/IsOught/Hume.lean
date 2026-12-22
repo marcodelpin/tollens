@@ -27,7 +27,7 @@ theorem IO1_facts_alone_countermodel :
 
 -- IO1_with_bridge (VALID). One line per hypothesis, what it means:
 --   being [fact, stipulated]: a God exists (a premise of the systems Hume describes, T 3.1.1.27, F0178; not asserted here)
---   observation [fact, stipulated]: the act has the observed feature (an "observation concerning human affairs", T 3.1.1.27, F0178)
+--   observation [fact, stipulated]: the act has the observed feature (one of the "observations concerning human affairs", T 3.1.1.27, F0178)
 --   bridge [moral premise]: RECONSTRUCTED: if a God exists, every act with that feature ought to be done
 /-- A0149 (VALID) The same step with the bridge premise named. -/
 theorem IO1_with_bridge {Act : Type} (God : Prop) (Observed Ought : Act -> Prop) (a : Act)
@@ -54,8 +54,8 @@ inductive Claim where
   | derived
 
 -- IO2_hume_not_by_reason (VALID). One line per hypothesis, what it means:
---   twoKinds [Hume's premise]: what reason perceives is a relation or a matter of fact (NonMoral), or is deduced from one (T 3.1.1.18, F0178)
---   newRelation [Hume's premise]: a moral claim is not itself such a relation or matter of fact (T 3.1.1.26-27, F0178)
+--   twoKinds [Hume's premise]: what reason perceives is a relation or a matter of fact discoverable by the understanding (NonMoral), two operations and no third (T 3.1.1.18, F0178); the clause "or is deduced from one" is RECONSTRUCTED and makes the premise weaker
+--   newRelation [Hume's premise]: a moral claim is not itself such a relation or matter of fact (T 3.1.1.26-27, F0178, where vice is a matter of fact only as "the object of feeling, not of reason")
 --   noDeduction [Hume's premise]: no moral claim is deduced from such relations or matters of fact (T 3.1.1.27, F0178, where it "seems altogether inconceivable")
 /-- A0150 (VALID) Hume: the distinction of vice and virtue is not perceived by reason. -/
 theorem IO2_hume_not_by_reason {C : Type} (Reason NonMoral Moral : C -> Prop)
@@ -90,7 +90,7 @@ theorem IO2_hume_model :
   . intro h; exact Claim.noConfusion h
 
 -- IO2_reid_by_reason (VALID). One line per hypothesis, what it means:
---   selfEvident [Reid's premise]: the first principles of morals are self-evident, perceived by reason without deduction (essay V, ch. VII, F0179)
+--   selfEvident [Reid's premise]: the first principles of morals are self-evident, perceived without deduction, and it is by reason that we judge of what we ought to do (essay V, ch. VII, F0179)
 --   deduced [Reid's premise]: a moral claim that is not a first principle is deduced from one (essay V, ch. VII, F0179)
 --   carries [inference rule]: RECONSTRUCTED: what is deduced from a claim perceived by reason is perceived by reason
 /-- A0150 (VALID) Reid's reply: moral truths are perceived by reason, the first principles directly
@@ -119,7 +119,7 @@ theorem IO2_first_principles_countermodel :
       (forall c, First c -> Reason c) /\
       (forall c, Moral c -> First c \/ exists p, First p /\ DeducedFrom p c) /\
       (forall p c, Reason p -> DeducedFrom p c -> Reason c) /\
-      (Moral Claim.principle /\ Reason Claim.principle) /\
+      (First Claim.principle /\ Moral Claim.principle /\ Reason Claim.principle) /\
       (Moral Claim.derived /\ Reason Claim.derived) /\
       Not (forall c, Reason c -> NonMoral c \/ exists p, NonMoral p /\ DeducedFrom p c) := by
   have isPrinciple : forall c : Claim, Not (c = Claim.fact) ->
@@ -143,7 +143,7 @@ theorem IO2_first_principles_countermodel :
     cases isPrinciple c h with
     | inl e => exact Or.inl e
     | inr e => exact Or.inr (Exists.intro Claim.principle (And.intro rfl (And.intro rfl e)))
-  . exact And.intro (fun h => Claim.noConfusion h) trivial
+  . exact And.intro rfl (And.intro (fun h => Claim.noConfusion h) trivial)
   . exact And.intro (fun h => Claim.noConfusion h) trivial
   . intro h
     cases h Claim.principle trivial with
@@ -155,7 +155,7 @@ theorem IO2_first_principles_countermodel :
 --   newRelation [Hume's premise]: as in IO2_hume_not_by_reason (T 3.1.1.26-27, F0178)
 --   noDeduction [Hume's premise]: as in IO2_hume_not_by_reason (T 3.1.1.27, F0178); Reid grants it for first principles
 --   selfEvident [Reid's premise]: as in IO2_reid_by_reason (essay V, ch. VII, F0179)
---   first [Reid's premise]: this claim is a first principle of morals, for example "one ought not to lie" (essay V, ch. VII, F0179)
+--   first [Reid's premise]: this claim is a first principle of morals (essay V, ch. VII, F0179)
 --   moral [definition]: a first principle of morals is a moral claim
 /-- A0150 (INCONSISTENT) Hume's premises and one self-evident first principle of morals. -/
 theorem IO2_where_they_part {C : Type} (Reason NonMoral Moral First : C -> Prop)

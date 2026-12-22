@@ -30,7 +30,7 @@ theorem IO1_facts_alone_countermodel :
 
 -- IO1_with_bridge (VALID). One line per hypothesis, what it means:
 --   being [fact, stipulated]: a God exists (a premise of the systems Hume describes, T 3.1.1.27, F0178; not asserted here)
---   observation [fact, stipulated]: the act has the observed feature (an "observation concerning human affairs", T 3.1.1.27, F0178)
+--   observation [fact, stipulated]: the act has the observed feature (one of the "observations concerning human affairs", T 3.1.1.27, F0178)
 --   bridge [moral premise]: RECONSTRUCTED: if a God exists, every act with that feature ought to be done
 /-- A0149 (VALID) The same step with the bridge premise named. -/
 theorem IO1_with_bridge {Act : Type} (God : Prop) (Observed Ought : Act -> Prop) (a : Act)

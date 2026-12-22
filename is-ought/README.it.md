@@ -43,7 +43,7 @@ non dice mai quale parte abbia ragione.
 | id | argomento | verdetto (Lean) | premessa che decide |
 |----|-----------|-----------------|---------------------|
 | A0149 | Hume 1740, Treatise 3.1.1.27: dall'esistenza di un Dio e da un'osservazione sulle faccende umane a "quest'atto si deve compiere" | INVALIDO dai soli fatti: gli stessi due fatti sullo stesso atto sono compatibili con il suo essere un atto che si deve compiere e con il suo non esserlo (`IO1_facts_alone_countermodel`); VALIDO con la premessa ponte dichiarata, segno `+` (`IO1_with_bridge`) | la premessa ponte "se esiste un Dio, ogni atto con la caratteristica osservata si deve compiere", premessa morale RICOSTRUITA qui; la replica di A0150 dice da dove possono venire premesse simili |
-| A0150 | Reid 1788, saggio V, capitolo VII, replica alla seconda conseguenza che Hume trae, cioè che vizio e virtù non sono percepiti dalla ragione | VALIDO: la conclusione di Hume dalle sue premesse (`IO2_hume_not_by_reason`); INVALIDO: la stessa conclusione senza la premessa su ciò che la ragione scopre (`IO2_first_principles_countermodel`); VALIDO: la conclusione di Reid, che le verità morali sono percepite dalla ragione, dalle sue premesse, segno `+` (`IO2_reid_by_reason`); INCONSISTENTE: le tre premesse di Hume con un primo principio della morale evidente di per sé (`IO2_where_they_part`) | `twoKinds`, "la ragione scopre soltanto relazioni, materie di fatto e ciò che se ne deduce", che Hume enuncia e la replica respinge; `selfEvident`, "i primi principi della morale sono percepiti senza deduzione", che Reid enuncia e le premesse di Hume escludono |
+| A0150 | Reid 1788, saggio V, capitolo VII, replica alla richiesta di Hume di una ragione per cui il "deve" sarebbe dedotto da altre relazioni; applicata qui alla seconda conseguenza che Hume trae, cioè che vizio e virtù non sono percepiti dalla ragione | VALIDO: la conclusione di Hume dalle sue premesse, segno `+` (`IO2_hume_not_by_reason`); INVALIDO: la stessa conclusione senza la premessa su ciò che la ragione scopre (`IO2_first_principles_countermodel`); VALIDO: la conclusione di Reid, che le verità morali sono percepite dalla ragione, dalle sue premesse, segno `+` (`IO2_reid_by_reason`); INCONSISTENTE: le tre premesse di Hume con un primo principio della morale evidente di per sé, segno `+` (`IO2_where_they_part`); le une e l'altro prendono "ragione" in un solo senso, cosa che secondo Reid Hume non fa | `twoKinds`, "la ragione scopre soltanto relazioni, materie di fatto e ciò che se ne deduce", che Hume enuncia senza l'ultima clausola e con cui la replica è incompatibile; `selfEvident`, "i primi principi della morale sono percepiti senza deduzione", che Reid enuncia e le premesse di Hume escludono |
 | A0151 | Restall e Russell 2010, risposta all'obiezione che la logica stessa passi dall'"è" al "deve": enunciati classificati secondo ciò che accade quando un modello è esteso con altri mondi | VALIDO: il teorema di barriera (`IO3_barrier`); VALIDO: nessun insieme di enunciati di fatto che possano essere veri insieme implica un enunciato di dovere (`IO3_facts_never_give_ought`); VALIDO senza premesse: l'enunciato misto "fatto, oppure dovere" non è né conservato né fragile (`IO3_mixed_outside_barrier`), e l'enunciato ponte "se fatto, allora dovere" non è un enunciato di fatto (`IO3_bridge_not_factual`) | le definizioni di "enunciato di fatto" e di "fragile", e la condizione che le premesse possano essere vere insieme; la definizione di modello porta un'altra condizione, che almeno un mondo sia ideale |
 
 ### Le premesse in parole e le loro fonti
@@ -53,14 +53,20 @@ non dice mai quale parte abbia ragione.
   nomina alcun ponte: la premessa ponte è RICOSTRUITA, la più semplice che renda valido il passaggio.
   Altri ponti andrebbero altrettanto bene; la riga non dice che questo sia il ponte di qualche autore.
 - **Le premesse di Hume (A0150)**: `twoKinds` è 3.1.1.18 (F0178): le operazioni dell'intelletto umano si
-  dividono in due generi, il confronto delle idee e l'inferenza delle materie di fatto; `newRelation` è
-  3.1.1.26 e 3.1.1.27, dove la morale non consiste in alcuna materia di fatto e il "deve" è una
+  dividono in due generi, il confronto delle idee e l'inferenza delle materie di fatto, e non ce n'è una terza;
+  la clausola "e ciò che se ne deduce" è RICOSTRUITA: concede alla ragione più di quanto dicano le parole di
+  Hume, ed è il motivo per cui serve `noDeduction`; `newRelation` è
+  3.1.1.26 e 3.1.1.27, dove la morale non consiste in alcuna materia di fatto che l'intelletto possa
+  scoprire (Hume aggiunge che il vizio è una materia di fatto come oggetto del sentimento, non della
+  ragione) e il "deve" è una
   relazione "interamente diversa" dalle altre; `noDeduction` è 3.1.1.27, enunciata là come ciò che
   "sembra del tutto inconcepibile" e qui senza il "sembra".
 - **Le premesse di Reid (A0150)**: Reid 1788 (F0179), saggio V, capitolo VII: i primi principi della morale
   non sono deduzioni; sono evidenti di per sé, e la loro verità, come quella di altri assiomi, è
   percepita senza ragionamento né deduzione; le verità morali non evidenti di per sé sono dedotte non da
-  relazioni del tutto diverse, ma dai primi principi della morale. Da qui `selfEvident` e `deduced`;
+  relazioni del tutto diverse, ma dai primi principi della morale. Che sia la ragione a percepirli
+  lo dice poche righe dopo: è con la ragione che giudichiamo ciò che dobbiamo fare, come ciò che dobbiamo
+  credere. Da qui `selfEvident` e `deduced`;
   `carries`, cioè che la deduzione trasporti dalla premessa alla conclusione ciò che la ragione
   percepisce, è RICOSTRUITA.
 - **Conservato, fragile, enunciato di fatto, mondo ideale (A0151)**: Restall e Russell 2010 (F0180),
@@ -86,20 +92,21 @@ non dice mai quale parte abbia ragione.
 poi un "deve"; il secondo teorema aggiunge il ponte. *Mostra*: senza una premessa che contenga un
 "deve", gli stessi fatti stanno con entrambe le risposte; con il ponte il passaggio segue, e poggia su
 due fatti assunti e su una premessa morale ricostruita (segno `+`). *Resta aperto*: se qualche ponte sia
-vero, e come lo si conoscerebbe. I sistemi descritti da Hume possono avere un ponte e tacerlo; la sua
-richiesta, che il passaggio sia osservato e spiegato, è soddisfatta quanto al primo punto
-dichiarandolo, il che non equivale a giustificarlo.
+vero, e come lo si conoscerebbe. I sistemi descritti da Hume possono avere un ponte e tacerlo; egli chiede
+che il passaggio sia osservato e spiegato, e che se ne dia una ragione. Dichiarare il ponte soddisfa solo
+il primo punto: non lo spiega e non lo giustifica.
 
 **A0150.** *Domanda*: se nessun "deve" è dedotto da un "è", ne segue che la ragione non percepisca il giusto
 e l'ingiusto? *Argomento*: le tre premesse di Hume da una parte, le tre di Reid dall'altra. *Mostra*:
 ogni conclusione segue dalle proprie premesse; Reid concede che i primi principi della morale non siano
-dedotti da altro, perciò le due parti si dividono su `twoKinds` contro `selfEvident`, e non sul passaggio
-di A0149. *Resta aperto*: se qualche principio morale sia evidente di per sé (la replica ne ha bisogno), e
+dedotti da altro, perciò respinge la richiesta di Hume di una ragione per il passaggio di A0149 (sarebbe
+chiedere una ragione di ciò che non esiste), e le due parti si dividono su `twoKinds` contro `selfEvident`.
+Reid in questo brano non discute `twoKinds`: che sia quella a cedere è un risultato della formalizzazione. *Resta aperto*: se qualche principio morale sia evidente di per sé (la replica ne ha bisogno), e
 se la ragione abbia soltanto le due operazioni elencate da Hume (la sua conclusione ne ha bisogno).
 Hume argomenta a favore delle sue premesse nel resto di 3.1.1; quegli argomenti non sono formalizzati.
 
 **A0151.** *Domanda*: "nessun dovere da un essere" è una verità della logica? *Argomento*: un enunciato è
-conservato se resta vero quando si aggiungono mondi, fragile se qualche aggiunta lo rende sempre falso;
+conservato se resta vero quando si aggiungono mondi, fragile se, ogni volta che è vero, qualche aggiunta lo rende falso;
 i fatti sono conservati, "deve essere che p" è fragile, perché si può aggiungere un mondo ideale senza p.
 *Mostra*: per enunciati classificati così la barriera è un teorema, e poggia solo su definizioni. *Resta
 aperto*: se la classificazione colga ciò che Hume intende con "è" e "deve"; vedere la sezione seguente.
@@ -132,7 +139,8 @@ di A0149 con un ponte morale se non lo sono. Non si dà alcun verdetto, perché 
 ## Il ruolo di ponte in altri domini
 
 In queste righe già esistenti una `[moral premise]` fa il lavoro del ponte di A0149: unisce una premessa
-di fatto a un verdetto su un atto o a uno status morale. Controllate negli snippet; là non cambia nulla.
+di fatto, a volte insieme a premesse morali, a un verdetto su un atto o a uno status morale. Le condizioni
+sono qui abbreviate. Controllate negli snippet; là non cambia nulla.
 
 - Aborto: A0001 (`qualifiedNorm`: da "uccide un innocente" e "non è necessario per salvare una vita" a "non è
   lecito").
@@ -164,8 +172,9 @@ scritto gli enunciati qui sopra; nulla ne è stato copiato.
 - **"Deduzione" in Hume.** A0150 tratta "dedotto da" come una relazione tra singole tesi, non definita; la
   parola di Hume può coprire ogni inferenza, non solo quella logica. La deduzione da un principio insieme
   a dei fatti è scritta come deduzione dal principio.
-- **"Percepito dalla ragione".** È un solo predicato per entrambi gli autori. Se con "ragione" intendono cose
-  diverse, l'inconsistenza di `IO2_where_they_part` riguarda le parole.
+- **"Percepito dalla ragione".** È un solo predicato per entrambi gli autori. Nello stesso capitolo Reid
+  scrive che Hume limita quella parola al solo potere di giudicare in materie puramente speculative. Se ha
+  ragione, l'inconsistenza di `IO2_where_they_part` riguarda in parte la parola "ragione".
 - **Altre letture del paragrafo.** Secondo alcune letture Hume chiede soltanto una spiegazione e non nega
   che la si possa dare. A0149 si accorda anche con quella lettura; `noDeduction` in A0150 no.
 - **Il dovere.** "Deve" in A0151 è la verità in ogni mondo ideale, detta di stati di cose; i doveri di una
@@ -206,7 +215,7 @@ scritto gli enunciati qui sopra; nulla ne è stato copiato.
 | 4.6 | n/a: non si afferma alcun conteggio su un gruppo |
 | 4.7 | sì: A0150 nomina il punto di disaccordo, `twoKinds` contro `selfEvident`; è una tesi sulla ragione, si argomenta e può restare aperta |
 | 4.8, 4.10 | n/a: semplice pagina Markdown, senza colori né impaginazione per la stampa |
-| 4.9 | sì: segno `+` sui due teoremi con una premessa ricostruita |
+| 4.9 | sì: segno `+` sui quattro verdetti con una premessa o clausola ricostruita |
 | 5.1 | revisione umana: nessuna per ora; gli autori non possono essere interpellati, o non lo sono stati |
 | 5.3 | sì |
 
