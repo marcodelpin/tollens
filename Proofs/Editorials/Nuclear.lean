@@ -186,8 +186,8 @@ namespace Editorials.Demand
     meets demand needs nuclear power (`nuc > 0`). From these premises it follows only with the
     premise that the WHOLE non-nuclear mix `N` (solar, wind, hydro, storage) falls short of
     demand (`mixShort`), RECONSTRUCTED as a bound on annual totals from F0177 ("senza il piatto
-    forte ... non si va da nessuna parte"), which gives no figure for the whole mix. The proof
-    uses only `mixShort`. -/
+    forte ... non si va da nessuna parte"), which gives no figure for the whole mix. Of the
+    stated premises only `mixShort` is needed. -/
 theorem N4_nuclear_needed (D S N : Nat)
     -- [fact] demand in 2035 is 391 TWh per year: Terna, "Adeguatezza Italia", as cited by F0177 (2026); not checked here
     (demand : D = 391)

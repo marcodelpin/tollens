@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **10** (2026-12-22)
+Method guide version: **11** (2026-12-22)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -399,6 +399,25 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
 - **Check.** Mechanical for published rows: `tools/claims.py rows` (run by `verify.sh`) requires a
   verdict keyword in every verdict cell, the same keywords in both languages.
 
+### 3.3 Ask whether the premises can stand together, and what each one does (G)
+
+- **Rule.** For every theorem cited as VALID or INCONSISTENT the analyst reads the answers of
+  `tools/Ablation.lean`: whether all the premises have a model together, and, for each premise,
+  whether the conclusion can fail without it. A page calls a premise needed only when a checked model
+  shows it (NEEDED, or a model written by hand in the snippet, which Lean checks too), and unused only when
+  the conclusion is proved without it (IDLE). UNKNOWN and
+  OUT OF REACH are written as such, or not mentioned: they are not a weaker form of NEEDED. A VALID
+  whose premises contradict each other says so beside the verdict, unless that is its subject.
+- **Why.** Anything follows from premises that contradict each other, so such a VALID is empty. And a
+  control that fails when a premise is removed shows only that this proof uses it; another proof may not.
+- **Example.** In Spinoza's P11 (`spinoza_p11`) axiom 7 is IDLE: the conclusion is proved without it.
+  In P7 the principle of sufficient reason is NEEDED: a model has the other premises and no P7.
+- **Check.** Mechanical: the CI runs the tool and fails when `tools/ablation-report.tsv` or
+  [`PREMISES.md`](PREMISES.md) differs from what the library gives. Each answer NEEDED, IDLE or TOGETHER
+  has a proof accepted by Lean's kernel. The theorems of each row are listed in `tools/ablation.tsv`,
+  by hand; `tools/test_ablation.py` checks that no row is missing. Limits: small models only, and no
+  quantifier over all the numbers ([ADR 0004](adr/0004-premise-ablation.md)).
+
 ## 4. Present
 
 ### 4.1 Open with "How to read this page" (G)
@@ -712,3 +731,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 8 | 2026-12-10 | a page cited an original manuscript, an objection and a first variant only through later papers; the originals were in open archives and changed a date, an attribution and an open question | 2.10 | read the originals; search the open archives before calling a source unobtained | only where a page attributes a claim to a source it did not open |
 | 9 | 2026-12-22 | independent reviews of new pages found quotations cut before a condition and words that were not the source's | 2.11 | a machine can compare words and read on to the end of a sentence; whether the quotation is fair stays with the reader | the four newest topics are covered; the quotations of the others are counted, not checked |
 | 10 | 2026-12-22 | a review of the quotation check found that a label could hide a wrong quotation, that a denial before the quotation was not seen, and that a source other than the one named passed | 2.11 | what a check sets aside needs a reason as much as what it reports | the four topics of the check were gone through again; one quotation was completed with the condition that opens its sentence |
+| 11 | 2026-12-22 | a control showed only that one proof uses a premise, and nothing asked whether the premises of a VALID can hold together | 3.3 | a small model, or a proof without the premise, answers both questions and Lean can check it | every page: the report covers all the rows; what it leaves UNKNOWN or OUT OF REACH stays open |

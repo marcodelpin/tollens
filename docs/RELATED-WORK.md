@@ -86,7 +86,7 @@ remain outside the proof. Tollens takes no position on religion, and this idea s
 | [Argunauts](https://github.com/debatelab/argunauts-starter) | AI agents map a text, rebuild its arguments and check validity with the solver Z3 | Covers the path from text to premises | AGPL-3.0 |
 | [Ipsissima](https://github.com/jgsw/ipsissima) | Opens Argdown maps beside the passages they come from | Shows what loses support if a claim is false | MIT; its MCP server GPL-3.0-or-later |
 | **Checking tools** | | | |
-| [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | The prover Vampire finds a finite countermodel; Lean checks it | Automates a step we do by hand | MIT |
+| [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | The prover Vampire finds a finite countermodel; Lean checks it | Gave us the idea of searching for countermodels by machine; ours uses no external prover | MIT |
 | [Common Ground](https://github.com/ysmouhib/common-ground) | Checks arguments in first-order logic and finds where positions conflict | Same interest in where the sides part | MIT |
 | [formal](https://github.com/yamafaktory/formal) | Checks properties of program code stated in Lean | Same warning: a proof concerns the formal version | MIT |
 | [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Runs Lean inside the browser | Another way for readers to check a row without installing Lean | Apache-2.0 or MulanPSL-2.0 |
@@ -110,7 +110,10 @@ OpenAlex, GitHub and a general search engine; PhilPapers could not be read. We d
 
 ## What other projects do and Tollens does not
 
-- **Countermodels found automatically**: lean-countermodel and Common Ground. Ours are written by hand.
+- **Countermodels in the general case**: lean-countermodel uses the prover Vampire, Common Ground works in first-order
+  logic. The countermodels in our snippets are written by hand. A tool of ours,
+  [`tools/Ablation.lean`](../tools/Ablation.lean), looks for small ones in core Lean and drops each premise in turn; the
+  idea comes from [formal-logos](https://github.com/moritzbrantner/formal-logos), lean-countermodel and YangmingLean, the code is our own.
 - **Quotations checked by machine**: Eternal Recurrence has a script, run by hand, that compares its German quotations
   with the critical edition; Common Ground and Ipsissima compare quotations with the source text. The idea of
   our own check comes from them (`tools/quotes.py`, written anew): it covers four topics; in the others

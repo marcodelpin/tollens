@@ -30,7 +30,8 @@ e rivedere) è nella guida al metodo, [`docs/METHOD.it.md`](docs/METHOD.it.md), 
   sulla verità di una premessa.
 - **Le premesse sono dichiarate.** Ogni premessa è un'ipotesi nell'enunciato di un teorema, con un
   commento di una riga che dice che cosa significa. Nulla è nascosto in una definizione o in un
-  assioma: una dichiarazione `axiom` del progetto fa fallire la verifica, e i soli assiomi che una
+  assioma: una dichiarazione `axiom` nella libreria, in uno snippet
+  o in un controllo fa fallire la verifica, e i soli assiomi che una
   dimostrazione può usare sono quelli standard di Lean, `propext`, `Quot.sound` e `Classical.choice`.
 - **Le premesse sono classificate.** Le premesse sono etichettate per tipo nei commenti Lean
   (`[definition]`, `[fact]`, `[moral premise]`; un argomento può usare etichette proprie); una riga
@@ -169,6 +170,7 @@ nella directory `<topic>` del suo dominio (`abortion/`, `classics/`, `economics/
 git clone https://github.com/marcodelpin/tollens.git && cd tollens
 lake build                          # the whole library (needed by the copy check of verify.sh)
 bash verify.sh                      # every row: snippets, controls, axioms, copies
+lake env lean tools/Ablation.lean   # is each premise needed, can they stand together (docs/PREMISES.it.md)
 lean abortion/snippets/A0001.lean   # one row
 ```
 
@@ -197,7 +199,7 @@ uscita 3). Su Windows va eseguito da Git Bash o WSL; `tools/ids.py` usa `fcntl` 
 `msvcrt` su Windows. `lake build` compila l'intera libreria; `lakefile.toml` dichiara ancora
 una dipendenza da Mathlib che nessun file importa, quindi il primo `lake build` la scarica (eseguire
 prima `lake exe cache get` per scaricare i file precompilati). La CI esegue `lake build` (fallendo su
-qualunque `sorry`) e `bash verify.sh` a ogni push. Gli avvisi `not explicitly referenced` stampati da
+qualunque `sorry`), i due strumenti che leggono la libreria (`tools/AxiomAudit.lean`, `tools/Ablation.lean`) e `bash verify.sh` a ogni push. Gli avvisi `not explicitly referenced` stampati da
 `lake build` per otto ipotesi non usate sono voluti: mostrano premesse che non reggono alcun peso.
 
 ## Id e come citare

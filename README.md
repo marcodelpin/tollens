@@ -28,8 +28,8 @@ reviewing) is in the method guide, [`docs/METHOD.md`](docs/METHOD.md), refined o
   that a conclusion follows from its premises, that a countermodel satisfies its premises, or that a
   set of claims is contradictory. It says nothing about whether a premise is true.
 - **Premises are declared.** Every premise is a hypothesis in the statement of a theorem, with a
-  one-line comment saying what it means. Nothing is hidden in a definition or an axiom: a project
-  `axiom` declaration fails the check, and the only axioms a proof may use are Lean's standard
+  one-line comment saying what it means. Nothing is hidden in a definition or an axiom: an `axiom` declaration in the library, a snippet or
+  a control fails the check, and the only axioms a proof may use are Lean's standard
   `propext`, `Quot.sound` and `Classical.choice`.
 - **Premises are graded.** Premises are tagged by kind in the Lean comments (`[definition]`,
   `[fact]`, `[moral premise]`; a topic may use labels of its own); a row reaches depth 2 when its
@@ -154,6 +154,7 @@ Everything can be re-checked without trusting this text. For every row the repos
 git clone https://github.com/marcodelpin/tollens.git && cd tollens
 lake build                          # the whole library (needed by the copy check of verify.sh)
 bash verify.sh                      # every row: snippets, controls, axioms, copies
+lake env lean tools/Ablation.lean   # is each premise needed, can they stand together (docs/PREMISES.md)
 lean abortion/snippets/A0001.lean   # one row
 ```
 
@@ -177,8 +178,8 @@ with the declarations of `Proofs/`, also needs `lake` and the library built with
 (`SKIP_COPY_CHECK=1` skips it, and the run then ends with `RESULT: PARTIAL`, exit 3). On Windows
 run it from Git Bash or WSL; `tools/ids.py` uses `fcntl` where it exists and `msvcrt` on Windows. `lake build` builds the whole library; `lakefile.toml` still declares
 a Mathlib dependency that no file imports, so the first `lake build` downloads it (run
-`lake exe cache get` first to fetch prebuilt files). CI runs `lake build` (failing on any `sorry`)
-and `bash verify.sh` on every push. The warnings `not explicitly referenced` printed by `lake build`
+`lake exe cache get` first to fetch prebuilt files). CI runs `lake build` (failing on any `sorry`),
+the two tools that read the library (`tools/AxiomAudit.lean`, `tools/Ablation.lean`) and `bash verify.sh` on every push. The warnings `not explicitly referenced` printed by `lake build`
 for eight unused hypotheses are intended: they show premises that carry no weight.
 
 ## Ids and how to cite

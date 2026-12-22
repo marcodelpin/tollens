@@ -1,0 +1,1235 @@
+id	topic	verdict	theorem	premise	word	detail
+A0001	abortion	VALID	Phase2Criteria.M5_root_capacity_protects_every_marginal_case	(all together)	TOGETHER	sizes 1
+A0001	abortion	VALID	Phase2Criteria.M5_root_capacity_protects_every_marginal_case	kind	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Criteria.M5_root_capacity_protects_every_marginal_case	rule	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Criteria.M5_root_capacity_protects_every_marginal_case	organism	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Equality.EQ4_equality_for_every_human_being_protects_the_embryo	(all together)	TOGETHER	sizes 1
+A0001	abortion	VALID	Phase2Equality.EQ4_equality_for_every_human_being_protects_the_embryo	equality	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Equality.EQ4_equality_for_every_human_being_protects_the_embryo	phaseOne	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Rights.DR8_qualified_norm_no_right_outside_necessity	(all together)	TOGETHER	sizes 1
+A0001	abortion	VALID	Phase2Rights.DR8_qualified_norm_no_right_outside_necessity	qualifiedNorm	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Rights.DR8_qualified_norm_no_right_outside_necessity	rightImpliesPermissible	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Rights.DR8_qualified_norm_no_right_outside_necessity	kills	NEEDED	sizes 1
+A0001	abortion	VALID	Phase2Rights.DR8_qualified_norm_no_right_outside_necessity	notNecessary	NEEDED	sizes 1
+A0002	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	(all together)	CONTRADICTORY	the theorem says so
+A0002	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	inNoCase	NEEDED	sizes 1
+A0002	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	selfDefenceJustified	NEEDED	sizes 1
+A0002	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	countsAsSelfDefence	NEEDED	sizes 1
+A0003	abortion	INCONSISTENT	Abortion.C1_rape_exception_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0003	abortion	INCONSISTENT	Abortion.C1_rape_exception_inconsistent	P5	NEEDED	sizes 1, 1
+A0003	abortion	INCONSISTENT	Abortion.C1_rape_exception_inconsistent	hP	NEEDED	sizes 1, 1
+A0003	abortion	INCONSISTENT	Abortion.C1_rape_exception_inconsistent	hI	NEEDED	sizes 1, 1
+A0003	abortion	INCONSISTENT	Abortion.C1_rape_exception_inconsistent	hK	NEEDED	sizes 1, 1
+A0003	abortion	INCONSISTENT	Abortion.C1_rape_exception_inconsistent	exception	NEEDED	sizes 1, 1
+A0004	abortion	INCONSISTENT	Phase2Remaining.IVF1_ivf_with_discarding	(all together)	CONTRADICTORY	the theorem says so
+A0004	abortion	INCONSISTENT	Phase2Remaining.IVF1_ivf_with_discarding	noKillingInnocents	NEEDED	sizes 1
+A0004	abortion	INCONSISTENT	Phase2Remaining.IVF1_ivf_with_discarding	kills	NEEDED	sizes 1
+A0004	abortion	INCONSISTENT	Phase2Remaining.IVF1_ivf_with_discarding	accepted	NEEDED	sizes 1
+A0005	abortion	INCONSISTENT	Abortion.A8_your_mother_proves_too_much	(all together)	CONTRADICTORY	the theorem says so
+A0005	abortion	INCONSISTENT	Abortion.A8_your_mother_proves_too_much	G	NEEDED	sizes 1
+A0005	abortion	INCONSISTENT	Abortion.A8_your_mother_proves_too_much	hC	NEEDED	sizes 1
+A0005	abortion	INCONSISTENT	Abortion.A8_your_mother_proves_too_much	hCP	NEEDED	sizes 1
+A0006	abortion	INCONSISTENT	NotYetHuman.N2_claim_vs_biological_definition	(all together)	CONTRADICTORY	the theorem says so
+A0006	abortion	INCONSISTENT	NotYetHuman.N2_claim_vs_biological_definition	claim	NEEDED	sizes 1, 1
+A0006	abortion	INCONSISTENT	NotYetHuman.N2_claim_vs_biological_definition	kills	NEEDED	sizes 1, 1
+A0006	abortion	INCONSISTENT	NotYetHuman.N2_claim_vs_biological_definition	organism	NEEDED	sizes 1, 1
+A0006	abortion	INCONSISTENT	NotYetHuman.N2_claim_vs_biological_definition	lacksP	NEEDED	sizes 1, 1
+A0006	abortion	INCONSISTENT	NotYetHuman.N4_not_yet_human_as_biology	(all together)	CONTRADICTORY	the theorem says so
+A0006	abortion	INCONSISTENT	NotYetHuman.N4_not_yet_human_as_biology	speciesFixed	OUT OF REACH	all the numbers of Nat
+A0006	abortion	INCONSISTENT	NotYetHuman.N4_not_yet_human_as_biology	notYet	OUT OF REACH	all the numbers of Nat
+A0006	abortion	INCONSISTENT	NotYetHuman.N4_not_yet_human_as_biology	laterHuman	OUT OF REACH	all the numbers of Nat
+A0006	abortion	INCONSISTENT	Phase1Errors.E1_just_a_cluster_of_cells	(all together)	CONTRADICTORY	the theorem says so
+A0006	abortion	INCONSISTENT	Phase1Errors.E1_just_a_cluster_of_cells	claim	NEEDED	sizes 1
+A0006	abortion	INCONSISTENT	Phase1Errors.E1_just_a_cluster_of_cells	adultIsCells	NEEDED	sizes 1
+A0006	abortion	INCONSISTENT	Phase1Errors.E1_just_a_cluster_of_cells	adultIsHuman	NEEDED	sizes 1
+A0006	abortion	INCONSISTENT	Phase1Errors.E2_part_of_her_body	(all together)	CONTRADICTORY	the theorem says so
+A0006	abortion	INCONSISTENT	Phase1Errors.E2_part_of_her_body	organismNotPart	NEEDED	sizes 2
+A0006	abortion	INCONSISTENT	Phase1Errors.E2_part_of_her_body	embryoOrganism	NEEDED	sizes 2
+A0006	abortion	INCONSISTENT	Phase1Errors.E2_part_of_her_body	womanOrganism	NEEDED	sizes 2
+A0006	abortion	INCONSISTENT	Phase1Errors.E2_part_of_her_body	distinct	NEEDED	sizes 1
+A0006	abortion	INCONSISTENT	Phase1Errors.E2_part_of_her_body	claim	NEEDED	sizes 2
+A0006	abortion	INCONSISTENT	Phase1Errors.E3_potential_life	(all together)	CONTRADICTORY	the theorem says so
+A0006	abortion	INCONSISTENT	Phase1Errors.E3_potential_life	alive	NEEDED	sizes 1
+A0006	abortion	INCONSISTENT	Phase1Errors.E3_potential_life	claim	NEEDED	sizes 1
+A0006	abortion	INCONSISTENT	Phase1Errors.E4_life_begins_at_birth	(all together)	CONTRADICTORY	the theorem says so
+A0006	abortion	INCONSISTENT	Phase1Errors.E4_life_begins_at_birth	before	OUT OF REACH	all the numbers of Nat
+A0006	abortion	INCONSISTENT	Phase1Errors.E4_life_begins_at_birth	claim	OUT OF REACH	all the numbers of Nat
+A0006	abortion	INCONSISTENT	Phase1Errors.E4_life_begins_at_birth	fetusAlive	OUT OF REACH	all the numbers of Nat
+A0006	abortion	INCONSISTENT	Phase1Errors.E5_parasite	(all together)	CONTRADICTORY	the theorem says so
+A0006	abortion	INCONSISTENT	Phase1Errors.E5_parasite	definition	NEEDED	sizes 1, 1
+A0006	abortion	INCONSISTENT	Phase1Errors.E5_parasite	sameSpecies	NEEDED	sizes 2, 2
+A0006	abortion	INCONSISTENT	Phase1Errors.E5_parasite	(refuted 1 of 1)	NEEDED	sizes 1, 1
+A0007	abortion	INCONSISTENT	Phase2Criteria.M1_marginal_case	(all together)	CONTRADICTORY	the theorem says so
+A0007	abortion	INCONSISTENT	Phase2Criteria.M1_marginal_case	criterion	NEEDED	sizes 1
+A0007	abortion	INCONSISTENT	Phase2Criteria.M1_marginal_case	lacksP	NEEDED	sizes 1
+A0007	abortion	INCONSISTENT	Phase2Criteria.M1_marginal_case	hasRight	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Abortion.B1b_newborn_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0008	abortion	INCONSISTENT	Abortion.B1b_newborn_inconsistent	Q1	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Abortion.B1b_newborn_inconsistent	lacks	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Abortion.B1b_newborn_inconsistent	newbornIsPerson	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Phase2AdHoc.L1_acquired_property_and_the_child_diagnosed_late	(all together)	CONTRADICTORY	the theorem says so
+A0008	abortion	INCONSISTENT	Phase2AdHoc.L1_acquired_property_and_the_child_diagnosed_late	criterion	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Phase2AdHoc.L1_acquired_property_and_the_child_diagnosed_late	neverWill	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Phase2AdHoc.L1_acquired_property_and_the_child_diagnosed_late	hasRight	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Phase2Criteria.M3_developed_capacity_and_the_newborn	(all together)	CONTRADICTORY	the theorem says so
+A0008	abortion	INCONSISTENT	Phase2Criteria.M3_developed_capacity_and_the_newborn	rule	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Phase2Criteria.M3_developed_capacity_and_the_newborn	neverHad	NEEDED	sizes 1
+A0008	abortion	INCONSISTENT	Phase2Criteria.M3_developed_capacity_and_the_newborn	hasRight	NEEDED	sizes 1
+A0010	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	(all together)	CONTRADICTORY	the theorem says so
+A0010	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	moreDevelopedNotLess	OUT OF REACH	all the numbers of Nat
+A0010	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	pretermBornIsFull	OUT OF REACH	all the numbers of Nat
+A0010	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	fetusIsBelowFull	OUT OF REACH	all the numbers of Nat
+A0010	abortion	INCONSISTENT	Phase2UniversalRights.U4_inherent_vs_born_reading	(all together)	CONTRADICTORY	the theorem says so
+A0010	abortion	INCONSISTENT	Phase2UniversalRights.U4_inherent_vs_born_reading	inherent	NEEDED	sizes 2
+A0010	abortion	INCONSISTENT	Phase2UniversalRights.U4_inherent_vs_born_reading	bornReading	NEEDED	sizes 2
+A0010	abortion	INCONSISTENT	Phase2UniversalRights.U4_inherent_vs_born_reading	pretermBorn	NEEDED	sizes 1
+A0010	abortion	INCONSISTENT	Phase2UniversalRights.U4_inherent_vs_born_reading	fetusUnborn	NEEDED	sizes 1
+A0010	abortion	INCONSISTENT	Phase2UniversalRights.U4_inherent_vs_born_reading	moreDeveloped	NEEDED	sizes 2
+A0011	abortion	INCONSISTENT	Abortion.C3_viability_vs_intrinsic_status	(all together)	CONTRADICTORY	the theorem says so
+A0011	abortion	INCONSISTENT	Abortion.C3_viability_vs_intrinsic_status	intrinsic	NEEDED	sizes 2
+A0011	abortion	INCONSISTENT	Abortion.C3_viability_vs_intrinsic_status	viability	NEEDED	sizes 2
+A0011	abortion	INCONSISTENT	Abortion.C3_viability_vs_intrinsic_status	alike	NEEDED	sizes 2
+A0011	abortion	INCONSISTENT	Abortion.C3_viability_vs_intrinsic_status	vx	NEEDED	sizes 1
+A0011	abortion	INCONSISTENT	Abortion.C3_viability_vs_intrinsic_status	nvy	NEEDED	sizes 1
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G1_growth_vs_equal_protection	(all together)	CONTRADICTORY	the theorem says so
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G1_growth_vs_equal_protection	grows	OUT OF REACH	all the numbers of Nat
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G1_growth_vs_equal_protection	younger	OUT OF REACH	all the numbers of Nat
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G1_growth_vs_equal_protection	equalProtection	OUT OF REACH	all the numbers of Nat
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	(all together)	CONTRADICTORY	the theorem says so
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	moreDevelopedNotLess	OUT OF REACH	all the numbers of Nat
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	pretermBornIsFull	OUT OF REACH	all the numbers of Nat
+A0012	abortion	INCONSISTENT	Phase2Gradualism.G2_birth_cutoff_vs_intrinsic_status	fetusIsBelowFull	OUT OF REACH	all the numbers of Nat
+A0014	abortion	INCONSISTENT	Phase2Thomson.CL1_prudent_driver_vs_precautions_principle	(all together)	CONTRADICTORY	the theorem says so
+A0014	abortion	INCONSISTENT	Phase2Thomson.CL1_prudent_driver_vs_precautions_principle	thomson	NEEDED	sizes 1
+A0014	abortion	INCONSISTENT	Phase2Thomson.CL1_prudent_driver_vs_precautions_principle	prudent	NEEDED	sizes 1
+A0014	abortion	INCONSISTENT	Phase2Thomson.CL1_prudent_driver_vs_precautions_principle	driverLiable	NEEDED	sizes 1
+A0014	abortion	INCONSISTENT	Phase2Thomson.CR5_precautions_vs_accepted_risk	(all together)	CONTRADICTORY	the theorem says so
+A0014	abortion	INCONSISTENT	Phase2Thomson.CR5_precautions_vs_accepted_risk	thomson	NEEDED	sizes 1
+A0014	abortion	INCONSISTENT	Phase2Thomson.CR5_precautions_vs_accepted_risk	acceptedRisk	NEEDED	sizes 1
+A0014	abortion	INCONSISTENT	Phase2Thomson.CR5_precautions_vs_accepted_risk	precautions	NEEDED	sizes 1
+A0014	abortion	INCONSISTENT	Phase2Thomson.CR5_precautions_vs_accepted_risk	residual	NEEDED	sizes 1
+A0015	abortion	INCONSISTENT	Phase2Remaining.SS1_sex_selection	(all together)	CONTRADICTORY	the theorem says so
+A0015	abortion	INCONSISTENT	Phase2Remaining.SS1_sex_selection	anyReason	NEEDED	sizes 1
+A0015	abortion	INCONSISTENT	Phase2Remaining.SS1_sex_selection	sexSelectionWrong	NEEDED	sizes 1
+A0019	abortion	VALID	Phase2Additional.IA1_impairment_argument	(all together)	TOGETHER	sizes 1
+A0019	abortion	VALID	Phase2Additional.IA1_impairment_argument	fasIsWrong	NEEDED	sizes 1
+A0019	abortion	VALID	Phase2Additional.IA1_impairment_argument	moreImpairmentNoLessWrong	NEEDED	sizes 2
+A0019	abortion	VALID	Phase2Additional.IA1_impairment_argument	killingImpairsMore	NEEDED	sizes 2
+A0021	abortion	INCONSISTENT	Phase2Additional.CL2_never_kill_a_human_being_vs_death_penalty	(all together)	CONTRADICTORY	the theorem says so
+A0021	abortion	INCONSISTENT	Phase2Additional.CL2_never_kill_a_human_being_vs_death_penalty	principle	NEEDED	sizes 1
+A0021	abortion	INCONSISTENT	Phase2Additional.CL2_never_kill_a_human_being_vs_death_penalty	kills	NEEDED	sizes 1
+A0021	abortion	INCONSISTENT	Phase2Additional.CL2_never_kill_a_human_being_vs_death_penalty	supported	NEEDED	sizes 1
+A0022	abortion	VALID	Phase2Additional.CQ1_choice_does_not_make_permissible	-	NO PREMISES	-
+A0022	abortion	INCONSISTENT	Phase2Additional.WP1_status_depends_on_being_wanted	(all together)	CONTRADICTORY	the theorem says so
+A0022	abortion	INCONSISTENT	Phase2Additional.WP1_status_depends_on_being_wanted	sameAgeSameStatus	NEEDED	sizes 2
+A0022	abortion	INCONSISTENT	Phase2Additional.WP1_status_depends_on_being_wanted	wanted	NEEDED	sizes 1
+A0022	abortion	INCONSISTENT	Phase2Additional.WP1_status_depends_on_being_wanted	unwanted	NEEDED	sizes 1
+A0023	abortion	VALID	Phase2Additional.AF1_actual_future_principle	(all together)	TOGETHER	no type variable
+A0023	abortion	VALID	Phase2Additional.AF1_actual_future_principle	principle	NEEDED	no type variable
+A0023	abortion	VALID	Phase2Additional.AF1_actual_future_principle	abortionPreventsIt	NEEDED	no type variable
+A0023	abortion	VALID	Phase2Additional.AF1_actual_future_principle	aborted	NEEDED	no type variable
+A0024	abortion	INCONSISTENT	Phase2Additional.CT1_contractarianism_proves_too_much	(all together)	CONTRADICTORY	the theorem says so
+A0024	abortion	INCONSISTENT	Phase2Additional.CT1_contractarianism_proves_too_much	rule	NEEDED	sizes 1
+A0024	abortion	INCONSISTENT	Phase2Additional.CT1_contractarianism_proves_too_much	cannot	NEEDED	sizes 1
+A0024	abortion	INCONSISTENT	Phase2Additional.CT1_contractarianism_proves_too_much	infantHasRight	NEEDED	sizes 1
+A0025	abortion	VALID	Phase2Additional.SE1_sex_equality_with_its_premise	(all together)	TOGETHER	sizes 1
+A0025	abortion	VALID	Phase2Additional.SE1_sex_equality_with_its_premise	rule	NEEDED	sizes 1
+A0025	abortion	VALID	Phase2Additional.SE1_sex_equality_with_its_premise	only	NEEDED	sizes 1
+A0025	abortion	VALID	Phase2Additional.SE1_sex_equality_with_its_premise	notBiological	NEEDED	sizes 1
+A0026	abortion	INCONSISTENT	Phase2Additional.CN1_conscience_principle_proves_too_much	(all together)	CONTRADICTORY	the theorem says so
+A0026	abortion	INCONSISTENT	Phase2Additional.CN1_conscience_principle_proves_too_much	principle	NEEDED	sizes 1
+A0026	abortion	INCONSISTENT	Phase2Additional.CN1_conscience_principle_proves_too_much	approved	NEEDED	sizes 1
+A0026	abortion	INCONSISTENT	Phase2Additional.CN1_conscience_principle_proves_too_much	wrong	NEEDED	sizes 1
+A0027	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	(all together)	CONTRADICTORY	the theorem says so
+A0027	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	inNoCase	NEEDED	sizes 1
+A0027	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	selfDefenceJustified	NEEDED	sizes 1
+A0027	abortion	INCONSISTENT	Phase2Rights.DR7_in_no_case_vs_self_defence	countsAsSelfDefence	NEEDED	sizes 1
+A0027	abortion	VALID	Phase2Thomson.TR1_rape_case	(all together)	TOGETHER	sizes 1
+A0027	abortion	VALID	Phase2Thomson.TR1_rape_case	noConsentNoResponsibility	NEEDED	sizes 1
+A0027	abortion	VALID	Phase2Thomson.TR1_rape_case	thomson	NEEDED	sizes 1
+A0027	abortion	VALID	Phase2Thomson.TR1_rape_case	rape	NEEDED	sizes 1
+A0027	abortion	VALID	Phase2Thomson.TR1_rape_case	withdraws	NEEDED	sizes 1
+A0028	classics	VALID	Classics.Goedel.G1_necessary_existence	(all together)	OUT OF REACH	a model found and not certified: predicates as a domain, in the certificate
+A0028	classics	VALID	Classics.Goedel.G1_necessary_existence	A1	OUT OF REACH	a model found and not certified: predicates as a domain, in the certificate
+A0028	classics	VALID	Classics.Goedel.G1_necessary_existence	A2	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G1_necessary_existence	A3	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G1_necessary_existence	A4	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G1_necessary_existence	A5	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G1_necessary_existence	symm	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G4_modal_collapse	(all together)	OUT OF REACH	a model found and not certified: predicates as a domain, in the certificate
+A0028	classics	VALID	Classics.Goedel.G4_modal_collapse	A1	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G4_modal_collapse	A2	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G4_modal_collapse	A3	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G4_modal_collapse	A4	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G4_modal_collapse	A5	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0028	classics	VALID	Classics.Goedel.G4_modal_collapse	symm	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0029	classics	INCONSISTENT	Classics.Goedel.G3_goedel_original_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0029	classics	INCONSISTENT	Classics.Goedel.G3_goedel_original_inconsistent	A1a	OUT OF REACH	a model found and not certified: predicates as a domain, in the certificate
+A0029	classics	INCONSISTENT	Classics.Goedel.G3_goedel_original_inconsistent	A2	OUT OF REACH	a model found and not certified: predicates as a domain, in the certificate
+A0029	classics	INCONSISTENT	Classics.Goedel.G3_goedel_original_inconsistent	A5	OUT OF REACH	a model found and not certified: predicates as a domain, in the certificate
+A0030	classics	VALID	Classics.Condorcet.condorcet_cycle	-	NO PREMISES	-
+A0031	classics	VALID	Classics.Anselm.anselm_premise2_iff_conclusion	(all together)	OUT OF REACH	a model found and not certified: the term a x
+A0031	classics	VALID	Classics.Anselm.anselm_premise2_iff_conclusion	negativity	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0031	classics	VALID	Classics.Anselm.anselm_premise2_iff_conclusion	identity_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_premise2_iff_conclusion	description	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_premise2_iff_conclusion	G_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_OZ1991	(all together)	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_OZ1991	negativity	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0031	classics	VALID	Classics.Anselm.anselm_valid_OZ1991	identity_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_OZ1991	description	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_OZ1991	premise1	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_OZ1991	premise2	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_OZ1991	connected	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0031	classics	VALID	Classics.Anselm.anselm_valid_rushby	(all together)	TOGETHER	sizes 1
+A0031	classics	VALID	Classics.Anselm.anselm_valid_rushby	trichotomy	NEEDED	sizes 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_rushby	P1	NEEDED	sizes 1
+A0031	classics	VALID	Classics.Anselm.anselm_valid_rushby	someone	NEEDED	sizes 1
+A0031	classics	VALID	Classics.Anselm.anselm_valid_rushby	reality_trumps	NEEDED	sizes 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_simplified	(all together)	OUT OF REACH	a model found and not certified: the term a x
+A0031	classics	VALID	Classics.Anselm.anselm_valid_simplified	negativity	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0031	classics	VALID	Classics.Anselm.anselm_valid_simplified	identity_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_simplified	description	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0031	classics	VALID	Classics.Anselm.anselm_valid_simplified	premise2	OUT OF REACH	a model found and not certified: the term a x
+A0031	classics	VALID	Classics.Anselm.anselm_valid_simplified	G_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise1	(all together)	TOGETHER	sizes 1
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise1	no_maximum	NEEDED	sizes 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise2	(all together)	OUT OF REACH	a model found and not certified: the term a x
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise2	negativity	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise2	identity_atomic	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise2	description	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise2	G_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise2	E_atomic	OUT OF REACH	a model found and not certified: the term a x
+A0032	classics	VALID	Classics.Anselm.gaunilo_blocked_premise2	no_maximum	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_simplified_valid	(all together)	OUT OF REACH	a model found and not certified: the term a x
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_simplified_valid	negativity	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_simplified_valid	identity_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_simplified_valid	description	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_simplified_valid	premise2	OUT OF REACH	a model found and not certified: the term a x
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_simplified_valid	G_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_valid	(all together)	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_valid	negativity	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_valid	identity_atomic	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_valid	description	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_valid	premise1	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_valid	premise2	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0032	classics	VALID	Classics.Anselm.gaunilo_island_valid	connected	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0033	classics	VALID	Classics.Aquinas.prima_via_by_another_follows	(all together)	OUT OF REACH	the inductive predicate WellFounded
+A0033	classics	VALID	Classics.Aquinas.prima_via_by_another_follows	no_regress	NEEDED	sizes 1
+A0033	classics	VALID	Classics.Aquinas.prima_via_valid	(all together)	OUT OF REACH	the inductive predicate WellFounded
+A0033	classics	VALID	Classics.Aquinas.prima_via_valid	no_regress	NEEDED	sizes 1
+A0033	classics	VALID	Classics.Aquinas.prima_via_valid	something_moved	OUT OF REACH	the inductive predicate WellFounded
+A0034	classics	VALID	Classics.Aquinas.tertia_step_valid	(all together)	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_step_valid	trans	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_step_valid	common_past	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_step_valid	finitely_many	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0034	classics	VALID	Classics.Aquinas.tertia_step_valid	began	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	(all together)	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	trans	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	common_past	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	finitely_many	OUT OF REACH	the inductive predicate WellFounded
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	began	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	nothing_from_nothing	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	something_now	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	cause_necessary	OUT OF REACH	the type List
+A0034	classics	VALID	Classics.Aquinas.tertia_via_valid	no_regress	OUT OF REACH	the type List
+A0036	classics	VALID	Classics.Kant.lying_promise_prohibited	(all together)	OUT OF REACH	the type Classics.Kant.Maxim
+A0036	classics	VALID	Classics.Kant.lying_promise_prohibited	ful	OUT OF REACH	the type Classics.Kant.Maxim
+A0036	classics	VALID	Classics.Kant.lying_promise_prohibited	trust_collapses	OUT OF REACH	the type Classics.Kant.Maxim
+A0036	classics	VALID	Classics.Kant.lying_promise_prohibited	loan_needs_belief	OUT OF REACH	the type Classics.Kant.Maxim
+A0037	classics	INCONSISTENT	Classics.Kant.murderer_case_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0037	classics	INCONSISTENT	Classics.Kant.murderer_case_inconsistent	truth_betrays	NEEDED	sizes 1
+A0037	classics	INCONSISTENT	Classics.Kant.murderer_case_inconsistent	never_lie	NEEDED	sizes 1
+A0037	classics	INCONSISTENT	Classics.Kant.murderer_case_inconsistent	protect	NEEDED	sizes 1
+A0039	classics	VALID	Classics.Descartes.descartes_valid	(all together)	TOGETHER	sizes 1, 1
+A0039	classics	VALID	Classics.Descartes.descartes_valid	idea	NEEDED	sizes 1, 1
+A0039	classics	VALID	Classics.Descartes.descartes_valid	ne_perfection	NEEDED	sizes 1, 1
+A0040	classics	VALID	Classics.Descartes.kant_conditional	(all together)	OUT OF REACH	a quantifier over types
+A0040	classics	VALID	Classics.Descartes.kant_conditional	def_ne	OUT OF REACH	a quantifier over types
+A0040	classics	VALID	Classics.Descartes.kant_conditional	(unnamed 2)	OUT OF REACH	a quantifier over types
+A0041	classics	VALID	Classics.Spinoza.axiom7_follows	(all together)	TOGETHER	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.axiom7_follows	(unnamed 1)	NEEDED	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p11	(all together)	TOGETHER	sizes 1, 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p11	d3	NEEDED	sizes 2, 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p11	a4	NEEDED	sizes 2, 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p11	psr	NEEDED	sizes 1, 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p11	d1	NEEDED	sizes 1, 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p11	a7	IDLE	the published proof does not use it
+A0041	classics	VALID	Classics.Spinoza.spinoza_p11	god_conceivable	NEEDED	sizes 1, 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p14	(all together)	TOGETHER	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p14	by_attributes	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p14	whole_essence	NEEDED	sizes 2, 2
+A0041	classics	VALID	Classics.Spinoza.spinoza_p14	has_attribute	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p14	god_conceivable	NEEDED	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p5	(all together)	TOGETHER	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p5	by_attributes	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p5	whole_essence	NEEDED	sizes 2, 2
+A0041	classics	VALID	Classics.Spinoza.spinoza_p5	(unnamed 3: Substance)	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p5	(unnamed 4: Substance)	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p5	(unnamed 5: HasAttr)	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p5	(unnamed 6: HasAttr)	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p7	(all together)	TOGETHER	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p7	d3	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p7	a4	NEEDED	sizes 2, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p7	psr	NEEDED	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p7	d1	NEEDED	sizes 1, 1
+A0041	classics	VALID	Classics.Spinoza.spinoza_p7	(unnamed 5: Substance)	NEEDED	sizes 2, 1
+A0043	classics	VALID	Classics.Evil.leibniz_actual_is_best	(all together)	TOGETHER	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_actual_is_best	god	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_actual_is_best	creates_best	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_actual_is_best	one_actual	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_actual_is_best	best_exists	NEEDED	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_best_unique	(all together)	TOGETHER	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_best_unique	god	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_best_unique	creates_best	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_best_unique	one_actual	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_best_unique	(unnamed 4)	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_best_unique	(unnamed 5)	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_evils_in_best	(all together)	TOGETHER	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_evils_in_best	god	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_evils_in_best	creates_best	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_evils_in_best	one_actual	NEEDED	sizes 2
+A0043	classics	VALID	Classics.Evil.leibniz_evils_in_best	best_exists	NEEDED	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_evils_in_best	evil_actual	NEEDED	sizes 1
+A0043	classics	INCONSISTENT	Classics.Evil.leibniz_no_best_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0043	classics	INCONSISTENT	Classics.Evil.leibniz_no_best_inconsistent	god	NEEDED	sizes 1
+A0043	classics	INCONSISTENT	Classics.Evil.leibniz_no_best_inconsistent	not_worse	NEEDED	sizes 1
+A0043	classics	INCONSISTENT	Classics.Evil.leibniz_no_best_inconsistent	creates_actual	NEEDED	sizes 1
+A0043	classics	INCONSISTENT	Classics.Evil.leibniz_no_best_inconsistent	no_best	NEEDED	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_world_proves_best	(all together)	TOGETHER	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_world_proves_best	god	NEEDED	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_world_proves_best	not_worse	NEEDED	sizes 1
+A0043	classics	VALID	Classics.Evil.leibniz_world_proves_best	creates_actual	NEEDED	sizes 1
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	omnipotent	NEEDED	sizes 2
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	wholly_good	NEEDED	sizes 2
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	evil_exists	NEEDED	sizes 1
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	creates_actual	NEEDED	sizes 2
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	eliminates	NEEDED	sizes 2
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	no_limits	NEEDED	sizes 2
+A0044	classics	INCONSISTENT	Classics.Evil.mackie_inconsistent	evil_free_possible	NEEDED	sizes 1
+A0045	classics	INCONSISTENT	Classics.Evil.restricted_omnipotence_not_enough	(all together)	CONTRADICTORY	the theorem says so
+A0045	classics	INCONSISTENT	Classics.Evil.restricted_omnipotence_not_enough	wholly_good	NEEDED	sizes 2
+A0045	classics	INCONSISTENT	Classics.Evil.restricted_omnipotence_not_enough	evil_exists	NEEDED	sizes 1
+A0045	classics	INCONSISTENT	Classics.Evil.restricted_omnipotence_not_enough	creates_actual	NEEDED	sizes 2
+A0045	classics	INCONSISTENT	Classics.Evil.restricted_omnipotence_not_enough	eliminates	NEEDED	sizes 2
+A0045	classics	INCONSISTENT	Classics.Evil.restricted_omnipotence_not_enough	can_create_evil_free	NEEDED	sizes 1
+A0046	classics	INCONSISTENT	Classics.Evil.leibniz_voltaire_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0046	classics	INCONSISTENT	Classics.Evil.leibniz_voltaire_inconsistent	god	NEEDED	sizes 2
+A0046	classics	INCONSISTENT	Classics.Evil.leibniz_voltaire_inconsistent	creates_best	NEEDED	sizes 2
+A0046	classics	INCONSISTENT	Classics.Evil.leibniz_voltaire_inconsistent	one_actual	NEEDED	sizes 2
+A0046	classics	INCONSISTENT	Classics.Evil.leibniz_voltaire_inconsistent	best_exists	NEEDED	sizes 1
+A0046	classics	INCONSISTENT	Classics.Evil.leibniz_voltaire_inconsistent	comparison	NEEDED	sizes 1
+A0046	classics	INCONSISTENT	Classics.Evil.leibniz_voltaire_inconsistent	less_evil_better	NEEDED	sizes 1
+A0046	classics	VALID	Classics.Evil.voltaire_valid_with_comparison	(all together)	TOGETHER	sizes 1
+A0046	classics	VALID	Classics.Evil.voltaire_valid_with_comparison	comparison	NEEDED	sizes 1
+A0046	classics	VALID	Classics.Evil.voltaire_valid_with_comparison	less_evil_better	NEEDED	sizes 1
+A0047	classics	VALID	Classics.Paley.paley_deductive_valid	(all together)	TOGETHER	sizes 1
+A0047	classics	VALID	Classics.Paley.paley_deductive_valid	design_principle	NEEDED	sizes 1
+A0047	classics	VALID	Classics.Paley.paley_deductive_valid	nature_adapted	NEEDED	sizes 1
+A0048	classics	VALID	Classics.Paley.paley_ibe_valid	(all together)	TOGETHER	sizes 1
+A0048	classics	VALID	Classics.Paley.paley_ibe_valid	ibe_rule	NEEDED	sizes 1
+A0048	classics	VALID	Classics.Paley.paley_ibe_valid	design_explains	NEEDED	sizes 1
+A0048	classics	VALID	Classics.Paley.paley_ibe_valid	design_beats_all	NEEDED	sizes 2
+A0049	classics	INCONSISTENT	Classics.Paley.hume_designer_regress_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0049	classics	INCONSISTENT	Classics.Paley.hume_designer_regress_inconsistent	design_principle	OUT OF REACH	the inductive predicate WellFounded
+A0049	classics	INCONSISTENT	Classics.Paley.hume_designer_regress_inconsistent	nature_adapted	OUT OF REACH	the inductive predicate WellFounded
+A0049	classics	INCONSISTENT	Classics.Paley.hume_designer_regress_inconsistent	mind_adapted	OUT OF REACH	the inductive predicate WellFounded
+A0049	classics	INCONSISTENT	Classics.Paley.hume_designer_regress_inconsistent	no_regress	NEEDED	sizes 1
+A0050	classics	VALID	Classics.Pascal.pascal_ev_for_infinite	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0050	classics	VALID	Classics.Pascal.pascal_ev_for_infinite	salvation	OUT OF REACH	the type Classics.Pascal.XVal
+A0050	classics	VALID	Classics.Pascal.pascal_ev_for_infinite	positive	OUT OF REACH	the type Classics.Pascal.XVal
+A0050	classics	VALID	Classics.Pascal.pascal_wager_valid	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0050	classics	VALID	Classics.Pascal.pascal_wager_valid	salvation	OUT OF REACH	the type Classics.Pascal.XVal
+A0050	classics	VALID	Classics.Pascal.pascal_wager_valid	finite_rest	OUT OF REACH	the type Classics.Pascal.XVal
+A0050	classics	VALID	Classics.Pascal.pascal_wager_valid	positive	OUT OF REACH	the type Classics.Pascal.XVal
+A0050	classics	VALID	Classics.Pascal.pascal_wager_valid	meu_rule	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_both_infinite	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_both_infinite	promise1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_both_infinite	promise2	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_both_infinite	pos1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_both_infinite	pos2	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_no_strict_best	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_no_strict_best	promise1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_no_strict_best	promise2	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_no_strict_best	pos1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_no_strict_best	pos2	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_rule_selects_nothing	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_rule_selects_nothing	promise1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_rule_selects_nothing	promise2	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_rule_selects_nothing	pos1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_rule_selects_nothing	pos2	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_rule_selects_nothing	meu_only	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_tiebreak_valid	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_tiebreak_valid	promise1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_tiebreak_valid	pos1	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_tiebreak_valid	tiebreak	OUT OF REACH	the type Classics.Pascal.XVal
+A0051	classics	VALID	Classics.Pascal.many_gods_tiebreak_valid	more_probable	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_mixed_infinite	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_mixed_infinite	salvation	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_mixed_infinite	positive	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_mixed_infinite	some_chance	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_wholehearted_not_favoured	(all together)	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_wholehearted_not_favoured	salvation	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_wholehearted_not_favoured	positive	OUT OF REACH	the type Classics.Pascal.XVal
+A0052	classics	VALID	Classics.Pascal.hajek_wholehearted_not_favoured	genuine_mix	OUT OF REACH	the type Classics.Pascal.XVal
+A0053	classics	VALID	Classics.Cogito.cogito_classical	(all together)	TOGETHER	sizes 1
+A0053	classics	VALID	Classics.Cogito.cogito_classical	think	NEEDED	sizes 1
+A0053	classics	VALID	Classics.Cogito.cogito_classical_needs_no_thought	-	NO PREMISES	-
+A0053	classics	VALID	Classics.Cogito.cogito_free_valid	(all together)	TOGETHER	sizes 2
+A0053	classics	VALID	Classics.Cogito.cogito_free_valid	whatever_thinks_exists	NEEDED	sizes 1
+A0053	classics	VALID	Classics.Cogito.cogito_free_valid	think	NEEDED	sizes 1
+A0053	classics	VALID	Classics.Cogito.cogito_negative_free	(all together)	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0053	classics	VALID	Classics.Cogito.cogito_negative_free	negativity	UNKNOWN	no model with up to 3 element(s) per type
+A0053	classics	VALID	Classics.Cogito.cogito_negative_free	identity_atomic	UNKNOWN	no model with up to 3 element(s) per type
+A0053	classics	VALID	Classics.Cogito.cogito_negative_free	description	UNKNOWN	no model with up to 3 element(s) per type
+A0053	classics	VALID	Classics.Cogito.cogito_negative_free	think_atomic	OUT OF REACH	a model found and not certified: the term a x
+A0053	classics	VALID	Classics.Cogito.cogito_negative_free	think	OUT OF REACH	a model found and not certified: the term a x
+A0054	classics	VALID	Classics.Cogito.lichtenberg_valid_with_thinker	(all together)	TOGETHER	sizes 1, 1
+A0054	classics	VALID	Classics.Cogito.lichtenberg_valid_with_thinker	every_thought_has_thinker	NEEDED	sizes 1, 1
+A0054	classics	VALID	Classics.Cogito.lichtenberg_valid_with_thinker	occurs	UNKNOWN	no model with up to 3 element(s) per type
+A0055	classics	VALID	Classics.Cogito.paralogism_bridge_valid	(all together)	TOGETHER	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_bridge_valid	major	NEEDED	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_bridge_valid	minor	NEEDED	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_bridge_valid	bridge	NEEDED	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_bridge_valid	(unnamed 4: Thinking)	NEEDED	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_univocal_valid	(all together)	TOGETHER	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_univocal_valid	major	NEEDED	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_univocal_valid	minor	NEEDED	sizes 1
+A0055	classics	VALID	Classics.Cogito.paralogism_univocal_valid	(unnamed 3: Thinking)	NEEDED	sizes 1
+A0056	classics	VALID	Classics.Cogito.hintikka_self_defeating	(all together)	TOGETHER	sizes 1, 1
+A0056	classics	VALID	Classics.Cogito.hintikka_self_defeating	utterer_exists	NEEDED	sizes 1, 1
+A0056	classics	VALID	Classics.Cogito.hintikka_self_defeating	(unnamed 2: uttered)	NEEDED	sizes 1, 1
+A0057	classics	VALID	Classics.Hegel.theft_prohibited_with_property	(all together)	OUT OF REACH	the type Classics.Kant.Maxim
+A0057	classics	VALID	Classics.Hegel.theft_prohibited_with_property	ful	OUT OF REACH	the type Classics.Kant.Maxim
+A0057	classics	VALID	Classics.Hegel.theft_prohibited_with_property	universal_theft_abolishes	OUT OF REACH	the type Classics.Kant.Maxim
+A0057	classics	VALID	Classics.Hegel.theft_prohibited_with_property	owning_needs_property	OUT OF REACH	the type Classics.Kant.Maxim
+A0058	classics	VALID	Classics.Hegel.bivalent_no_contradiction	-	NO PREMISES	-
+A0058	classics	VALID	Classics.Hegel.explosion_classical	(all together)	CONTRADICTORY	proved, case by case
+A0058	classics	VALID	Classics.Hegel.explosion_classical	hp	NEEDED	no type variable
+A0058	classics	VALID	Classics.Hegel.explosion_classical	hnp	NEEDED	no type variable
+A0058	classics	VALID	Classics.Hegel.lp_explodes_without_gluts	(all together)	CONTRADICTORY	proved, case by case
+A0058	classics	VALID	Classics.Hegel.lp_explodes_without_gluts	no_glut	NEEDED	no type variable
+A0058	classics	VALID	Classics.Hegel.lp_explodes_without_gluts	hp	NEEDED	no type variable
+A0058	classics	VALID	Classics.Hegel.lp_explodes_without_gluts	hnp	NEEDED	no type variable
+A0058	classics	VALID	Core.Verdicts.inconsistent_entails	(all together)	TOGETHER	no type variable
+A0058	classics	VALID	Core.Verdicts.inconsistent_entails	h	NEEDED	no type variable
+A0059	classics	VALID	Classics.Nietzsche.pigeonhole	(all together)	OUT OF REACH	all the numbers of Nat
+A0059	classics	VALID	Classics.Nietzsche.pigeonhole	(unnamed 1)	OUT OF REACH	all the numbers of Nat
+A0059	classics	VALID	Classics.Nietzsche.recurrence	(all together)	OUT OF REACH	all the numbers of Nat
+A0059	classics	VALID	Classics.Nietzsche.recurrence	finite_states	OUT OF REACH	all the numbers of Nat
+A0059	classics	VALID	Classics.Nietzsche.recurrence_forever	(all together)	OUT OF REACH	all the numbers of Nat
+A0059	classics	VALID	Classics.Nietzsche.recurrence_forever	finite_states	OUT OF REACH	all the numbers of Nat
+A0060	classics	VALID	Classics.Nietzsche.genealogy_epistemic	(all together)	TOGETHER	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_epistemic	origin_not_truth_tracking	NEEDED	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_epistemic	tracking_needed	NEEDED	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_epistemic	origin	NEEDED	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_valid_via_effects	(all together)	TOGETHER	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_valid_via_effects	origin_reveals_effects	NEEDED	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_valid_via_effects	harm_defeats_value	NEEDED	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_valid_via_effects	origin	NEEDED	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_valid_with_bridge	(all together)	TOGETHER	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_valid_with_bridge	origin_defeats_validity	NEEDED	sizes 1
+A0060	classics	VALID	Classics.Nietzsche.genealogy_valid_with_bridge	origin	NEEDED	sizes 1
+A0061	classics	INCONSISTENT	Classics.Nietzsche.strong_perspectivism_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0061	classics	INCONSISTENT	Classics.Nietzsche.strong_perspectivism_inconsistent	every_claim_interp	NEEDED	sizes 1
+A0061	classics	INCONSISTENT	Classics.Nietzsche.strong_perspectivism_inconsistent	no_interp_true	NEEDED	sizes 1
+A0061	classics	INCONSISTENT	Classics.Nietzsche.strong_perspectivism_inconsistent	claims_truth	NEEDED	sizes 1
+A0061	classics	INCONSISTENT	Classics.Nietzsche.weak_claimed_absolutely_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0061	classics	INCONSISTENT	Classics.Nietzsche.weak_claimed_absolutely_inconsistent	no_claim_absolute	NEEDED	sizes 1, 1
+A0061	classics	INCONSISTENT	Classics.Nietzsche.weak_claimed_absolutely_inconsistent	thesis_absolute	NEEDED	sizes 1, 1
+A0062	classics	INCONSISTENT	Classics.Frege.basic_law_V_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0062	classics	INCONSISTENT	Classics.Frege.basic_law_V_inconsistent	law_V	OUT OF REACH	a model found and not certified: the term a x
+A0062	classics	INCONSISTENT	Classics.Frege.law_Vb_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0062	classics	INCONSISTENT	Classics.Frege.law_Vb_inconsistent	law_Vb	OUT OF REACH	a model found and not certified: the term a x
+A0062	classics	VALID	Classics.Frege.law_of_extensions	(all together)	UNKNOWN	no model with up to 3 element(s) per type
+A0062	classics	VALID	Classics.Frege.law_of_extensions	law_Vb	OUT OF REACH	a model found and not certified: the term a x
+A0062	classics	INCONSISTENT	Classics.Frege.russell_class	(all together)	CONTRADICTORY	the theorem says so
+A0062	classics	INCONSISTENT	Classics.Frege.russell_class	law_Vb	OUT OF REACH	a model found and not certified: the term a x
+A0062	classics	INCONSISTENT	Classics.Frege.russell_predicate	(all together)	CONTRADICTORY	the theorem says so
+A0062	classics	INCONSISTENT	Classics.Frege.russell_predicate	comprehension	NEEDED	sizes 1
+A0062	classics	INCONSISTENT	Core.Diagonal.no_extension_map	(all together)	CONTRADICTORY	the theorem says so
+A0062	classics	INCONSISTENT	Core.Diagonal.no_extension_map	same_ext_same_objects	OUT OF REACH	a model found and not certified: the term a x
+A0062	classics	INCONSISTENT	Core.Diagonal.no_surjection	(all together)	CONTRADICTORY	the theorem says so
+A0062	classics	INCONSISTENT	Core.Diagonal.no_surjection	(refuted 1 of 1)	NEEDED	sizes 1
+A0063	classics	INCONSISTENT	Classics.Frege.collapse_types_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0063	classics	INCONSISTENT	Classics.Frege.collapse_types_inconsistent	j_injective	OUT OF REACH	a model found and not certified: the term a x
+A0063	classics	INCONSISTENT	Classics.Frege.way_out_inconsistent_with_derangement	(all together)	CONTRADICTORY	the theorem says so
+A0063	classics	INCONSISTENT	Classics.Frege.way_out_inconsistent_with_derangement	way_out_b	UNKNOWN	no model with up to 1 element(s) per type; the search was cut at 2
+A0063	classics	INCONSISTENT	Classics.Frege.way_out_inconsistent_with_derangement	p_injective	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0063	classics	INCONSISTENT	Classics.Frege.way_out_inconsistent_with_derangement	p_moves	OUT OF REACH	a model found and not certified: the term a x
+A0063	classics	VALID	Classics.Frege.way_out_no_self_membership	-	NO PREMISES	-
+A0063	classics	INCONSISTENT	Classics.Frege.way_out_two_objects	(all together)	CONTRADICTORY	the theorem says so
+A0063	classics	INCONSISTENT	Classics.Frege.way_out_two_objects	(refuted 1 of 1)	OUT OF REACH	a model found and not certified: the term a false
+A0064	classics	VALID	Classics.Intuitionism.dne_lean	(all together)	TOGETHER	no type variable
+A0064	classics	VALID	Classics.Intuitionism.dne_lean	h	NEEDED	no type variable
+A0064	classics	VALID	Classics.Intuitionism.exists_by_cases_lean	(all together)	TOGETHER	sizes 1
+A0064	classics	VALID	Classics.Intuitionism.exists_by_cases_lean	if_Q	NEEDED	sizes 1
+A0064	classics	VALID	Classics.Intuitionism.exists_by_cases_lean	if_not_Q	NEEDED	sizes 1
+A0064	classics	VALID	Classics.Intuitionism.lem_lean	-	NO PREMISES	-
+A0064	classics	VALID	Classics.Intuitionism.nk_dne	-	NO PREMISES	-
+A0064	classics	VALID	Classics.Intuitionism.nk_lem	-	NO PREMISES	-
+A0065	classics	VALID	Classics.Intuitionism.exists_of_decided_lean	(all together)	TOGETHER	sizes 1
+A0065	classics	VALID	Classics.Intuitionism.exists_of_decided_lean	decided	IDLE	proved without it
+A0065	classics	VALID	Classics.Intuitionism.exists_of_decided_lean	if_Q	NEEDED	sizes 1
+A0065	classics	VALID	Classics.Intuitionism.exists_of_decided_lean	if_not_Q	NEEDED	sizes 1
+A0065	classics	VALID	Classics.Intuitionism.nj_not_not_lem	-	NO PREMISES	-
+A0065	classics	VALID	Classics.Intuitionism.not_not_em_lean	-	NO PREMISES	-
+A0066	classics	VALID	Classics.Foreknowledge.consequent_reading_valid	(all together)	TOGETHER	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.consequent_reading_valid	foreknowledge	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.consequent_reading_valid	necessity_of_consequent	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.fixity_valid	(all together)	TOGETHER	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.fixity_valid	foreknowledge	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.fixity_valid	fixity	NEEDED	sizes 2
+A0066	classics	VALID	Classics.Foreknowledge.fixity_valid	infallible	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.immutability_valid	(all together)	TOGETHER	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.immutability_valid	immutable_knowledge	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.immutability_valid	infallible	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.theological_fatalism_valid	(all together)	TOGETHER	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.theological_fatalism_valid	foreknowledge	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.theological_fatalism_valid	fixity	NEEDED	sizes 2
+A0066	classics	VALID	Classics.Foreknowledge.theological_fatalism_valid	infallible	NEEDED	sizes 1
+A0066	classics	VALID	Classics.Foreknowledge.theological_fatalism_valid	pap	NEEDED	sizes 1
+A0067	classics	INCONSISTENT	Classics.Foreknowledge.fixity_inconsistent_with_alternatives	(all together)	CONTRADICTORY	the theorem says so
+A0067	classics	INCONSISTENT	Classics.Foreknowledge.fixity_inconsistent_with_alternatives	foreknowledge	NEEDED	sizes 1
+A0067	classics	INCONSISTENT	Classics.Foreknowledge.fixity_inconsistent_with_alternatives	fixity	NEEDED	sizes 2
+A0067	classics	INCONSISTENT	Classics.Foreknowledge.fixity_inconsistent_with_alternatives	infallible	NEEDED	sizes 1
+A0067	classics	INCONSISTENT	Classics.Foreknowledge.fixity_inconsistent_with_alternatives	can_do_otherwise	NEEDED	sizes 1
+A0068	classics	VALID	Classics.Euthyphro.euthyphro_dilemma_valid	(all together)	TOGETHER	no type variable
+A0068	classics	VALID	Classics.Euthyphro.euthyphro_dilemma_valid	exhaustive	NEEDED	no type variable
+A0068	classics	VALID	Classics.Euthyphro.euthyphro_dilemma_valid	cost_will	NEEDED	no type variable
+A0068	classics	VALID	Classics.Euthyphro.euthyphro_dilemma_valid	cost_external	NEEDED	no type variable
+A0068	classics	INCONSISTENT	Classics.Euthyphro.socrates_identity_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0068	classics	INCONSISTENT	Classics.Euthyphro.socrates_identity_inconsistent	loved_because_holy	NEEDED	sizes 1
+A0068	classics	INCONSISTENT	Classics.Euthyphro.socrates_identity_inconsistent	not_loved_because_god_loved	NEEDED	sizes 1
+A0068	classics	INCONSISTENT	Classics.Euthyphro.socrates_identity_inconsistent	definition_identity	NEEDED	sizes 2
+A0068	classics	VALID	Classics.Euthyphro.will_horn_arbitrary	(all together)	TOGETHER	sizes 1, 1
+A0068	classics	VALID	Classics.Euthyphro.will_horn_arbitrary	good_is_willed	NEEDED	sizes 1, 1
+A0068	classics	VALID	Classics.Euthyphro.will_horn_arbitrary	could_will	NEEDED	sizes 1, 1
+A0069	classics	VALID	Classics.Euthyphro.nature_not_arbitrary	(all together)	TOGETHER	sizes 1, 1
+A0069	classics	VALID	Classics.Euthyphro.nature_not_arbitrary	good_is_nature	NEEDED	sizes 1, 1
+A0069	classics	VALID	Classics.Euthyphro.nature_not_arbitrary	nature_necessary	NEEDED	sizes 2, 1
+A0069	classics	VALID	Classics.Euthyphro.nature_not_arbitrary	c_against_nature	NEEDED	sizes 1, 1
+A0069	classics	VALID	Classics.Euthyphro.relocated_arbitrariness	(all together)	TOGETHER	sizes 1, 1
+A0069	classics	VALID	Classics.Euthyphro.relocated_arbitrariness	good_is_nature	NEEDED	sizes 1, 1
+A0069	classics	VALID	Classics.Euthyphro.relocated_arbitrariness	nature_could_differ	NEEDED	sizes 1, 1
+A0070	classics	VALID	Classics.Contingency.copleston_regress_valid	(all together)	OUT OF REACH	the inductive predicate WellFounded
+A0070	classics	VALID	Classics.Contingency.copleston_regress_valid	something_exists	OUT OF REACH	the inductive predicate WellFounded
+A0070	classics	VALID	Classics.Contingency.copleston_regress_valid	psr_each	OUT OF REACH	the inductive predicate WellFounded
+A0070	classics	VALID	Classics.Contingency.copleston_regress_valid	no_regress	NEEDED	sizes 2
+A0070	classics	VALID	Classics.Contingency.copleston_valid	(all together)	TOGETHER	sizes 2, 1
+A0070	classics	VALID	Classics.Contingency.copleston_valid	something_contingent	UNKNOWN	no model with up to 3 element(s) per type
+A0070	classics	VALID	Classics.Contingency.copleston_valid	psr_whole	NEEDED	sizes 1, 1
+A0070	classics	VALID	Classics.Contingency.copleston_valid	no_self_reason	NEEDED	sizes 1, 1
+A0071	classics	VALID	Classics.Contingency.russell_no_necessary_being	(all together)	TOGETHER	sizes 1, 2
+A0071	classics	VALID	Classics.Contingency.russell_no_necessary_being	logical_space	NEEDED	sizes 1, 1
+A0071	classics	INCONSISTENT	Classics.Contingency.russell_reading_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0071	classics	INCONSISTENT	Classics.Contingency.russell_reading_inconsistent	something_contingent	UNKNOWN	no model with up to 3 element(s) per type
+A0071	classics	INCONSISTENT	Classics.Contingency.russell_reading_inconsistent	psr_whole	NEEDED	sizes 1, 2
+A0071	classics	INCONSISTENT	Classics.Contingency.russell_reading_inconsistent	no_self_reason	NEEDED	sizes 1, 2
+A0071	classics	INCONSISTENT	Classics.Contingency.russell_reading_inconsistent	logical_space	NEEDED	sizes 2, 1
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_pii_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_pii_inconsistent	shift_preserves	NEEDED	sizes 1, 2
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_pii_inconsistent	absolute_space	NEEDED	sizes 1, 1
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_pii_inconsistent	pii	NEEDED	sizes 1, 2
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_psr_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_psr_inconsistent	shift_preserves	NEEDED	sizes 1, 2
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_psr_inconsistent	absolute_space	NEEDED	sizes 1, 1
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_psr_inconsistent	created	NEEDED	sizes 1, 2
+A0072	classics	INCONSISTENT	Classics.LeibnizClarke.shift_psr_inconsistent	psr	NEEDED	sizes 1, 2
+A0072	classics	VALID	Core.Indiscernibles.pii_fixes_preserving_map	(all together)	TOGETHER	sizes 1, 1
+A0072	classics	VALID	Core.Indiscernibles.pii_fixes_preserving_map	hpii	NEEDED	sizes 1, 2
+A0072	classics	VALID	Core.Indiscernibles.pii_fixes_preserving_map	hf	NEEDED	sizes 1, 2
+A0073	classics	VALID	Classics.LeibnizClarke.black_with_identity_qualities	-	NO PREMISES	-
+A0073	classics	VALID	Core.Indiscernibles.pii_with_identity_trivial	-	NO PREMISES	-
+A0074	classics	VALID	Classics.Trolley.dde_common_verdicts	(all together)	TOGETHER	no type variable
+A0074	classics	VALID	Classics.Trolley.dde_common_verdicts	dde_means	NEEDED	no type variable
+A0074	classics	VALID	Classics.Trolley.dde_common_verdicts	dde_side	NEEDED	no type variable
+A0074	classics	INCONSISTENT	Classics.Trolley.dde_numbers_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0074	classics	INCONSISTENT	Classics.Trolley.dde_numbers_inconsistent	dde_means	NEEDED	no type variable
+A0074	classics	INCONSISTENT	Classics.Trolley.dde_numbers_inconsistent	numbers	NEEDED	no type variable
+A0074	classics	VALID	Classics.Trolley.foot_driver_and_transplant	(all together)	TOGETHER	no type variable
+A0074	classics	VALID	Classics.Trolley.foot_driver_and_transplant	negative_duty	NEEDED	no type variable
+A0074	classics	VALID	Classics.Trolley.foot_driver_and_transplant	fewer_harm	NEEDED	no type variable
+A0074	classics	INCONSISTENT	Classics.Trolley.numbers_footbridge_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0074	classics	INCONSISTENT	Classics.Trolley.numbers_footbridge_inconsistent	numbers	NEEDED	no type variable
+A0074	classics	INCONSISTENT	Classics.Trolley.numbers_footbridge_inconsistent	footbridge_forbidden	NEEDED	no type variable
+A0075	classics	INCONSISTENT	Classics.Trolley.bystander_refutes_thesis_one	(all together)	CONTRADICTORY	the theorem says so
+A0075	classics	INCONSISTENT	Classics.Trolley.bystander_refutes_thesis_one	negative_duty	NEEDED	no type variable
+A0075	classics	INCONSISTENT	Classics.Trolley.bystander_refutes_thesis_one	switch_permissible	NEEDED	no type variable
+A0075	classics	INCONSISTENT	Classics.Trolley.doing_numbers_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0075	classics	INCONSISTENT	Classics.Trolley.doing_numbers_inconsistent	negative_duty	NEEDED	no type variable
+A0075	classics	INCONSISTENT	Classics.Trolley.doing_numbers_inconsistent	numbers	NEEDED	no type variable
+A0075	classics	INCONSISTENT	Classics.Trolley.loop_refutes_means_ban	(all together)	CONTRADICTORY	the theorem says so
+A0075	classics	INCONSISTENT	Classics.Trolley.loop_refutes_means_ban	dde_means	NEEDED	no type variable
+A0075	classics	INCONSISTENT	Classics.Trolley.loop_refutes_means_ban	loop_permissible	NEEDED	no type variable
+A0075	classics	VALID	Classics.Trolley.thomson_1985_verdicts	(all together)	TOGETHER	no type variable
+A0075	classics	VALID	Classics.Trolley.thomson_1985_verdicts	redirect	NEEDED	no type variable
+A0075	classics	VALID	Classics.Trolley.thomson_1985_verdicts	no_infringing	NEEDED	no type variable
+A0075	classics	VALID	Classics.Trolley.thomson_2008_switch_forbidden	(all together)	TOGETHER	no type variable
+A0075	classics	VALID	Classics.Trolley.thomson_2008_switch_forbidden	no_imposing	NEEDED	no type variable
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.searle_internalized_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.searle_internalized_inconsistent	strong_ai	NEEDED	sizes 1
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.searle_internalized_inconsistent	system_runs	NEEDED	sizes 1
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.searle_internalized_inconsistent	internalized	NEEDED	sizes 2
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.searle_internalized_inconsistent	inherit	NEEDED	sizes 2
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.searle_internalized_inconsistent	room_verdict	NEEDED	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_robot_room	(all together)	TOGETHER	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_robot_room	robot_runs	NEEDED	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_robot_room	robot_grounded	NEEDED	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_robot_room	robot_verdict	NEEDED	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_syllogism	(all together)	TOGETHER	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_syllogism	programs_formal	NEEDED	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_syllogism	minds_semantic	NEEDED	sizes 1
+A0076	classics	VALID	Classics.ChineseRoom.searle_syllogism	syntax_not_semantics	NEEDED	sizes 1
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.strong_ai_room_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.strong_ai_room_inconsistent	strong_ai	NEEDED	sizes 1
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.strong_ai_room_inconsistent	room_runs	NEEDED	sizes 1
+A0076	classics	INCONSISTENT	Classics.ChineseRoom.strong_ai_room_inconsistent	room_verdict	NEEDED	sizes 1
+A0076	classics	VALID	Core.Sufficiency.insufficient_weaken	(all together)	TOGETHER	sizes 1
+A0076	classics	VALID	Core.Sufficiency.insufficient_weaken	h	NEEDED	sizes 1
+A0076	classics	VALID	Core.Sufficiency.sufficient_trans	(all together)	TOGETHER	sizes 1
+A0076	classics	VALID	Core.Sufficiency.sufficient_trans	hpq	NEEDED	sizes 1
+A0076	classics	VALID	Core.Sufficiency.sufficient_trans	hqr	NEEDED	sizes 1
+A0078	classics	VALID	Classics.Turing.jefferson_solipsism	(all together)	TOGETHER	sizes 2
+A0078	classics	VALID	Classics.Turing.jefferson_solipsism	only_by_being	NEEDED	sizes 2
+A0078	classics	VALID	Classics.Turing.jefferson_solipsism	privacy	NEEDED	sizes 2
+A0078	classics	VALID	Classics.Turing.jefferson_solipsism	(unnamed 3)	NEEDED	sizes 1
+A0078	classics	VALID	Classics.Turing.lovelace_parity	(all together)	TOGETHER	sizes 1, 1
+A0078	classics	VALID	Classics.Turing.lovelace_parity	lovelace	NEEDED	sizes 1, 1
+A0078	classics	VALID	Classics.Turing.lovelace_parity	taught	NEEDED	sizes 1, 1
+A0078	classics	INCONSISTENT	Classics.Turing.turing_room_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0078	classics	INCONSISTENT	Classics.Turing.turing_room_inconsistent	criterion	NEEDED	sizes 1
+A0078	classics	INCONSISTENT	Classics.Turing.turing_room_inconsistent	thinking_needs_understanding	NEEDED	sizes 1
+A0078	classics	INCONSISTENT	Classics.Turing.turing_room_inconsistent	room_passes	NEEDED	sizes 1
+A0078	classics	INCONSISTENT	Classics.Turing.turing_room_inconsistent	room_verdict	NEEDED	sizes 1
+A0079	classics	VALID	Classics.Wittgenstein.book_nonsensical	(all together)	TOGETHER	sizes 1
+A0079	classics	VALID	Classics.Wittgenstein.book_nonsensical	criterion	NEEDED	sizes 1
+A0079	classics	VALID	Classics.Wittgenstein.book_nonsensical	book_not_pictures	NEEDED	sizes 1
+A0079	classics	VALID	Classics.Wittgenstein.book_nonsensical	(unnamed 3: in_book)	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Classics.Wittgenstein.doctrinal_reading_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0079	classics	INCONSISTENT	Classics.Wittgenstein.doctrinal_reading_inconsistent	criterion	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Classics.Wittgenstein.doctrinal_reading_inconsistent	book_not_pictures	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Classics.Wittgenstein.doctrinal_reading_inconsistent	truth_needs_sense	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Classics.Wittgenstein.doctrinal_reading_inconsistent	crit_in_book	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Classics.Wittgenstein.doctrinal_reading_inconsistent	crit_true	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Core.SelfApplication.self_application	(all together)	CONTRADICTORY	the theorem says so
+A0079	classics	INCONSISTENT	Core.SelfApplication.self_application	norm	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Core.SelfApplication.self_application	in_scope	NEEDED	sizes 1
+A0079	classics	INCONSISTENT	Core.SelfApplication.self_application	has_status	NEEDED	sizes 1
+A0080	classics	INCONSISTENT	Classics.Wittgenstein.ineffable_truth_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0080	classics	INCONSISTENT	Classics.Wittgenstein.ineffable_truth_inconsistent	truth_needs_sense	NEEDED	sizes 1
+A0080	classics	INCONSISTENT	Classics.Wittgenstein.ineffable_truth_inconsistent	shown_unsayable	NEEDED	sizes 1
+A0080	classics	INCONSISTENT	Classics.Wittgenstein.ineffable_truth_inconsistent	shown_true	NEEDED	sizes 1
+A0081	classics	VALID	Classics.Wittgenstein.hidden_contradiction_unsound	(all together)	TOGETHER	sizes 1
+A0081	classics	VALID	Classics.Wittgenstein.hidden_contradiction_unsound	explosive	NEEDED	sizes 2
+A0081	classics	VALID	Classics.Wittgenstein.hidden_contradiction_unsound	hidden	NEEDED	sizes 1
+A0081	classics	VALID	Classics.Wittgenstein.hidden_contradiction_unsound	wrong_false	NEEDED	sizes 1
+A0081	classics	VALID	Classics.Wittgenstein.lewis_explosion	(all together)	TOGETHER	sizes 1
+A0081	classics	VALID	Classics.Wittgenstein.lewis_explosion	or_intro	NEEDED	sizes 2
+A0081	classics	VALID	Classics.Wittgenstein.lewis_explosion	ds	NEEDED	sizes 2
+A0081	classics	VALID	Classics.Wittgenstein.lewis_explosion	(unnamed 3: D)	NEEDED	sizes 2
+A0081	classics	VALID	Classics.Wittgenstein.lewis_explosion	(unnamed 4: D)	NEEDED	sizes 2
+A0081	classics	VALID	Classics.Wittgenstein.turing_explosion	(all together)	CONTRADICTORY	proved, case by case
+A0081	classics	VALID	Classics.Wittgenstein.turing_explosion	hp	NEEDED	no type variable
+A0081	classics	VALID	Classics.Wittgenstein.turing_explosion	hnp	NEEDED	no type variable
+A0081	classics	VALID	Core.Verdicts.inconsistent_entails	(all together)	TOGETHER	no type variable
+A0081	classics	VALID	Core.Verdicts.inconsistent_entails	h	NEEDED	no type variable
+A0082	classics	VALID	Classics.Wittgenstein.classical_where_consistent	(all together)	CONTRADICTORY	the theorem says so
+A0082	classics	VALID	Classics.Wittgenstein.classical_where_consistent	no_glut	NEEDED	no type variable
+A0082	classics	VALID	Classics.Wittgenstein.classical_where_consistent	hp	NEEDED	no type variable
+A0082	classics	VALID	Classics.Wittgenstein.classical_where_consistent	hnp	NEEDED	no type variable
+A0083	classics	VALID	Classics.Wittgenstein.finite_record_underdetermines	(all together)	OUT OF REACH	all the numbers of Nat
+A0083	classics	VALID	Classics.Wittgenstein.finite_record_underdetermines	hf	OUT OF REACH	all the numbers of Nat
+A0083	classics	VALID	Classics.Wittgenstein.plus_quus_agree	(all together)	TOGETHER	no type variable
+A0083	classics	VALID	Classics.Wittgenstein.plus_quus_agree	hx	NEEDED	no type variable
+A0083	classics	VALID	Classics.Wittgenstein.plus_quus_agree	hy	NEEDED	no type variable
+A0083	classics	VALID	Classics.Wittgenstein.plus_quus_differ	-	NO PREMISES	-
+A0083	classics	VALID	Classics.Wittgenstein.sceptical_conclusion	(all together)	OUT OF REACH	a quantifier or a table over functions
+A0083	classics	VALID	Classics.Wittgenstein.sceptical_conclusion	fidelity	OUT OF REACH	a quantifier or a table over functions
+A0083	classics	VALID	Classics.Wittgenstein.sceptical_conclusion	reduction	OUT OF REACH	a quantifier or a table over functions
+A0083	classics	VALID	Classics.Wittgenstein.sceptical_conclusion	uniqueness	OUT OF REACH	a quantifier or a table over functions
+A0085	classics	VALID	Classics.Wittgenstein.pi202_no_private_rule	(all together)	TOGETHER	sizes 1, 1
+A0085	classics	VALID	Classics.Wittgenstein.pi202_no_private_rule	distinction	NEEDED	sizes 1, 1
+A0085	classics	VALID	Classics.Wittgenstein.pi202_no_private_rule	whatever_seems	NEEDED	sizes 1, 1
+A0085	classics	VALID	Classics.Wittgenstein.pi202_no_private_rule	(unnamed 3: private_)	NEEDED	sizes 1, 1
+A0085	classics	VALID	Classics.Wittgenstein.private_language_argument	(all together)	TOGETHER	sizes 1
+A0085	classics	VALID	Classics.Wittgenstein.private_language_argument	needs_check	NEEDED	sizes 1
+A0085	classics	VALID	Classics.Wittgenstein.private_language_argument	diary	NEEDED	sizes 1
+A0085	classics	VALID	Classics.Wittgenstein.private_language_argument	(unnamed 3: private_)	NEEDED	sizes 1
+A0087	economics	VALID	Economics.Euro.DebtRatio.debt_ratio_threshold	(all together)	OUT OF REACH	the search was cut before it ended with one element per type
+A0087	economics	VALID	Economics.Euro.DebtRatio.debt_ratio_threshold	model	OUT OF REACH	too many numbers
+A0088	economics	VALID	Economics.Euro.Tinbergen.collinear_not_both	-	NO PREMISES	-
+A0088	economics	VALID	Economics.Euro.Tinbergen.one_instrument_not_all	(all together)	TOGETHER	sizes 2
+A0088	economics	VALID	Economics.Euro.Tinbergen.one_instrument_not_all	zero_ne_one	OUT OF REACH	a model found and not certified: a statement about a proof
+A0088	economics	VALID	Economics.Euro.Tinbergen.one_instrument_not_all	mul_zero	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0088	economics	VALID	Economics.Euro.Tinbergen.one_instrument_not_all	zero_mul	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0088	economics	VALID	Economics.Euro.Tinbergen.one_instrument_not_all	no_zero_divisors	UNKNOWN	no model with up to 2 element(s) per type; the search was cut at 3
+A0089	economics	VALID	Economics.Euro.Channels.e5_unemployment	(all together)	TOGETHER	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_unemployment	fixed	NEEDED	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_unemployment	two	NEEDED	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_unemployment	phillips	NEEDED	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_unemployment	hgain	NEEDED	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_with_shedding	(all together)	TOGETHER	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_with_shedding	fixed	OUT OF REACH	the search was cut before it ended with one element per type
+A0089	economics	VALID	Economics.Euro.Channels.e5_with_shedding	phillips	NEEDED	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_with_shedding	shedding	NEEDED	no type variable
+A0089	economics	VALID	Economics.Euro.Channels.e5_with_shedding	hgain	NEEDED	no type variable
+A0090	economics	VALID	Economics.Euro.MarshallLerner.marshall_lerner	(all together)	TOGETHER	no type variable
+A0090	economics	VALID	Economics.Euro.MarshallLerner.marshall_lerner	balanced	OUT OF REACH	too many numbers
+A0090	economics	VALID	Economics.Euro.MarshallLerner.marshall_lerner	hX	OUT OF REACH	too many numbers
+A0090	economics	VALID	Economics.Euro.MarshallLerner.marshall_lerner	hdev	OUT OF REACH	too many numbers
+A0091	economics	VALID	Economics.Euro.PassThrough.e9_with_invariance	(all together)	TOGETHER	no type variable
+A0091	economics	VALID	Economics.Euro.PassThrough.e9_with_invariance	partial_hist	NEEDED	no type variable
+A0091	economics	VALID	Economics.Euro.PassThrough.e9_with_invariance	invariance	NEEDED	no type variable
+A0091	economics	VALID	Economics.Euro.PassThrough.one_for_one_refuted	-	NO PREMISES	-
+A0092	economics	VALID	Economics.Euro.ForeignDebt.e2_private	(all together)	TOGETHER	no type variable
+A0092	economics	VALID	Economics.Euro.ForeignDebt.e2_private	public_flat	NEEDED	no type variable
+A0092	economics	VALID	Economics.Euro.ForeignDebt.e2_private	bridge	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.c1_no_shock	(all together)	TOGETHER	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.c1_no_shock	endo	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.c1_no_shock	integrated	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.e1_wages	(all together)	TOGETHER	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.e1_wages	absorbs	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.e1_wages	union	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.e1_wages	no_mobility	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.e1_wages	no_transfers	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.e1_wages	four_channels	NEEDED	no type variable
+A0093	economics	VALID	Economics.Euro.OCA.e1_wages	shock	NEEDED	no type variable
+A0094	economics	VALID	Economics.Euro.Symmetry.periphery_needs_core	(all together)	TOGETHER	no type variable
+A0094	economics	VALID	Economics.Euro.Symmetry.periphery_needs_core	closed0	NEEDED	no type variable
+A0094	economics	VALID	Economics.Euro.Symmetry.periphery_needs_core	closed1	NEEDED	no type variable
+A0094	economics	VALID	Economics.Euro.Symmetry.periphery_needs_core	core_unchanged	NEEDED	no type variable
+A0095	economics	VALID	Economics.Euro.Backstop.e8_reading	(all together)	TOGETHER	no type variable
+A0095	economics	VALID	Economics.Euro.Backstop.e8_reading	unmoved	NEEDED	no type variable
+A0095	economics	VALID	Economics.Euro.Backstop.e8_reading	deficit	NEEDED	no type variable
+A0096	economics	VALID	Economics.Euro.RealWages.c10_reading	(all together)	TOGETHER	no type variable
+A0096	economics	VALID	Economics.Euro.RealWages.c10_reading	flat_reference	NEEDED	no type variable
+A0096	economics	VALID	Economics.Euro.RealWages.c10_reading	fall	NEEDED	no type variable
+A0096	economics	VALID	Economics.Euro.RealWages.inflation_claim_refuted	-	NO PREMISES	-
+A0096	economics	VALID	Economics.Euro.RealWages.one_for_one_cut_refuted	-	NO PREMISES	-
+A0097	economics	VALID	Economics.Euro.Budget.loans_rule	-	NO PREMISES	-
+A0098	economics	VALID	Economics.Euro.SingleMarket.e17_step	(all together)	TOGETHER	no type variable
+A0098	economics	VALID	Economics.Euro.SingleMarket.e17_step	share_pos	NEEDED	no type variable
+A0098	economics	VALID	Economics.Euro.SingleMarket.e17_step	cut	NEEDED	no type variable
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	(all together)	CONTRADICTORY	the theorem says so
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	ud	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	comp	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	asym	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	trans	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	par	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	iia	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	INCONSISTENT	SocialChoice.Arrow.arrow	nd	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	VALID	SocialChoice.Arrow.arrow_dictator	(all together)	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	VALID	SocialChoice.Arrow.arrow_dictator	ud	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	VALID	SocialChoice.Arrow.arrow_dictator	comp	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	VALID	SocialChoice.Arrow.arrow_dictator	asym	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	VALID	SocialChoice.Arrow.arrow_dictator	trans	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	VALID	SocialChoice.Arrow.arrow_dictator	par	OUT OF REACH	a quantifier or a table over functions
+A0100	social-choice	VALID	SocialChoice.Arrow.arrow_dictator	iia	OUT OF REACH	a quantifier or a table over functions
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_conditional_sorites	(all together)	CONTRADICTORY	the theorem says so
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_conditional_sorites	base	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_conditional_sorites	tolerance	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_conditional_sorites	oneGrain	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_inductive_sorites	(all together)	CONTRADICTORY	the theorem says so
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_inductive_sorites	base	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_inductive_sorites	tolerance	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_inductive_sorites	oneGrain	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_negative_sorites	(all together)	CONTRADICTORY	the theorem says so
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_negative_sorites	base	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_negative_sorites	toleranceUp	OUT OF REACH	all the numbers of Nat
+A0110	vagueness	INCONSISTENT	Vagueness.Classical.V1_negative_sorites	oneGrain	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.V2_line_drawing	(all together)	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.V2_line_drawing	base	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.V2_line_drawing	oneGrain	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.V2_not_tolerance	(all together)	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.V2_not_tolerance	base	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.V2_not_tolerance	oneGrain	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.line_of_decidable	(all together)	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.line_of_decidable	(unnamed 1: Heap)	OUT OF REACH	all the numbers of Nat
+A0111	vagueness	VALID	Vagueness.LineDrawing.line_of_decidable	(unnamed 2)	OUT OF REACH	all the numbers of Nat
+A0112	vagueness	VALID	Vagueness.Epistemic.V3_cutoff_unknowable	(all together)	CONTRADICTORY	the theorem says so
+A0112	vagueness	VALID	Vagueness.Epistemic.V3_cutoff_unknowable	margin	OUT OF REACH	all the numbers of Nat
+A0112	vagueness	VALID	Vagueness.Epistemic.V3_cutoff_unknowable	knownHeap	OUT OF REACH	all the numbers of Nat
+A0112	vagueness	VALID	Vagueness.Epistemic.V3_cutoff_unknowable	knownNotHeap	OUT OF REACH	all the numbers of Nat
+A0112	vagueness	INCONSISTENT	Vagueness.Epistemic.V3_supervenience_on_tolerant_use	(all together)	CONTRADICTORY	the theorem says so
+A0112	vagueness	INCONSISTENT	Vagueness.Epistemic.V3_supervenience_on_tolerant_use	supervenience	OUT OF REACH	all the numbers of Nat
+A0112	vagueness	INCONSISTENT	Vagueness.Epistemic.V3_supervenience_on_tolerant_use	useTolerant	OUT OF REACH	all the numbers of Nat
+A0112	vagueness	INCONSISTENT	Vagueness.Epistemic.V3_supervenience_on_tolerant_use	base	OUT OF REACH	all the numbers of Nat
+A0112	vagueness	INCONSISTENT	Vagueness.Epistemic.V3_supervenience_on_tolerant_use	oneGrain	OUT OF REACH	all the numbers of Nat
+A0113	vagueness	VALID	Vagueness.Supervaluation.V4_definitely_has_sharp_line	(all together)	TOGETHER	no type variable
+A0113	vagueness	VALID	Vagueness.Supervaluation.V4_definitely_has_sharp_line	wide	OUT OF REACH	all the numbers of Nat
+A0113	vagueness	INCONSISTENT	Vagueness.Supervaluation.V4_witness_property_fails	(all together)	CONTRADICTORY	the theorem says so
+A0113	vagueness	INCONSISTENT	Vagueness.Supervaluation.V4_witness_property_fails	low	OUT OF REACH	all the numbers of Nat
+A0113	vagueness	INCONSISTENT	Vagueness.Supervaluation.V4_witness_property_fails	wide	OUT OF REACH	all the numbers of Nat
+A0113	vagueness	INCONSISTENT	Vagueness.Supervaluation.V4_witness_property_fails	high	OUT OF REACH	all the numbers of Nat
+A0113	vagueness	INCONSISTENT	Vagueness.Supervaluation.V4_witness_property_fails	witness	NEEDED	no type variable
+A0114	vagueness	VALID	Vagueness.Degrees.V5_excluded_middle_not_full	-	NO PREMISES	-
+A0114	vagueness	VALID	Vagueness.Degrees.V5_mp_loss_bound	(all together)	TOGETHER	no type variable
+A0114	vagueness	VALID	Vagueness.Degrees.V5_mp_loss_bound	ha	OUT OF REACH	the search was cut before it ended with one element per type
+A0114	vagueness	VALID	Vagueness.Degrees.V5_mp_preserves_full	(all together)	TOGETHER	no type variable
+A0114	vagueness	VALID	Vagueness.Degrees.V5_mp_preserves_full	hb	NEEDED	no type variable
+A0114	vagueness	VALID	Vagueness.Degrees.V5_mp_preserves_full	ha	NEEDED	no type variable
+A0114	vagueness	VALID	Vagueness.Degrees.V5_mp_preserves_full	hab	NEEDED	no type variable
+A0115	vagueness	VALID	Vagueness.Context.V6_each_step_true_somewhere	(all together)	TOGETHER	no type variable
+A0115	vagueness	VALID	Vagueness.Context.V6_each_step_true_somewhere	wide	OUT OF REACH	all the numbers of Nat
+A0115	vagueness	INCONSISTENT	Vagueness.Context.V6_one_context_restores_paradox	(all together)	CONTRADICTORY	the theorem says so
+A0115	vagueness	INCONSISTENT	Vagueness.Context.V6_one_context_restores_paradox	oneContext	OUT OF REACH	all the numbers of Nat
+A0115	vagueness	INCONSISTENT	Vagueness.Context.V6_one_context_restores_paradox	base	OUT OF REACH	all the numbers of Nat
+A0115	vagueness	INCONSISTENT	Vagueness.Context.V6_one_context_restores_paradox	tolerance	OUT OF REACH	all the numbers of Nat
+A0115	vagueness	INCONSISTENT	Vagueness.Context.V6_one_context_restores_paradox	oneGrain	OUT OF REACH	all the numbers of Nat
+A0116	vagueness	INCONSISTENT	Vagueness.Nihilism.V7_embrace_both	(all together)	CONTRADICTORY	the theorem says so
+A0116	vagueness	INCONSISTENT	Vagueness.Nihilism.V7_embrace_both	oneGrainHeap	OUT OF REACH	all the numbers of Nat
+A0116	vagueness	INCONSISTENT	Vagueness.Nihilism.V7_embrace_both	oneGrain	OUT OF REACH	all the numbers of Nat
+A0116	vagueness	VALID	Vagueness.Nihilism.V7_no_heaps	(all together)	OUT OF REACH	all the numbers of Nat
+A0116	vagueness	VALID	Vagueness.Nihilism.V7_no_heaps	oneGrain	OUT OF REACH	all the numbers of Nat
+A0116	vagueness	VALID	Vagueness.Nihilism.V7_no_heaps	toleranceUp	OUT OF REACH	all the numbers of Nat
+A0117	vagueness	INCONSISTENT	Vagueness.VSpace.V8_connectedness_vs_tolerance	(all together)	CONTRADICTORY	the theorem says so
+A0117	vagueness	INCONSISTENT	Vagueness.VSpace.V8_connectedness_vs_tolerance	tolerance	OUT OF REACH	all the numbers of Nat
+A0117	vagueness	INCONSISTENT	Vagueness.VSpace.V8_connectedness_vs_tolerance	connected	NEEDED	sizes 2, 2
+A0117	vagueness	INCONSISTENT	Vagueness.VSpace.V8_connectedness_vs_tolerance	differ	OUT OF REACH	all the numbers of Nat
+A0117	vagueness	VALID	Vagueness.VSpace.V8_heap_instance	(all together)	OUT OF REACH	all the numbers of Nat
+A0117	vagueness	VALID	Vagueness.VSpace.V8_heap_instance	tolerance	OUT OF REACH	all the numbers of Nat
+A0117	vagueness	INCONSISTENT	Vagueness.VSpace.V8_induced_space_not_connected	(all together)	CONTRADICTORY	the theorem says so
+A0117	vagueness	INCONSISTENT	Vagueness.VSpace.V8_induced_space_not_connected	connected	NEEDED	sizes 2, 2
+A0117	vagueness	INCONSISTENT	Vagueness.VSpace.V8_induced_space_not_connected	differ	OUT OF REACH	all the numbers of Nat
+A0118	vagueness	INCONSISTENT	Vagueness.Gradualism.V9_continuum_sorites	(all together)	CONTRADICTORY	the theorem says so
+A0118	vagueness	INCONSISTENT	Vagueness.Gradualism.V9_continuum_sorites	newborn	OUT OF REACH	all the numbers of Nat
+A0118	vagueness	INCONSISTENT	Vagueness.Gradualism.V9_continuum_sorites	tolerance	OUT OF REACH	all the numbers of Nat
+A0118	vagueness	INCONSISTENT	Vagueness.Gradualism.V9_continuum_sorites	embryo	OUT OF REACH	all the numbers of Nat
+A0118	vagueness	VALID	Vagueness.Gradualism.V9_gradualism_as_degrees	(all together)	TOGETHER	no type variable
+A0118	vagueness	VALID	Vagueness.Gradualism.V9_gradualism_as_degrees	scale	IDLE	proved without it
+A0119	end-of-life	INCONSISTENT	EndOfLife.EL1_ban_vs_permission_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0119	end-of-life	INCONSISTENT	EndOfLife.EL1_ban_vs_permission_inconsistent	P5	NEEDED	sizes 1, 1
+A0119	end-of-life	INCONSISTENT	EndOfLife.EL1_ban_vs_permission_inconsistent	hP	NEEDED	sizes 1, 1
+A0119	end-of-life	INCONSISTENT	EndOfLife.EL1_ban_vs_permission_inconsistent	hI	NEEDED	sizes 1, 1
+A0119	end-of-life	INCONSISTENT	EndOfLife.EL1_ban_vs_permission_inconsistent	hK	NEEDED	sizes 1, 1
+A0119	end-of-life	INCONSISTENT	EndOfLife.EL1_ban_vs_permission_inconsistent	permitted	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_future	(all together)	TOGETHER	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_future	M1	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_future	M2	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_future	M3	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_substance	(all together)	TOGETHER	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_substance	P1	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_substance	P2	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_substance	P3	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_substance	P4	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_ban_from_substance	P5	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_permitted_by_request	(all together)	TOGETHER	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_permitted_by_request	request	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_permitted_by_request	kills	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_permitted_by_request	requested	NEEDED	sizes 1, 1
+A0119	end-of-life	VALID	EndOfLife.EL1_vae_permitted_by_request	noGoodFuture	NEEDED	sizes 1, 1
+A0120	end-of-life	INCONSISTENT	EndOfLife.EL2_ban_refusal_killing_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0120	end-of-life	INCONSISTENT	EndOfLife.EL2_ban_refusal_killing_inconsistent	noKillingInnocents	NEEDED	sizes 1
+A0120	end-of-life	INCONSISTENT	EndOfLife.EL2_ban_refusal_killing_inconsistent	refusal	NEEDED	sizes 1
+A0120	end-of-life	INCONSISTENT	EndOfLife.EL2_ban_refusal_killing_inconsistent	withdrawalKills	NEEDED	sizes 1
+A0120	end-of-life	INCONSISTENT	EndOfLife.EL2_ban_refusal_killing_inconsistent	withdraws	NEEDED	sizes 1
+A0120	end-of-life	INCONSISTENT	EndOfLife.EL2_ban_refusal_killing_inconsistent	requested	NEEDED	sizes 1
+A0120	end-of-life	VALID	EndOfLife.EL2_withdrawal_permitted	(all together)	TOGETHER	sizes 1, 1
+A0120	end-of-life	VALID	EndOfLife.EL2_withdrawal_permitted	T1	IDLE	proved without it
+A0120	end-of-life	VALID	EndOfLife.EL2_withdrawal_permitted	refusal	NEEDED	sizes 1, 1
+A0120	end-of-life	VALID	EndOfLife.EL2_withdrawal_permitted	withdraws	NEEDED	sizes 1, 1
+A0120	end-of-life	VALID	EndOfLife.EL2_withdrawal_permitted	requested	NEEDED	sizes 1, 1
+A0121	end-of-life	VALID	EndOfLife.EL3_sedation_permitted	(all together)	TOGETHER	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_sedation_permitted	ddeSide	NEEDED	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_sedation_permitted	goodAct	NEEDED	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_sedation_permitted	notIntended	NEEDED	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_sedation_permitted	notMeans	NEEDED	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_sedation_permitted	proportionate	NEEDED	sizes 1
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	hasteningBan	NEEDED	sizes 1
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	ddeSide	NEEDED	sizes 1
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	hastens	NEEDED	sizes 1
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	goodAct	NEEDED	sizes 1
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	notIntended	NEEDED	sizes 1
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	notMeans	NEEDED	sizes 1
+A0121	end-of-life	INCONSISTENT	EndOfLife.EL3_side_effect_vs_hastening_ban_inconsistent	proportionate	NEEDED	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_vae_forbidden_as_means	(all together)	TOGETHER	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_vae_forbidden_as_means	doubleEffect	NEEDED	sizes 1
+A0121	end-of-life	VALID	EndOfLife.EL3_vae_forbidden_as_means	deathIsMeans	NEEDED	sizes 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_forbidden	(all together)	TOGETHER	sizes 1, 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_forbidden	P5	NEEDED	sizes 1, 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_forbidden	selfKilling	NEEDED	sizes 1, 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_forbidden	hP	NEEDED	sizes 1, 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_forbidden	hI	NEEDED	sizes 1, 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_forbidden	complicity	NEEDED	sizes 1, 2
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_forbidden	assists	NEEDED	sizes 1, 2
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_permitted	(all together)	TOGETHER	sizes 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_permitted	autonomy	NEEDED	sizes 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_permitted	assistPermitted	NEEDED	sizes 2
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_permitted	choice	NEEDED	sizes 1
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_permitted	assists	NEEDED	sizes 2
+A0122	end-of-life	VALID	EndOfLife.EL4_assistance_permitted	requested	NEEDED	sizes 2
+A0122	end-of-life	INCONSISTENT	EndOfLife.EL4_self_killing_ban_vs_autonomy_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0122	end-of-life	INCONSISTENT	EndOfLife.EL4_self_killing_ban_vs_autonomy_inconsistent	P5	NEEDED	sizes 1, 1
+A0122	end-of-life	INCONSISTENT	EndOfLife.EL4_self_killing_ban_vs_autonomy_inconsistent	selfKilling	NEEDED	sizes 1, 1
+A0122	end-of-life	INCONSISTENT	EndOfLife.EL4_self_killing_ban_vs_autonomy_inconsistent	hP	NEEDED	sizes 1, 1
+A0122	end-of-life	INCONSISTENT	EndOfLife.EL4_self_killing_ban_vs_autonomy_inconsistent	hI	NEEDED	sizes 1, 1
+A0122	end-of-life	INCONSISTENT	EndOfLife.EL4_self_killing_ban_vs_autonomy_inconsistent	autonomy	NEEDED	sizes 1, 1
+A0122	end-of-life	INCONSISTENT	EndOfLife.EL4_self_killing_ban_vs_autonomy_inconsistent	choice	NEEDED	sizes 1, 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	noKillingInnocents	NEEDED	sizes 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	refusal	NEEDED	sizes 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	equivalence	NEEDED	sizes 2
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	withdraws	NEEDED	sizes 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	requested	NEEDED	sizes 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	counterpart	NEEDED	sizes 2
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_equivalence_inconsistent	vaeKills	NEEDED	sizes 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_will_die_anyway_link	(all together)	CONTRADICTORY	the theorem says so
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_will_die_anyway_link	principle	NEEDED	sizes 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_will_die_anyway_link	terminal	NEEDED	sizes 1
+A0123	end-of-life	INCONSISTENT	EndOfLife.EL5_will_die_anyway_link	forbidden	NEEDED	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	(all together)	TOGETHER	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	refusal	NEEDED	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	sedation	NEEDED	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	capacity	NEEDED	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	refractory	NEEDED	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	lawfulDeath	NEEDED	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	(unnamed 6: Irreversible)	IDLE	the published proof does not use it
+A0124	rulings	VALID	Rulings.Cappato.law219_step	(unnamed 7: Intolerable)	IDLE	the published proof does not use it
+A0124	rulings	VALID	Rulings.Cappato.law219_step	(unnamed 8: Sustained)	NEEDED	sizes 1
+A0124	rulings	VALID	Rulings.Cappato.law219_step	(unnamed 9: Capable)	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	(all together)	TOGETHER	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	lawful	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	ratio	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	limits	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	test	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	(unnamed 5: Irreversible)	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	(unnamed 6: Intolerable)	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	(unnamed 7: Sustained)	NEEDED	sizes 1
+A0125	rulings	VALID	Rulings.Cappato.unconstitutional_in_part	(unnamed 8: Capable)	NEEDED	sizes 1
+A0126	rulings	VALID	Rulings.Cappato.state_position	(all together)	TOGETHER	sizes 1
+A0126	rulings	VALID	Rulings.Cappato.state_position	reserved	NEEDED	sizes 1
+A0126	rulings	VALID	Rulings.Cappato.state_position	rethink	NEEDED	sizes 1
+A0126	rulings	VALID	Rulings.Cappato.state_position	(unnamed 3: Irreversible)	IDLE	the published proof does not use it
+A0126	rulings	VALID	Rulings.Cappato.state_position	(unnamed 4: Intolerable)	IDLE	the published proof does not use it
+A0126	rulings	VALID	Rulings.Cappato.state_position	(unnamed 5: Sustained)	IDLE	the published proof does not use it
+A0126	rulings	VALID	Rulings.Cappato.state_position	(unnamed 6: Capable)	NEEDED	sizes 1
+A0127	rulings	INCONSISTENT	Rulings.Cappato.court_vs_indisponibility	(all together)	CONTRADICTORY	the theorem says so
+A0127	rulings	INCONSISTENT	Rulings.Cappato.court_vs_indisponibility	caseA	NEEDED	sizes 1
+A0127	rulings	INCONSISTENT	Rulings.Cappato.court_vs_indisponibility	lawful	NEEDED	sizes 1
+A0127	rulings	INCONSISTENT	Rulings.Cappato.court_vs_indisponibility	ratio	NEEDED	sizes 1
+A0127	rulings	INCONSISTENT	Rulings.Cappato.court_vs_indisponibility	indisponible	NEEDED	sizes 1
+A0128	rulings	INCONSISTENT	Rulings.Cappato.strong_indisponibility_vs_law219	(all together)	CONTRADICTORY	the theorem says so
+A0128	rulings	INCONSISTENT	Rulings.Cappato.strong_indisponibility_vs_law219	caseA	NEEDED	sizes 1
+A0128	rulings	INCONSISTENT	Rulings.Cappato.strong_indisponibility_vs_law219	lawful	NEEDED	sizes 1
+A0128	rulings	INCONSISTENT	Rulings.Cappato.strong_indisponibility_vs_law219	strongIndisponible	NEEDED	sizes 1
+A0129	rulings	VALID	Rulings.Cappato.exemption_scope	(all together)	TOGETHER	sizes 1
+A0129	rulings	VALID	Rulings.Cappato.exemption_scope	amended	NEEDED	sizes 1
+A0130	free-will	VALID	FreeWill.Consequence.FW1_consequence_argument	(all together)	TOGETHER	sizes 1
+A0130	free-will	VALID	FreeWill.Consequence.FW1_consequence_argument	alpha	NEEDED	sizes 1
+A0130	free-will	VALID	FreeWill.Consequence.FW1_consequence_argument	beta	NEEDED	sizes 2
+A0130	free-will	VALID	FreeWill.Consequence.FW1_consequence_argument	fixedPast	NEEDED	sizes 1
+A0130	free-will	VALID	FreeWill.Consequence.FW1_consequence_argument	fixedLaws	NEEDED	sizes 1
+A0130	free-will	VALID	FreeWill.Consequence.FW1_consequence_argument	determinism	NEEDED	sizes 1
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration	(all together)	TOGETHER	sizes 1
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration	alpha	NEEDED	sizes 3
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration	beta	NEEDED	sizes 2
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration	hp	NEEDED	sizes 1
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration	hq	NEEDED	sizes 1
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_valid	(all together)	TOGETHER	sizes 1, 1
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_valid	serial	NEEDED	sizes 1, 1
+A0131	free-will	VALID	FreeWill.McKayJohnson.FW2_alpha_valid	nec	NEEDED	sizes 1, 1
+A0132	free-will	VALID	FreeWill.Deterministic.FW3_beta_valid_box	(all together)	TOGETHER	sizes 1
+A0132	free-will	VALID	FreeWill.Deterministic.FW3_beta_valid_box	hp	NEEDED	sizes 1
+A0132	free-will	VALID	FreeWill.Deterministic.FW3_beta_valid_box	hpq	NEEDED	sizes 1
+A0132	free-will	VALID	FreeWill.Deterministic.FW3_beta_valid_one_outcome	(all together)	TOGETHER	sizes 1, 1
+A0132	free-will	VALID	FreeWill.Deterministic.FW3_beta_valid_one_outcome	unique	NEEDED	sizes 3, 1
+A0132	free-will	VALID	FreeWill.Deterministic.FW3_beta_valid_one_outcome	hp	NEEDED	sizes 1, 1
+A0132	free-will	VALID	FreeWill.Deterministic.FW3_beta_valid_one_outcome	hpq	NEEDED	sizes 1, 1
+A0133	free-will	VALID	FreeWill.Beta2.FW4_beta2_valid	(all together)	TOGETHER	sizes 1, 1
+A0133	free-will	VALID	FreeWill.Beta2.FW4_beta2_valid	hp	NEEDED	sizes 1, 1
+A0133	free-will	VALID	FreeWill.Beta2.FW4_beta2_valid	entails	NEEDED	sizes 1, 1
+A0133	free-will	VALID	FreeWill.Beta2.FW4_repaired_argument	(all together)	TOGETHER	sizes 1
+A0133	free-will	VALID	FreeWill.Beta2.FW4_repaired_argument	beta2	NEEDED	sizes 1
+A0133	free-will	VALID	FreeWill.Beta2.FW4_repaired_argument	fixedPastAndLaws	NEEDED	sizes 1
+A0133	free-will	VALID	FreeWill.Beta2.FW4_repaired_argument	determinism	NEEDED	sizes 1
+A0134	free-will	VALID	FreeWill.Lewis.FW5_bridge_restores	(all together)	TOGETHER	sizes 1, 1
+A0134	free-will	VALID	FreeWill.Lewis.FW5_bridge_restores	fixedPast	NEEDED	sizes 1, 1
+A0134	free-will	VALID	FreeWill.Lewis.FW5_bridge_restores	noBreak	NEEDED	sizes 1, 1
+A0134	free-will	VALID	FreeWill.Lewis.FW5_bridge_restores	bridge	NEEDED	sizes 1, 1
+A0134	free-will	VALID	FreeWill.Lewis.FW5_bridge_restores	determinism	NEEDED	sizes 1, 1
+A0135	free-will	INCONSISTENT	FreeWill.Conditional.FW6_lehrer_objection	(all together)	CONTRADICTORY	the theorem says so
+A0135	free-will	INCONSISTENT	FreeWill.Conditional.FW6_lehrer_objection	analysis	NEEDED	no type variable
+A0135	free-will	INCONSISTENT	FreeWill.Conditional.FW6_lehrer_objection	holds	NEEDED	no type variable
+A0135	free-will	INCONSISTENT	FreeWill.Conditional.FW6_lehrer_objection	needsChoice	NEEDED	no type variable
+A0135	free-will	INCONSISTENT	FreeWill.Conditional.FW6_lehrer_objection	cannotChoose	NEEDED	no type variable
+A0136	animal-ethics	VALID	AnimalEthics.Marginal.amc_dilemma	(all together)	TOGETHER	sizes 1
+A0136	animal-ethics	VALID	AnimalEthics.Marginal.amc_dilemma	consistency	NEEDED	sizes 2
+A0136	animal-ethics	VALID	AnimalEthics.Marginal.amc_dilemma	sameDegree	NEEDED	sizes 2
+A0136	animal-ethics	VALID	AnimalEthics.Marginal.amc_threshold_gives_consistency	(all together)	TOGETHER	sizes 1
+A0136	animal-ethics	VALID	AnimalEthics.Marginal.amc_threshold_gives_consistency	dependsOnP	NEEDED	sizes 2
+A0136	animal-ethics	VALID	AnimalEthics.Marginal.amc_threshold_gives_consistency	(unnamed 2)	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_protects_every_human	(all together)	TOGETHER	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_protects_every_human	routes	NEEDED	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_protects_every_human	humanNorm	NEEDED	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_protects_every_human	human	NEEDED	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_rejects_consistency	(all together)	TOGETHER	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_rejects_consistency	routes	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_rejects_consistency	onlyRoutes	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_rejects_consistency	humanNorm	NEEDED	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_rejects_consistency	animalNorm	NEEDED	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_rejects_consistency	sameDegree	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_rejects_consistency	lowDegree	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_splits_equal_degree	(all together)	TOGETHER	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_splits_equal_degree	routes	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_splits_equal_degree	onlyRoutes	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_splits_equal_degree	humanNorm	NEEDED	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_splits_equal_degree	animalNorm	NEEDED	sizes 1
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_splits_equal_degree	sameDegree	NEEDED	sizes 2
+A0137	animal-ethics	VALID	AnimalEthics.Kind.kind_view_splits_equal_degree	lowDegree	NEEDED	sizes 2
+A0138	animal-ethics	VALID	AnimalEthics.KindObjection.kind_view_status_moves_with_norm	(all together)	TOGETHER	sizes 1
+A0138	animal-ethics	VALID	AnimalEthics.KindObjection.kind_view_status_moves_with_norm	onlyRoutes1	NEEDED	sizes 1
+A0138	animal-ethics	VALID	AnimalEthics.KindObjection.kind_view_status_moves_with_norm	routes2	NEEDED	sizes 1
+A0138	animal-ethics	VALID	AnimalEthics.KindObjection.kind_view_status_moves_with_norm	lowDegree	NEEDED	sizes 1
+A0138	animal-ethics	VALID	AnimalEthics.KindObjection.kind_view_status_moves_with_norm	before	NEEDED	sizes 1
+A0138	animal-ethics	VALID	AnimalEthics.KindObjection.kind_view_status_moves_with_norm	after	NEEDED	sizes 1
+A0138	animal-ethics	INCONSISTENT	AnimalEthics.KindObjection.kind_view_vs_own_properties	(all together)	CONTRADICTORY	the theorem says so
+A0138	animal-ethics	INCONSISTENT	AnimalEthics.KindObjection.kind_view_vs_own_properties	onlyRoutes1	NEEDED	sizes 1
+A0138	animal-ethics	INCONSISTENT	AnimalEthics.KindObjection.kind_view_vs_own_properties	routes2	NEEDED	sizes 1
+A0138	animal-ethics	INCONSISTENT	AnimalEthics.KindObjection.kind_view_vs_own_properties	lowDegree	NEEDED	sizes 1
+A0138	animal-ethics	INCONSISTENT	AnimalEthics.KindObjection.kind_view_vs_own_properties	before	NEEDED	sizes 1
+A0138	animal-ethics	INCONSISTENT	AnimalEthics.KindObjection.kind_view_vs_own_properties	after	NEEDED	sizes 1
+A0138	animal-ethics	INCONSISTENT	AnimalEthics.KindObjection.kind_view_vs_own_properties	ownProperties	NEEDED	sizes 1
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_rejects_consistency	(all together)	TOGETHER	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_rejects_consistency	routes	NEEDED	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_rejects_consistency	onlyRoutes	NEEDED	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_rejects_consistency	humanRelated	NEEDED	sizes 1
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_rejects_consistency	animalUnrelated	NEEDED	sizes 1
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_rejects_consistency	sameDegree	NEEDED	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_rejects_consistency	lowDegree	NEEDED	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_splits_equal_degree	(all together)	TOGETHER	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_splits_equal_degree	routes	NEEDED	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_splits_equal_degree	onlyRoutes	NEEDED	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_splits_equal_degree	humanRelated	NEEDED	sizes 1
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_splits_equal_degree	animalUnrelated	NEEDED	sizes 1
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_splits_equal_degree	sameDegree	NEEDED	sizes 2
+A0139	animal-ethics	VALID	AnimalEthics.Relational.relational_view_splits_equal_degree	lowDegree	NEEDED	sizes 2
+A0140	animal-ethics	VALID	AnimalEthics.Potentiality.potentiality_covers_infant	(all together)	TOGETHER	sizes 2
+A0140	animal-ethics	VALID	AnimalEthics.Potentiality.potentiality_covers_infant	routes	NEEDED	sizes 2
+A0140	animal-ethics	VALID	AnimalEthics.Potentiality.potentiality_covers_infant	onlyRoutes	NEEDED	sizes 2
+A0140	animal-ethics	VALID	AnimalEthics.Potentiality.potentiality_covers_infant	infantPotential	NEEDED	sizes 1
+A0140	animal-ethics	VALID	AnimalEthics.Potentiality.potentiality_covers_infant	animalPotential	NEEDED	sizes 1
+A0140	animal-ethics	VALID	AnimalEthics.Potentiality.potentiality_covers_infant	sameDegree	NEEDED	sizes 2
+A0140	animal-ethics	VALID	AnimalEthics.Potentiality.potentiality_covers_infant	lowDegree	NEEDED	sizes 2
+A0140	animal-ethics	INCONSISTENT	AnimalEthics.Potentiality.potentiality_vs_every_human	(all together)	CONTRADICTORY	the theorem says so
+A0140	animal-ethics	INCONSISTENT	AnimalEthics.Potentiality.potentiality_vs_every_human	onlyRoutes	NEEDED	sizes 1
+A0140	animal-ethics	INCONSISTENT	AnimalEthics.Potentiality.potentiality_vs_every_human	permanent	NEEDED	sizes 1
+A0140	animal-ethics	INCONSISTENT	AnimalEthics.Potentiality.potentiality_vs_every_human	lowDegree	NEEDED	sizes 1
+A0140	animal-ethics	INCONSISTENT	AnimalEthics.Potentiality.potentiality_vs_every_human	everyHuman	NEEDED	sizes 1
+A0141	animal-ethics	INCONSISTENT	AnimalEthics.Singer.singer_reply_vs_split_verdicts	(all together)	CONTRADICTORY	the theorem says so
+A0141	animal-ethics	INCONSISTENT	AnimalEthics.Singer.singer_reply_vs_split_verdicts	ownCapacities	NEEDED	sizes 2
+A0141	animal-ethics	INCONSISTENT	AnimalEthics.Singer.singer_reply_vs_split_verdicts	sameDegree	NEEDED	sizes 2
+A0141	animal-ethics	INCONSISTENT	AnimalEthics.Singer.singer_reply_vs_split_verdicts	humanStatus	NEEDED	sizes 1
+A0141	animal-ethics	INCONSISTENT	AnimalEthics.Singer.singer_reply_vs_split_verdicts	animalNoStatus	NEEDED	sizes 1
+A0142	animal-ethics	VALID	AnimalEthics.CrossDomain.same_threshold_both_domains	(all together)	TOGETHER	sizes 2
+A0142	animal-ethics	VALID	AnimalEthics.CrossDomain.same_threshold_both_domains	criterion	NEEDED	sizes 2
+A0142	animal-ethics	VALID	AnimalEthics.CrossDomain.same_threshold_both_domains	embryoLow	NEEDED	sizes 1
+A0142	animal-ethics	VALID	AnimalEthics.CrossDomain.same_threshold_both_domains	animalHigh	NEEDED	sizes 1
+A0142	animal-ethics	INCONSISTENT	AnimalEthics.CrossDomain.same_threshold_newborn	(all together)	CONTRADICTORY	the theorem says so
+A0142	animal-ethics	INCONSISTENT	AnimalEthics.CrossDomain.same_threshold_newborn	criterion	NEEDED	sizes 1
+A0142	animal-ethics	INCONSISTENT	AnimalEthics.CrossDomain.same_threshold_newborn	newbornLow	NEEDED	sizes 1
+A0142	animal-ethics	INCONSISTENT	AnimalEthics.CrossDomain.same_threshold_newborn	newbornStatus	NEEDED	sizes 1
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	(all together)	TOGETHER	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	rejected	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	noVote	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	law	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	stands	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	against	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	rejected	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	noVote	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	stands	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	fear	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	noStand	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	(all together)	TOGETHER	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	fear	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	noStand	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	onlyIf	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_acceptable	(all together)	TOGETHER	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_acceptable	dates	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_acceptable	horizon	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_too_long	(all together)	TOGETHER	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_too_long	dates	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_too_long	horizon	NEEDED	no type variable
+A0145	editorials	VALID	Editorials.Sufficiency.N3_no_nuclear_needed	(all together)	TOGETHER	no type variable
+A0145	editorials	VALID	Editorials.Sufficiency.N3_no_nuclear_needed	available	IDLE	the published proof does not use it
+A0145	editorials	VALID	Editorials.Sufficiency.N3_no_nuclear_needed	volume	OUT OF REACH	all the numbers of Nat
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	(all together)	TOGETHER	no type variable
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	demand	IDLE	proved without it
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	solarShort	IDLE	the published proof does not use it
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	solarInMix	IDLE	the published proof does not use it
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	mixShort	NEEDED	no type variable
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	(unnamed 5)	NEEDED	no type variable
+A0147	editorials	VALID	Editorials.Disagreement.N5_disputed_premises_decide	(all together)	TOGETHER	no type variable
+A0147	editorials	VALID	Editorials.Disagreement.N5_disputed_premises_decide	demand	IDLE	proved without it
+A0147	editorials	VALID	Editorials.Disagreement.N5_disputed_premises_decide	dates	OUT OF REACH	all the numbers of Nat
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	hA	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	hS	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	sameHorizon	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	volume	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	mixShort	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	sameDemand	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	sameSupply	NEEDED	no type variable
+A0149	is-ought	VALID	IsOught.Hume.IO1_with_bridge	(all together)	TOGETHER	sizes 1
+A0149	is-ought	VALID	IsOught.Hume.IO1_with_bridge	being	NEEDED	sizes 1
+A0149	is-ought	VALID	IsOught.Hume.IO1_with_bridge	observation	NEEDED	sizes 1
+A0149	is-ought	VALID	IsOught.Hume.IO1_with_bridge	bridge	NEEDED	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_hume_not_by_reason	(all together)	TOGETHER	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_hume_not_by_reason	twoKinds	NEEDED	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_hume_not_by_reason	newRelation	NEEDED	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_hume_not_by_reason	noDeduction	NEEDED	sizes 2
+A0150	is-ought	VALID	IsOught.Hume.IO2_hume_not_by_reason	(unnamed 4: Moral)	NEEDED	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_reid_by_reason	(all together)	TOGETHER	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_reid_by_reason	selfEvident	NEEDED	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_reid_by_reason	deduced	NEEDED	sizes 1
+A0150	is-ought	VALID	IsOught.Hume.IO2_reid_by_reason	carries	NEEDED	sizes 2
+A0150	is-ought	VALID	IsOught.Hume.IO2_reid_by_reason	(unnamed 4: Moral)	NEEDED	sizes 1
+A0150	is-ought	INCONSISTENT	IsOught.Hume.IO2_where_they_part	(all together)	CONTRADICTORY	the theorem says so
+A0150	is-ought	INCONSISTENT	IsOught.Hume.IO2_where_they_part	twoKinds	NEEDED	sizes 1
+A0150	is-ought	INCONSISTENT	IsOught.Hume.IO2_where_they_part	newRelation	NEEDED	sizes 1
+A0150	is-ought	INCONSISTENT	IsOught.Hume.IO2_where_they_part	noDeduction	NEEDED	sizes 2
+A0150	is-ought	INCONSISTENT	IsOught.Hume.IO2_where_they_part	selfEvident	NEEDED	sizes 1
+A0150	is-ought	INCONSISTENT	IsOught.Hume.IO2_where_they_part	first	NEEDED	sizes 1
+A0150	is-ought	INCONSISTENT	IsOught.Hume.IO2_where_they_part	moral	NEEDED	sizes 1
+A0151	is-ought	VALID	IsOught.Hume.IO3_barrier	(all together)	OUT OF REACH	the type IsOught.Hume.DModel
+A0151	is-ought	VALID	IsOught.Hume.IO3_barrier	satisfiable	OUT OF REACH	the type IsOught.Hume.DModel
+A0151	is-ought	VALID	IsOught.Hume.IO3_barrier	preserved	OUT OF REACH	the type IsOught.Hume.DModel
+A0151	is-ought	VALID	IsOught.Hume.IO3_barrier	fragile	OUT OF REACH	the type IsOught.Hume.DModel
+A0151	is-ought	VALID	IsOught.Hume.IO3_bridge_not_factual	-	NO PREMISES	-
+A0151	is-ought	VALID	IsOught.Hume.IO3_facts_never_give_ought	(all together)	OUT OF REACH	the type IsOught.Hume.DModel
+A0151	is-ought	VALID	IsOught.Hume.IO3_facts_never_give_ought	satisfiable	OUT OF REACH	the type IsOught.Hume.DModel
+A0151	is-ought	VALID	IsOught.Hume.IO3_facts_never_give_ought	factual	OUT OF REACH	the type IsOught.Hume.DModel
+A0151	is-ought	VALID	IsOught.Hume.IO3_mixed_outside_barrier	-	NO PREMISES	-
+A0153	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP1_brave_officer	(all together)	CONTRADICTORY	the theorem says so
+A0153	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP1_brave_officer	reaches	NEEDED	sizes 2
+A0153	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP1_brave_officer	noFurther	NEEDED	sizes 2
+A0153	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP1_brave_officer	reidStep	NEEDED	sizes 2
+A0153	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP1_brave_officer	officerRecalls	NEEDED	sizes 2
+A0153	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP1_brave_officer	generalRecalls	NEEDED	sizes 2
+A0153	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP1_brave_officer	forgotten	NEEDED	sizes 1
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_boy	(all together)	TOGETHER	sizes 1
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_boy	reaches	NEEDED	sizes 1
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_boy	reidStep	NEEDED	sizes 2
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_boy	officerRecalls	NEEDED	sizes 2
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_boy	generalRecalls	NEEDED	sizes 2
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_not_boy	(all together)	TOGETHER	sizes 1
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_not_boy	noFurther	NEEDED	sizes 1
+A0153	personal-identity	VALID	PersonalIdentity.Locke.SP1_general_is_not_boy	forgotten	NEEDED	sizes 1
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_direct_limit_fails	(all together)	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_direct_limit_fails	chainReaches	NEEDED	sizes 2
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_direct_limit_fails	officerRecalls	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_direct_limit_fails	generalRecalls	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_direct_limit_fails	forgotten	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_general_is_boy_by_chain	(all together)	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_general_is_boy_by_chain	chainReaches	NEEDED	sizes 1
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_general_is_boy_by_chain	officerRecalls	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_general_is_boy_by_chain	generalRecalls	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_transitivity_follows	(all together)	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_transitivity_follows	chainReaches	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_transitivity_follows	chainNoFurther	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_transitivity_follows	(unnamed 3: Same)	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_transitivity_follows	(unnamed 4: Same)	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_unrecalled_stage	(all together)	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_unrecalled_stage	chainNoFurther	NEEDED	sizes 2
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_unrecalled_stage	unrecalled	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0154	personal-identity	VALID	PersonalIdentity.Locke.SP2_unrecalled_stage	(unnamed 3: Same)	OUT OF REACH	the inductive predicate PersonalIdentity.Locke.Chain
+A0155	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP3_presumption	(all together)	CONTRADICTORY	the theorem says so
+A0155	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP3_presumption	presumption	NEEDED	sizes 1
+A0155	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP3_presumption	manReaches	NEEDED	sizes 1
+A0155	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP3_presumption	noFurther	NEEDED	sizes 1
+A0155	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP3_presumption	sameLife	NEEDED	sizes 1
+A0155	personal-identity	INCONSISTENT	PersonalIdentity.Locke.SP3_presumption	forgotten	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_prince_in_cobbler	(all together)	TOGETHER	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_prince_in_cobbler	reaches	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_prince_in_cobbler	manNoFurther	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_prince_in_cobbler	carries	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_prince_in_cobbler	otherLife	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_same_man_other_person	(all together)	TOGETHER	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_same_man_other_person	manReaches	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_same_man_other_person	noFurther	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_same_man_other_person	sameLife	NEEDED	sizes 1
+A0155	personal-identity	VALID	PersonalIdentity.Locke.SP3_same_man_other_person	forgotten	NEEDED	sizes 1
+A0156	knowledge	INCONSISTENT	Knowledge.Classics.KN1_uniformity_for_every_feature	(all together)	CONTRADICTORY	the theorem says so
+A0156	knowledge	INCONSISTENT	Knowledge.Classics.KN1_uniformity_for_every_feature	everyFeature	NEEDED	sizes 2
+A0156	knowledge	INCONSISTENT	Knowledge.Classics.KN1_uniformity_for_every_feature	seen	NEEDED	sizes 1
+A0156	knowledge	INCONSISTENT	Knowledge.Classics.KN1_uniformity_for_every_feature	unseen	NEEDED	sizes 1
+A0156	knowledge	VALID	Knowledge.Classics.KN1_with_uniformity	(all together)	TOGETHER	sizes 1
+A0156	knowledge	VALID	Knowledge.Classics.KN1_with_uniformity	experience	NEEDED	sizes 2
+A0156	knowledge	VALID	Knowledge.Classics.KN1_with_uniformity	uniformity	NEEDED	sizes 1
+A0156	knowledge	VALID	Knowledge.Classics.KN1_with_uniformity	alike	NEEDED	sizes 1
+A0156	knowledge	VALID	Knowledge.Classics.KN1_with_uniformity	untried	IDLE	proved without it
+A0157	knowledge	VALID	Knowledge.Classics.KN2_no_argument_for_uniformity	(all together)	TOGETHER	sizes 1, 1
+A0157	knowledge	VALID	Knowledge.Classics.KN2_no_argument_for_uniformity	twoKinds	NEEDED	sizes 1, 1
+A0157	knowledge	VALID	Knowledge.Classics.KN2_no_argument_for_uniformity	conceivable	NEEDED	sizes 1, 1
+A0157	knowledge	VALID	Knowledge.Classics.KN2_no_argument_for_uniformity	noRefutation	NEEDED	sizes 1, 1
+A0157	knowledge	VALID	Knowledge.Classics.KN2_no_argument_for_uniformity	experienceSupposes	NEEDED	sizes 1, 1
+A0157	knowledge	VALID	Knowledge.Classics.KN2_no_argument_for_uniformity	noCircle	NEEDED	sizes 1, 1
+A0157	knowledge	VALID	Knowledge.Classics.KN2_rule_finds_limit	(all together)	OUT OF REACH	all the numbers of Nat
+A0157	knowledge	VALID	Knowledge.Classics.KN2_rule_finds_limit	rule	OUT OF REACH	all the numbers of Nat
+A0157	knowledge	VALID	Knowledge.Classics.KN2_rule_finds_limit	someMethod	OUT OF REACH	all the numbers of Nat
+A0158	knowledge	INCONSISTENT	Knowledge.Classics.KN3_circle	(all together)	CONTRADICTORY	the theorem says so
+A0158	knowledge	INCONSISTENT	Knowledge.Classics.KN3_circle	ruleThroughGod	OUT OF REACH	all the numbers of Nat
+A0158	knowledge	INCONSISTENT	Knowledge.Classics.KN3_circle	ruleBeforeGod	OUT OF REACH	all the numbers of Nat
+A0158	knowledge	INCONSISTENT	Knowledge.Classics.KN3_circle	reached	OUT OF REACH	all the numbers of Nat
+A0158	knowledge	VALID	Knowledge.Classics.KN3_no_certainty	(all together)	OUT OF REACH	all the numbers of Nat
+A0158	knowledge	VALID	Knowledge.Classics.KN3_no_certainty	ruleThroughGod	OUT OF REACH	all the numbers of Nat
+A0158	knowledge	VALID	Knowledge.Classics.KN3_no_certainty	ruleBeforeGod	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_present_without_rule	(all together)	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_present_without_rule	presentSure	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_present_without_rule	attended	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_present_without_rule	ruleNotYet	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_remembered_after_god	(all together)	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_remembered_after_god	presentSure	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_remembered_after_god	rememberedSure	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_remembered_after_god	attended	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_remembered_after_god	later	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_remembered_after_god	recalled	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_true_with_rule	(all together)	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_true_with_rule	clearTrue	OUT OF REACH	all the numbers of Nat
+A0159	knowledge	VALID	Knowledge.Classics.KN4_true_with_rule	attended	OUT OF REACH	all the numbers of Nat
+A0160	calculation	VALID	Calculation.Debate.KC1_no_calculation	(all together)	TOGETHER	sizes 1
+A0160	calculation	VALID	Calculation.Debate.KC1_no_calculation	socialism	NEEDED	sizes 1
+A0160	calculation	VALID	Calculation.Debate.KC1_no_calculation	ownership	NEEDED	sizes 1
+A0160	calculation	VALID	Calculation.Debate.KC1_no_calculation	noMarket	NEEDED	sizes 1
+A0160	calculation	VALID	Calculation.Debate.KC1_no_calculation	noPricing	NEEDED	sizes 1
+A0160	calculation	VALID	Calculation.Debate.KC1_no_calculation	noEconomy	NEEDED	sizes 1
+A0160	calculation	VALID	Calculation.Debate.KC1_no_calculation	(unnamed 6: Socialist)	NEEDED	sizes 1
+A0160	calculation	INCONSISTENT	Calculation.Debate.KC1_static_state	(all together)	CONTRADICTORY	the theorem says so
+A0160	calculation	INCONSISTENT	Calculation.Debate.KC1_static_state	everyOrder	NEEDED	sizes 1
+A0160	calculation	INCONSISTENT	Calculation.Debate.KC1_static_state	staticCase	NEEDED	sizes 1
+A0161	calculation	VALID	Calculation.Debate.KC2_no_board_with_holding	(all together)	TOGETHER	sizes 1, 1
+A0161	calculation	VALID	Calculation.Debate.KC2_no_board_with_holding	dispersed	NEEDED	sizes 1, 1
+A0161	calculation	VALID	Calculation.Debate.KC2_no_board_with_holding	settingNeedsAll	NEEDED	sizes 1, 1
+A0161	calculation	VALID	Calculation.Debate.KC2_no_single_mind	(all together)	TOGETHER	sizes 1, 1
+A0161	calculation	VALID	Calculation.Debate.KC2_no_single_mind	dispersed	NEEDED	sizes 1, 1
+A0161	calculation	VALID	Calculation.Debate.KC2_no_single_mind	onlyIfAll	NEEDED	sizes 1, 1
+A0162	calculation	INCONSISTENT	Calculation.Debate.KC3_both_sides	(all together)	CONTRADICTORY	the theorem says so
+A0162	calculation	INCONSISTENT	Calculation.Debate.KC3_both_sides	noPricing	NEEDED	sizes 1
+A0162	calculation	INCONSISTENT	Calculation.Debate.KC3_both_sides	noMarketPrice	NEEDED	sizes 1
+A0162	calculation	INCONSISTENT	Calculation.Debate.KC3_both_sides	indexGiven	NEEDED	sizes 1
+A0162	calculation	INCONSISTENT	Calculation.Debate.KC3_both_sides	indexEnough	NEEDED	sizes 1
+A0162	calculation	INCONSISTENT	Calculation.Debate.KC3_both_sides	socialist	NEEDED	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_only_market_index	(all together)	TOGETHER	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_only_market_index	needsIndex	NEEDED	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_only_market_index	onlyMarket	NEEDED	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_only_market_index	noMarketPrice	NEEDED	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_only_market_index	(unnamed 4: Socialist)	NEEDED	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_soluble_as_in_capitalism	(all together)	TOGETHER	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_soluble_as_in_capitalism	threeData	NEEDED	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_soluble_as_in_capitalism	termsFromRest	NEEDED	sizes 1
+A0162	calculation	VALID	Calculation.Debate.KC3_soluble_as_in_capitalism	sameData	NEEDED	sizes 2
+A0162	calculation	VALID	Calculation.Debate.KC3_soluble_as_in_capitalism	sameTechnique	NEEDED	sizes 2
+A0162	calculation	VALID	Calculation.Debate.KC3_soluble_as_in_capitalism	capitalistCase	NEEDED	sizes 1
+A0163	calculation	VALID	Calculation.Debate.KC4_stop_at_the_right_value	(all together)	TOGETHER	no type variable
+A0163	calculation	VALID	Calculation.Debate.KC4_stop_at_the_right_value	tooHigh	NEEDED	no type variable
+A0163	calculation	VALID	Calculation.Debate.KC4_stop_at_the_right_value	tooLow	NEEDED	no type variable
+A0163	calculation	VALID	Calculation.Debate.KC4_stop_at_the_right_value	neither	NEEDED	no type variable
+A0163	calculation	VALID	Calculation.Debate.KC4_trials_arrive	(all together)	OUT OF REACH	all the numbers of Nat
+A0163	calculation	VALID	Calculation.Debate.KC4_trials_arrive	tooHigh	OUT OF REACH	all the numbers of Nat
+A0163	calculation	VALID	Calculation.Debate.KC4_trials_arrive	tooLow	OUT OF REACH	all the numbers of Nat
+A0163	calculation	VALID	Calculation.Debate.KC4_trials_arrive	lower	OUT OF REACH	all the numbers of Nat
+A0163	calculation	VALID	Calculation.Debate.KC4_trials_arrive	raise	OUT OF REACH	all the numbers of Nat
+A0163	calculation	VALID	Calculation.Debate.KC4_trials_arrive	still	OUT OF REACH	all the numbers of Nat

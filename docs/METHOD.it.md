@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **10** (2026-12-22)
+Versione della guida al metodo: **11** (2026-12-22)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -438,6 +438,27 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   `verify.sh`) richiede una parola di verdetto in ogni cella del verdetto, le stesse nelle due
   lingue.
 
+### 3.3 Chiedere se le premesse possono stare insieme, e che cosa fa ciascuna (G)
+
+- **Regola.** Per ogni teorema citato come VALIDO o INCONSISTENTE chi analizza legge le risposte di
+  `tools/Ablation.lean`: se tutte le premesse hanno insieme un modello e, per ogni premessa, se la
+  conclusione può mancare senza di essa. Una pagina dice necessaria una premessa solo quando lo mostra un
+  modello verificato (NEEDED, o un modello scritto a mano nello snippet, che Lean verifica anch'esso), e
+  non usata solo quando la conclusione è dimostrata senza (IDLE). UNKNOWN e
+  OUT OF REACH si scrivono così, o non si menzionano: non sono una forma più debole di NEEDED. Un VALIDO
+  le cui premesse si contraddicono lo dice accanto al verdetto, a meno che non sia proprio il suo tema.
+- **Perché.** Da premesse che si contraddicono segue qualunque cosa, quindi un VALIDO simile è vuoto. E
+  un controllo che fallisce quando si toglie una premessa mostra solo che questa dimostrazione la usa;
+  un'altra potrebbe non usarla.
+- **Esempio.** Nella P11 di Spinoza (`spinoza_p11`) l'assioma 7 è IDLE: la conclusione è dimostrata senza.
+  Nella P7 il principio di ragion sufficiente è NEEDED: un modello ha le altre premesse e non la P7.
+- **Verifica.** Meccanica: la CI esegue lo strumento e fallisce quando `tools/ablation-report.tsv` o
+  [`PREMISES.it.md`](PREMISES.it.md) differiscono da ciò che dà la libreria. Ogni risposta NEEDED, IDLE o
+  TOGETHER ha una dimostrazione accettata dal kernel di Lean. I teoremi di ogni riga sono elencati in
+  `tools/ablation.tsv`, a mano; `tools/test_ablation.py` controlla che non manchi nessuna riga. Limiti:
+  solo modelli piccoli, e nessun quantificatore su tutti i numeri
+  ([ADR 0004](adr/0004-premise-ablation.it.md)).
+
 ## 4. Presentare
 
 ### 4.1 Aprire con "Come leggere questa pagina" (G)
@@ -772,3 +793,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 8 | 2026-12-10 | una pagina citava un manoscritto originale, un'obiezione e una prima variante solo attraverso articoli successivi; gli originali erano in archivi aperti e hanno cambiato una data, un'attribuzione e una questione aperta | 2.10 | leggere gli originali; cercare negli archivi aperti prima di dire che una fonte manca | solo dove una pagina attribuisce un'affermazione a una fonte che non ha aperto |
 | 9 | 2026-12-22 | revisioni indipendenti di pagine nuove hanno trovato citazioni tagliate prima di una condizione e parole che non erano della fonte | 2.11 | una macchina può confrontare le parole e leggere fino alla fine di una frase; se la citazione è leale resta un giudizio del lettore | i quattro temi più recenti sono coperti; le citazioni degli altri sono contate, non controllate |
 | 10 | 2026-12-22 | una revisione del controllo delle citazioni ha trovato che un'etichetta poteva nascondere una citazione sbagliata, che una negazione prima della citazione non era vista e che una fonte diversa da quella indicata passava | 2.11 | ciò che un controllo mette da parte ha bisogno di un motivo quanto ciò che segnala | i quattro temi del controllo sono stati ripercorsi; una citazione è stata completata con la condizione che apre la sua frase |
+| 11 | 2026-12-22 | un controllo mostrava solo che una dimostrazione usa una premessa, e nulla chiedeva se le premesse di un VALIDO possono valere insieme | 3.3 | un modello piccolo, o una dimostrazione senza la premessa, risponde a entrambe le domande e Lean può verificarlo | ogni pagina: il rapporto copre tutte le righe; ciò che lascia UNKNOWN o OUT OF REACH resta aperto |

@@ -88,7 +88,7 @@ dichiarazione di licenza.
 | [Argunauts](https://github.com/debatelab/argunauts-starter) | Agenti di IA mappano un testo, ne ricostruiscono gli argomenti e ne controllano la validità con il risolutore Z3 | Copre il percorso dal testo alle premesse | AGPL-3.0 |
 | [Ipsissima](https://github.com/jgsw/ipsissima) | Apre mappe Argdown accanto ai passi da cui provengono | Mostra che cosa perde sostegno se un'affermazione è falsa | MIT; il suo server MCP GPL-3.0-or-later |
 | **Strumenti di verifica** | | | |
-| [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | Il dimostratore Vampire trova un contromodello finito; Lean lo verifica | Automatizza un passo che noi facciamo a mano | MIT |
+| [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | Il dimostratore Vampire trova un contromodello finito; Lean lo verifica | Ci ha dato l'idea di cercare i contromodelli con una macchina; il nostro strumento non usa dimostratori esterni | MIT |
 | [Common Ground](https://github.com/ysmouhib/common-ground) | Controlla argomenti in logica del primo ordine e trova dove le posizioni sono in conflitto | Stesso interesse per il punto in cui le parti si dividono | MIT |
 | [formal](https://github.com/yamafaktory/formal) | Verifica proprietà di programmi enunciate in Lean | Stessa avvertenza: la dimostrazione riguarda la versione formale | MIT |
 | [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Esegue Lean dentro il browser | Un altro modo per verificare una riga senza installare Lean | Apache-2.0 o MulanPSL-2.0 |
@@ -114,7 +114,10 @@ trovato:
 
 ## Che cosa fanno altri progetti e Tollens no
 
-- **Contromodelli trovati automaticamente**: lean-countermodel e Common Ground. I nostri sono scritti a mano.
+- **Contromodelli nel caso generale**: lean-countermodel usa il dimostratore Vampire, Common Ground lavora nella logica
+  del primo ordine. I contromodelli dei nostri snippet sono scritti a mano. Un nostro strumento,
+  [`tools/Ablation.lean`](../tools/Ablation.lean), ne cerca di piccoli in Lean senza librerie e toglie una premessa per
+  volta; l'idea viene da [formal-logos](https://github.com/moritzbrantner/formal-logos), lean-countermodel e YangmingLean, il codice è nostro.
 - **Citazioni controllate a macchina**: Eternal Recurrence ha uno script, lanciato a mano, che confronta le sue citazioni
   tedesche con l'edizione critica; Common Ground e Ipsissima confrontano le citazioni con il testo
   della fonte. L'idea del nostro controllo viene da loro (`tools/quotes.py`, scritto da capo): copre quattro
