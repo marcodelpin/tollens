@@ -11,8 +11,8 @@ conclusione viene respinta, almeno una delle premesse che la implicano deve cade
 dimostrazione formale mostra esattamente quali sono quelle premesse.
 
 > **Stato e livello di validazione.** Scritto con l'assistenza dell'IA. Che cosa è verificato da
-> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (157
-> snippet autonomi compilano, 157 controlli negativi vengono respinti per la ragione prevista). Che
+> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (161
+> snippet autonomi compilano, 161 controlli negativi vengono respinti per la ragione prevista). Che
 > cosa NON è verificato da una macchina: se una premessa è vera, se una formalizzazione è una lettura
 > fedele della sua fonte, e se una citazione o un riferimento normativo è esatto. Il lavoro non è
 > stato sottoposto a revisione paritaria. Uso previsto: materiale di consultazione e di ricerca,
@@ -119,6 +119,7 @@ pagina dice "ampiezza: non ancora misurata".
 - **Essere e dover essere** - `is-ought/README.md` (A0149-A0151, `Proofs/IsOught/`). Il paragrafo di Hume su "è" e "deve" (Treatise 3.1.1): il passaggio dai soli fatti e quello con la premessa ponte dichiarata, la replica di Reid sui primi principi della morale, e il teorema di barriera di Restall e Russell con gli enunciati misti che non copre.
 - **Identità personale** - `personal-identity/README.md` (A0153-A0155, `Proofs/PersonalIdentity/`). Il criterio di Locke, la stessa persona per la stessa coscienza (Essay II.xxvii), con il valoroso ufficiale di Reid; l'emendamento di Grice con i ricordi sovrapposti e ciò che non dice più; la stessa persona e lo stesso uomo in Locke. Il circolo di Butler è dato in parole.
 - **Che cosa possiamo sapere** - `knowledge/README.md` (A0156-A0159, `Proofs/Knowledge/`). Hume sull'induzione: il passo dai casi osservati a quelli non osservati con e senza l'uniformità, il suo argomento per cui nulla prova l'uniformità, e la risposta di Reichenbach; il circolo cartesiano: l'obiezione di Arnauld e la risposta di Descartes sulla percezione presente e ricordata, con ciò che ogni sua lettura lascia da pagare.
+- **Il dibattito sul calcolo socialista** - `calculation/README.md` (A0160-A0163, `Proofs/Calculation/`). Mises sul calcolo senza un mercato dei mezzi di produzione, e il limite che egli stesso gli pone; Hayek sulla conoscenza che non può essere data a una sola mente, e che cosa serve per estendere il suo argomento a un ufficio che fissa i prezzi; la risposta di Lange a Mises sui due sensi di prezzo; i tentativi ed errori di Taylor e Lange, con un valore giusto che resta fermo e uno che si sposta.
 - **Fondamenti comuni** - `foundations/README.md` (`Proofs/Core/`). I concetti che più argomentazioni
   usano (verdetti, logica modale, nozioni deontiche), definiti una sola volta.
 
@@ -145,7 +146,8 @@ per ogni riga.
 Tutto può essere ricontrollato senza fidarsi di questo testo. Per ogni riga il repository contiene,
 nella directory `<topic>` del suo dominio (`abortion/`, `classics/`, `economics/`,
 `social-choice/`, `vagueness/`, `end-of-life/`, `free-will/`, `rulings/`, `animal-ethics/`,
-`editorials/`, `is-ought/`, `personal-identity/`, `knowledge/`):
+`editorials/`, `is-ought/`, `personal-identity/`, `knowledge/`,
+`calculation/`):
 
 - `<topic>/snippets/<id>.lean` - un file Lean autonomo (solo il nucleo, nessun import) con le
   dichiarazioni che la riga cita, copiate senza modifiche da `Proofs/` (con incorporate le
