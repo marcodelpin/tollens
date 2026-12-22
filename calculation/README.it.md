@@ -129,8 +129,8 @@ quattro qualsiasi delle cinque sì. *Aperto*: che cosa ci voglia perché i termi
 
 **A0163.** *Domanda*: le valutazioni giuste si possono trovare senza conoscerle prima? *Argomento*: una valutazione sbagliata lascia un avanzo o un ammanco; la si abbassa
 dopo il primo, la si alza dopo il secondo, e ci si ferma quando non c'è né l'uno né l'altro. *Mostra*: chi si ferma lì ha la valutazione giusta, e chi continua ci arriva, senza altra conoscenza che i
-due segni, se la valutazione giusta resta dov'è. Se si sposta di una unità a ogni tentativo, i segni ci sono tutti, le correzioni sono fatte tutte, e la valutazione giusta non è mai
-raggiunta, benché l'errore non superi mai una unità. Nessuna premessa dice chi corregge. Lange descrive lo stesso procedimento per un mercato concorrenziale (L 70-72), sicché il teorema
+due segni, se la valutazione giusta resta dov'è. Nel controesempio sale di una unità a ogni tentativo, partendo
+una unità sopra la valutazione in uso: i segni ci sono tutti, le correzioni sono fatte tutte, e la valutazione giusta non è mai raggiunta, benché l'errore resti di una unità. Nessuna premessa dice chi corregge. Lange descrive lo stesso procedimento per un mercato concorrenziale (L 70-72), sicché il teorema
 e il controesempio valgono per entrambi. *Aperto*: quanto in fretta cambino i dati rispetto ai tentativi, che è una questione di fatto. Hayek scrive che
 "i problemi economici sorgono sempre e soltanto in conseguenza del cambiamento" (H IV), e anche del sistema dei prezzi dice che i suoi aggiustamenti "probabilmente non sono mai 'perfetti'" (H VI). Lange
 pensa che all'ufficio possano bastare meno tentativi che a un mercato (L 89).

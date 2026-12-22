@@ -128,8 +128,8 @@ any four of the five can. *Open*: what it takes for the terms to be given. Lange
 
 **A0163.** *Question*: can the right valuations be found without knowing them beforehand? *Argument*: a wrong valuation leaves a surplus or a deficit; lower it
 after the first, raise it after the second, and stop when there is neither. *Shows*: whoever stops there has the right valuation, and whoever continues gets there, with no knowledge but the
-two signs, if the right valuation stays where it is. If it moves by one unit at each trial, the signs are all there, the corrections are all made, and the right valuation is never
-reached, though the error never exceeds one unit. No premise says who corrects. Lange describes the same procedure for a competitive market (L 70-72), so that the theorem
+two signs, if the right valuation stays where it is. In the countermodel it rises by one unit at each trial, starting
+one unit above the valuation in use: the signs are all there, the corrections are all made, and the right valuation is never reached, though the error stays at one unit. No premise says who corrects. Lange describes the same procedure for a competitive market (L 70-72), so that the theorem
 and the countermodel hold of both. *Open*: how fast the data change compared with the trials, which is a question of fact. Hayek writes that
 "economic problems arise always and only in consequence of change" (H IV), and says of the price system too that its adjustments "are probably never 'perfect'" (H VI). Lange
 thinks the board could need fewer trials than a market does (L 89).
