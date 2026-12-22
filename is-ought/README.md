@@ -41,7 +41,7 @@ is right.
 
 | id | argument | verdict (Lean) | premise that decides |
 |----|----------|----------------|----------------------|
-| A0149 | Hume 1740, Treatise 3.1.1.27: from the being of a God and an observation concerning human affairs to "this act ought to be done" | INVALID from the facts alone: the same two facts go with an act that ought to be done and with one of which this is false (`IO1_facts_alone_countermodel`); VALID with the bridge premise named, mark `+` (`IO1_with_bridge`) | the bridge premise "if a God exists, every act with the observed feature ought to be done", a moral premise RECONSTRUCTED here; the reply of A0150 says where such premises may come from |
+| A0149 | Hume 1740, Treatise 3.1.1.27: from the being of a God and an observation concerning human affairs to "this act ought to be done" | INVALID from the facts alone: the same two facts about the same act are compatible with its being one that ought to be done and with its not being one (`IO1_facts_alone_countermodel`); VALID with the bridge premise named, mark `+` (`IO1_with_bridge`) | the bridge premise "if a God exists, every act with the observed feature ought to be done", a moral premise RECONSTRUCTED here; the reply of A0150 says where such premises may come from |
 | A0150 | Reid 1788, essay V, chapter VII, reply to the second consequence Hume draws, that vice and virtue are not perceived by reason | VALID: Hume's conclusion from his premises (`IO2_hume_not_by_reason`); INVALID: the same conclusion without the premise on what reason discovers (`IO2_first_principles_countermodel`); VALID: Reid's conclusion that moral truths are perceived by reason, from his premises, mark `+` (`IO2_reid_by_reason`); INCONSISTENT: Hume's three premises with one self-evident first principle of morals (`IO2_where_they_part`) | `twoKinds`, "reason discovers only relations, matters of fact, and what is deduced from them", which Hume states and the reply rejects; `selfEvident`, "the first principles of morals are perceived without deduction", which Reid states and Hume's premises exclude |
 | A0151 | Restall and Russell 2010, answer to the objection that logic itself crosses from "is" to "ought": sentences sorted by what happens when a model is extended with further worlds | VALID: the barrier theorem (`IO3_barrier`); VALID: no set of fact sentences that can be true together entails an "ought" sentence (`IO3_facts_never_give_ought`); VALID with no premise: the mixed sentence "fact, or ought" is neither preserved nor fragile (`IO3_mixed_outside_barrier`), and the bridge sentence "if fact, then ought" is not a fact sentence (`IO3_bridge_not_factual`) | the definitions of "fact sentence" and of "fragile", and the condition that the premises can be true together; the definition of a model carries one more condition, that at least one world is ideal |
 
@@ -103,8 +103,8 @@ the sorting captures what Hume means by "is" and "ought"; see the next section.
 
 ## What a purely logical reading can and cannot settle
 
-**Prior's case.** Restall and Russell report a dilemma from Prior 1960 (F0181, not read here). From "tea is
-drunk in England", or any fact A, logic gives "A or B ought to be", whatever B is. From "A or B ought to be"
+**Prior's case.** Restall and Russell report a dilemma from Prior 1960 (F0181, not read here). From any
+fact A, logic gives "A or B ought to be", whatever B is. From "A or B ought to be"
 together with "not A", logic gives "B ought to be". If the mixed sentence counts as an "ought" sentence, the
 first step crosses from "is" to "ought"; if it counts as an "is" sentence, the second step does. So no division
 of all sentences into two kinds, with "not A" on the side of A, keeps the law without exception.
