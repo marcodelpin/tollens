@@ -352,3 +352,9 @@ A0146	A0146.1	N4_nuclear_needed_control	omega	model:N4_solar_short_countermodel
 A0147	A0147.1	N5_sufficiency_inconsistent_control	omega	proof-only
 A0147	A0147.2	N5_horizon_inconsistent_control	omega	model:N5_two_horizons_model
 A0147	A0147.3	N5_disputed_premises_decide_control	omega	proof-only
+A0149	A0149.1	IO1_with_bridge_control	tactic-assumption	model:IO1_facts_alone_countermodel
+A0150	A0150.1	IO2_hume_not_by_reason_control	tactic-assumption	model:IO2_first_principles_countermodel
+A0150	A0150.2	IO2_reid_by_reason_control	tactic-assumption	proof-only
+A0150	A0150.3	IO2_where_they_part_control	tactic-assumption	model:IO2_first_principles_countermodel
+A0151	A0151.1	IO3_barrier_control	tactic-assumption	proof-only
+A0151	A0151.2	IO3_facts_never_give_ought_control	tactic-assumption	proof-only

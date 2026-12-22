@@ -146,6 +146,9 @@ A0144	argument	editorials	editorials/snippets/A0144.lean	The delay to the first 
 A0145	argument	editorials	editorials/snippets/A0145.lean	Renewables with storage are enough		3	lean	4 not met: no calibration against a published formal result
 A0146	argument	editorials	editorials/snippets/A0146.lean	Demand grows, solar alone is not enough		3	lean	4 not met: no calibration against a published formal result
 A0147	argument	editorials	editorials/snippets/A0147.lean	Where the two editorials disagree		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0149	argument	is-ought,is-ought/hume	is-ought/snippets/A0149.lean	Hume's step from facts to an ought, without and with the bridge premise				
+A0150	argument	is-ought,is-ought/hume	is-ought/snippets/A0150.lean	Reid's reply: first principles of morals are not deductions				
+A0151	argument	is-ought,is-ought/logic	is-ought/snippets/A0151.lean	the logical reading: a barrier between fact sentences and ought sentences				
 F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
 F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
 F0003	source	abortion	abortion/POSITIONS.md	McMahan				
@@ -323,3 +326,8 @@ F0174	source	animal-ethics	animal-ethics/README.md	Scanlon 1998, What We Owe to 
 F0175	source	animal-ethics	animal-ethics/README.md	Singer 1974, All Animals Are Equal, Philosophic Exchange (read in a reprint; also quoted in the SEP entry "The Moral Status of Animals")				
 F0176	source	editorials	editorials/README.md	Ambrosi 2026, C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare, Il Fatto Quotidiano, 25 September 2026				
 F0177	source	editorials	editorials/README.md	Sola 2026, Il nuovo nucleare? Un si' grande quanto l'Italia, L'Opinione delle Liberta', 25 September 2026				
+F0178	source	is-ought	is-ought/README.md	Hume 1740, A Treatise of Human Nature, 3.1.1 (https://davidhume.org/texts/t/3/1/1)				
+F0179	source	is-ought	is-ought/README.md	Reid 1788, Essays on the Active Powers of Man, essay V, chapter VII (read in the 1843 edition, archive.org)				
+F0180	source	is-ought	is-ought/README.md	Restall and Russell 2010, Barriers to Consequence, in Hume on Is and Ought (read in the authors' open copy, consequently.org)				
+F0181	source	is-ought	is-ought/README.md	Prior 1960, The Autonomy of Ethics, Australasian Journal of Philosophy 38 (as reported in F0180; not read)				
+F0182	source	is-ought	is-ought/README.md	Searle 1964, How to Derive 'Ought' from 'Is', The Philosophical Review 73 (not read)				
