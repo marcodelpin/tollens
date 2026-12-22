@@ -151,9 +151,9 @@ lean abortion/snippets/A0001.lean   # one row
 ```
 
 `verify.sh` prints one line per row, for example `A0001 snippet=OK control=REJECTED axioms=propext`,
-ends each of its eleven tables (positions, classic arguments, economics, social choice, vagueness, end of life,
-free will, court rulings, animal ethics, editorials, is and ought) with a total, and exits 0
-only if every check passes. `snippet=OK`: the standalone file compiles with no error and no `sorry`,
+ends each of its fourteen tables (positions, classic arguments, economics, social choice, vagueness, end of
+life, free will, court rulings, animal ethics, editorials, is and ought, personal identity, what we can
+know, the calculation debate) with a total, and exits 0 only if every check passes. `snippet=OK`: the standalone file compiles with no error and no `sorry`,
 and every `#print axioms` in it produced a report. `control=REJECTED`: the twins compile with no
 `sorry`, and every control block fails to compile because of a proof failure (unsolved goals, a type
 mismatch, a failed tactic, `omega` or `decide` refuting the goal); a block that fails on an unknown

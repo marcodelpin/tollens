@@ -166,9 +166,10 @@ lean abortion/snippets/A0001.lean   # one row
 ```
 
 `verify.sh` stampa una riga per ogni riga della tabella, per esempio
-`A0001 snippet=OK control=REJECTED axioms=propext`, chiude ciascuna delle sue undici tabelle (posizioni,
+`A0001 snippet=OK control=REJECTED axioms=propext`, chiude ciascuna delle sue quattordici tabelle (posizioni,
 argomentazioni classiche, economia, scelta sociale, vaghezza, fine vita, libero arbitrio, sentenze,
-etica animale, editoriali, essere e dover essere) con un totale, ed esce con 0 solo se ogni verifica passa.
+etica animale, editoriali, essere e dover essere, identità personale, che cosa possiamo sapere, il
+dibattito sul calcolo) con un totale, ed esce con 0 solo se ogni verifica passa.
 `snippet=OK`: il file autonomo compila senza errori e senza alcun `sorry`, e ogni `#print axioms` al
 suo interno ha prodotto un resoconto. `control=REJECTED`: i gemelli compilano senza alcun `sorry`, e
 ogni blocco di controllo fallisce la compilazione per un fallimento di dimostrazione (obiettivi non
