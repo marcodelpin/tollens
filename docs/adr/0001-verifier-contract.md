@@ -108,7 +108,7 @@ Lean 4.37 can export a project and have the export replayed by checkers other th
 (`lake check --paranoid`). On 2026-12-22, with Lean 4.37.1, the whole library was accepted by Lean's
 kernel, by its `paranoid` variant and by four external checkers: `lean4lean`, `nanoda`, `con-leche` and
 `con-ron`, with no axiom beyond `propext`, `Classical.choice` and `Quot.sound`. The run covers about
-63,500 declarations, most of them from the Lean core that the library imports.
+63,800 declarations, most of them from the Lean core that the library imports.
 
 Command, from the repository root after `lake build`, on a machine without `bubblewrap`:
 `lake check --paranoid --inadvisably-no-sandbox`. It takes about 12 minutes and 1.6 GB of memory; with

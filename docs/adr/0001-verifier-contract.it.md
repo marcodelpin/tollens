@@ -119,7 +119,7 @@ Lean 4.37 può esportare un progetto e far ripercorrere l'esportazione a verific
 kernel (`lake check --paranoid`). Il 22 dicembre 2026, con Lean 4.37.1, l'intera libreria è stata accettata
 dal kernel di Lean, dalla sua variante `paranoid` e da quattro verificatori esterni: `lean4lean`, `nanoda`,
 `con-leche` e `con-ron`, senza assiomi oltre a `propext`, `Classical.choice` e `Quot.sound`. L'esecuzione
-copre circa 63.500 dichiarazioni, per la maggior parte del nucleo di Lean che la libreria importa.
+copre circa 63.800 dichiarazioni, per la maggior parte del nucleo di Lean che la libreria importa.
 
 Comando, dalla radice del repository dopo `lake build`, su una macchina senza `bubblewrap`:
 `lake check --paranoid --inadvisably-no-sandbox`. Richiede circa 12 minuti e 1,6 GB di memoria; con
