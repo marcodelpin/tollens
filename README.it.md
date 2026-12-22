@@ -171,6 +171,7 @@ git clone https://github.com/marcodelpin/tollens.git && cd tollens
 lake build                          # the whole library (needed by the copy check of verify.sh)
 bash verify.sh                      # every row: snippets, controls, axioms, copies
 lake env lean tools/Ablation.lean   # is each premise needed, can they stand together (docs/PREMISES.it.md)
+python3 tools/sources.py on F0197    # which premises rest on this document (docs/SOURCES.it.md)
 lean abortion/snippets/A0001.lean   # one row
 ```
 
@@ -257,9 +258,9 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
 - Nessuna revisione paritaria. Le dimostrazioni sono verificate a macchina; la scelta delle premesse,
   le letture delle fonti, l'esattezza e la lealtà delle citazioni no.
 - Su quattro temi (is-ought, personal-identity, knowledge, calculation) un programma ha cercato le citazioni
-  nelle fonti, e `tools/quotes.tsv` conserva il risultato. Il file contiene 603 testi tra virgolette: 256 sono
+  nelle fonti, e `tools/quotes.tsv` conserva il risultato. Il file contiene 601 testi tra virgolette: 256 sono
   stati trovati in una fonte, 143 sono traduzioni fatte da questo repository, 14 non sono stati trovati dalla
-  macchina, 1 ha una fonte che la macchina non sa leggere e 189 non sono citazioni (una parola menzionata, una
+  macchina, 1 ha una fonte che la macchina non sa leggere e 187 non sono citazioni (una parola menzionata, una
   glossa, un titolo). Il programma confronta le parole, non la punteggiatura né il significato; le etichette e
   i motivi scritti nel file sono giudizi. `verify.sh` controlla soltanto che le pagine abbiano ancora i testi
   di quel file; la ricerca nelle fonti richiede la rete e si esegue a mano (`tools/quotes.py --fetch`). Le

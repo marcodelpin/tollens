@@ -168,9 +168,9 @@ theorem kind_view_status_moves_with_norm {Being : Type} (Status1 Status2 : Being
     (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
     -- [Cohen's premise] after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)
     (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
-    -- [fact, stipulated] the being's own degree of P is below t, and the same in both situations
+    -- [fact, stipulated] the being's own degree of P is below t, and the same in both situations (McMahan's example, as reported in F0168 sec. 5.4)
     (lowDegree : deg c < t)
-    -- [fact, stipulated] the species norm is below t before the change
+    -- [fact, stipulated] the species norm is below t before the change (McMahan's example, as reported in F0168 sec. 5.4)
     (before : norm1 c < t)
     -- [fact, stipulated] and reaches t after it (McMahan's example, as reported in F0168 sec. 5.4)
     (after : t <= norm2 c) :
@@ -188,7 +188,7 @@ theorem kind_view_vs_own_properties {Being : Type} (Status1 Status2 : Being -> P
     (onlyRoutes1 : forall y, Status1 y -> t <= deg y \/ t <= norm1 y)
     -- [Cohen's premise] after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)
     (routes2 : forall y, t <= deg y \/ t <= norm2 y -> Status2 y)
-    -- [fact, stipulated] the case: own degree below t, species norm below t before and at t after
+    -- [fact, stipulated] the case: own degree below t, species norm below t before and at t after (McMahan's example, as reported in F0168 sec. 5.4)
     (lowDegree : deg c < t) (before : norm1 c < t) (after : t <= norm2 c)
     -- [moral premise] status depends on the being itself: it does not change when only others change
     (ownProperties : Status1 c <-> Status2 c) :

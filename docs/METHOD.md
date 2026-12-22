@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **11** (2026-12-22)
+Method guide version: **12** (2026-12-23)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -372,6 +372,21 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
   the same words on a page. Signs are not compared: "-5" and "5" read alike. A line "not found", "not fetched" or "unreadable" is
   not a check passed, and neither is a label.
 
+### 2.12 Name the source of a premise in its comment, in a form a program can read (G)
+
+- **Rule.** The comment of every premise opens with its tag and gives, in brackets, the source id with the
+  passage beside it: "(Enquiry 4.16, F0190)". It says whose claim it is ("Hume's premise"), and says so when the text
+  read only reports it ("as Lange reports it"). RECONSTRUCTED opens the comment when the whole premise is ours, and
+  stands beside the clause when only a clause is. A source that does not state the premise can be named, with
+  those words. After a change, `python3 tools/sources.py --write` makes the record again, and the analyst reads
+  the difference.
+- **Why.** With the source in free prose nobody can ask which premises rest on a document, or which rest on none.
+- **Example.** `onlyMarket [Mises's premise, as Lange reports it]: ... (Lange 1938, pages 61-62, F0197)` is
+  recorded as attributed by one source to another, not as stated by Mises.
+- **Check.** Mechanical on the topics listed in `tools/sources.py`: `verify.sh` fails on an unknown source id, on a
+  premise without a record, and on a comment that differs from its record. Limits: it repeats the
+  comment, and cannot see whether the comment reads the source well ([ADR 0005](adr/0005-sources-as-data.md)).
+
 ## 3. Formalize
 
 ### 3.1 One code scheme per analysis (G)
@@ -732,3 +747,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 9 | 2026-12-22 | independent reviews of new pages found quotations cut before a condition and words that were not the source's | 2.11 | a machine can compare words and read on to the end of a sentence; whether the quotation is fair stays with the reader | the four newest topics are covered; the quotations of the others are counted, not checked |
 | 10 | 2026-12-22 | a review of the quotation check found that a label could hide a wrong quotation, that a denial before the quotation was not seen, and that a source other than the one named passed | 2.11 | what a check sets aside needs a reason as much as what it reports | the four topics of the check were gone through again; one quotation was completed with the condition that opens its sentence |
 | 11 | 2026-12-22 | a control showed only that one proof uses a premise, and nothing asked whether the premises of a VALID can hold together | 3.3 | a small model, or a proof without the premise, answers both questions and Lean can check it | every page: the report covers all the rows; what it leaves UNKNOWN or OUT OF REACH stays open |
+| 12 | 2026-12-23 | nobody could ask which premises rest on a document without reading every comment | 2.12 | the comments already say it in an almost regular form; a program can read them and keep the answer as data | eight topics are covered; the others are counted, not checked |

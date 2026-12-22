@@ -155,6 +155,7 @@ git clone https://github.com/marcodelpin/tollens.git && cd tollens
 lake build                          # the whole library (needed by the copy check of verify.sh)
 bash verify.sh                      # every row: snippets, controls, axioms, copies
 lake env lean tools/Ablation.lean   # is each premise needed, can they stand together (docs/PREMISES.md)
+python3 tools/sources.py on F0197    # which premises rest on this document (docs/SOURCES.md)
 lean abortion/snippets/A0001.lean   # one row
 ```
 
@@ -233,9 +234,9 @@ Cite two things: the version of Tollens and the id of the element.
 - Not peer-reviewed. The proofs are machine-checked; the choice of premises, the readings of the
   sources and the exactness and fairness of the quotations are not.
 - On four topics (is-ought, personal-identity, knowledge, calculation) a program looked the quotations up in
-  their sources, and `tools/quotes.tsv` keeps the result. The file has 603 quoted texts: 256 were found in a
+  their sources, and `tools/quotes.tsv` keeps the result. The file has 601 quoted texts: 256 were found in a
   source, 143 are translations made by this repository, 14 were not found by the machine, 1 has a source
-  that it cannot read, and 189 are not quotations (a word that is mentioned, a gloss, a title). The program
+  that it cannot read, and 187 are not quotations (a word that is mentioned, a gloss, a title). The program
   compares words, not punctuation or meaning; the labels and the reasons in the file are judgements.
   `verify.sh` checks only that the pages still have the texts of that file; the look-up needs the network and
   is run by hand (`tools/quotes.py --fetch`). The quotations of the other folders are counted, not looked up.

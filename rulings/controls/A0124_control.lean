@@ -29,7 +29,7 @@ theorem law219_step {P : Type}
     (sedation : forall p, Refractory p -> ConsentsSedation p -> MayBeSedated p)
     -- capacity [Court's premise] [interpretive premise] full capacity to decide freely counts as capacity to act under law n. 219/2017 (242/2019, par. 2.3, F0156)
     (capacity : forall p, Capable p -> CapableToAct p)
-    -- refractory [Court's premise] [interpretive premise] art. 2, c. 2 also covers the suffering caused by the patient's lawful refusal of life support: for a person kept alive by it, who may refuse it and asks for its interruption, that suffering counts as refractory (242/2019, par. 2.3, quoting 207/2018, F0156)
+    -- refractory [Court's premise] [interpretive premise] the court reads art. 2, c. 2 as also covering the suffering caused by the patient's lawful refusal of life support; as formalized: for a person kept alive by it, who may refuse it and asks for its interruption, refractory suffering is taken to be present, and that the interruption causes it is assumed inside the premise: RECONSTRUCTED (242/2019, par. 2.3, quoting 207/2018, F0156)
     (refractory : forall p, Sustained p -> MayRefuse p -> RequestsWithdrawal p -> Refractory p)
     -- lawfulDeath [Court's premise] if a person kept alive by life support may refuse it, and the sedation may be given whenever the person asks for the interruption and consents to the sedation, then the law already allows the person to take the decision to accept death by that request, with binding effect on third parties (MayChooseDeath p) (242/2019, par. 2.3, F0156)
     (lawfulDeath : forall p, Sustained p -> MayRefuse p ->
@@ -49,7 +49,7 @@ theorem law219_step_twin {P : Type}
     (sedation : forall p, Refractory p -> ConsentsSedation p -> MayBeSedated p)
     -- capacity [Court's premise] [interpretive premise] full capacity to decide freely counts as capacity to act under law n. 219/2017 (242/2019, par. 2.3, F0156)
     (capacity : forall p, Capable p -> CapableToAct p)
-    -- refractory [Court's premise] [interpretive premise] art. 2, c. 2 also covers the suffering caused by the patient's lawful refusal of life support: for a person kept alive by it, who may refuse it and asks for its interruption, that suffering counts as refractory (242/2019, par. 2.3, quoting 207/2018, F0156)
+    -- refractory [Court's premise] [interpretive premise] the court reads art. 2, c. 2 as also covering the suffering caused by the patient's lawful refusal of life support; as formalized: for a person kept alive by it, who may refuse it and asks for its interruption, refractory suffering is taken to be present, and that the interruption causes it is assumed inside the premise: RECONSTRUCTED (242/2019, par. 2.3, quoting 207/2018, F0156)
     (refractory : forall p, Sustained p -> MayRefuse p -> RequestsWithdrawal p -> Refractory p)
     -- lawfulDeath [Court's premise] if a person kept alive by life support may refuse it, and the sedation may be given whenever the person asks for the interruption and consents to the sedation, then the law already allows the person to take the decision to accept death by that request, with binding effect on third parties (MayChooseDeath p) (242/2019, par. 2.3, F0156)
     (lawfulDeath : forall p, Sustained p -> MayRefuse p ->

@@ -38,10 +38,11 @@ Tollens took up two practices after reading this project:
 - **An audit of the whole library**, in use since 22 December 2026.
   [`tools/AxiomAudit.lean`](../tools/AxiomAudit.lean) checks which axioms every proof in the library
   rests on, including the proofs that no page cites.
-- **The consistency of premises**, still being built. There, it is a proof that the semantics of the
+- **The consistency of premises**, in use since 22 December 2026. There, it is a proof that the semantics of the
   checker has models; here, it concerns the premises of each argument. Anything follows from
-  premises that contradict each other. Some rows already give a model in which all the premises hold;
-  a check over all the rows does not exist yet.
+  premises that contradict each other. [`tools/Ablation.lean`](../tools/Ablation.lean) looks for a
+  model in which all the premises of a theorem hold; [the report](PREMISES.md) counts the theorems where it
+  found none, and [`tools/ablation-report.tsv`](../tools/ablation-report.tsv) lists them.
 
 ## Ontologies and arguments together
 
@@ -66,6 +67,14 @@ Scripture, Tradition and the Magisterium, which records how the sources relate "
 chronology, and theological weight". An argument that cites such a source could point to its
 entry there, if it has one, and a reader could see which premises rest on which document. Whether a premise is true would
 remain outside the proof. Tollens takes no position on religion, and this idea speaks only for us.
+
+One part of the first row now exists. [`sources.json`](sources.json) records, for eight topics, which document and which
+passage each premise comes from ([page](SOURCES.md)). Two projects gave us the idea; we copied no code and no data:
+
+- **Open Ontologies** showed that such statements are worth keeping as data that a program can question.
+- **[CMDDR](https://github.com/CatholicOS/cmddr)** (CC BY-NC-ND 4.0) curates one identifier for each document of the
+  Magisterium, and points to a passage by the document's identifier and the section or paragraph. We read its README on
+  23 December 2026. It also records the authority of documents and passages; our records give no weight to a source.
 
 ## Other projects
 

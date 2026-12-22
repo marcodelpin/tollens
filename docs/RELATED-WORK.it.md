@@ -37,10 +37,11 @@ Dopo la lettura di questo progetto Tollens ne ha ripreso due pratiche:
 - **Il controllo degli assiomi su tutta la libreria**, in uso dal 22 dicembre 2026.
   [`tools/AxiomAudit.lean`](../tools/AxiomAudit.lean) verifica su quali assiomi poggia ogni
   dimostrazione della libreria, comprese quelle che nessuna pagina cita.
-- **La coerenza delle premesse**, ancora in costruzione. Là è una dimostrazione che la semantica del
+- **La coerenza delle premesse**, in uso dal 22 dicembre 2026. Là è una dimostrazione che la semantica del
   verificatore ha modelli; qui riguarda le premesse di ogni argomento. Da premesse che si contraddicono segue
-  qualunque cosa. Alcune righe danno già un modello in cui tutte le premesse valgono; un controllo su
-  tutte le righe non esiste ancora.
+  qualunque cosa. [`tools/Ablation.lean`](../tools/Ablation.lean) cerca un modello in cui
+  tutte le premesse di un teorema valgano; [il rapporto](PREMISES.it.md) conta i teoremi per cui non lo ha
+  trovato, e [`tools/ablation-report.tsv`](../tools/ablation-report.tsv) li elenca.
 
 ## Ontologie e argomenti insieme
 
@@ -67,6 +68,16 @@ autorità, cronologia e peso teologico ("in terms of authority, chronology, and 
 Un argomento che cita una di quelle fonti potrebbe rimandare alla sua voce nell'ontologia, se c'è, e chi legge
 vedrebbe quali premesse poggiano su quale documento. Se una premessa sia vera resterebbe fuori dalla
 dimostrazione. Tollens non prende posizione sulla religione, e questa idea impegna soltanto noi.
+
+Una parte della prima riga ora esiste. [`sources.json`](sources.json) registra, per otto temi, da quale documento e da
+quale passo viene ogni premessa ([pagina](SOURCES.it.md)). L'idea viene da due progetti; non abbiamo copiato né codice né
+dati:
+
+- **Open Ontologies** ha mostrato che conviene conservare affermazioni di questo tipo come dati che un programma può
+  interrogare.
+- **[CMDDR](https://github.com/CatholicOS/cmddr)** (CC BY-NC-ND 4.0) cura un identificativo per ogni documento del
+  Magistero, e indica un passo con l'identificativo del documento e la sezione o il paragrafo. Ne abbiamo letto il README
+  il 23 dicembre 2026. Registra anche l'autorità di documenti e passi; le nostre schede non danno un peso alle fonti.
 
 ## Altri progetti
 

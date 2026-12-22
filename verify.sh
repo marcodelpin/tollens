@@ -53,6 +53,9 @@
 # has its line in tools/quotes.tsv, so a changed word or a new quotation fails, and so does a label or a
 # cut with no reason and a source that is not named beside the quotation; the other folders are counted,
 # not checked. It uses no network: `--fetch` looks the words up in the sources, by hand.
+# Sources (`python3 tools/sources.py`): on the topics it covers, every premise of the theorems of
+# tools/ablation.tsv has a record in tools/premises.tsv that says what its comment says, every source id
+# exists, and docs/sources.json and the tables of docs/SOURCES.md are the ones the records give.
 # Unit tests (`python3 -m unittest tools/test_<name>.py`, every such file): the tests of the
 # checkers, each failing on the mistake it was written for; among them the voice test: no page and
 # no Lean comment tells a side which argument to use, and the withdrawn sentences stay withdrawn.
@@ -135,6 +138,10 @@ printf '%s\n' "$lawscheck"
 # --- quotations: every one of a covered topic has its line in the ledger (no network) ---
 if ! quotecheck=$("$PYTHON" tools/quotes.py 2>&1); then all_ok=0; fi
 printf '%s\n' "$quotecheck"
+
+# --- sources: the comment of every premise of a covered topic says what its record says (no network) ---
+if ! sourcecheck=$("$PYTHON" tools/sources.py 2>&1); then all_ok=0; fi
+printf '%s\n' "$sourcecheck"
 
 # --- unit tests of the checkers, voice included (no advice to a side, no withdrawn sentence) ---
 ntests=0

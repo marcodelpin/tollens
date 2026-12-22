@@ -23,7 +23,7 @@ theorem court_vs_indisponibility {P : Type}
     (lawful : forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> MayChooseDeath p)
     -- ratio [Court's premise] [interpretive premise] equal treatment, as in A0125 (242/2019, par. 2.3, F0156)
     (ratio : forall p, MayChooseDeath p -> Capable p -> Not (BanRequired p))
-    -- indisponible [moral premise] life is an indisponible good: its value requires an absolute ban on aid to suicide for every person (the principle of "indisponibilita' della vita" the referring court ascribes to the 1930 text, 242/2019, Ritenuto in fatto, par. 1, F0156)
+    -- indisponible [moral premise] life is an indisponible good: its value requires an absolute ban on aid to suicide for every person (the principle of "indisponibilita' della vita" the referring court ascribes to the 1930 text, as reported in 242/2019, Ritenuto in fatto, par. 1, F0156)
     (indisponible : forall p, BanRequired p) :
     False :=
   ratio a (lawful a caseA.1 caseA.2.1 caseA.2.2.1 caseA.2.2.2) caseA.2.2.2 (indisponible a)
@@ -81,7 +81,7 @@ theorem court_vs_indisponibility_twin {P : Type}
     (lawful : forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> MayChooseDeath p)
     -- ratio [Court's premise] [interpretive premise] equal treatment, as in A0125 (242/2019, par. 2.3, F0156)
     (ratio : forall p, MayChooseDeath p -> Capable p -> Not (BanRequired p))
-    -- indisponible [moral premise] life is an indisponible good: its value requires an absolute ban on aid to suicide for every person (the principle of "indisponibilita' della vita" the referring court ascribes to the 1930 text, 242/2019, Ritenuto in fatto, par. 1, F0156)
+    -- indisponible [moral premise] life is an indisponible good: its value requires an absolute ban on aid to suicide for every person (the principle of "indisponibilita' della vita" the referring court ascribes to the 1930 text, as reported in 242/2019, Ritenuto in fatto, par. 1, F0156)
     (indisponible : forall p, BanRequired p) :
     False :=
   ratio a (lawful a caseA.1 caseA.2.1 caseA.2.2.1 caseA.2.2.2) caseA.2.2.2 (indisponible a)

@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **11** (2026-12-22)
+Versione della guida al metodo: **12** (2026-12-23)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -408,6 +408,22 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   Una riga "not found" (non trovata), "not fetched" (non scaricata) o "unreadable" (illeggibile) non è un
   controllo superato, e non lo è nemmeno un'etichetta.
 
+### 2.12 Indicare la fonte di una premessa nel suo commento, in una forma che un programma sa leggere (G)
+
+- **Regola.** Il commento di ogni premessa si apre con la sua etichetta e dà, fra parentesi, l'id della fonte con
+  accanto il passo: "(Enquiry 4.16, F0190)". Dice di chi è la tesi ("Hume's premise", premessa di Hume), e lo dice
+  quando il testo letto la riferisce soltanto ("as Lange reports it", come la riferisce Lange). RECONSTRUCTED apre
+  il commento quando l'intera premessa è nostra, e sta accanto alla clausola quando lo è solo una clausola. Una
+  fonte che non afferma la premessa può essere nominata, dicendolo. Dopo una modifica,
+  `python3 tools/sources.py --write` rifà la scheda, e chi fa l'analisi legge la differenza.
+- **Perché.** Con la fonte in prosa libera nessuno può chiedere quali premesse poggiano su un documento, né quali
+  non poggiano su alcuno.
+- **Esempio.** `onlyMarket [Mises's premise, as Lange reports it]: ... (Lange 1938, pages 61-62, F0197)` è
+  registrata come attribuita da una fonte a un'altra, non come affermata da Mises.
+- **Controllo.** Meccanico sui temi elencati in `tools/sources.py`: `verify.sh` fallisce su un id di fonte
+  sconosciuto, su una premessa senza scheda e su un commento diverso dalla sua scheda. Limiti: ripete il commento, e
+  non vede se il commento legge bene la fonte ([ADR 0005](adr/0005-sources-as-data.it.md)).
+
 ## 3. Formalizzare
 
 ### 3.1 Un solo schema di codici per analisi (G)
@@ -794,3 +810,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 9 | 2026-12-22 | revisioni indipendenti di pagine nuove hanno trovato citazioni tagliate prima di una condizione e parole che non erano della fonte | 2.11 | una macchina può confrontare le parole e leggere fino alla fine di una frase; se la citazione è leale resta un giudizio del lettore | i quattro temi più recenti sono coperti; le citazioni degli altri sono contate, non controllate |
 | 10 | 2026-12-22 | una revisione del controllo delle citazioni ha trovato che un'etichetta poteva nascondere una citazione sbagliata, che una negazione prima della citazione non era vista e che una fonte diversa da quella indicata passava | 2.11 | ciò che un controllo mette da parte ha bisogno di un motivo quanto ciò che segnala | i quattro temi del controllo sono stati ripercorsi; una citazione è stata completata con la condizione che apre la sua frase |
 | 11 | 2026-12-22 | un controllo mostrava solo che una dimostrazione usa una premessa, e nulla chiedeva se le premesse di un VALIDO possono valere insieme | 3.3 | un modello piccolo, o una dimostrazione senza la premessa, risponde a entrambe le domande e Lean può verificarlo | ogni pagina: il rapporto copre tutte le righe; ciò che lascia UNKNOWN o OUT OF REACH resta aperto |
+| 12 | 2026-12-23 | nessuno poteva chiedere quali premesse poggiano su un documento senza leggere tutti i commenti | 2.12 | i commenti lo dicono già in una forma quasi regolare; un programma può leggerli e conservare la risposta come dati | sono coperti otto temi; gli altri sono contati, non controllati |

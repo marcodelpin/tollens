@@ -1,0 +1,6600 @@
+{
+ "about": "Which document each premise comes from, as the comments of the snippets say. It gives no weight to a source and says of no premise that it is true.",
+ "generated_by": "tools/sources.py",
+ "topics": [
+  "animal-ethics",
+  "calculation",
+  "editorials",
+  "free-will",
+  "is-ought",
+  "knowledge",
+  "personal-identity",
+  "rulings"
+ ],
+ "statuses": [
+  "not stated",
+  "fact without a source",
+  "reconstructed by us",
+  "attributed by one source to another",
+  "stated by the source",
+  "fact with a source",
+  "definition"
+ ],
+ "sources": [
+  {
+   "id": "F0001",
+   "author": "Warren",
+   "title": "",
+   "date": "1973",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Warren 1973"
+  },
+  {
+   "id": "F0002",
+   "author": "Tooley",
+   "title": "Abortion and Infanticide",
+   "date": "1972",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Tooley 1972, \"Abortion and Infanticide\", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)"
+  },
+  {
+   "id": "F0003",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "McMahan"
+  },
+  {
+   "id": "F0004",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Boonin"
+  },
+  {
+   "id": "F0005",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "International Covenant on Civil and Political Rights (ICCPR), art. 6(1)"
+  },
+  {
+   "id": "F0006",
+   "author": "Thomson",
+   "title": "",
+   "date": "1971",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Thomson 1971, the violinist"
+  },
+  {
+   "id": "F0007",
+   "author": "Hendricks",
+   "title": "",
+   "date": "2019",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Hendricks 2019"
+  },
+  {
+   "id": "F0008",
+   "author": "Harman",
+   "title": "",
+   "date": "1999",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Harman 1999"
+  },
+  {
+   "id": "F0009",
+   "author": "Little",
+   "title": "",
+   "date": "1999",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Little 1999"
+  },
+  {
+   "id": "F0010",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "McDonough"
+  },
+  {
+   "id": "F0011",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://page.mi.fu-berlin.de/cbenzmueller/papers/C40.pdf",
+   "read": "",
+   "external": "doi:10.3233/978-1-61499-419-0-93",
+   "opened": "2026-12-23",
+   "register": "Benzmueller and Woltzenlogel Paleo, ECAI 2014 (doi:10.3233/978-1-61499-419-0-93), https://page.mi.fu-berlin.de/cbenzmueller/papers/C40.pdf"
+  },
+  {
+   "id": "F0012",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.ijcai.org/Proceedings/16/Papers/137.pdf",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Benzmueller and Woltzenlogel Paleo, IJCAI 2016, https://www.ijcai.org/Proceedings/16/Papers/137.pdf"
+  },
+  {
+   "id": "F0013",
+   "author": "Sobel",
+   "title": "",
+   "date": "1987",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Sobel 1987 (as cited in IJCAI 2016 Sec. 2)"
+  },
+  {
+   "id": "F0014",
+   "author": "Condorcet",
+   "title": "",
+   "date": "1785",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Condorcet 1785, Essai sur l'application de l'analyse a la probabilite des decisions rendues a la pluralite des voix"
+  },
+  {
+   "id": "F0015",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/voting-methods/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/voting-methods/"
+  },
+  {
+   "id": "F0016",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://mally.stanford.edu/Papers/ontological.pdf",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://mally.stanford.edu/Papers/ontological.pdf"
+  },
+  {
+   "id": "F0017",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://mally.stanford.edu/Papers/ontological-computational.pdf",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://mally.stanford.edu/Papers/ontological-computational.pdf"
+  },
+  {
+   "id": "F0018",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.csl.sri.com/users/rushby/papers/ontological.pdf",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.csl.sri.com/users/rushby/papers/ontological.pdf"
+  },
+  {
+   "id": "F0019",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.isa-afp.org/entries/AnselmGod.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.isa-afp.org/entries/AnselmGod.html"
+  },
+  {
+   "id": "F0020",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/ontological-arguments/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/ontological-arguments/"
+  },
+  {
+   "id": "F0021",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.corpusthomisticum.org/sth1002.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.corpusthomisticum.org/sth1002.html"
+  },
+  {
+   "id": "F0022",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.newadvent.org/summa/1002.htm",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.newadvent.org/summa/1002.htm"
+  },
+  {
+   "id": "F0023",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.isa-afp.org/entries/Thomistic_Causal_Arguments.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.isa-afp.org/entries/Thomistic_Causal_Arguments.html"
+  },
+  {
+   "id": "F0024",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/cosmological-argument/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/cosmological-argument/"
+  },
+  {
+   "id": "F0025",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/4583",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/4583"
+  },
+  {
+   "id": "F0026",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://arxiv.org/abs/2207.10152",
+   "read": "",
+   "external": "arxiv:2207.10152",
+   "opened": "2026-12-23",
+   "register": "https://arxiv.org/abs/2207.10152"
+  },
+  {
+   "id": "F0027",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://arxiv.org/abs/1801.03160",
+   "read": "",
+   "external": "arxiv:1801.03160",
+   "opened": "2026-12-23",
+   "register": "https://arxiv.org/abs/1801.03160"
+  },
+  {
+   "id": "F0028",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/5682",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/5682"
+  },
+  {
+   "id": "F0029",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://korpora.org/kant/aa08/425.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://korpora.org/kant/aa08/425.html"
+  },
+  {
+   "id": "F0030",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/23306",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/23306"
+  },
+  {
+   "id": "F0031",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/4280",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/4280"
+  },
+  {
+   "id": "F0032",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/3800",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/3800"
+  },
+  {
+   "id": "F0033",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/skbaek/Ethics",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/skbaek/Ethics"
+  },
+  {
+   "id": "F0034",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1515/opphil-2019-0012",
+   "read": "",
+   "external": "doi:10.1515/opphil-2019-0012",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1515/opphil-2019-0012"
+  },
+  {
+   "id": "F0035",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/11320592bsb",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/11320592bsb"
+  },
+  {
+   "id": "F0036",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://arxiv.org/abs/2605.02331",
+   "read": "",
+   "external": "arxiv:2605.02331",
+   "opened": "2026-12-23",
+   "register": "https://arxiv.org/abs/2605.02331"
+  },
+  {
+   "id": "F0037",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/spinoza/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/spinoza/"
+  },
+  {
+   "id": "F0038",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/17147",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/17147"
+  },
+  {
+   "id": "F0039",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/monadologyotherp00gott",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/monadologyotherp00gott"
+  },
+  {
+   "id": "F0040",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/leibniz-evil/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/leibniz-evil/"
+  },
+  {
+   "id": "F0041",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1093/mind/LXIV.254.200",
+   "read": "",
+   "external": "doi:10.1093/mind/LXIV.254.200",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1093/mind/LXIV.254.200"
+  },
+  {
+   "id": "F0042",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://iep.utm.edu/evil-log/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://iep.utm.edu/evil-log/"
+  },
+  {
+   "id": "F0043",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/godfreedomevil0000unse",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/godfreedomevil0000unse"
+  },
+  {
+   "id": "F0044",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/tolerationothere00volt",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/tolerationothere00volt"
+  },
+  {
+   "id": "F0045",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/19942",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/19942"
+  },
+  {
+   "id": "F0046",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/evil/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/evil/"
+  },
+  {
+   "id": "F0047",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/naturaltheologyo1802pale",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/naturaltheologyo1802pale"
+  },
+  {
+   "id": "F0048",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/teleological-arguments/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/teleological-arguments/"
+  },
+  {
+   "id": "F0049",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/1228",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/1228"
+  },
+  {
+   "id": "F0050",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/18269",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/18269"
+  },
+  {
+   "id": "F0051",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.penseesdepascal.fr/General/Infini.php",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.penseesdepascal.fr/General/Infini.php"
+  },
+  {
+   "id": "F0052",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/pascal-wager/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/pascal-wager/"
+  },
+  {
+   "id": "F0053",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://fr.wikisource.org/wiki/Pens%C3%A9es_philosophiques/Addition_aux_Pens%C3%A9es_philosophiques",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://fr.wikisource.org/wiki/Pens%C3%A9es_philosophiques/Addition_aux_Pens%C3%A9es_philosophiques"
+  },
+  {
+   "id": "F0054",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1215/00318108-112-1-27",
+   "read": "",
+   "external": "doi:10.1215/00318108-112-1-27",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1215/00318108-112-1-27"
+  },
+  {
+   "id": "F0055",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/13846",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/13846"
+  },
+  {
+   "id": "F0056",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/4391",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/4391"
+  },
+  {
+   "id": "F0057",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.2307/2183678",
+   "read": "",
+   "external": "doi:10.2307/2183678",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.2307/2183678"
+  },
+  {
+   "id": "F0058",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/vermischteschrif02lichuoft",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/vermischteschrif02lichuoft"
+  },
+  {
+   "id": "F0059",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/kant-mind/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/kant-mind/"
+  },
+  {
+   "id": "F0060",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/descartes-epistemology/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/descartes-epistemology/"
+  },
+  {
+   "id": "F0061",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/cu31924014578979",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/cu31924014578979"
+  },
+  {
+   "id": "F0062",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1017/S0263523200000215",
+   "read": "",
+   "external": "doi:10.1017/S0263523200000215",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1017/S0263523200000215"
+  },
+  {
+   "id": "F0063",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/6729",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/6729"
+  },
+  {
+   "id": "F0064",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/logic-paraconsistent/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/logic-paraconsistent/"
+  },
+  {
+   "id": "F0065",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/hegel-dialectics/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/hegel-dialectics/"
+  },
+  {
+   "id": "F0066",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/52915",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/52915"
+  },
+  {
+   "id": "F0067",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/schopenhauerundn00simm",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/schopenhauerundn00simm"
+  },
+  {
+   "id": "F0068",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/drewarrowood/nietzsche-lean-eternal-return",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/drewarrowood/nietzsche-lean-eternal-return"
+  },
+  {
+   "id": "F0069",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/52319",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/52319"
+  },
+  {
+   "id": "F0070",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/52881",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/52881"
+  },
+  {
+   "id": "F0071",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1093/arisoc/aoz009",
+   "read": "",
+   "external": "doi:10.1093/arisoc/aoz009",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1093/arisoc/aoz009"
+  },
+  {
+   "id": "F0072",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/4363",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/4363"
+  },
+  {
+   "id": "F0073",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1017/CBO9780511624728",
+   "read": "",
+   "external": "doi:10.1017/CBO9780511624728",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1017/CBO9780511624728"
+  },
+  {
+   "id": "F0074",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/russell-paradox/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/russell-paradox/"
+  },
+  {
+   "id": "F0075",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/frege-theorem/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/frege-theorem/"
+  },
+  {
+   "id": "F0076",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Geach, P. and Black, M. (eds.) (1952), Translations from the Philosophical Writings of Gottlob Frege, Blackwell"
+  },
+  {
+   "id": "F0077",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/russell-paradox/supplement.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/russell-paradox/supplement.html"
+  },
+  {
+   "id": "F0078",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/hilbert-1928-die-grundlagen-der-mathematik",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/hilbert-1928-die-grundlagen-der-mathematik"
+  },
+  {
+   "id": "F0079",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/logic-intuitionistic/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/logic-intuitionistic/"
+  },
+  {
+   "id": "F0080",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/intuitionistic-logic-development/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/intuitionistic-logic-development/"
+  },
+  {
+   "id": "F0081",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/bbentzen/ipl",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/bbentzen/ipl"
+  },
+  {
+   "id": "F0082",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/free-will-foreknowledge/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/free-will-foreknowledge/"
+  },
+  {
+   "id": "F0083",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/martinlutheronth00luthuoft",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/martinlutheronth00luthuoft"
+  },
+  {
+   "id": "F0084",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/SituationistAI/philosophy/blob/main/lean/Philosophy/REL/REL_05.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/SituationistAI/philosophy/blob/main/lean/Philosophy/REL/REL_05.lean"
+  },
+  {
+   "id": "F0085",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/14328",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/14328"
+  },
+  {
+   "id": "F0086",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/roterodamvs-erasmus-opera-omnia-1-10",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/roterodamvs-erasmus-opera-omnia-1-10"
+  },
+  {
+   "id": "F0087",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/1642",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.gutenberg.org/ebooks/1642"
+  },
+  {
+   "id": "F0088",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://iep.utm.edu/divine-command-theory/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://iep.utm.edu/divine-command-theory/"
+  },
+  {
+   "id": "F0089",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Ethics/EuthyphroDilemma.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Ethics/EuthyphroDilemma.lean"
+  },
+  {
+   "id": "F0090",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/voluntarism-theological/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/voluntarism-theological/"
+  },
+  {
+   "id": "F0091",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Ethics/Euthyphro/Solution.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Ethics/Euthyphro/Solution.lean"
+  },
+  {
+   "id": "F0092",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/dli.ernet.53996",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/dli.ernet.53996"
+  },
+  {
+   "id": "F0093",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Causality/ContingentTotalityCause/Solution.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Causality/ContingentTotalityCause/Solution.lean"
+  },
+  {
+   "id": "F0094",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://archive.org/details/acollectionpape00leibgoog",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://archive.org/details/acollectionpape00leibgoog"
+  },
+  {
+   "id": "F0095",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/leibniz-physics/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/leibniz-physics/"
+  },
+  {
+   "id": "F0096",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Space/TranslationBoundary/Solution.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Space/TranslationBoundary/Solution.lean"
+  },
+  {
+   "id": "F0097",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/identity-indiscernible/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/identity-indiscernible/"
+  },
+  {
+   "id": "F0098",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1093/mind/LXI.242.153",
+   "read": "",
+   "external": "doi:10.1093/mind/LXI.242.153",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1093/mind/LXI.242.153"
+  },
+  {
+   "id": "F0099",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Causality/PureIndiscernibility.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Causality/PureIndiscernibility.lean"
+  },
+  {
+   "id": "F0100",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://openyls.law.yale.edu/handle/20.500.13051/16338",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://openyls.law.yale.edu/handle/20.500.13051/16338"
+  },
+  {
+   "id": "F0101",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/double-effect/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/double-effect/"
+  },
+  {
+   "id": "F0102",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Ethics/Trolley.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Ethics/Trolley.lean"
+  },
+  {
+   "id": "F0103",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/doing-allowing/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/doing-allowing/"
+  },
+  {
+   "id": "F0104",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1111/j.1088-4963.2008.00144.x",
+   "read": "",
+   "external": "doi:10.1111/j.1088-4963.2008.00144.x",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1111/j.1088-4963.2008.00144.x"
+  },
+  {
+   "id": "F0105",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9232450/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9232450/"
+  },
+  {
+   "id": "F0106",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1017/S0140525X00005756",
+   "read": "",
+   "external": "doi:10.1017/S0140525X00005756",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1017/S0140525X00005756"
+  },
+  {
+   "id": "F0107",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Searle, J. (1984), Minds, Brains and Science, Harvard University Press"
+  },
+  {
+   "id": "F0108",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/chinese-room/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/chinese-room/"
+  },
+  {
+   "id": "F0109",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Alternatives/ChineseRoom.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Alternatives/ChineseRoom.lean"
+  },
+  {
+   "id": "F0110",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Alternatives/ChineseRoom/Solution.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Alternatives/ChineseRoom/Solution.lean"
+  },
+  {
+   "id": "F0111",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1093/mind/LIX.236.433",
+   "read": "",
+   "external": "doi:10.1093/mind/LIX.236.433",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1093/mind/LIX.236.433"
+  },
+  {
+   "id": "F0112",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/turing-test/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/turing-test/"
+  },
+  {
+   "id": "F0113",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://people.umass.edu/klement/tlp/tlp.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://people.umass.edu/klement/tlp/tlp.html"
+  },
+  {
+   "id": "F0114",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/wittgenstein/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/wittgenstein/"
+  },
+  {
+   "id": "F0115",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/ckitidle/lean-tractatus-logico-philosophicus",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/ckitidle/lean-tractatus-logico-philosophicus"
+  },
+  {
+   "id": "F0116",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1017/S0031819100043102",
+   "read": "",
+   "external": "doi:10.1017/S0031819100043102",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1017/S0031819100043102"
+  },
+  {
+   "id": "F0117",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.5007/1808-1711.2020v24n3p603",
+   "read": "",
+   "external": "doi:10.5007/1808-1711.2020v24n3p603",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.5007/1808-1711.2020v24n3p603"
+  },
+  {
+   "id": "F0118",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1080/09608788.2020.1815646",
+   "read": "",
+   "external": "doi:10.1080/09608788.2020.1815646",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1080/09608788.2020.1815646"
+  },
+  {
+   "id": "F0119",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://doi.org/10.1111/phin.12417",
+   "read": "",
+   "external": "doi:10.1111/phin.12417",
+   "opened": "2026-12-23",
+   "register": "https://doi.org/10.1111/phin.12417"
+  },
+  {
+   "id": "F0120",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://research-repository.st-andrews.ac.uk/bitstream/10023/25131/1/Matthi_asson_Wittgenstein_Turing.pdf",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://research-repository.st-andrews.ac.uk/bitstream/10023/25131/1/Matthi_asson_Wittgenstein_Turing.pdf"
+  },
+  {
+   "id": "F0121",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://biblio.ugent.be/publication/01HVGXYPB1HZ8YCVPVYA7DD3BJ/file/01J9V7856HK4JN53MJPK3F6ND2.pdf",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://biblio.ugent.be/publication/01HVGXYPB1HZ8YCVPVYA7DD3BJ/file/01J9V7856HK4JN53MJPK3F6ND2.pdf"
+  },
+  {
+   "id": "F0122",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Kripke, S. (1982), Wittgenstein on Rules and Private Language, Harvard University Press"
+  },
+  {
+   "id": "F0123",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Wittgenstein/InterpretationRegress/Solution.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Results/Wittgenstein/InterpretationRegress/Solution.lean"
+  },
+  {
+   "id": "F0124",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Wittgenstein, L. (1953), Philosophical Investigations, trans. G.E.M. Anscombe, Blackwell"
+  },
+  {
+   "id": "F0125",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/private-language/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://plato.stanford.edu/entries/private-language/"
+  },
+  {
+   "id": "F0126",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Logic/CorrectionCriterion.lean",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://github.com/moritzbrantner/formal-logos/blob/main/TruthCore/Logic/CorrectionCriterion.lean"
+  },
+  {
+   "id": "F0127",
+   "author": "Nipkow",
+   "title": "",
+   "date": "2009",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Nipkow 2009, Social choice theory in HOL: Arrow and Gibbard-Satterthwaite"
+  },
+  {
+   "id": "F0128",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://www.isa-afp.org/entries/ArrowImpossibilityGS.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "https://www.isa-afp.org/entries/ArrowImpossibilityGS.html"
+  },
+  {
+   "id": "F0129",
+   "author": "Arrow",
+   "title": "",
+   "date": "1950",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "doi:10.1086/256963",
+   "opened": "2026-12-23",
+   "register": "Arrow 1950"
+  },
+  {
+   "id": "F0130",
+   "author": "Arrow",
+   "title": "",
+   "date": "1951",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Arrow 1951, Social Choice and Individual Values"
+  },
+  {
+   "id": "F0131",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/arrows-theorem/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Stanford Encyclopedia of Philosophy, \"Arrow's Theorem\" (Morreau), https://plato.stanford.edu/entries/arrows-theorem/"
+  },
+  {
+   "id": "F0132",
+   "author": "Black",
+   "title": "",
+   "date": "1948",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Black 1948 (as stated in the SEP entry \"Arrow's Theorem\")"
+  },
+  {
+   "id": "F0133",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Stanford Encyclopedia of Philosophy, \"Sorites Paradox\" (Hyde and Raffman)"
+  },
+  {
+   "id": "F0134",
+   "author": "Williamson",
+   "title": "",
+   "date": "1994",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Williamson 1994 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0135",
+   "author": "Sorensen",
+   "title": "",
+   "date": "1988",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Sorensen 1988 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0136",
+   "author": "Graff",
+   "title": "",
+   "date": "2000",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Graff 2000 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0137",
+   "author": "Fine",
+   "title": "",
+   "date": "1975",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Fine 1975 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0138",
+   "author": "Keefe",
+   "title": "",
+   "date": "2000",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Keefe 2000 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0139",
+   "author": "Tye",
+   "title": "",
+   "date": "1994",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Tye 1994 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0140",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Stanford Encyclopedia of Philosophy, \"Fuzzy Logic\" (Cintula, Fermueller, Noguera)"
+  },
+  {
+   "id": "F0141",
+   "author": "Goguen",
+   "title": "",
+   "date": "1969",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Goguen 1969 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0142",
+   "author": "Machina",
+   "title": "",
+   "date": "1976",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Machina 1976 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0143",
+   "author": "Hyde",
+   "title": "",
+   "date": "2008",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Hyde 2008 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0144",
+   "author": "Smith",
+   "title": "",
+   "date": "2008",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Smith 2008 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0145",
+   "author": "Kamp",
+   "title": "",
+   "date": "1981",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Kamp 1981 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0146",
+   "author": "Raffman",
+   "title": "",
+   "date": "1994",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Raffman 1994 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0147",
+   "author": "Raffman",
+   "title": "",
+   "date": "2005",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Raffman 2005 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0148",
+   "author": "Stanley",
+   "title": "",
+   "date": "2003",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Stanley 2003 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0149",
+   "author": "Unger",
+   "title": "",
+   "date": "1979",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Unger 1979 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0150",
+   "author": "Wheeler",
+   "title": "",
+   "date": "1979",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Wheeler 1979 (as reported in the SEP entry \"Sorites Paradox\"; not read)"
+  },
+  {
+   "id": "F0151",
+   "author": "Dzhafarov",
+   "title": "",
+   "date": "2019",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "arxiv:1610.00213",
+   "opened": "2026-12-23",
+   "register": "Dzhafarov 2019, A note on the reverse mathematics of the sorites, The Review of Symbolic Logic 12, 30-36 (arXiv 1610.00213)"
+  },
+  {
+   "id": "F0152",
+   "author": "Dzhafarov and Dzhafarov",
+   "title": "",
+   "date": "2010",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Dzhafarov and Dzhafarov 2010, Theoria 76 (as restated in Dzhafarov 2019)"
+  },
+  {
+   "id": "F0153",
+   "author": "Rachels",
+   "title": "Active and Passive Euthanasia",
+   "date": "1975",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.1056/NEJM197501092920206",
+   "opened": "2026-12-23",
+   "register": "Rachels 1975, \"Active and Passive Euthanasia\", New England Journal of Medicine 292, 78-80 (not re-read for this page)"
+  },
+  {
+   "id": "F0154",
+   "author": "Marquis",
+   "title": "Why Abortion Is Immoral",
+   "date": "1989",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.2307/2026961",
+   "opened": "2026-12-23",
+   "register": "Marquis 1989, \"Why Abortion Is Immoral\", The Journal of Philosophy 86, 183-202 (not re-read for this page)"
+  },
+  {
+   "id": "F0155",
+   "author": "",
+   "title": "",
+   "date": "",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/euthanasia-voluntary/",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Stanford Encyclopedia of Philosophy, \"Voluntary Euthanasia\", https://plato.stanford.edu/entries/euthanasia-voluntary/ (not re-read for this page)"
+  },
+  {
+   "id": "F0156",
+   "author": "Corte costituzionale",
+   "title": "",
+   "date": "22 novembre 2019",
+   "kind": "sentenza",
+   "address": "https://www.gazzettaufficiale.it/eli/gu/2019/11/27/48/s1/pdf",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Corte costituzionale, sentenza n. 242/2019, Gazzetta Ufficiale 1a Serie Speciale n. 48 of 27-11-2019 (official text, read)"
+  },
+  {
+   "id": "F0157",
+   "author": "Corte costituzionale",
+   "title": "",
+   "date": "16 novembre 2018",
+   "kind": "ordinanza",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Corte costituzionale, ordinanza n. 207/2018, Gazzetta Ufficiale 1a Serie Speciale n. 46 of 21-11-2018 (official text, read)"
+  },
+  {
+   "id": "F0158",
+   "author": "",
+   "title": "Codice penale, art. 580",
+   "date": "",
+   "kind": "",
+   "address": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art580",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Codice penale, art. 580, text in force on Normattiva (read)"
+  },
+  {
+   "id": "F0159",
+   "author": "",
+   "title": "",
+   "date": "22 December 2017",
+   "kind": "Law",
+   "address": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2017-12-22;219",
+   "read": "",
+   "external": "eli:https://www.normattiva.it/eli/id/2018/01/16/18G00006/CONSOLIDATED",
+   "opened": "2026-12-23",
+   "register": "Law 22 December 2017 n. 219, arts. 1 and 2, text in force on Normattiva (read)"
+  },
+  {
+   "id": "F0160",
+   "author": "van Inwagen",
+   "title": "An Essay on Free Will",
+   "date": "1983",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "van Inwagen 1983, An Essay on Free Will, Oxford: Clarendon Press (not read for this page)"
+  },
+  {
+   "id": "F0161",
+   "author": "McKay and Johnson",
+   "title": "A reconsideration of an argument against compatibilism",
+   "date": "1996",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "McKay and Johnson 1996, A reconsideration of an argument against compatibilism, Philosophical Topics 24 (not read for this page)"
+  },
+  {
+   "id": "F0162",
+   "author": "Finch and Warfield",
+   "title": "The Mind argument and libertarianism",
+   "date": "1998",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.1093/mind/107.427.515",
+   "opened": "2026-12-23",
+   "register": "Finch and Warfield 1998, The Mind argument and libertarianism, Mind 107 (not read for this page)"
+  },
+  {
+   "id": "F0163",
+   "author": "Lewis",
+   "title": "Are we free to break the laws?",
+   "date": "1981",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.1111/j.1755-2567.1981.tb00473.x",
+   "opened": "2026-12-23",
+   "register": "Lewis 1981, Are we free to break the laws?, Theoria 47 (not read for this page)"
+  },
+  {
+   "id": "F0164",
+   "author": "Moore",
+   "title": "Ethics",
+   "date": "1912",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Moore 1912, Ethics, chapter 6 (not read for this page)"
+  },
+  {
+   "id": "F0165",
+   "author": "Ayer",
+   "title": "Freedom and necessity",
+   "date": "1954",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Ayer 1954, Freedom and necessity, in Philosophical Essays (not read for this page)"
+  },
+  {
+   "id": "F0166",
+   "author": "Lehrer",
+   "title": "Cans without ifs",
+   "date": "1968",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.1093/analys/29.1.29",
+   "opened": "2026-12-23",
+   "register": "Lehrer 1968, Cans without ifs, Analysis 29 (not read for this page)"
+  },
+  {
+   "id": "F0167",
+   "author": "Lori Gruen",
+   "title": "The Moral Status of Animals",
+   "date": "12 August 2024",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/moral-animal/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Stanford Encyclopedia of Philosophy, \"The Moral Status of Animals\" (Gruen)"
+  },
+  {
+   "id": "F0168",
+   "author": "Agnieszka Jaworska and Julie Tannenbaum",
+   "title": "The Grounds of Moral Status",
+   "date": "3 March 2021",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/grounds-moral-status/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Stanford Encyclopedia of Philosophy, \"The Grounds of Moral Status\" (Jaworska and Tannenbaum)"
+  },
+  {
+   "id": "F0169",
+   "author": "Peter Singer",
+   "title": "Animal Liberation",
+   "date": "1975",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Singer 1975, Animal Liberation (not read)"
+  },
+  {
+   "id": "F0170",
+   "author": "Peter Singer",
+   "title": "Practical Ethics, 2nd edition",
+   "date": "1993",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Singer 1993, Practical Ethics, 2nd edition (as reported in the SEP entry \"The Grounds of Moral Status\"; not read)"
+  },
+  {
+   "id": "F0171",
+   "author": "Jan Narveson",
+   "title": "Animal Rights",
+   "date": "1977",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Narveson 1977, \"Animal Rights\", Canadian Journal of Philosophy 7 (not read)"
+  },
+  {
+   "id": "F0172",
+   "author": "Carl Cohen",
+   "title": "The Case for the Use of Animals in Biomedical Research",
+   "date": "1986",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.1056/NEJM198610023151405",
+   "opened": "2026-12-23",
+   "register": "Cohen 1986, \"The Case for the Use of Animals in Biomedical Research\", New England Journal of Medicine 315 (as reported in the SEP entry \"The Grounds of Moral Status\"; not read)"
+  },
+  {
+   "id": "F0173",
+   "author": "Eva Feder Kittay",
+   "title": "At the Margins of Moral Personhood",
+   "date": "2005",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.1086/454366",
+   "opened": "2026-12-23",
+   "register": "Kittay 2005, \"At the Margins of Moral Personhood\", Ethics 116 (as reported in the SEP entry \"The Grounds of Moral Status\"; not read)"
+  },
+  {
+   "id": "F0174",
+   "author": "T. M. Scanlon",
+   "title": "What We Owe to Each Other",
+   "date": "1998",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "",
+   "opened": "",
+   "register": "Scanlon 1998, What We Owe to Each Other (as reported in the SEP entry \"The Grounds of Moral Status\"; not read)"
+  },
+  {
+   "id": "F0175",
+   "author": "Peter Singer",
+   "title": "All Animals Are Equal",
+   "date": "1974",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Singer 1974, All Animals Are Equal, Philosophic Exchange (read in a reprint; also quoted in the SEP entry \"The Moral Status of Animals\")"
+  },
+  {
+   "id": "F0176",
+   "author": "Elisabetta Ambrosi",
+   "title": "C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare",
+   "date": "25 September 2026",
+   "kind": "",
+   "address": "https://www.ilfattoquotidiano.it/2026/09/25/nucleare-italia-governo-ddl-notizie/8517745/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Ambrosi 2026, C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare, Il Fatto Quotidiano, 25 September 2026"
+  },
+  {
+   "id": "F0177",
+   "author": "Cristofaro Sola",
+   "title": "Il nuovo nucleare? Un si' grande quanto l'Italia",
+   "date": "25 September 2026",
+   "kind": "",
+   "address": "https://opinione.it/editoriali/2026/09/25/cristofaro-sola-nucleare-legge-delega-pichetto-smr-senato/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Sola 2026, Il nuovo nucleare? Un si' grande quanto l'Italia, L'Opinione delle Liberta', 25 September 2026"
+  },
+  {
+   "id": "F0178",
+   "author": "Hume",
+   "title": "A Treatise of Human Nature",
+   "date": "1740",
+   "kind": "",
+   "address": "https://davidhume.org/texts/t/3/1/1",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Hume 1740, A Treatise of Human Nature, 3.1.1 (https://davidhume.org/texts/t/3/1/1)"
+  },
+  {
+   "id": "F0179",
+   "author": "Reid",
+   "title": "Essays on the Active Powers of Man",
+   "date": "1788",
+   "kind": "",
+   "address": "https://archive.org/details/essaysontheactiv00reiduoft",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Reid 1788, Essays on the Active Powers of Man, essay V, chapter VII (read in the 1843 edition, archive.org)"
+  },
+  {
+   "id": "F0180",
+   "author": "Restall and Russell",
+   "title": "Barriers to Implication",
+   "date": "2010",
+   "kind": "",
+   "address": "https://consequently.org/papers/barriers.pdf",
+   "read": "",
+   "external": "doi:10.1007/978-0-230-29688-6_21",
+   "opened": "2026-12-23",
+   "register": "Restall and Russell 2010, Barriers to Implication, in Hume on Is and Ought (read in the authors' open copy, consequently.org)"
+  },
+  {
+   "id": "F0181",
+   "author": "Prior",
+   "title": "The Autonomy of Ethics",
+   "date": "1960",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.1080/00048406085200221",
+   "opened": "2026-12-23",
+   "register": "Prior 1960, The Autonomy of Ethics, Australasian Journal of Philosophy 38 (as reported in F0180; not read)"
+  },
+  {
+   "id": "F0182",
+   "author": "Searle",
+   "title": "How to Derive 'Ought' from 'Is'",
+   "date": "1964",
+   "kind": "",
+   "address": "",
+   "read": "no",
+   "external": "doi:10.2307/2183201",
+   "opened": "2026-12-23",
+   "register": "Searle 1964, How to Derive 'Ought' from 'Is', The Philosophical Review 73 (not read)"
+  },
+  {
+   "id": "F0184",
+   "author": "Locke",
+   "title": "An Essay concerning Human Understanding",
+   "date": "1694",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/10615",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Locke 1694, An Essay concerning Human Understanding, book II, chapter xxvii (https://www.gutenberg.org/ebooks/10615)"
+  },
+  {
+   "id": "F0185",
+   "author": "Reid",
+   "title": "Essays on the Intellectual Powers of Man",
+   "date": "1785",
+   "kind": "",
+   "address": "https://archive.org/details/essaysonintellec00reiduoft",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Reid 1785, Essays on the Intellectual Powers of Man, essay III, chapter 6 (first edition, archive.org)"
+  },
+  {
+   "id": "F0186",
+   "author": "Butler",
+   "title": "The Analogy of Religion",
+   "date": "1736",
+   "kind": "",
+   "address": "https://www.gutenberg.org/ebooks/53346",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Butler 1736, The Analogy of Religion, dissertation I, Of Personal Identity (https://www.gutenberg.org/ebooks/53346)"
+  },
+  {
+   "id": "F0187",
+   "author": "Olson",
+   "title": "Personal Identity",
+   "date": "2023",
+   "kind": "",
+   "address": "https://plato.stanford.edu/entries/identity-personal/",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Olson 2023, Personal Identity, The Stanford Encyclopedia of Philosophy (https://plato.stanford.edu/entries/identity-personal/)"
+  },
+  {
+   "id": "F0188",
+   "author": "Grice",
+   "title": "Personal Identity",
+   "date": "1941",
+   "kind": "",
+   "address": "https://archive.org/details/sim_mind_1941-10_50_200",
+   "read": "",
+   "external": "doi:10.1093/mind/L.200.330",
+   "opened": "2026-12-23",
+   "register": "Grice 1941, Personal Identity, Mind 50 (archive.org)"
+  },
+  {
+   "id": "F0189",
+   "author": "Hume",
+   "title": "A Treatise of Human Nature",
+   "date": "1739",
+   "kind": "",
+   "address": "https://davidhume.org/texts/t/1/3/6",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Hume 1739, A Treatise of Human Nature, 1.3.6 (https://davidhume.org/texts/t/1/3/6)"
+  },
+  {
+   "id": "F0190",
+   "author": "Hume",
+   "title": "An Enquiry concerning Human Understanding",
+   "date": "1748",
+   "kind": "",
+   "address": "https://davidhume.org/texts/e/4",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Hume 1748, An Enquiry concerning Human Understanding, section 4 (https://davidhume.org/texts/e/4)"
+  },
+  {
+   "id": "F0191",
+   "author": "Reichenbach",
+   "title": "Experience and Prediction",
+   "date": "1938",
+   "kind": "",
+   "address": "https://archive.org/details/experienceandprediction",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Reichenbach 1938, Experience and Prediction, sections 38-39 (archive.org)"
+  },
+  {
+   "id": "F0192",
+   "author": "Descartes",
+   "title": "Meditations III and V",
+   "date": "1641",
+   "kind": "",
+   "address": "https://archive.org/details/philosophicalwor01desc",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Descartes 1641, Meditations III and V (Haldane and Ross, volume I; Adam and Tannery, volume VII; archive.org)"
+  },
+  {
+   "id": "F0193",
+   "author": "Arnauld",
+   "title": "Fourth Objections",
+   "date": "1641",
+   "kind": "",
+   "address": "https://archive.org/details/philosophicalwor017682mbp",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Arnauld 1641, Fourth Objections to the Meditations (Haldane and Ross, volume II; Adam and Tannery, volume VII; archive.org)"
+  },
+  {
+   "id": "F0194",
+   "author": "Descartes",
+   "title": "Second and Fourth Replies",
+   "date": "1641",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Descartes 1641, Second and Fourth Replies (Haldane and Ross, volume II; Adam and Tannery, volume VII; archive.org)"
+  },
+  {
+   "id": "F0195",
+   "author": "Mises",
+   "title": "Economic Calculation in the Socialist Commonwealth",
+   "date": "1920",
+   "kind": "",
+   "address": "https://archive.org/details/in.ernet.dli.2015.274950",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Mises 1920, Economic Calculation in the Socialist Commonwealth (in Hayek, ed., Collectivist Economic Planning, 1935; archive.org)"
+  },
+  {
+   "id": "F0196",
+   "author": "Hayek",
+   "title": "The Use of Knowledge in Society",
+   "date": "1945",
+   "kind": "",
+   "address": "https://www.econlib.org/library/Essays/hykKnw.html",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Hayek 1945, The Use of Knowledge in Society, American Economic Review 35 (https://www.econlib.org/library/Essays/hykKnw.html)"
+  },
+  {
+   "id": "F0197",
+   "author": "Lange",
+   "title": "On the Economic Theory of Socialism",
+   "date": "1938",
+   "kind": "",
+   "address": "https://archive.org/details/in.ernet.dli.2015.263328",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Lange 1938, On the Economic Theory of Socialism (in Lippincott, ed.; archive.org)"
+  },
+  {
+   "id": "F0198",
+   "author": "Taylor",
+   "title": "The Guidance of Production in a Socialist State",
+   "date": "1929",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Taylor 1929, The Guidance of Production in a Socialist State (in Lippincott, ed., 1938; archive.org)"
+  },
+  {
+   "id": "F0199",
+   "author": "Barone",
+   "title": "The Ministry of Production in the Collectivist State",
+   "date": "1908",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Barone 1908, The Ministry of Production in the Collectivist State (in Hayek, ed., 1935; archive.org)"
+  },
+  {
+   "id": "F0200",
+   "author": "Hayek",
+   "title": "The Present State of the Debate",
+   "date": "1935",
+   "kind": "",
+   "address": "",
+   "read": "",
+   "external": "",
+   "opened": "",
+   "register": "Hayek 1935, The Present State of the Debate (in Collectivist Economic Planning; archive.org)"
+  }
+ ],
+ "premises": [
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "refusal",
+   "tag": "legal premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0159",
+     "passage": "art. 1, c. 5"
+    }
+   ],
+   "comment": "law n. 219/2017, art. 1, c. 5 (F0159): every person capable of acting may refuse or interrupt any treatment, also one needed to survive"
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "sedation",
+   "tag": "legal premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0159",
+     "passage": "art. 2, c. 2"
+    }
+   ],
+   "comment": "law n. 219/2017, art. 2, c. 2 (F0159): in the presence of suffering refractory to treatment the physician may use deep continuous palliative sedation in association with pain therapy, with the patient's consent (MayBeSedated p: that sedation may be given to p)"
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "capacity",
+   "tag": "Court's premise; interpretive premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "full capacity to decide freely counts as capacity to act under law n. 219/2017 (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "refractory",
+   "tag": "Court's premise; interpretive premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3, quoting 207/2018"
+    }
+   ],
+   "comment": "the court reads art. 2, c. 2 as also covering the suffering caused by the patient's lawful refusal of life support; as formalized: for a person kept alive by it, who may refuse it and asks for its interruption, refractory suffering is taken to be present, and that the interruption causes it is assumed inside the premise: RECONSTRUCTED (242/2019, par. 2.3, quoting 207/2018, F0156)"
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "lawfulDeath",
+   "tag": "Court's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "if a person kept alive by life support may refuse it, and the sedation may be given whenever the person asks for the interruption and consents to the sedation, then the law already allows the person to take the decision to accept death by that request, with binding effect on third parties (MayChooseDeath p) (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "(unnamed 6: Irreversible)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "(unnamed 7: Intolerable)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "(unnamed 8: Sustained)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0124",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.law219_step",
+   "premise": "(unnamed 9: Capable)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "lawful",
+   "tag": "Court's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "the conclusion of A0124: in the four conditions the law already allows the decision to accept death (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "ratio",
+   "tag": "Court's premise; interpretive premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "equal treatment: if the value of life does not exclude respecting that decision, it does not require an absolute criminal ban on aid (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "limits",
+   "tag": "Court's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "in the four conditions the absolute ban limits the patient's freedom of self-determination in the choice of therapies (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "test",
+   "tag": "Court's premise; interpretive premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0157",
+     "passage": "par. 9"
+    }
+   ],
+   "comment": "an absolute ban that limits that freedom without being required by the protection of another constitutional interest is unconstitutional in that part (207/2018, par. 9, F0157)"
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "(unnamed 5: Irreversible)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "(unnamed 6: Intolerable)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "(unnamed 7: Sustained)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0125",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.unconstitutional_in_part",
+   "premise": "(unnamed 8: Capable)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0126",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.state_position",
+   "premise": "reserved",
+   "tag": "Avvocatura's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "Ritenuto in fatto, par. 2"
+    }
+   ],
+   "comment": "the execution of the decision to end one's life must stay with the person alone, for every person capable of deciding (242/2019, Ritenuto in fatto, par. 2, F0156)"
+  },
+  {
+   "argument": "A0126",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.state_position",
+   "premise": "rethink",
+   "tag": "Avvocatura's premise; interpretive premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "Ritenuto in fatto, par. 2"
+    }
+   ],
+   "comment": "a reconstruction, not a sentence of the ruling: what must stay with the person alone may not be done with the help of others, so the ban on aid is required; the ruling reports the Avvocatura's conclusion as the ban being intrinsically reasonable (242/2019, Ritenuto in fatto, par. 2, F0156)"
+  },
+  {
+   "argument": "A0126",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.state_position",
+   "premise": "(unnamed 3: Irreversible)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0126",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.state_position",
+   "premise": "(unnamed 4: Intolerable)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0126",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.state_position",
+   "premise": "(unnamed 5: Sustained)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0126",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.state_position",
+   "premise": "(unnamed 6: Capable)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0127",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.court_vs_indisponibility",
+   "premise": "caseA",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "the person in the case before the referring court met the four conditions, as the court found (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0127",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.court_vs_indisponibility",
+   "premise": "lawful",
+   "tag": "Court's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "the conclusion of A0124 (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0127",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.court_vs_indisponibility",
+   "premise": "ratio",
+   "tag": "Court's premise; interpretive premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "equal treatment, as in A0125 (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0127",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.court_vs_indisponibility",
+   "premise": "indisponible",
+   "tag": "moral premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "Ritenuto in fatto, par. 1"
+    }
+   ],
+   "comment": "life is an indisponible good: its value requires an absolute ban on aid to suicide for every person (the principle of \"indisponibilita' della vita\" the referring court ascribes to the 1930 text, as reported in 242/2019, Ritenuto in fatto, par. 1, F0156)"
+  },
+  {
+   "argument": "A0128",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.strong_indisponibility_vs_law219",
+   "premise": "caseA",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "the person in the case before the referring court met the four conditions, as the court found (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0128",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.strong_indisponibility_vs_law219",
+   "premise": "lawful",
+   "tag": "Court's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "par. 2.3"
+    }
+   ],
+   "comment": "the conclusion of A0124 (242/2019, par. 2.3, F0156)"
+  },
+  {
+   "argument": "A0128",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.strong_indisponibility_vs_law219",
+   "premise": "strongIndisponible",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0156",
+     "passage": "Ritenuto in fatto, par. 1"
+    }
+   ],
+   "comment": "RECONSTRUCTED: strong reading of \"life is an indisponible good\": no person may lawfully take the decision to accept death, by any means (242/2019, Ritenuto in fatto, par. 1, F0156)"
+  },
+  {
+   "argument": "A0129",
+   "topic": "rulings",
+   "theorem": "Rulings.Cappato.exemption_scope",
+   "premise": "amended",
+   "tag": "legal premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0158",
+     "passage": "art. 580 c.p."
+    },
+    {
+     "id": "F0156",
+     "passage": "par. 8 and operative part"
+    }
+   ],
+   "comment": "art. 580 c.p. (F0158) as amended by 242/2019, par. 8 and operative part (F0156), for aid given after the publication of the ruling (After p): aid to suicide is punishable unless the four conditions, a decision formed autonomously and freely (FreelyFormed p), the manner of artt. 1 and 2 of law n. 219/2017 (ByLaw219 p) and the verification by a public health structure (Verified p) all hold"
+  },
+  {
+   "argument": "A0130",
+   "topic": "free-will",
+   "theorem": "FreeWill.Consequence.FW1_consequence_argument",
+   "premise": "alpha",
+   "tag": "inference rule, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "Alpha: from \"necessarily p\" infer N p"
+  },
+  {
+   "argument": "A0130",
+   "topic": "free-will",
+   "theorem": "FreeWill.Consequence.FW1_consequence_argument",
+   "premise": "beta",
+   "tag": "inference rule, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "Beta: from N p and N (p -> q) infer N q"
+  },
+  {
+   "argument": "A0130",
+   "topic": "free-will",
+   "theorem": "FreeWill.Consequence.FW1_consequence_argument",
+   "premise": "fixedPast",
+   "tag": "premise, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "no one has, or ever had, any choice about the remote past"
+  },
+  {
+   "argument": "A0130",
+   "topic": "free-will",
+   "theorem": "FreeWill.Consequence.FW1_consequence_argument",
+   "premise": "fixedLaws",
+   "tag": "premise, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "no one has, or ever had, any choice about the laws of nature"
+  },
+  {
+   "argument": "A0130",
+   "topic": "free-will",
+   "theorem": "FreeWill.Consequence.FW1_consequence_argument",
+   "premise": "determinism",
+   "tag": "thesis of determinism, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "necessarily, the remote past and the laws entail P"
+  },
+  {
+   "argument": "A0131",
+   "topic": "free-will",
+   "theorem": "FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration",
+   "premise": "alpha",
+   "tag": "inference rule, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "Alpha"
+  },
+  {
+   "argument": "A0131",
+   "topic": "free-will",
+   "theorem": "FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration",
+   "premise": "beta",
+   "tag": "inference rule, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "Beta"
+  },
+  {
+   "argument": "A0131",
+   "topic": "free-will",
+   "theorem": "FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration",
+   "premise": "hp",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0131",
+   "topic": "free-will",
+   "theorem": "FreeWill.McKayJohnson.FW2_alpha_beta_agglomeration",
+   "premise": "hq",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0131",
+   "topic": "free-will",
+   "theorem": "FreeWill.McKayJohnson.FW2_alpha_valid",
+   "premise": "serial",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "every open act has at least one possible outcome"
+  },
+  {
+   "argument": "A0131",
+   "topic": "free-will",
+   "theorem": "FreeWill.McKayJohnson.FW2_alpha_valid",
+   "premise": "nec",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0132",
+   "topic": "free-will",
+   "theorem": "FreeWill.Deterministic.FW3_beta_valid_box",
+   "premise": "hp",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0132",
+   "topic": "free-will",
+   "theorem": "FreeWill.Deterministic.FW3_beta_valid_box",
+   "premise": "hpq",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0132",
+   "topic": "free-will",
+   "theorem": "FreeWill.Deterministic.FW3_beta_valid_one_outcome",
+   "premise": "unique",
+   "tag": "premise of the reading",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "each act has at most one possible outcome"
+  },
+  {
+   "argument": "A0132",
+   "topic": "free-will",
+   "theorem": "FreeWill.Deterministic.FW3_beta_valid_one_outcome",
+   "premise": "hp",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0132",
+   "topic": "free-will",
+   "theorem": "FreeWill.Deterministic.FW3_beta_valid_one_outcome",
+   "premise": "hpq",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0133",
+   "topic": "free-will",
+   "theorem": "FreeWill.Beta2.FW4_beta2_valid",
+   "premise": "hp",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0133",
+   "topic": "free-will",
+   "theorem": "FreeWill.Beta2.FW4_beta2_valid",
+   "premise": "entails",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0133",
+   "topic": "free-will",
+   "theorem": "FreeWill.Beta2.FW4_repaired_argument",
+   "premise": "beta2",
+   "tag": "inference rule, Finch and Warfield 1998 F0162",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0162",
+     "passage": ""
+    }
+   ],
+   "comment": "Beta 2: from N p and \"necessarily p -> q\" infer N q"
+  },
+  {
+   "argument": "A0133",
+   "topic": "free-will",
+   "theorem": "FreeWill.Beta2.FW4_repaired_argument",
+   "premise": "fixedPastAndLaws",
+   "tag": "premise, Finch and Warfield 1998 F0162",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0162",
+     "passage": ""
+    }
+   ],
+   "comment": "no one has a choice about \"the remote past and the laws\" taken together"
+  },
+  {
+   "argument": "A0133",
+   "topic": "free-will",
+   "theorem": "FreeWill.Beta2.FW4_repaired_argument",
+   "premise": "determinism",
+   "tag": "thesis of determinism, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "necessarily, the remote past and the laws entail P"
+  },
+  {
+   "argument": "A0134",
+   "topic": "free-will",
+   "theorem": "FreeWill.Lewis.FW5_bridge_restores",
+   "premise": "fixedPast",
+   "tag": "premise, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "the remote past is fixed: every act's closest world keeps it"
+  },
+  {
+   "argument": "A0134",
+   "topic": "free-will",
+   "theorem": "FreeWill.Lewis.FW5_bridge_restores",
+   "premise": "noBreak",
+   "tag": "premise, Lewis 1981 F0163",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0163",
+     "passage": ""
+    }
+   ],
+   "comment": "no act is, or causes, a law-breaking event (strong sense)"
+  },
+  {
+   "argument": "A0134",
+   "topic": "free-will",
+   "theorem": "FreeWill.Lewis.FW5_bridge_restores",
+   "premise": "bridge",
+   "tag": "incompatibilist premise, Lewis 1981 F0163",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0163",
+     "passage": ""
+    }
+   ],
+   "comment": "bridge: if an act's closest world breaks a law, the act breaks one"
+  },
+  {
+   "argument": "A0134",
+   "topic": "free-will",
+   "theorem": "FreeWill.Lewis.FW5_bridge_restores",
+   "premise": "determinism",
+   "tag": "thesis of determinism, van Inwagen 1983 F0160",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0160",
+     "passage": ""
+    }
+   ],
+   "comment": "the remote past and the laws entail P"
+  },
+  {
+   "argument": "A0135",
+   "topic": "free-will",
+   "theorem": "FreeWill.Conditional.FW6_lehrer_objection",
+   "premise": "analysis",
+   "tag": "definition, Moore 1912 F0164",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0164",
+     "passage": ""
+    }
+   ],
+   "comment": "the conditional analysis: able to raise exactly when the conditional holds"
+  },
+  {
+   "argument": "A0135",
+   "topic": "free-will",
+   "theorem": "FreeWill.Conditional.FW6_lehrer_objection",
+   "premise": "holds",
+   "tag": "fact of the case, Lehrer 1968 F0166",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0166",
+     "passage": ""
+    }
+   ],
+   "comment": "had the agent chosen to raise, the agent would have raised"
+  },
+  {
+   "argument": "A0135",
+   "topic": "free-will",
+   "theorem": "FreeWill.Conditional.FW6_lehrer_objection",
+   "premise": "needsChoice",
+   "tag": "premise, Lehrer 1968 F0166",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0166",
+     "passage": ""
+    }
+   ],
+   "comment": "one is able to do only what one is able to choose"
+  },
+  {
+   "argument": "A0135",
+   "topic": "free-will",
+   "theorem": "FreeWill.Conditional.FW6_lehrer_objection",
+   "premise": "cannotChoose",
+   "tag": "fact of the case, Lehrer 1968 F0166",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0166",
+     "passage": ""
+    }
+   ],
+   "comment": "the agent is not able to choose to raise"
+  },
+  {
+   "argument": "A0136",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Marginal.amc_dilemma",
+   "premise": "consistency",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "consistency: equal degree of P, equal moral status"
+  },
+  {
+   "argument": "A0136",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Marginal.amc_dilemma",
+   "premise": "sameDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    },
+    {
+     "id": "F0168",
+     "passage": ""
+    }
+   ],
+   "comment": "some human has P to the same degree as some animal (F0167 sec. 1.3.1, F0168: the argument's premise as they state it, not measured here)"
+  },
+  {
+   "argument": "A0136",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Marginal.amc_threshold_gives_consistency",
+   "premise": "dependsOnP",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "status depends on P alone: x has it exactly when its degree of P reaches t"
+  },
+  {
+   "argument": "A0136",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Marginal.amc_threshold_gives_consistency",
+   "premise": "(unnamed 2)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_protects_every_human",
+   "premise": "routes",
+   "tag": "Cohen's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_protects_every_human",
+   "premise": "humanNorm",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the norm of the human species reaches the threshold (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_protects_every_human",
+   "premise": "human",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "x is a member of the human species"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_rejects_consistency",
+   "premise": "routes",
+   "tag": "Cohen's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_rejects_consistency",
+   "premise": "onlyRoutes",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_rejects_consistency",
+   "premise": "humanNorm",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the norm of the human species reaches the threshold (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_rejects_consistency",
+   "premise": "animalNorm",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the norm of the animal's species is below the threshold (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_rejects_consistency",
+   "premise": "sameDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree of P, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_rejects_consistency",
+   "premise": "lowDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree of P, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_splits_equal_degree",
+   "premise": "routes",
+   "tag": "Cohen's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "status if the being's own degree of P or the norm of its kind reaches t (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_splits_equal_degree",
+   "premise": "onlyRoutes",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_splits_equal_degree",
+   "premise": "humanNorm",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the norm of the human species reaches the threshold (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_splits_equal_degree",
+   "premise": "animalNorm",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the norm of the animal's species is below the threshold (F0168 sec. 5.4: \"most animals still lack FMS\")"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_splits_equal_degree",
+   "premise": "sameDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "the human has P to the same degree as the animal (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0137",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Kind.kind_view_splits_equal_degree",
+   "premise": "lowDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "that degree is below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_status_moves_with_norm",
+   "premise": "onlyRoutes1",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: before the change of the species norm, the kind-based routes are the only routes (A0137)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_status_moves_with_norm",
+   "premise": "routes2",
+   "tag": "Cohen's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_status_moves_with_norm",
+   "premise": "lowDegree",
+   "tag": "fact, stipulated",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the being's own degree of P is below t, and the same in both situations (McMahan's example, as reported in F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_status_moves_with_norm",
+   "premise": "before",
+   "tag": "fact, stipulated",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the species norm is below t before the change (McMahan's example, as reported in F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_status_moves_with_norm",
+   "premise": "after",
+   "tag": "fact, stipulated",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "and reaches t after it (McMahan's example, as reported in F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_vs_own_properties",
+   "premise": "onlyRoutes1",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: before the change, the kind-based routes are the only routes (A0137)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_vs_own_properties",
+   "premise": "routes2",
+   "tag": "Cohen's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "after the change, status if the own degree or the species norm reaches t (F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_vs_own_properties",
+   "premise": "lowDegree",
+   "tag": "fact, stipulated",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the case: own degree below t, species norm below t before and at t after (McMahan's example, as reported in F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_vs_own_properties",
+   "premise": "before",
+   "tag": "fact, stipulated",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the case: own degree below t, species norm below t before and at t after (McMahan's example, as reported in F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_vs_own_properties",
+   "premise": "after",
+   "tag": "fact, stipulated",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.4"
+    }
+   ],
+   "comment": "the case: own degree below t, species norm below t before and at t after (McMahan's example, as reported in F0168 sec. 5.4)"
+  },
+  {
+   "argument": "A0138",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.KindObjection.kind_view_vs_own_properties",
+   "premise": "ownProperties",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "status depends on the being itself: it does not change when only others change"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_rejects_consistency",
+   "premise": "routes",
+   "tag": "Kittay's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.5"
+    }
+   ],
+   "comment": "status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5 attributes the relation to Kittay; the capacity route is the other disjunct of the accounts of that section)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_rejects_consistency",
+   "premise": "onlyRoutes",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_rejects_consistency",
+   "premise": "humanRelated",
+   "tag": "fact, stipulated",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "only the human stands in the relation"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_rejects_consistency",
+   "premise": "animalUnrelated",
+   "tag": "fact, stipulated",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "only the human stands in the relation"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_rejects_consistency",
+   "premise": "sameDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree of P, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_rejects_consistency",
+   "premise": "lowDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree of P, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_splits_equal_degree",
+   "premise": "routes",
+   "tag": "Kittay's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.5"
+    }
+   ],
+   "comment": "status if the degree of P reaches t or the being stands in the relation (F0168 sec. 5.5 attributes the relation to Kittay; the capacity route is the other disjunct of the accounts of that section)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_splits_equal_degree",
+   "premise": "onlyRoutes",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: these are the only routes to the status (exhaustiveness, added here)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_splits_equal_degree",
+   "premise": "humanRelated",
+   "tag": "fact, stipulated",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the human stands in the relation (is someone's child)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_splits_equal_degree",
+   "premise": "animalUnrelated",
+   "tag": "fact, stipulated",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the animal does not stand in it"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_splits_equal_degree",
+   "premise": "sameDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree of P, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0139",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Relational.relational_view_splits_equal_degree",
+   "premise": "lowDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree of P, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_covers_infant",
+   "premise": "routes",
+   "tag": "moral premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.2"
+    }
+   ],
+   "comment": "status if the actual or the potential degree of P reaches t (F0168 sec. 5.2)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_covers_infant",
+   "premise": "onlyRoutes",
+   "tag": "moral premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.2"
+    }
+   ],
+   "comment": "these are the only routes to the status: the necessary half of the potentiality account, which F0168 sec. 5.2 states as necessary and sufficient"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_covers_infant",
+   "premise": "infantPotential",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.2"
+    }
+   ],
+   "comment": "the infant will develop P to the threshold (F0168 sec. 5.2)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_covers_infant",
+   "premise": "animalPotential",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.2"
+    }
+   ],
+   "comment": "the animal will not (F0168 sec. 5.2)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_covers_infant",
+   "premise": "sameDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree now, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_covers_infant",
+   "premise": "lowDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree now, below the threshold (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_vs_every_human",
+   "premise": "onlyRoutes",
+   "tag": "moral premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.2"
+    }
+   ],
+   "comment": "actual or potential P reaching t are the only routes to the status: the necessary half of the potentiality account, which F0168 sec. 5.2 states as necessary and sufficient"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_vs_every_human",
+   "premise": "permanent",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.2"
+    }
+   ],
+   "comment": "the impairment is permanent: no potential beyond the present degree (F0168 sec. 5.2)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_vs_every_human",
+   "premise": "lowDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.2"
+    }
+   ],
+   "comment": "the present degree is below the threshold (F0168 sec. 5.2)"
+  },
+  {
+   "argument": "A0140",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Potentiality.potentiality_vs_every_human",
+   "premise": "everyHuman",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "every human, so this one, has the status"
+  },
+  {
+   "argument": "A0141",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Singer.singer_reply_vs_split_verdicts",
+   "premise": "ownCapacities",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0175",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED, stronger than Singer's equal consideration (F0175): equal degree of P, equal status"
+  },
+  {
+   "argument": "A0141",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Singer.singer_reply_vs_split_verdicts",
+   "premise": "sameDegree",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.3.1"
+    }
+   ],
+   "comment": "equal degree of P (F0167 sec. 1.3.1)"
+  },
+  {
+   "argument": "A0141",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Singer.singer_reply_vs_split_verdicts",
+   "premise": "humanStatus",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the verdict of the kind-based and relational views: the human has the status"
+  },
+  {
+   "argument": "A0141",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.Singer.singer_reply_vs_split_verdicts",
+   "premise": "animalNoStatus",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "and the animal has not"
+  },
+  {
+   "argument": "A0142",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.CrossDomain.same_threshold_both_domains",
+   "premise": "criterion",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the capacity criterion of the abortion domain: status exactly when P reaches t"
+  },
+  {
+   "argument": "A0142",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.CrossDomain.same_threshold_both_domains",
+   "premise": "embryoLow",
+   "tag": "fact, stipulated",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "for P = sentience the early embryo is below the threshold (the premise of a sentience criterion in the abortion domain)"
+  },
+  {
+   "argument": "A0142",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.CrossDomain.same_threshold_both_domains",
+   "premise": "animalHigh",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0167",
+     "passage": "sec. 1.4"
+    }
+   ],
+   "comment": "for P = sentience the animal reaches the threshold (F0167 sec. 1.4)"
+  },
+  {
+   "argument": "A0142",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.CrossDomain.same_threshold_newborn",
+   "premise": "criterion",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the capacity criterion: status exactly when P reaches t"
+  },
+  {
+   "argument": "A0142",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.CrossDomain.same_threshold_newborn",
+   "premise": "newbornLow",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0168",
+     "passage": "sec. 5.1"
+    }
+   ],
+   "comment": "the newborn is below the threshold for P = sophisticated cognitive capacities (F0168 sec. 5.1; abortion M3)"
+  },
+  {
+   "argument": "A0142",
+   "topic": "animal-ethics",
+   "theorem": "AnimalEthics.CrossDomain.same_threshold_newborn",
+   "premise": "newbornStatus",
+   "tag": "moral premise",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the newborn has the status"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_law_against_popular_will",
+   "premise": "rejected",
+   "tag": "fact",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "in the 2011 referendum the voters rejected nuclear power (F0176, 2026; no source given)"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_law_against_popular_will",
+   "premise": "noVote",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "no popular vote on nuclear power since 2011: \"l'ultima volta nel 2011\" (F0176, 2026)"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_law_against_popular_will",
+   "premise": "law",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    },
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "the 2026 law reintroduces nuclear power (F0176 and F0177, 2026, both report the final vote)"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_law_against_popular_will",
+   "premise": "stands",
+   "tag": "Ambrosi's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED (implicit): a rejection by referendum stays the popular will until a new popular vote"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_law_against_popular_will",
+   "premise": "against",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "a law that reintroduces what is still the popular will's rejection goes against the popular will"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_readings_inconsistent",
+   "premise": "rejected",
+   "tag": "fact",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "in the 2011 referendum the voters rejected nuclear power (F0176, 2026; no source given)"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_readings_inconsistent",
+   "premise": "noVote",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "no popular vote on nuclear power since 2011 (F0176, 2026)"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_readings_inconsistent",
+   "premise": "stands",
+   "tag": "Ambrosi's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED (implicit): the rejection stands until a new vote"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_readings_inconsistent",
+   "premise": "fear",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_readings_inconsistent",
+   "premise": "noStand",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_reply_not_against",
+   "premise": "fear",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_reply_not_against",
+   "premise": "noStand",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will"
+  },
+  {
+   "argument": "A0143",
+   "topic": "editorials",
+   "theorem": "Editorials.Referendum.N1_reply_not_against",
+   "premise": "onlyIf",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the law goes against the popular will only if the rejection still stands"
+  },
+  {
+   "argument": "A0144",
+   "topic": "editorials",
+   "theorem": "Editorials.Delay.N2_delay_acceptable",
+   "premise": "dates",
+   "tag": "fact",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "first reactor in 2033, at most 2034: the schedule as reported by F0177 (2026)"
+  },
+  {
+   "argument": "A0144",
+   "topic": "editorials",
+   "theorem": "Editorials.Delay.N2_delay_acceptable",
+   "premise": "horizon",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: an eight-year horizon is acceptable for the goal"
+  },
+  {
+   "argument": "A0144",
+   "topic": "editorials",
+   "theorem": "Editorials.Delay.N2_delay_too_long",
+   "premise": "dates",
+   "tag": "fact",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "first reactor no earlier than 2034, eight years after the law: the minister's estimate quoted by F0176 (2026)"
+  },
+  {
+   "argument": "A0144",
+   "topic": "editorials",
+   "theorem": "Editorials.Delay.N2_delay_too_long",
+   "premise": "horizon",
+   "tag": "Ambrosi's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: the acceptable horizon for the goal is under eight years"
+  },
+  {
+   "argument": "A0145",
+   "topic": "editorials",
+   "theorem": "Editorials.Sufficiency.N3_no_nuclear_needed",
+   "premise": "available",
+   "tag": "fact",
+   "status": "fact without a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "renewables are available when needed thanks to storage and smart grids (F0176, 2026; no source given)"
+  },
+  {
+   "argument": "A0145",
+   "topic": "editorials",
+   "theorem": "Editorials.Sufficiency.N3_no_nuclear_needed",
+   "premise": "volume",
+   "tag": "Ambrosi's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED (implicit): non-nuclear low-carbon supply with storage covers demand"
+  },
+  {
+   "argument": "A0146",
+   "topic": "editorials",
+   "theorem": "Editorials.Demand.N4_nuclear_needed",
+   "premise": "demand",
+   "tag": "fact",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "demand in 2035 is 391 TWh per year: Terna, \"Adeguatezza Italia\", as cited by F0177 (2026); not checked here"
+  },
+  {
+   "argument": "A0146",
+   "topic": "editorials",
+   "theorem": "Editorials.Demand.N4_nuclear_needed",
+   "premise": "solarShort",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "solar alone does not cover demand (F0177, 2026; no figure given)"
+  },
+  {
+   "argument": "A0146",
+   "topic": "editorials",
+   "theorem": "Editorials.Demand.N4_nuclear_needed",
+   "premise": "solarInMix",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "solar is part of the non-nuclear mix"
+  },
+  {
+   "argument": "A0146",
+   "topic": "editorials",
+   "theorem": "Editorials.Demand.N4_nuclear_needed",
+   "premise": "mixShort",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED as a bound on annual totals: the whole non-nuclear mix does not cover demand (F0177, 2026; no figure given)"
+  },
+  {
+   "argument": "A0146",
+   "topic": "editorials",
+   "theorem": "Editorials.Demand.N4_nuclear_needed",
+   "premise": "(unnamed 5)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_disputed_premises_decide",
+   "premise": "demand",
+   "tag": "fact",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    },
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "demand in 2035 is 391 TWh: Terna as cited by F0177 (2026); not contested by F0176"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_disputed_premises_decide",
+   "premise": "dates",
+   "tag": "fact",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    },
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "the first reactor in 2034, eight years after the law: inside the ranges of F0176 and F0177 (2026)"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_horizon_inconsistent",
+   "premise": "hA",
+   "tag": "Ambrosi's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: the acceptable horizon for emission cuts is under eight years (F0176, 2026)"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_horizon_inconsistent",
+   "premise": "hS",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: an eight-year horizon is acceptable for a supply without fossil fuels (F0177, 2026)"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_horizon_inconsistent",
+   "premise": "sameHorizon",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED, a comparison premise: the two horizons are one and the same"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_sufficiency_inconsistent",
+   "premise": "volume",
+   "tag": "Ambrosi's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0176",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: non-nuclear supply covers demand, annual totals (F0176, 2026; no year or figure given)"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_sufficiency_inconsistent",
+   "premise": "mixShort",
+   "tag": "Sola's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0177",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: the non-nuclear mix does not cover demand (F0177, 2026; no figure given)"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_sufficiency_inconsistent",
+   "premise": "sameDemand",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED, a comparison premise: the two pieces speak of the same year and the same demand"
+  },
+  {
+   "argument": "A0147",
+   "topic": "editorials",
+   "theorem": "Editorials.Disagreement.N5_sufficiency_inconsistent",
+   "premise": "sameSupply",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED, a comparison premise: and of the same non-nuclear supply"
+  },
+  {
+   "argument": "A0149",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO1_with_bridge",
+   "premise": "being",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.27"
+    }
+   ],
+   "comment": "a God exists (a premise of the systems Hume describes, T 3.1.1.27, F0178; not asserted here)"
+  },
+  {
+   "argument": "A0149",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO1_with_bridge",
+   "premise": "observation",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.27"
+    }
+   ],
+   "comment": "the act has the observed feature (one of the \"observations concerning human affairs\", T 3.1.1.27, F0178)"
+  },
+  {
+   "argument": "A0149",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO1_with_bridge",
+   "premise": "bridge",
+   "tag": "moral premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: if a God exists, every act with that feature ought to be done"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_hume_not_by_reason",
+   "premise": "twoKinds",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.18"
+    }
+   ],
+   "comment": "what reason perceives is a relation or a matter of fact discoverable by the understanding (NonMoral), two operations and no third (T 3.1.1.18, F0178); the clause \"or is deduced from one\" is RECONSTRUCTED and makes the premise weaker"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_hume_not_by_reason",
+   "premise": "newRelation",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.26-27"
+    }
+   ],
+   "comment": "a moral claim is not itself such a relation or matter of fact (T 3.1.1.26-27, F0178, where vice is a matter of fact only as \"the object of feeling, not of reason\")"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_hume_not_by_reason",
+   "premise": "noDeduction",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.27"
+    }
+   ],
+   "comment": "no moral claim is deduced from such relations or matters of fact (T 3.1.1.27, F0178, where it \"seems altogether inconceivable\")"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_hume_not_by_reason",
+   "premise": "(unnamed 4: Moral)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_reid_by_reason",
+   "premise": "selfEvident",
+   "tag": "Reid's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0179",
+     "passage": "essay V, ch. VII"
+    }
+   ],
+   "comment": "the first principles of morals are self-evident, perceived without deduction, and it is by reason that we judge of what we ought to do (essay V, ch. VII, F0179)"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_reid_by_reason",
+   "premise": "deduced",
+   "tag": "Reid's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0179",
+     "passage": "essay V, ch. VII"
+    }
+   ],
+   "comment": "a moral claim that is not a first principle is deduced from one (essay V, ch. VII, F0179)"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_reid_by_reason",
+   "premise": "carries",
+   "tag": "inference rule",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: what is deduced from a claim perceived by reason is perceived by reason"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_reid_by_reason",
+   "premise": "(unnamed 4: Moral)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_where_they_part",
+   "premise": "twoKinds",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.18"
+    }
+   ],
+   "comment": "as in IO2_hume_not_by_reason (T 3.1.1.18, F0178)"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_where_they_part",
+   "premise": "newRelation",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.26-27"
+    }
+   ],
+   "comment": "as in IO2_hume_not_by_reason (T 3.1.1.26-27, F0178)"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_where_they_part",
+   "premise": "noDeduction",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0178",
+     "passage": "T 3.1.1.27"
+    }
+   ],
+   "comment": "as in IO2_hume_not_by_reason (T 3.1.1.27, F0178); Reid grants it for first principles"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_where_they_part",
+   "premise": "selfEvident",
+   "tag": "Reid's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0179",
+     "passage": "essay V, ch. VII"
+    }
+   ],
+   "comment": "as in IO2_reid_by_reason (essay V, ch. VII, F0179)"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_where_they_part",
+   "premise": "first",
+   "tag": "Reid's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0179",
+     "passage": "essay V, ch. VII"
+    }
+   ],
+   "comment": "this claim is a first principle of morals (essay V, ch. VII, F0179)"
+  },
+  {
+   "argument": "A0150",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO2_where_they_part",
+   "premise": "moral",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "a first principle of morals is a moral claim"
+  },
+  {
+   "argument": "A0151",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO3_barrier",
+   "premise": "satisfiable",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0180",
+     "passage": "condition (a) of Theorem 5"
+    }
+   ],
+   "comment": "the premises X can be true together (condition (a) of Theorem 5, F0180)"
+  },
+  {
+   "argument": "A0151",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO3_barrier",
+   "premise": "preserved",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0180",
+     "passage": "condition (c) of Theorem 5"
+    }
+   ],
+   "comment": "every premise in X is preserved by R (condition (c) of Theorem 5, F0180)"
+  },
+  {
+   "argument": "A0151",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO3_barrier",
+   "premise": "fragile",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0180",
+     "passage": "condition (b) of Theorem 5"
+    }
+   ],
+   "comment": "the conclusion A is fragile under R (condition (b) of Theorem 5, F0180)"
+  },
+  {
+   "argument": "A0151",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO3_facts_never_give_ought",
+   "premise": "satisfiable",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the premises X can be true together"
+  },
+  {
+   "argument": "A0151",
+   "topic": "is-ought",
+   "theorem": "IsOught.Hume.IO3_facts_never_give_ought",
+   "premise": "factual",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "every premise in X is a fact sentence"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_brave_officer",
+   "premise": "reaches",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.16 and 17"
+    }
+   ],
+   "comment": "as in SP1_general_is_boy (Essay II.xxvii.16 and 17, F0184)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_brave_officer",
+   "premise": "noFurther",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.17 and 21"
+    }
+   ],
+   "comment": "as in SP1_general_is_not_boy (Essay II.xxvii.17 and 21, F0184)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_brave_officer",
+   "premise": "reidStep",
+   "tag": "Reid's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "as in SP1_general_is_boy (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_brave_officer",
+   "premise": "officerRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "as in SP1_general_is_boy (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_brave_officer",
+   "premise": "generalRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "as in SP1_general_is_boy (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_brave_officer",
+   "premise": "forgotten",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "as in SP1_general_is_not_boy (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_general_is_boy",
+   "premise": "reaches",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.17"
+    }
+   ],
+   "comment": "whoever is, or can become, conscious of an action of y is the same person as y (Essay II.xxvii.17, F0184: \"That with which the consciousness of this present thinking thing CAN join itself, makes the same person\"; II.xxvii.16: \"whatever has the consciousness of present and past actions, is the same person to whom they both belong\")"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_general_is_boy",
+   "premise": "reidStep",
+   "tag": "Reid's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "if the general is the same person as the officer and the officer as the boy, the general is the same person as the boy (Reid 1785, F0185: \"Whence it follows, if there be any truth in logic, that the general is the same person with him who was flogged at school\")"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_general_is_boy",
+   "premise": "officerRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the officer is conscious of the boy's flogging (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_general_is_boy",
+   "premise": "generalRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the general is conscious of the officer's taking the standard (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_general_is_not_boy",
+   "premise": "noFurther",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.21"
+    }
+   ],
+   "comment": "x is the same person as y only if x is, or can become, conscious of y's actions (Essay II.xxvii.21, F0184: personal identity cannot \"reach any further than that does\"; II.xxvii.17: \"as far as that consciousness reaches, and no further\")"
+  },
+  {
+   "argument": "A0153",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP1_general_is_not_boy",
+   "premise": "forgotten",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the general \"had absolutely lost the consciousness\" of the boy's flogging (Reid 1785, F0185), read here as: he is not, and cannot become, conscious of it"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_direct_limit_fails",
+   "premise": "chainReaches",
+   "tag": "Grice's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0188",
+     "passage": ""
+    }
+   ],
+   "comment": "as in SP2_general_is_boy_by_chain (Grice 1941, F0188)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_direct_limit_fails",
+   "premise": "officerRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the officer is conscious of the boy's flogging (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_direct_limit_fails",
+   "premise": "generalRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the general is conscious of the officer's taking the standard (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_direct_limit_fails",
+   "premise": "forgotten",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the general had lost the consciousness of the boy's flogging (Reid 1785, F0185), read here as: he is not, and cannot become, conscious of it"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_general_is_boy_by_chain",
+   "premise": "chainReaches",
+   "tag": "Grice's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0188",
+     "passage": ""
+    },
+    {
+     "id": "F0187",
+     "passage": ""
+    }
+   ],
+   "comment": "whoever is linked to y by a chain of memories is the same person as y (Grice 1941, F0188, his \"preliminary shot\", later amended: in a series of states not belonging to one person \"this will not be the case\"; also reported in SEP 2023, F0187)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_general_is_boy_by_chain",
+   "premise": "officerRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the officer is conscious of the boy's flogging (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_general_is_boy_by_chain",
+   "premise": "generalRecalls",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0185",
+     "passage": ""
+    }
+   ],
+   "comment": "the general is conscious of the officer's taking the standard (Reid 1785, F0185)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_transitivity_follows",
+   "premise": "chainReaches",
+   "tag": "Grice's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0188",
+     "passage": ""
+    }
+   ],
+   "comment": "as in SP2_general_is_boy_by_chain (Grice 1941, F0188)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_transitivity_follows",
+   "premise": "chainNoFurther",
+   "tag": "Grice's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0188",
+     "passage": ""
+    }
+   ],
+   "comment": "x is the same person as y only if x is y itself or a chain of memories leads from x back to y (Grice 1941, F0188, his \"preliminary shot\", later amended: \"in a series of total temporary states belonging to one person, every t.t.s. [...] will contain as an element a memory of some experience which is an element in the temporally preceding member of the series\")"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_transitivity_follows",
+   "premise": "(unnamed 3: Same)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_transitivity_follows",
+   "premise": "(unnamed 4: Same)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_unrecalled_stage",
+   "premise": "chainNoFurther",
+   "tag": "Grice's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0188",
+     "passage": ""
+    }
+   ],
+   "comment": "as in SP2_transitivity_follows (Grice 1941, F0188)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_unrecalled_stage",
+   "premise": "unrecalled",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0187",
+     "passage": ""
+    }
+   ],
+   "comment": "no stage, the sleeper included, is or can become conscious of anything the sleeper does or feels (dreamless sleep, SEP \"Personal Identity\" 2023, F0187)"
+  },
+  {
+   "argument": "A0154",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP2_unrecalled_stage",
+   "premise": "(unnamed 3: Same)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_presumption",
+   "premise": "presumption",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.20"
+    }
+   ],
+   "comment": "whoever is the same man is the same person (the presumption Locke reports, \"the same man being presumed to be the same person\", Essay II.xxvii.20, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_presumption",
+   "premise": "manReaches",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.6"
+    }
+   ],
+   "comment": "as in SP3_same_man_other_person (Essay II.xxvii.6, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_presumption",
+   "premise": "noFurther",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.17 and 21"
+    }
+   ],
+   "comment": "as in SP3_same_man_other_person (Essay II.xxvii.17 and 21, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_presumption",
+   "premise": "sameLife",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.20"
+    }
+   ],
+   "comment": "as in SP3_same_man_other_person (Essay II.xxvii.20, F0184); the clause on the life is RECONSTRUCTED"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_presumption",
+   "premise": "forgotten",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.20"
+    }
+   ],
+   "comment": "as in SP3_same_man_other_person (Essay II.xxvii.20, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_prince_in_cobbler",
+   "premise": "reaches",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.16 and 17"
+    }
+   ],
+   "comment": "whoever is, or can become, conscious of an action of y is the same person as y (Essay II.xxvii.16 and 17, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_prince_in_cobbler",
+   "premise": "manNoFurther",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.6"
+    }
+   ],
+   "comment": "x is the same man as y only if x shares the same continued life of the same organized body (Essay II.xxvii.6, F0184: \"in nothing but a participation of the same continued life\")"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_prince_in_cobbler",
+   "premise": "carries",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.15"
+    }
+   ],
+   "comment": "the one after the exchange has \"the consciousness of the prince's past life\" (Essay II.xxvii.15, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_prince_in_cobbler",
+   "premise": "otherLife",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.15"
+    }
+   ],
+   "comment": "the one after the exchange does not share the continued life of the prince's body (Essay II.xxvii.15, F0184, speaks of the body only; the clause on the life is RECONSTRUCTED)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_same_man_other_person",
+   "premise": "manReaches",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.6"
+    }
+   ],
+   "comment": "whoever shares the same continued life of the same organized body is the same man (Essay II.xxvii.6, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_same_man_other_person",
+   "premise": "noFurther",
+   "tag": "Locke's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.17 and 21"
+    }
+   ],
+   "comment": "x is the same person as y only if x is, or can become, conscious of y's actions (Essay II.xxvii.17 and 21, F0184)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_same_man_other_person",
+   "premise": "sameLife",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.20"
+    }
+   ],
+   "comment": "the one who has forgotten shares the continued life of the one who acted (Essay II.xxvii.20, F0184, says only that \"I\" is applied to \"the MAN only\"; the clause on the life is RECONSTRUCTED from II.xxvii.6)"
+  },
+  {
+   "argument": "A0155",
+   "topic": "personal-identity",
+   "theorem": "PersonalIdentity.Locke.SP3_same_man_other_person",
+   "premise": "forgotten",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0184",
+     "passage": "Essay II.xxvii.20"
+    }
+   ],
+   "comment": "the memory is lost \"beyond a possibility of retrieving\" (Essay II.xxvii.20, F0184)"
+  },
+  {
+   "argument": "A0156",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN1_uniformity_for_every_feature",
+   "premise": "everyFeature",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: the widest reading of uniformity, for every pair of features whatever: if some Q has been observed, and every observed Q was P, then every unobserved Q is P (no author read here states it)"
+  },
+  {
+   "argument": "A0156",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN1_uniformity_for_every_feature",
+   "premise": "seen",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "the case of Enquiry 4.16"
+    }
+   ],
+   "comment": "something has been observed (the case of Enquiry 4.16, F0190)"
+  },
+  {
+   "argument": "A0156",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN1_uniformity_for_every_feature",
+   "premise": "unseen",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "the case of Enquiry 4.16"
+    }
+   ],
+   "comment": "something has not been observed (the case of Enquiry 4.16, F0190)"
+  },
+  {
+   "argument": "A0156",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN1_with_uniformity",
+   "premise": "experience",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.16"
+    }
+   ],
+   "comment": "every loaf observed so far, with these sensible qualities, nourished (Enquiry 4.16, F0190: \"The bread, which I formerly eat, nourished me\")"
+  },
+  {
+   "argument": "A0156",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN1_with_uniformity",
+   "premise": "uniformity",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0189",
+     "passage": "Treatise 1.3.6.4"
+    }
+   ],
+   "comment": "if the observed cases with these qualities had this effect, the unobserved ones have it too; the principle Hume says reason \"wou'd proceed upon\" (Treatise 1.3.6.4, F0189), applied to one pair of features; he does not assert it as proved"
+  },
+  {
+   "argument": "A0156",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN1_with_uniformity",
+   "premise": "alike",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.16"
+    }
+   ],
+   "comment": "the new loaf has the same sensible qualities (Enquiry 4.16, F0190)"
+  },
+  {
+   "argument": "A0156",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN1_with_uniformity",
+   "premise": "untried",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.16"
+    }
+   ],
+   "comment": "the new loaf has not been observed (Enquiry 4.16, F0190)"
+  },
+  {
+   "argument": "A0157",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN2_no_argument_for_uniformity",
+   "premise": "twoKinds",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.18"
+    }
+   ],
+   "comment": "every argument is demonstrative or from experience (Enquiry 4.18, F0190: \"All reasonings may be divided into two kinds\"; 4.19 on the second kind)"
+  },
+  {
+   "argument": "A0157",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN2_no_argument_for_uniformity",
+   "premise": "conceivable",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0189",
+     "passage": "Treatise 1.3.6.5"
+    },
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.18"
+    }
+   ],
+   "comment": "a change in the course of nature can be conceived (Treatise 1.3.6.5, F0189; Enquiry 4.18, F0190)"
+  },
+  {
+   "argument": "A0157",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN2_no_argument_for_uniformity",
+   "premise": "noRefutation",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.18"
+    },
+    {
+     "id": "F0189",
+     "passage": "Treatise 1.3.6.5"
+    }
+   ],
+   "comment": "no demonstrative argument proves a claim whose contrary can be conceived (Enquiry 4.18, F0190; Treatise 1.3.6.5, F0189)"
+  },
+  {
+   "argument": "A0157",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN2_no_argument_for_uniformity",
+   "premise": "experienceSupposes",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.19 and 4.21"
+    }
+   ],
+   "comment": "every argument from experience supposes uniformity (Enquiry 4.19 and 4.21, F0190: \"all these arguments are founded on the supposition of that resemblance\")"
+  },
+  {
+   "argument": "A0157",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN2_no_argument_for_uniformity",
+   "premise": "noCircle",
+   "tag": "Hume's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0190",
+     "passage": "Enquiry 4.19"
+    }
+   ],
+   "comment": "an argument that supposes uniformity does not prove it (Enquiry 4.19, F0190: \"going in a circle, and taking that for granted, which is the very point in question\"; 4.21: \"It is impossible, therefore, that any arguments from experience can prove this resemblance\")"
+  },
+  {
+   "argument": "A0157",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN2_rule_finds_limit",
+   "premise": "rule",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0191",
+     "passage": "section 39"
+    }
+   ],
+   "comment": "the rule of induction: at every place the value posited for the limit is the frequency observed up to there (Reichenbach 1938, section 39, F0191: \"consider the last h^n obtained as our best value\")"
+  },
+  {
+   "argument": "A0157",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN2_rule_finds_limit",
+   "premise": "someMethod",
+   "tag": "Reichenbach's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0191",
+     "passage": "section 39"
+    }
+   ],
+   "comment": "the frequency has a limit, and some method of positing values leads to it (Reichenbach 1938, section 39, F0191: \"if there is any method which leads to the limit of the frequency\"; \"if there is a limit of the frequency\"); limits that are fractions only"
+  },
+  {
+   "argument": "A0158",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN3_circle",
+   "premise": "ruleThroughGod",
+   "tag": "Descartes's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0193",
+     "passage": ""
+    }
+   ],
+   "comment": "as in KN3_no_certainty (F0193); the word \"earlier\" is RECONSTRUCTED"
+  },
+  {
+   "argument": "A0158",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN3_circle",
+   "premise": "ruleBeforeGod",
+   "tag": "Arnauld's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0193",
+     "passage": ""
+    }
+   ],
+   "comment": "as in KN3_no_certainty (F0193)"
+  },
+  {
+   "argument": "A0158",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN3_circle",
+   "premise": "reached",
+   "tag": "Descartes's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0192",
+     "passage": "Meditation V"
+    }
+   ],
+   "comment": "at some stage the meditator is sure that God exists (Meditation V, F0192: \"after I have recognised that there is a God\")"
+  },
+  {
+   "argument": "A0158",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN3_circle",
+   "premise": "the stages (natural numbers)",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: as in KN3_no_certainty, there is a first one"
+  },
+  {
+   "argument": "A0158",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN3_no_certainty",
+   "premise": "ruleThroughGod",
+   "tag": "Descartes's premise",
+   "status": "attributed by one source to another",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0193",
+     "passage": ""
+    }
+   ],
+   "comment": "whoever is sure of the rule at a stage has been sure at an earlier stage that God exists (as Arnauld reports it, F0193: \"the only secure reason we have for believing that what we clearly and distinctly perceive is true, is the fact that God exists\"; the word \"earlier\" is RECONSTRUCTED)"
+  },
+  {
+   "argument": "A0158",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN3_no_certainty",
+   "premise": "ruleBeforeGod",
+   "tag": "Arnauld's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0193",
+     "passage": ""
+    }
+   ],
+   "comment": "whoever is sure at a stage that God exists has been sure of the rule at an earlier stage (F0193: \"prior to being certain that God exists, we should be certain that whatever we clearly and evidently perceive is true\"); he draws it, with a \"therefore\", from the claim that we are sure of God only by clear perception"
+  },
+  {
+   "argument": "A0158",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN3_no_certainty",
+   "premise": "the stages (natural numbers)",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [],
+   "comment": "RECONSTRUCTED: the inquiry has a first stage; no source read here says so, and without it the premises are consistent (KN3_endless_stages_model)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_present_without_rule",
+   "premise": "presentSure",
+   "tag": "Descartes's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Second Replies; Fourth Replies"
+    }
+   ],
+   "comment": "whoever clearly perceives something, while attending to it, is sure of it (Second Replies, F0194: \"we cannot then be in doubt about them\"; Fourth Replies, F0194)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_present_without_rule",
+   "premise": "attended",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Fourth Replies"
+    }
+   ],
+   "comment": "at stage s the meditator attends to the proofs that God exists (Fourth Replies, F0194: \"we have attended to the proofs that established this fact\")"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_present_without_rule",
+   "premise": "ruleNotYet",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0193",
+     "passage": ""
+    }
+   ],
+   "comment": "before stage s the meditator is not sure of the rule (the situation Arnauld describes, F0193)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_remembered_after_god",
+   "premise": "presentSure",
+   "tag": "Descartes's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Second and Fourth Replies"
+    }
+   ],
+   "comment": "as in KN4_present_without_rule (Second and Fourth Replies, F0194)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_remembered_after_god",
+   "premise": "rememberedSure",
+   "tag": "Descartes's premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Fourth Replies"
+    },
+    {
+     "id": "F0192",
+     "passage": "Meditation V"
+    }
+   ],
+   "comment": "whoever remembers having clearly perceived something, and has at an earlier stage been sure that God exists, is sure of it (Fourth Replies, F0194: \"it is enough for us to remember that we have perceived something clearly\"; that being sure of God once, earlier, suffices is RECONSTRUCTED from \"after I have recognised that there is a God\", Meditation V, F0192)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_remembered_after_god",
+   "premise": "attended",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Fourth Replies"
+    }
+   ],
+   "comment": "at stage s the meditator attends to the proofs that God exists (Fourth Replies, F0194)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_remembered_after_god",
+   "premise": "later",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Fourth Replies"
+    }
+   ],
+   "comment": "stage t comes after stage s (\"afterwards\", Fourth Replies, F0194)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_remembered_after_god",
+   "premise": "recalled",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Fourth Replies"
+    }
+   ],
+   "comment": "at t the meditator remembers having clearly perceived c (Fourth Replies, F0194)"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_true_with_rule",
+   "premise": "clearTrue",
+   "tag": "Descartes's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0192",
+     "passage": "Meditation III"
+    }
+   ],
+   "comment": "whatever is clearly and distinctly perceived is true (Meditation III, F0192: \"all things which I perceive very clearly and very distinctly are true\")"
+  },
+  {
+   "argument": "A0159",
+   "topic": "knowledge",
+   "theorem": "Knowledge.Classics.KN4_true_with_rule",
+   "premise": "attended",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0194",
+     "passage": "Fourth Replies"
+    }
+   ],
+   "comment": "at stage s the meditator attends to the proofs that God exists (Fourth Replies, F0194)"
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_no_calculation",
+   "premise": "socialism",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 89"
+    }
+   ],
+   "comment": "in a socialist order the means of production are not privately owned (Mises 1920, page 89, F0195: \"Under socialism all the means of production are the property of the community\")"
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_no_calculation",
+   "premise": "ownership",
+   "tag": "Mises's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 112"
+    }
+   ],
+   "comment": "production-goods can be exchanged only where the means of production are privately owned (page 112, F0195)"
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_no_calculation",
+   "premise": "noMarket",
+   "tag": "Mises's premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 111"
+    }
+   ],
+   "comment": "\"Where there is no free market, there is no pricing mechanism\" (page 111, F0195); that this market is the exchange of production-goods of the premise before is RECONSTRUCTED"
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_no_calculation",
+   "premise": "noPricing",
+   "tag": "Mises's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 111"
+    }
+   ],
+   "comment": "\"without a pricing mechanism, there is no economic calculation\" (page 111, F0195)"
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_no_calculation",
+   "premise": "noEconomy",
+   "tag": "Mises's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 105"
+    }
+   ],
+   "comment": "\"Without economic calculation there can be no economy\" (page 105, F0195), here only for orders whose data change, since he exempts the static state (page 109)"
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_no_calculation",
+   "premise": "(unnamed 6: Socialist)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_static_state",
+   "premise": "everyOrder",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 105"
+    }
+   ],
+   "comment": "RECONSTRUCTED: \"Without economic calculation there can be no economy\" (Mises 1920, page 105, F0195) read of every conceivable order, the static one included; a reading Mises himself excludes (\"in our sense of the term\", \"in general\", page 105; the static state, page 109)"
+  },
+  {
+   "argument": "A0160",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC1_static_state",
+   "premise": "staticCase",
+   "tag": "Mises's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 109"
+    }
+   ],
+   "comment": "a socialist order that does not calculate and is rationally controlled is conceivable: the static state, \"if we assume that the first disposition of the static socialist economy follows on the basis of the final state of the competitive economy\" (page 109, F0195); \"only conceptually possible\", and \"a static state is impossible in real life\" (same page)"
+  },
+  {
+   "argument": "A0161",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC2_no_board_with_holding",
+   "premise": "dispersed",
+   "tag": "Hayek's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0196",
+     "passage": "section I"
+    }
+   ],
+   "comment": "as in KC2_no_single_mind (Hayek 1945, section I, F0196)"
+  },
+  {
+   "argument": "A0161",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC2_no_board_with_holding",
+   "premise": "settingNeedsAll",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0196",
+     "passage": ""
+    },
+    {
+     "id": "F0197",
+     "passage": "page 89"
+    }
+   ],
+   "comment": "RECONSTRUCTED: whoever can come to fix the prices that balance demand and supply can be given every relevant fact; Hayek 1945 (F0196) does not state it (the central board of his section V is given all the knowledge and issues orders, it does not set prices), and Lange (page 89, F0197) denies that knowledge of the demand and supply functions is needed"
+  },
+  {
+   "argument": "A0161",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC2_no_single_mind",
+   "premise": "dispersed",
+   "tag": "Hayek's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0196",
+     "passage": "section I"
+    }
+   ],
+   "comment": "for every mind there is a relevant fact that cannot be given to it (Hayek 1945, section I, F0196: the data \"are never for the whole society\" given \"to a single mind which could work out the implications and can never be so given\")"
+  },
+  {
+   "argument": "A0161",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC2_no_single_mind",
+   "premise": "onlyIfAll",
+   "tag": "Hayek's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0196",
+     "passage": "section VII"
+    }
+   ],
+   "comment": "a mind can work the answer out from the facts only if all the relevant facts can be given to it (section VII, F0196: \"Only to a mind to which all these facts were simultaneously known would the answer necessarily follow from the facts given to it\")"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_both_sides",
+   "premise": "noPricing",
+   "tag": "Mises's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0195",
+     "passage": "page 111"
+    }
+   ],
+   "comment": "without market prices there is no calculation (Mises 1920, page 111, F0195)"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_both_sides",
+   "premise": "noMarketPrice",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "page 61"
+    },
+    {
+     "id": "F0195",
+     "passage": "page 112"
+    }
+   ],
+   "comment": "as in KC3_only_market_index (Lange 1938, page 61, F0197); Mises holds it too (page 112, F0195)"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_both_sides",
+   "premise": "indexGiven",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "page 61"
+    }
+   ],
+   "comment": "a socialist order has an index of alternatives (page 61, F0197: \"they are also given in a socialist economy\")"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_both_sides",
+   "premise": "indexEnough",
+   "tag": "Lange's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "page 60"
+    }
+   ],
+   "comment": "where the index is given there is calculation; RECONSTRUCTED from \"Those three data being given, the problem of choice is soluble\" (page 60, F0197), the other two data taken as given"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_both_sides",
+   "premise": "socialist",
+   "tag": "definition",
+   "status": "definition",
+   "reconstructed": "",
+   "sources": [],
+   "comment": "the order in question is socialist"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_only_market_index",
+   "premise": "needsIndex",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "pages 60-61"
+    }
+   ],
+   "comment": "calculation needs an index of the terms on which alternatives are offered (Lange 1938, pages 60-61, F0197: \"It is only in the latter sense that\" prices \"are indispensable for the allocation of resources\")"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_only_market_index",
+   "premise": "onlyMarket",
+   "tag": "Mises's premise, as Lange reports it",
+   "status": "attributed by one source to another",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "pages 61-62"
+    },
+    {
+     "id": "F0195",
+     "passage": "page 104"
+    }
+   ],
+   "comment": "such an index exists only where there are market prices (Lange 1938, pages 61-62, F0197); Lange rejects it. Mises's own words: \"as soon as one gives up the conception of a freely established monetary price for goods of a higher order, rational production becomes completely impossible\" (Mises 1920, page 104, F0195); he grants a valuation without a market, but in no common unit (pages 107-108)"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_only_market_index",
+   "premise": "noMarketPrice",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "page 61"
+    },
+    {
+     "id": "F0195",
+     "passage": "page 112"
+    }
+   ],
+   "comment": "a socialist order has no prices of capital goods \"in the sense of exchange ratios on a market\" (page 61, F0197); Mises holds it too (page 112, F0195)"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_only_market_index",
+   "premise": "(unnamed 4: Socialist)",
+   "tag": "",
+   "status": "not stated",
+   "reconstructed": "",
+   "sources": [],
+   "comment": ""
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+   "premise": "threeData",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "page 60"
+    }
+   ],
+   "comment": "preferences, knowledge of the terms on which alternatives are offered, and knowledge of the amount of resources \"being given, the problem of choice is soluble\" (Lange 1938, page 60, F0197)"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+   "premise": "termsFromRest",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "pages 60-61"
+    }
+   ],
+   "comment": "preferences and resources being given, the terms are determined by the production functions (pages 60-61, F0197), his answer to the question \"whether the data under 2\", the knowledge of the terms, \"are accessible to the administrators\" (page 60); that whoever is given all of these is given the terms is RECONSTRUCTED"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+   "premise": "sameData",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "page 60"
+    }
+   ],
+   "comment": "a socialist economy may regard preferences and resources as given \"at least in as great a degree as they are given in a capitalist economy\" (page 60, F0197)"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+   "premise": "sameTechnique",
+   "tag": "Lange's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": "page 61"
+    }
+   ],
+   "comment": "the administrators have \"exactly the same knowledge, or lack of knowledge, of the production functions as the capitalist entrepreneurs have\" (page 61, F0197)"
+  },
+  {
+   "argument": "A0162",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+   "premise": "capitalistCase",
+   "tag": "Lange's premise",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0197",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: in a capitalist economy preferences, resources and production functions are given; Lange 1938 (F0197) compares with that economy and does not state this"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+   "premise": "tooHigh",
+   "tag": "Taylor's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": "page 53 of the reprint"
+    }
+   ],
+   "comment": "a valuation above the right one leaves a surplus of the factor (Taylor 1929, page 53 of the reprint, F0198)"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+   "premise": "tooLow",
+   "tag": "Taylor's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": "page 53"
+    }
+   ],
+   "comment": "a valuation below the right one leaves a deficit (page 53, F0198)"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+   "premise": "neither",
+   "tag": "fact, stipulated",
+   "status": "fact with a source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": "page 54"
+    }
+   ],
+   "comment": "at the end of the period there is neither a surplus nor a deficit (Taylor 1929, page 54, F0198: \"until neither a surplus nor a deficit appeared\")"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_trials_arrive",
+   "premise": "tooHigh",
+   "tag": "Taylor's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": "page 53"
+    }
+   ],
+   "comment": "at every trial a valuation above the right one leaves a surplus (Taylor 1929, page 53, F0198)"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_trials_arrive",
+   "premise": "tooLow",
+   "tag": "Taylor's premise",
+   "status": "stated by the source",
+   "reconstructed": "",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": "page 53"
+    }
+   ],
+   "comment": "at every trial a valuation below the right one leaves a deficit (page 53, F0198)"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_trials_arrive",
+   "premise": "lower",
+   "tag": "Taylor's premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": "page 54"
+    },
+    {
+     "id": "F0197",
+     "passage": "page 86"
+    }
+   ],
+   "comment": "after a surplus the valuation is lowered (page 54, F0198; Lange 1938, page 86, F0197); by one unit: RECONSTRUCTED"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_trials_arrive",
+   "premise": "raise",
+   "tag": "Taylor's premise",
+   "status": "stated by the source",
+   "reconstructed": "in part",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": "page 54"
+    },
+    {
+     "id": "F0197",
+     "passage": "page 86"
+    }
+   ],
+   "comment": "after a deficit the valuation is raised (page 54, F0198; Lange 1938, page 86, F0197); by one unit: RECONSTRUCTED"
+  },
+  {
+   "argument": "A0163",
+   "topic": "calculation",
+   "theorem": "Calculation.Debate.KC4_trials_arrive",
+   "premise": "still",
+   "tag": "definition",
+   "status": "reconstructed by us",
+   "reconstructed": "whole",
+   "sources": [
+    {
+     "id": "F0198",
+     "passage": ""
+    },
+    {
+     "id": "F0197",
+     "passage": ""
+    }
+   ],
+   "comment": "RECONSTRUCTED: the right valuation stays the same from one trial to the next (neither Taylor 1929, F0198, nor Lange 1938, F0197, states it)"
+  }
+ ]
+}

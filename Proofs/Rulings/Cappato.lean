@@ -37,7 +37,7 @@ theorem law219_step {P : Type}
     (sedation : forall p, Refractory p -> ConsentsSedation p -> MayBeSedated p)
     -- capacity [Court's premise] [interpretive premise] full capacity to decide freely counts as capacity to act under law n. 219/2017 (242/2019, par. 2.3, F0156)
     (capacity : forall p, Capable p -> CapableToAct p)
-    -- refractory [Court's premise] [interpretive premise] the court reads art. 2, c. 2 as also covering the suffering caused by the patient's lawful refusal of life support; as formalized: for a person kept alive by it, who may refuse it and asks for its interruption, refractory suffering is taken to be present, and that the interruption causes it is assumed inside the premise (reconstruction) (242/2019, par. 2.3, quoting 207/2018, F0156)
+    -- refractory [Court's premise] [interpretive premise] the court reads art. 2, c. 2 as also covering the suffering caused by the patient's lawful refusal of life support; as formalized: for a person kept alive by it, who may refuse it and asks for its interruption, refractory suffering is taken to be present, and that the interruption causes it is assumed inside the premise: RECONSTRUCTED (242/2019, par. 2.3, quoting 207/2018, F0156)
     (refractory : forall p, Sustained p -> MayRefuse p -> RequestsWithdrawal p -> Refractory p)
     -- lawfulDeath [Court's premise] if a person kept alive by life support may refuse it, and the sedation may be given whenever the person asks for the interruption and consents to the sedation, then the law already allows the person to take the decision to accept death by that request, with binding effect on third parties (MayChooseDeath p) (242/2019, par. 2.3, F0156)
     (lawfulDeath : forall p, Sustained p -> MayRefuse p ->
@@ -119,7 +119,7 @@ theorem court_vs_indisponibility {P : Type}
     (lawful : forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> MayChooseDeath p)
     -- ratio [Court's premise] [interpretive premise] equal treatment, as in A0125 (242/2019, par. 2.3, F0156)
     (ratio : forall p, MayChooseDeath p -> Capable p -> Not (BanRequired p))
-    -- indisponible [moral premise] life is an indisponible good: its value requires an absolute ban on aid to suicide for every person (the principle of "indisponibilita' della vita" the referring court ascribes to the 1930 text, 242/2019, Ritenuto in fatto, par. 1, F0156)
+    -- indisponible [moral premise] life is an indisponible good: its value requires an absolute ban on aid to suicide for every person (the principle of "indisponibilita' della vita" the referring court ascribes to the 1930 text, as reported in 242/2019, Ritenuto in fatto, par. 1, F0156)
     (indisponible : forall p, BanRequired p) :
     False :=
   ratio a (lawful a caseA.1 caseA.2.1 caseA.2.2.1 caseA.2.2.2) caseA.2.2.2 (indisponible a)
@@ -178,7 +178,7 @@ theorem strong_indisponibility_vs_law219 {P : Type}
     (caseA : Irreversible a /\ Intolerable a /\ Sustained a /\ Capable a)
     -- lawful [Court's premise] the conclusion of A0124 (242/2019, par. 2.3, F0156)
     (lawful : forall p, Irreversible p -> Intolerable p -> Sustained p -> Capable p -> MayChooseDeath p)
-    -- strongIndisponible [moral premise] strong reading of "life is an indisponible good": no person may lawfully take the decision to accept death, by any means (242/2019, Ritenuto in fatto, par. 1, F0156)
+    -- strongIndisponible [moral premise] RECONSTRUCTED: strong reading of "life is an indisponible good": no person may lawfully take the decision to accept death, by any means (242/2019, Ritenuto in fatto, par. 1, F0156)
     (strongIndisponible : forall p, Not (MayChooseDeath p)) :
     False :=
   strongIndisponible a (lawful a caseA.1 caseA.2.1 caseA.2.2.1 caseA.2.2.2)

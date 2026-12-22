@@ -189,8 +189,8 @@ scritto gli enunciati qui sopra; nulla ne è stato copiato.
 - F0179: Reid 1788, Essays on the Active Powers of Man, saggio V, capitolo VII; il passo che cita il
   paragrafo di Hume e gli risponde, letto nell'edizione del 1843,
   https://archive.org/details/essaysontheactiv00reiduoft
-- F0180: Restall e Russell 2010, "Barriers to Consequence", in Pigden (a cura di), Hume on Is and Ought, 243-259;
-  letto nella copia aperta degli autori, intitolata "Barriers to Implication",
+- F0180: Restall e Russell 2010, "Barriers to Implication", in Pigden (a cura di), Hume on Is and Ought, 243-259;
+  letto nella copia aperta degli autori,
   https://consequently.org/papers/barriers.pdf; le pagine della versione a stampa non sono state confrontate.
 - F0181: Prior 1960, "The Autonomy of Ethics", Australasian Journal of Philosophy 38, 199-206. Non letto: nessuna
   copia aperta registrata per il suo DOI in un indice ad accesso aperto; è dietro l'accesso dell'editore.

@@ -150,7 +150,8 @@ value judgement. Each line names its source (F id below) and the paragraph.
 - A0126: `reserved` (242/2019, Ritenuto in fatto, par. 2, F0156); `rethink`, a reconstruction of
   the link between `reserved` and the conclusion the ruling reports (same paragraph).
 - A0127, A0128: `caseA` (242/2019, par. 2.3, F0156), `lawful`, `ratio` as above, `indisponible`
-  and `strongIndisponible` (242/2019, Ritenuto in fatto, par. 1, F0156).
+  (242/2019, Ritenuto in fatto, par. 1, F0156, where the referring court's view is reported);
+  `strongIndisponible`, a stronger reading reconstructed here from the same paragraph.
 - A0129: `amended` (art. 580 c.p., F0158, as amended by 242/2019, par. 8 and operative part, F0156),
   for aid given after publication (`After`; earlier facts, par. 7, are not formalized).
 

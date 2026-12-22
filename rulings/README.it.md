@@ -148,7 +148,8 @@ sotto) e il punto.
 - A0126: `reserved` (242/2019, Ritenuto in fatto, punto 2, F0156); `rethink`, una ricostruzione
   del legame tra `reserved` e la conclusione che la sentenza riporta (stesso punto).
 - A0127, A0128: `caseA` (242/2019, punto 2.3, F0156), `lawful`, `ratio` come sopra,
-  `indisponible` e `strongIndisponible` (242/2019, Ritenuto in fatto, punto 1, F0156).
+  `indisponible` (242/2019, Ritenuto in fatto, punto 1, F0156, che riferisce la tesi del rimettente);
+  `strongIndisponible`, una lettura più forte ricostruita qui dallo stesso punto.
 - A0129: `amended` (art. 580 c.p., F0158, come modificato dalla 242/2019, punto 8 e dispositivo,
   F0156), per l'aiuto prestato dopo la pubblicazione (`After`; i fatti anteriori, punto 7, non sono
   formalizzati).
