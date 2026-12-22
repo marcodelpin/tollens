@@ -331,7 +331,7 @@ theorem KN3_endless_stages_model :
 --   ruleNotYet [fact, stipulated]: before stage s the meditator is not sure of the rule (the situation Arnauld describes, F0193)
 /-- A0159 (VALID) Descartes's reply to Arnauld, first half: the meditator is sure that God exists while
     attending to the proofs, and Arnauld's step (`ruleBeforeGod` of A0158), that to be sure of God one
-    must first be sure of the rule, fails. -/
+    must first be sure of the rule, fails on these premises. -/
 theorem KN4_present_without_rule (Sure Attends : Nat -> Truth -> Prop) (s : Nat)
     (presentSure : forall t c, Attends t c -> Sure t c)
     (attended : Attends s Truth.god)
