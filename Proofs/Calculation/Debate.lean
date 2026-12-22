@@ -1,7 +1,8 @@
 /-
   The socialist calculation debate. Mises 1920 (F0195) on calculation without private ownership of the
-  means of production; Hayek 1945 (F0196) on dispersed knowledge; Lange 1938 (F0197) and Taylor 1929
-  (F0198) in reply. One block per row (A0160-A0163) of calculation/README.md.
+  means of production; Taylor 1929 (F0198) on valuations found by trial and error; Lange 1938 (F0197) in
+  reply to Mises; Hayek 1945 (F0196), later than the others, on dispersed knowledge. One block per row
+  (A0160-A0163) of calculation/README.md.
 
   Lean checks what follows from which premises; it does not say which premises are true.
 -/
@@ -84,10 +85,10 @@ theorem KC1_without_pricing_link_countermodel :
             (And.intro trivial (And.intro trivial (And.intro (fun h => h) trivial)))))))))))))
 
 -- KC1_static_state (INCONSISTENT). One line per hypothesis, what it means:
---   everyOrder [Mises's premise]: "Without economic calculation there can be no economy" (Mises 1920, page 105, F0195), read of every conceivable order, the static one included; this width is RECONSTRUCTED
---   staticCase [Mises's premise]: a socialist order that does not calculate and is rationally controlled is conceivable: the static state (page 109, F0195), "only conceptually possible"
+--   everyOrder [definition]: RECONSTRUCTED: "Without economic calculation there can be no economy" (Mises 1920, page 105, F0195) read of every conceivable order, the static one included; a reading Mises himself excludes ("in our sense of the term", "in general", page 105; the static state, page 109)
+--   staticCase [Mises's premise]: a socialist order that does not calculate and is rationally controlled is conceivable: the static state, "if we assume that the first disposition of the static socialist economy follows on the basis of the final state of the competitive economy" (page 109, F0195); "only conceptually possible", and "a static state is impossible in real life" (same page)
 /-- A0160 (INCONSISTENT) The sentence "Without economic calculation there can be no economy", read without any
-    limit, and the static state that Mises allows. -/
+    limit, a reading Mises himself excludes, and the static state that he allows as conceivable. -/
 theorem KC1_static_state {Economy : Type} (Socialist Calculates Rational : Economy -> Prop)
     (everyOrder : forall o, Not (Calculates o) -> Not (Rational o))
     (staticCase : exists o, Socialist o /\ Not (Calculates o) /\ Rational o) :
@@ -132,7 +133,7 @@ theorem KC2_no_single_mind {Mind Fact : Type} (Relevant : Fact -> Prop)
 
 -- KC2_no_board_with_holding (VALID). One line per hypothesis, what it means:
 --   dispersed [Hayek's premise]: as in KC2_no_single_mind (Hayek 1945, section I, F0196)
---   settingNeedsAll [definition]: RECONSTRUCTED: whoever can come to fix the prices that balance demand and supply can be given every relevant fact; Hayek 1945 (F0196) does not state it, and Lange (page 89, F0197) denies that knowledge of the demand and supply functions is needed
+--   settingNeedsAll [definition]: RECONSTRUCTED: whoever can come to fix the prices that balance demand and supply can be given every relevant fact; Hayek 1945 (F0196) does not state it (the central board of his section V is given all the knowledge and issues orders, it does not set prices), and Lange (page 89, F0197) denies that knowledge of the demand and supply functions is needed
 /-- A0161 (VALID) From one mind that calculates to a board that fixes prices: with the premise that whoever
     fixes the balancing prices must be able to hold every relevant fact, no board can. -/
 theorem KC2_no_board_with_holding {Mind Fact : Type} (Relevant : Fact -> Prop)
@@ -212,7 +213,7 @@ theorem KC2_apart_from_mises_models :
 
 -- KC3_only_market_index (VALID). One line per hypothesis, what it means:
 --   needsIndex [Lange's premise]: calculation needs an index of the terms on which alternatives are offered (Lange 1938, pages 60-61, F0197: "It is only in the latter sense that" prices "are indispensable for the allocation of resources")
---   onlyMarket [Mises's premise, as Lange reports it]: such an index exists only where there are market prices (Lange 1938, pages 61-62, F0197); Lange rejects it
+--   onlyMarket [Mises's premise, as Lange reports it]: such an index exists only where there are market prices (Lange 1938, pages 61-62, F0197); Lange rejects it. Mises's own words: "as soon as one gives up the conception of a freely established monetary price for goods of a higher order, rational production becomes completely impossible" (Mises 1920, page 104, F0195); he grants a valuation without a market, but in no common unit (pages 107-108)
 --   noMarketPrice [Lange's premise]: a socialist order has no prices of capital goods "in the sense of exchange ratios on a market" (page 61, F0197); Mises holds it too (page 112, F0195)
 /-- A0162 (VALID) Mises's conclusion with price in the wide sense: it needs the premise that only a market
     gives an index of alternatives. -/
@@ -239,8 +240,8 @@ theorem KC3_wide_price_countermodel :
         (And.intro (And.intro (fun h => nomatch h) trivial) rfl)))))))
 
 -- KC3_soluble_as_in_capitalism (VALID). One line per hypothesis, what it means; "given" is said of those who decide in that economy:
---   threeData [Lange's premise]: preferences, the terms on which alternatives are offered, and resources "being given, the problem of choice is soluble" (Lange 1938, page 60, F0197)
---   termsFromRest [Lange's premise]: preferences and resources being given, the terms are determined by the production functions (pages 60-61, F0197); that whoever is given all of these is given the terms is RECONSTRUCTED
+--   threeData [Lange's premise]: preferences, knowledge of the terms on which alternatives are offered, and knowledge of the amount of resources "being given, the problem of choice is soluble" (Lange 1938, page 60, F0197)
+--   termsFromRest [Lange's premise]: preferences and resources being given, the terms are determined by the production functions (pages 60-61, F0197), his answer to the question "whether the data under 2", the knowledge of the terms, "are accessible to the administrators" (page 60); that whoever is given all of these is given the terms is RECONSTRUCTED
 --   sameData [Lange's premise]: a socialist economy may regard preferences and resources as given "at least in as great a degree as they are given in a capitalist economy" (page 60, F0197)
 --   sameTechnique [Lange's premise]: the administrators have "exactly the same knowledge, or lack of knowledge, of the production functions as the capitalist entrepreneurs have" (page 61, F0197)
 --   capitalistCase [Lange's premise]: RECONSTRUCTED: in a capitalist economy preferences, resources and production functions are given; Lange 1938 (F0197) compares with that economy and does not state this

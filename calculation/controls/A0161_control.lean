@@ -42,7 +42,7 @@ theorem KC2_no_single_mind {Mind Fact : Type} (Relevant : Fact -> Prop)
 
 -- KC2_no_board_with_holding (VALID). One line per hypothesis, what it means:
 --   dispersed [Hayek's premise]: as in KC2_no_single_mind (Hayek 1945, section I, F0196)
---   settingNeedsAll [definition]: RECONSTRUCTED: whoever can come to fix the prices that balance demand and supply can be given every relevant fact; Hayek 1945 (F0196) does not state it, and Lange (page 89, F0197) denies that knowledge of the demand and supply functions is needed
+--   settingNeedsAll [definition]: RECONSTRUCTED: whoever can come to fix the prices that balance demand and supply can be given every relevant fact; Hayek 1945 (F0196) does not state it (the central board of his section V is given all the knowledge and issues orders, it does not set prices), and Lange (page 89, F0197) denies that knowledge of the demand and supply functions is needed
 /-- A0161 (VALID) From one mind that calculates to a board that fixes prices: with the premise that whoever
     fixes the balancing prices must be able to hold every relevant fact, no board can. -/
 theorem KC2_no_board_with_holding {Mind Fact : Type} (Relevant : Fact -> Prop)

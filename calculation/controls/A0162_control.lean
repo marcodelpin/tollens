@@ -19,7 +19,7 @@ inductive Order where
 
 -- KC3_only_market_index (VALID). One line per hypothesis, what it means:
 --   needsIndex [Lange's premise]: calculation needs an index of the terms on which alternatives are offered (Lange 1938, pages 60-61, F0197: "It is only in the latter sense that" prices "are indispensable for the allocation of resources")
---   onlyMarket [Mises's premise, as Lange reports it]: such an index exists only where there are market prices (Lange 1938, pages 61-62, F0197); Lange rejects it
+--   onlyMarket [Mises's premise, as Lange reports it]: such an index exists only where there are market prices (Lange 1938, pages 61-62, F0197); Lange rejects it. Mises's own words: "as soon as one gives up the conception of a freely established monetary price for goods of a higher order, rational production becomes completely impossible" (Mises 1920, page 104, F0195); he grants a valuation without a market, but in no common unit (pages 107-108)
 --   noMarketPrice [Lange's premise]: a socialist order has no prices of capital goods "in the sense of exchange ratios on a market" (page 61, F0197); Mises holds it too (page 112, F0195)
 /-- A0162 (VALID) Mises's conclusion with price in the wide sense: it needs the premise that only a market
     gives an index of alternatives. -/
@@ -46,8 +46,8 @@ theorem KC3_wide_price_countermodel :
         (And.intro (And.intro (fun h => nomatch h) trivial) rfl)))))))
 
 -- KC3_soluble_as_in_capitalism (VALID). One line per hypothesis, what it means; "given" is said of those who decide in that economy:
---   threeData [Lange's premise]: preferences, the terms on which alternatives are offered, and resources "being given, the problem of choice is soluble" (Lange 1938, page 60, F0197)
---   termsFromRest [Lange's premise]: preferences and resources being given, the terms are determined by the production functions (pages 60-61, F0197); that whoever is given all of these is given the terms is RECONSTRUCTED
+--   threeData [Lange's premise]: preferences, knowledge of the terms on which alternatives are offered, and knowledge of the amount of resources "being given, the problem of choice is soluble" (Lange 1938, page 60, F0197)
+--   termsFromRest [Lange's premise]: preferences and resources being given, the terms are determined by the production functions (pages 60-61, F0197), his answer to the question "whether the data under 2", the knowledge of the terms, "are accessible to the administrators" (page 60); that whoever is given all of these is given the terms is RECONSTRUCTED
 --   sameData [Lange's premise]: a socialist economy may regard preferences and resources as given "at least in as great a degree as they are given in a capitalist economy" (page 60, F0197)
 --   sameTechnique [Lange's premise]: the administrators have "exactly the same knowledge, or lack of knowledge, of the production functions as the capitalist entrepreneurs have" (page 61, F0197)
 --   capitalistCase [Lange's premise]: RECONSTRUCTED: in a capitalist economy preferences, resources and production functions are given; Lange 1938 (F0197) compares with that economy and does not state this

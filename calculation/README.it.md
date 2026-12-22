@@ -1,6 +1,6 @@
 [English](README.md) | **Italiano**
 
-# Il dibattito sul calcolo socialista - Mises, Hayek e la risposta di Taylor e Lange
+# Il dibattito sul calcolo socialista - Mises, Taylor, Lange, Hayek
 
 Stato dell'analisi: profondità 3: 3 righe, 2: 1 (criteri soddisfatti singolarmente, su 4 righe: fonte per ogni premessa 4, obiezioni e repliche 3, taratura su un risultato pubblicato 0); revisione: verificata dalla macchina; revisione umana: nessuna per ora; revisione paritaria: nessuna; ampiezza: non ancora misurata.
 
@@ -16,9 +16,10 @@ Hayek 1935 (pagine 207-209) sono state lette soltanto le pagine indicate. Le cit
 dei testi letti sono nella pagina inglese.
 
 Un'economia i cui mezzi di produzione sono proprietà comune può calcolare, cioè confrontare i modi di usare le proprie risorse? Mises
-disse nel 1920 di no, perché per quei mezzi non ha prezzi di mercato. Lange rispose che i prezzi di cui il calcolo ha bisogno non sono soltanto quelli di
-mercato e, con Taylor, che un ufficio centrale può trovarli per tentativi ed errori. Hayek
-scrisse nel 1945 che la conoscenza in gioco non può essere data a una sola mente. Questa pagina espone che cosa assume ogni argomento
+disse nel 1920 di no, perché per quei mezzi non ha prezzi di mercato. Taylor descrisse nel 1929 come le autorità di uno Stato socialista
+possano trovare le valutazioni giuste per tentativi ed errori. Lange rispose a Mises nel 1936-37 che i prezzi di cui il calcolo ha bisogno non sono soltanto quelli di
+mercato, e riprese il metodo di Taylor. Hayek scrisse nel 1945 che la conoscenza in gioco non può essere data a una sola mente. Il suo articolo (A0161) è
+posteriore ai testi riportati da A0162 e A0163: né Taylor né Lange, quindi, rispondono a esso. Questa pagina espone che cosa assume ogni argomento
 e dove le parti si dividono. Un verdetto dice che cosa segue da quali premesse; non dice mai chi ha ragione, e
 nulla qui è un giudizio sul socialismo o sui mercati. Mises scrive del proprio risultato che "non può, naturalmente, essere usato come argomento né a favore né
 contro il socialismo" (pagina 130). Ciò che è accaduto dopo il dibattito non è usato come argomento.
@@ -45,10 +46,10 @@ contro il socialismo" (pagina 130). Ciò che è accaduto dopo il dibattito non �
 
 | id | argomento | verdetto (Lean) | premessa che decide |
 |----|-----------|-----------------|---------------------|
-| A0160 | Mises 1920: senza proprietà privata dei mezzi di produzione non c'è un loro mercato, senza mercato non ci sono prezzi, senza prezzi non c'è calcolo economico | VALIDO: in nessun ordinamento socialista può esserci calcolo né, dove i dati cambiano, economia razionale, segno `+` (`KC1_no_calculation`); INVALIDO senza il passo dai prezzi al calcolo (`KC1_without_pricing_link_countermodel`); INCONSISTENTE: "senza calcolo economico non può esserci economia" inteso di ogni ordinamento concepibile, con lo stato statico che Mises ammette, segno `+` (`KC1_static_state`); CONSISTENTE: ciascuna di queste due da sola (`KC1_static_state_models`) | `noPricing`, "senza un meccanismo dei prezzi non c'è calcolo economico"; la risposta di A0162 riguarda questa |
+| A0160 | Mises 1920: senza proprietà privata dei mezzi di produzione non c'è un loro mercato, senza mercato non ci sono prezzi, senza prezzi non c'è calcolo economico | VALIDO: in nessun ordinamento socialista può esserci calcolo né, dove i dati cambiano, economia razionale, segno `+` (`KC1_no_calculation`); INVALIDO senza il passo dai prezzi al calcolo (`KC1_without_pricing_link_countermodel`); INCONSISTENTE: "senza calcolo economico non può esserci economia" inteso di ogni ordinamento concepibile, una lettura che Mises stesso esclude, con lo stato statico che egli ammette come concepibile, segno `+` (`KC1_static_state`); CONSISTENTE: ciascuna di queste due da sola (`KC1_static_state_models`) | `noPricing`, "senza un meccanismo dei prezzi non c'è calcolo economico"; la risposta di A0162 riguarda questa |
 | A0161 | Hayek 1945: la conoscenza rilevante è dispersa e non può essere data a una sola mente | VALIDO: nessuna singola mente può ricavare dai fatti l'uso migliore delle risorse (`KC2_no_single_mind`); INVALIDO: da lì a "nessun ufficio centrale può arrivare a fissare i prezzi di equilibrio" (`KC2_board_countermodel`); VALIDO con la premessa che a chi può fissarli possa essere dato ogni fatto rilevante, segno `+` (`KC2_no_board_with_holding`); CONSISTENTE: le premesse di Hayek senza la conclusione di Mises, e le premesse di Mises senza quella di Hayek (`KC2_apart_from_mises_models`) | `dispersed`, per una sola mente; per un ufficio che fissa i prezzi anche `settingNeedsAll`, che Hayek qui non enuncia e Lange nega |
 | A0162 | Lange 1938, risposta a Mises: al calcolo serve un indice delle alternative, non un prezzo di mercato | VALIDO: la conclusione di Mises, se soltanto un mercato dà un indice (`KC3_only_market_index`); INVALIDO senza quella premessa (`KC3_wide_price_countermodel`); VALIDO: se i dati sono dati in un'economia capitalista, il problema della scelta è risolubile in una socialista, segno `+` (`KC3_soluble_as_in_capitalism`); INVALIDO senza pari conoscenza delle funzioni di produzione (`KC3_without_technique_countermodel`); INCONSISTENTE: la premessa di Mises sui prezzi con quelle di Lange sull'indice, dette di uno stesso ordinamento socialista, segno `+` (`KC3_both_sides`); CONSISTENTE: ogni insieme ottenuto togliendo una delle cinque (`KC3_one_left_out_models`) | `onlyMarket` contro `indexGiven`: se ci sia un indice delle alternative dove non c'è un mercato |
-| A0163 | Taylor 1929, ripreso da Lange 1938 in risposta a Hayek 1935 e Robbins: le valutazioni giuste si trovano per tentativi ed errori | VALIDO: quando non compare né avanzo né ammanco, la valutazione è giusta (`KC4_stop_at_the_right_value`); INVALIDO se una valutazione troppo bassa non dà alcun segno (`KC4_no_sign_countermodel`); VALIDO: qualche tentativo raggiunge la valutazione giusta, se questa intanto non si sposta, segno `+` (`KC4_trials_arrive`); INVALIDO se si sposta (`KC4_moving_target_countermodel`) | `still`, la valutazione giusta resta la stessa durante i tentativi; nessuna premessa dice chi fa le correzioni |
+| A0163 | Taylor 1929, ripreso da Lange 1938 in risposta a Hayek 1935 e Robbins: le valutazioni giuste si trovano per tentativi ed errori | VALIDO: quando non compare né avanzo né ammanco, la valutazione è giusta (`KC4_stop_at_the_right_value`); INVALIDO se una valutazione troppo bassa non dà alcun segno (`KC4_no_sign_countermodel`); VALIDO: qualche tentativo raggiunge la valutazione giusta, se questa intanto non si sposta, segno `+` (`KC4_trials_arrive`); INVALIDO senza quella condizione: un valore che sale di un passo a ogni tentativo non è mai raggiunto (`KC4_moving_target_countermodel`) | `still`, la valutazione giusta resta la stessa durante i tentativi; nessuna premessa dice chi fa le correzioni |
 
 ### Le premesse in parole e le loro fonti
 
@@ -59,28 +60,35 @@ contro il socialismo" (pagina 130). Ciò che è accaduto dopo il dibattito non �
   c'è calcolo economico." Le due metà sono `noMarket` e `noPricing`. Che il mercato libero di questa frase sia lo
   scambio di beni di produzione dell'altra è RICOSTRUITO; un ordinamento socialista può avere un mercato e una moneta per i beni di consumo (M 91-92).
 - **Calcolo ed economia (A0160)**: M 105: "Senza calcolo economico non può esserci economia." `noEconomy` lo mantiene per gli ordinamenti i cui dati cambiano,
-  perché M 109 dice: "Lo stato statico può fare a meno del calcolo economico", e che si "potrebbe in ogni caso concepire un sistema di produzione
-  socialista controllato razionalmente da un punto di vista economico. Ma questo è possibile solo concettualmente." `everyOrder` legge la
-  frase senza il limite, e questo è RICOSTRUITO; `staticCase` è M 109. Mises esclude anche le condizioni semplici,
+  perché M 109 dice: "Lo stato statico può fare a meno del calcolo economico", e "se assumiamo che la prima disposizione dell'economia socialista statica
+  segua sulla base dello stato finale dell'economia concorrenziale, potremmo in ogni caso concepire un sistema di produzione
+  socialista controllato razionalmente da un punto di vista economico. Ma questo è possibile solo concettualmente." È `staticCase`, sotto quella condizione; Mises aggiunge che "uno stato statico
+  è impossibile nella vita reale" (M 109). `everyOrder` legge la frase di M 105 senza alcun limite. È RICOSTRUITA, ed è una lettura che Mises stesso esclude: dove il calcolo è impossibile, prosegue, non può esserci
+  "nel nostro senso del termine - alcuna economia", e "in generale sarebbe impossibile parlare ancora di produzione razionale" (M 105). Mises esclude anche le condizioni semplici,
   come quelle di una famiglia (M 102), e le "questioni banali e secondarie" (M 105).
 - **Conoscenza dispersa (A0161)**: H I (F0196): i dati "non sono mai 'dati', per l'intera società, a una singola mente che possa trarne
   le implicazioni, e non possono mai esserlo". È `dispersed`. `onlyIfAll` è H VII, sui valori dei fattori di produzione: "Soltanto per una mente a cui tutti questi fatti fossero
   noti simultaneamente la risposta seguirebbe necessariamente dai fatti che le sono dati."
 - **Un ufficio che fissa i prezzi (A0161)**: `settingNeedsAll` è RICOSTRUITA. Lange (F0197) nega qualcosa di vicino: "Né serve alcuna conoscenza
-  delle funzioni di domanda e di offerta" (L 89).
-- **Due sensi di prezzo (A0162)**: Lange dice che i due autori non usano la parola allo stesso modo: la tesi di Mises "si basa su una confusione riguardo alla natura dei prezzi" (L 59). Le righe tengono
+  delle funzioni di domanda e di offerta" (L 89). Di un ufficio centrale Hayek parla: "Non possiamo aspettarci che questo problema sia risolto comunicando prima tutta questa conoscenza a un ufficio centrale
+  che, dopo averla integrata tutta, emani i suoi ordini" (H V). Quell'ufficio riceve tutta la conoscenza ed emana ordini; non è l'ufficio che fissa i prezzi, di cui parla la riga. H VII nomina Lange,
+  per la statua che promette a Mises, e non descrive il suo schema.
+- **Due sensi di prezzo (A0162)**: Lange accusa Mises di confondere due sensi della parola: la tesi di Mises "si basa su una confusione riguardo alla natura dei prezzi" (L 59). Le righe tengono
   distinti i due sensi, come `MarketPrice` e `Index`. L 59-60: prezzo può significare "il rapporto di scambio di due merci su un mercato", oppure "può avere il significato generalizzato di
   'termini a cui sono offerte le alternative'". `needsIndex` è L 61: "È soltanto in quest'ultimo senso che i 'prezzi' sono indispensabili per l'allocazione delle
   risorse". `noMarketPrice` è ancora L 61: "non ci sono, ovviamente, prezzi dei beni capitali nel senso di rapporti di scambio su un mercato".
 - **Che cosa Lange riferisce di Mises (A0162)**: `onlyMarket` è L 61-62: "secondo lui, senza proprietà privata dei mezzi di produzione non esiste alcun indice determinato delle alternative (almeno
-  nella sfera dei beni capitali)". Le parole sono di Lange; Mises parla di prezzi e di relazioni di scambio. La premessa è enunciata con il mercato al posto della proprietà, come L 61 permette: dal non esserci un mercato dei beni capitali,
+  nella sfera dei beni capitali)". Le parole sono di Lange. Quelle di Mises riguardano i prezzi: "non appena si rinuncia alla concezione di un prezzo in moneta liberamente stabilito per i beni di ordine
+  superiore, la produzione razionale diventa del tutto impossibile" (M 104), e "è proprio nelle contrattazioni di mercato che si formano i prezzi di mercato da prendere come basi del calcolo" (M 111). Concede che
+  un mezzo di produzione possa essere valutato senza un mercato, ma non in un'unità comune (M 107-108, citato sotto A0160 più avanti). La premessa è enunciata con il mercato al posto della proprietà, come L 61 permette: dal non esserci un mercato dei beni capitali,
   "argomenta il professor Mises, non c'è alcun 'indice delle alternative' disponibile nella sfera dei beni capitali."
-- **I tre dati (A0162)**: L 60: "Per risolvere il problema servono tre dati", una scala di preferenze, i termini a cui sono offerte le alternative e la quantità di
-  risorse. "Dati questi tre, il problema della scelta è risolubile." È `threeData`. `sameData`: un'economia socialista può considerare dati il
+- **I tre dati (A0162)**: L 60: "Per risolvere il problema servono tre dati", una scala di preferenze, la "conoscenza dei 'termini a cui sono offerte le alternative'" e la "conoscenza della quantità di
+  risorse disponibili". "Dati questi tre, il problema della scelta è risolubile." È `threeData`. `sameData`: un'economia socialista può considerare dati il
   primo e il terzo, "almeno nella stessa misura in cui sono dati in un'economia capitalista" (L 60). `termsFromRest`: dati questi, i termini "sono determinati in ultima istanza
   dalle possibilità tecniche di trasformazione di una merce in un'altra, cioè dalle funzioni di produzione" (L 61). `sameTechnique`: gli amministratori "avranno esattamente la stessa conoscenza, o mancanza di conoscenza,
   delle funzioni di produzione che hanno gli imprenditori capitalisti" (L 61).
-- **Che cosa vi si aggiunge (A0162)**: Lange dice che i termini sono determinati; che a chi è dato il resto siano dati anche i termini è
+- **Che cosa vi si aggiunge (A0162)**: La domanda che Lange stesso pone è "se i dati al punto 2 siano accessibili agli amministratori di un'economia socialista. Il professor Mises lo nega" (L 60); il punto 2 è la conoscenza
+  dei termini. La sua risposta è che i termini "sono determinati" (L 61); che a chi è dato il resto siano dati anche i termini è
   RICOSTRUITO. Lo è anche `capitalistCase`, che in un'economia capitalista i dati siano dati: Lange confronta soltanto. `indexGiven` è L 61: "sono dati
   anche in un'economia socialista". `indexEnough` è RICOSTRUITA dalla frase sui tre dati, presi per dati gli altri due. Che "risolubile" e il "calcolo"
   di Mises siano una sola questione è come la intende Lange: conclude che la "negazione della possibilità del calcolo economico in un sistema socialista va respinta" (L 62).
@@ -106,7 +114,7 @@ contro il socialismo" (pagina 130). Ciò che è accaduto dopo il dibattito non �
 **A0160.** *Domanda*: l'impossibilità del calcolo segue dalla proprietà comune? *Argomento*: con la proprietà comune i beni di produzione non si
 scambiano; ciò che non si scambia non ha prezzo; senza prezzi non c'è calcolo; senza calcolo, dove i dati cambiano, non c'è economia razionale. *Mostra*:
 la conclusione segue per ogni ordinamento socialista concepibile, e non soltanto per quelli esistiti. Servono quattro anelli, e quello dai prezzi al calcolo è una tesi
-su che cosa richieda calcolare, non sulla proprietà. L'ultima frase della catena ha un limite, che Mises stesso indica: presa di ogni ordinamento senza eccezioni
+su che cosa richieda calcolare, non sulla proprietà. L'ultima frase della catena ha un limite, che Mises stesso indica: presa di ogni ordinamento senza eccezioni, una lettura che egli stesso esclude,
 contraddice ciò che egli dice dello stato statico. *Aperto*: se qualcosa di diverso da un prezzo di mercato possa farne le veci. Mises considera il calcolo in natura e
 quello in tempo di lavoro e li respinge entrambi (M 104, M 113-115). Concede che l'amministrazione possa "calcolare il valore di qualunque mezzo di produzione calcolando le
 conseguenze del suo ritiro rispetto alla soddisfazione dei bisogni", e aggiunge che "non può ridurre questo valore all'espressione uniforme di un prezzo in moneta" (M 107-108). Un indice fissato a fini contabili è la proposta di Lange.

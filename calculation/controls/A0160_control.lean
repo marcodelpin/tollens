@@ -84,10 +84,10 @@ theorem KC1_without_pricing_link_countermodel :
             (And.intro trivial (And.intro trivial (And.intro (fun h => h) trivial)))))))))))))
 
 -- KC1_static_state (INCONSISTENT). One line per hypothesis, what it means:
---   everyOrder [Mises's premise]: "Without economic calculation there can be no economy" (Mises 1920, page 105, F0195), read of every conceivable order, the static one included; this width is RECONSTRUCTED
---   staticCase [Mises's premise]: a socialist order that does not calculate and is rationally controlled is conceivable: the static state (page 109, F0195), "only conceptually possible"
+--   everyOrder [definition]: RECONSTRUCTED: "Without economic calculation there can be no economy" (Mises 1920, page 105, F0195) read of every conceivable order, the static one included; a reading Mises himself excludes ("in our sense of the term", "in general", page 105; the static state, page 109)
+--   staticCase [Mises's premise]: a socialist order that does not calculate and is rationally controlled is conceivable: the static state, "if we assume that the first disposition of the static socialist economy follows on the basis of the final state of the competitive economy" (page 109, F0195); "only conceptually possible", and "a static state is impossible in real life" (same page)
 /-- A0160 (INCONSISTENT) The sentence "Without economic calculation there can be no economy", read without any
-    limit, and the static state that Mises allows. -/
+    limit, a reading Mises himself excludes, and the static state that he allows as conceivable. -/
 theorem KC1_static_state {Economy : Type} (Socialist Calculates Rational : Economy -> Prop)
     (everyOrder : forall o, Not (Calculates o) -> Not (Rational o))
     (staticCase : exists o, Socialist o /\ Not (Calculates o) /\ Rational o) :

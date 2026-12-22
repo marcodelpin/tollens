@@ -1,6 +1,6 @@
 /-
   A0163 - Taylor and Lange: finding the right valuation by trial and error
-  Verdict: VALID (no surplus and no deficit: the valuation is right); INVALID (if a low valuation gives no sign); VALID (some trial reaches a right valuation that stays still); INVALID (if it moves)
+  Verdict: VALID (no surplus and no deficit: the valuation is right); INVALID (if a low valuation gives no sign); VALID (some trial reaches a right valuation that stays still); INVALID (without that condition: a value that rises by one step at each trial is never reached)
 
   STANDALONE: core Lean 4 only, no imports. The declarations below are copied
   unchanged from Proofs/Calculation/Debate.lean of the repository (same statements, same proofs).
