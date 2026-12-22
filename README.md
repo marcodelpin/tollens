@@ -11,8 +11,8 @@ least one of the premises that entail it has to go, and a formal proof shows exa
 those are.
 
 > **Status and validation level.** Written with AI assistance. What is machine-checked: every
-> theorem compiles with no `sorry`, and `verify.sh` re-checks every row (147 standalone snippets
-> compile, 147 negative controls are rejected for the intended reason). What is NOT checked by a
+> theorem compiles with no `sorry`, and `verify.sh` re-checks every row (150 standalone snippets
+> compile, 150 negative controls are rejected for the intended reason). What is NOT checked by a
 > machine: whether a premise is true, whether a formalization is a faithful reading of its source,
 > and whether a quotation or a legal reference is exact. The work has not been peer-reviewed.
 > Intended use: reference and research material, open to review; report an error by naming the
@@ -105,6 +105,7 @@ follow; until then every page says "breadth: not yet measured".
 - **Court rulings** - `rulings/README.md` (A0124-A0129, `Proofs/Rulings/`). Corte costituzionale, ordinanza 207/2018 and sentenza 242/2019 (aid to suicide, the Cappato case): the court's argument from law n. 219/2017 to the partial unconstitutionality of art. 580 c.p., the positions the ruling reports against it, and a minimal conflicting set with "life is an indisponible good".
 - **Animal ethics** - `animal-ethics/README.md` (A0136-A0142, `Proofs/AnimalEthics/`). The argument from marginal cases, the kind-based, relational and potentiality replies with their objections, Singer's reply, and the same threshold criterion applied in the abortion domain (M1, M5 imported).
 - **Editorials** - `editorials/README.md` (A0143-A0147, `Proofs/Editorials/`). Two opposing newspaper editorials on a return to nuclear power in Italy, each reconstructed as premises and conclusion with its implicit premises made explicit, and the minimal set of premises (one fact, two values) on which they disagree.
+- **Is and ought** - `is-ought/README.md` (A0149-A0151, `Proofs/IsOught/`). Hume's paragraph on "is" and "ought" (Treatise 3.1.1): the step from facts alone and with its bridge premise named, Reid's reply on the first principles of morals, and the barrier theorem of Restall and Russell with the mixed sentences it does not cover.
 - **Shared foundations** - `foundations/README.md` (`Proofs/Core/`). The concepts several arguments use
   (verdicts, modal logic, deontic notions), defined once.
 
@@ -129,7 +130,7 @@ every row.
 
 Everything can be re-checked without trusting this text. For every row the repository holds, in the directory `<topic>` of its domain (`abortion/`,
 `classics/`, `economics/`, `social-choice/`, `vagueness/`, `end-of-life/`, `free-will/`, `rulings/`,
-`animal-ethics/`, `editorials/`):
+`animal-ethics/`, `editorials/`, `is-ought/`):
 
 - `<topic>/snippets/<id>.lean` - a standalone Lean file (core only, no imports) with the declarations the
   row cites, copied unchanged from `Proofs/` (with the `Proofs/Core/` definitions they use inlined),
@@ -146,8 +147,8 @@ lean abortion/snippets/A0001.lean   # one row
 ```
 
 `verify.sh` prints one line per row, for example `A0001 snippet=OK control=REJECTED axioms=propext`,
-ends each of its ten tables (positions, classic arguments, economics, social choice, vagueness, end of life,
-free will, court rulings, animal ethics, editorials) with a total, and exits 0
+ends each of its eleven tables (positions, classic arguments, economics, social choice, vagueness, end of life,
+free will, court rulings, animal ethics, editorials, is and ought) with a total, and exits 0
 only if every check passes. `snippet=OK`: the standalone file compiles with no error and no `sorry`,
 and every `#print axioms` in it produced a report. `control=REJECTED`: the twins compile with no
 `sorry`, and every control block fails to compile because of a proof failure (unsolved goals, a type
