@@ -99,3 +99,16 @@ non può affermare di più.
   confronto strutturale scritto come codice tra parentesi. Il rimedio è aggiungere allo snippet la
   dichiarazione citata oppure, dove il riferimento è un confronto e non una dimostrazione,
   riformulare la riga in modo che lo dica esplicitamente; mai allentare il controllo.
+
+## Aggiornamento 2026-12-22: verifica degli assiomi su tutta la libreria
+
+`verify.sh` legge i resoconti degli assiomi solo per i teoremi nominati dagli snippet, quindi un
+teorema della libreria che nessuno snippet nomina poteva poggiare su `native_decide` senza alcun
+errore. `tools/AxiomAudit.lean`, un passo separato della CI (`lake env lean tools/AxiomAudit.lean`,
+dopo `lake build`), raccoglie ora gli assiomi di ogni dichiarazione di ogni modulo della libreria,
+comprese quelle private, e fallisce se uno di essi non è `propext`, `Classical.choice` o
+`Quot.sound`, oppure se un file sotto `Proofs/` non è raggiunto da `Proofs.lean`. Che cosa non si
+aggiunge: la verifica dice quali assiomi usa una dimostrazione, non che un teorema enunci ciò che
+dice la sua riga o la sua fonte, e non è un secondo controllo delle dimostrazioni. `ALL VERIFIED`
+viene da `verify.sh`, che non esegue questa verifica: sono due risultati separati, e la CI li
+richiede entrambi.

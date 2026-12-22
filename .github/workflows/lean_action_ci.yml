@@ -23,9 +23,13 @@ jobs:
         run: |
           set -o pipefail
           lake build 2>&1 | tee build.log
-          if grep -q "declaration uses 'sorry'" build.log; then
+          if grep -qE "declaration uses .?sorry" build.log; then
             echo "lake build: a declaration uses sorry" >&2; exit 1
           fi
+      # every declaration of the library, cited by a snippet or not, rests on the standard axioms only
+      - name: axiom audit of the whole library
+        shell: bash
+        run: lake env lean tools/AxiomAudit.lean
       - name: verify.sh (snippets, negative controls, axioms)
         shell: bash
         run: bash verify.sh
