@@ -59,10 +59,11 @@ theorem copleston_valid {D W : Type} (Ex : D -> W -> Prop) (reason : D -> D -> P
     of cause is not applicable to the total" (p. 140). Model: beings and worlds are the natural
     numbers, n exists at every world except n (so every being is contingent), the reason of n
     is n + 1. Then: something contingent exists, every contingent being has a reason in another
-    (`psr_parts`, which Russell grants: explaining a particular thing is "quite all right if
-    you mean by explaining it, simply finding a cause for it", p. 139), no contingent being is
-    its own reason; and no being is the reason of all of them (`psr_whole` fails), and no being
-    is non-contingent. The reply rejects `psr_whole`. -/
+    (`psr_parts`, a choice of the model: Russell grants only that to ask what explains a
+    particular object is "quite all right if you mean by explaining it, simply finding a cause
+    for it", p. 139, and says of the scientist "He does not assume that everything has a
+    cause", p. 142), no contingent being is its own reason; and no being is the reason of all of
+    them (`psr_whole` fails), and no being is non-contingent. The reply rejects `psr_whole`. -/
 theorem russell_just_there :
     let Ex := fun (x w : Nat) => Not (x = w)
     let reason := fun (y x : Nat) => y = x + 1

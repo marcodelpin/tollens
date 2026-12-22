@@ -21,8 +21,9 @@ verificato a macchina (Singh 2022, Isabelle/HOL), e Lean arriva allo stesso verd
 che lascia cadere una delle condizioni di Singh (nota di codifica più sotto): l'accordo è sull'esito, non sulla
 derivazione; per
 A0037 e A0038 l'articolo di Singh tratta gli stessi casi, e il confronto è riportato riga per riga. Per A0039 e
-A0040 (Descartes, Meditazione V; l'obiezione di Kant) non è stata trovata alcuna formalizzazione verificata
-a macchina: il "verdetto pubblicato" è quello informale della Stanford Encyclopedia of Philosophy.
+A0040 (Descartes, Meditazione V; l'obiezione di Kant) la ricerca del 2026-12-07 non ha trovato alcuna
+formalizzazione verificata a macchina; i file Lean 4 pubblicati dal 15 dicembre 2026 sono confrontati nelle
+note. Il "verdetto pubblicato" è quello informale della Stanford Encyclopedia of Philosophy.
 
 A0041-A0042 (Spinoza, Etica I; l'obiezione di Leibniz a P5) si possono confrontare con lavori verificati a
 macchina e automatici: una verifica in Coq della formalizzazione di Jarrett del 1978 (P1-P11), uno studio
@@ -51,8 +52,9 @@ A0053-A0056 (il cogito di Descartes letto come inferenza; l'"es denkt" di Lichte
 di Kant; la lettura performativa di Hintikka) sono misti. A0053 è vicino alla calibrazione: Hintikka (1962)
 ha pubblicato il verdetto che "B(a) -> (Ex)(x = a)" è dimostrabile solo perché la logica usuale presuppone
 che ogni termine singolare denoti, e che senza quel presupposto "this we cannot do"; Lean riproduce
-entrambe le metà. A0054-A0056 sono lavoro formale nuovo: non è stata trovata alcuna formalizzazione
-verificata a macchina del cogito, dell'obiezione di Lichtenberg o dei paralogismi (si vedano le note); la
+entrambe le metà. A0054-A0056 sono stati scritti indipendentemente da ogni altra
+formalizzazione. La ricerca del 2026-12-07 non ne aveva trovata alcuna; una del passo dal pensiero a chi
+pensa esisteva già (formal-logos, dal 27 ottobre 2026) e dà gli stessi verdetti di A0054 (si vedano le note); la
 colonna "verdetto pubblicato" riporta i verdetti informali dei testi e della letteratura.
 
 A0057-A0061 (Hegel: l'obiezione del formalismo vuoto alla legge morale di Kant, la contraddizione; Nietzsche:
@@ -198,7 +200,7 @@ ECAI 2014 e IJCAI 2016, non da quel port; i suoi controesempi sono termini Lean 
 | A0051 (era K24) | L'obiezione dei molti dèi: Diderot, "Un iman en peut dire tout autant que Pascal"; due religioni incompatibili, ciascuna delle quali promette una ricompensa infinita ai propri credenti | con probabilità positiva per entrambe, entrambe le puntate hanno valore atteso infinito (`many_gods_both_infinite`), nessuna scommessa è strettamente la migliore (`many_gods_no_strict_best`), e la regola di decisione, come unico fondamento di un obbligo, non richiede nulla (`many_gods_rule_selects_nothing`): la scommessa non seleziona più un'unica puntata. Una premessa di spareggio (scommettere sul dio più probabile) dà una risposta unica (`many_gods_tiebreak_valid`, VALID con essa) | "by parallel reasoning we can 'show' that rationality requires believing in various incompatible theistic hypotheses"; "there may be ties among the expected utilities--all infinite"; il principio di spareggio di Schlesinger "is not found in the Wager itself" (SEP, Sez. 5.1) | sì (verdetto informale); lavoro formale NUOVO | https://fr.wikisource.org/wiki/Pens%C3%A9es_philosophiques/Addition_aux_Pens%C3%A9es_philosophiques (LIX) ; https://plato.stanford.edu/entries/pascal-wager/ (Sez. 5.1) |
 | A0052 (era K25) | Hajek, "Waging War on Pascal's Wager" (2003): strategie miste, "you toss a fair coin, and wager for God if the coin lands heads" | VALID nella codifica: una strategia che scommette su Dio con una qualsiasi probabilità positiva ha valore atteso infinito (`hajek_mixed_infinite`), quindi scommettere senza riserve non è strettamente migliore di ogni strategia mista (`hajek_wholehearted_not_favoured`); le premesse decisive sono la probabilità positiva e l'infinito assorbente dell'aritmetica | Hajek: l'aspettativa della strategia del lancio della moneta "is infinite"; "Nothing in his argument favors wagering for God over all of these alternative strategies"; "the Wager is simply invalid" (Sez. 1, 3.1); SEP Sez. 5.4 | sì (verdetto pubblicato, da una codifica indipendente) | https://doi.org/10.1215/00318108-112-1-27 (Sez. 3.1; copia aperta http://hdl.handle.net/1885/55737) ; https://plato.stanford.edu/entries/pascal-wager/ (Sez. 5.4) |
 | A0053 (era K26) | Descartes, Discorso IV, "je pense, donc je suis"; Principi I.7 e I.10 ("in order to think it is necessary to be"), letto come inferenza | VALID nella logica classica (`cogito_classical`), dove "io esisto" non richiede alcuna premessa (`cogito_classical_needs_no_thought`): la logica presuppone che il nome "io" denoti. INVALID in una logica libera: un nome non denotante di cui vale "pensa" (`cogito_free_invalid`). VALID lì con `whatever_thinks_exists` (Principi I.10) (`cogito_free_valid`); nella logica libera negativa del Core quella premessa è "pensa è atomico" (`cogito_negative_free`) | Hintikka 1962, Sez. 4: la dimostrabilità di "B(a) -> (Ex)(x = a)" "does not depend on the attribute B at all" (l'"ambulo, ergo sum" di Gassendi); le logiche usuali poggiano su "existential presuppositions"; in una logica senza di esse "this we cannot do" ("Hamlet did think a great many things; does it follow that he existed?") | sì (verdetto pubblicato, da una codifica indipendente) | https://www.gutenberg.org/ebooks/13846 (IV) ; https://www.gutenberg.org/ebooks/4391 (I.7, I.10) ; https://doi.org/10.2307/2183678 (Sez. 4; ristampa Doney, W. (ed.) (1967), Descartes: A Collection of Critical Essays, Anchor Books) |
-| A0054 (era K27) | Lichtenberg: "Es denkt, sollte man sagen, so wie man sagt: es blitzt. Zu sagen cogito, ist schon zu viel, so bald man es durch Ich denke uebersetzt" | INVALID: da "si verifica un pensare" a "c'è un pensante", controesempio con un pensiero e nessun soggetto (`lichtenberg_invalid`); VALID con `every_thought_has_thinker` (`lichtenberg_valid_with_thinker`); anche con essa, non segue un unico soggetto di TUTTI i pensieri: scambio di quantificatori, Core (`lichtenberg_no_single_subject`) | "cogito" è già troppo una volta tradotto come "io penso" (Lichtenberg); "the existence of a thinking thing, the reference of the 'I,' is more than the cogito can justify" è la lettura usuale dell'obiezione | sì (verdetto informale); lavoro formale NUOVO | https://archive.org/details/vermischteschrif02lichuoft (vol. 2, p. 96) |
+| A0054 (era K27) | Lichtenberg: "Es denkt, sollte man sagen, so wie man sagt: es blitzt. Zu sagen cogito, ist schon zu viel, so bald man es durch Ich denke uebersetzt" | INVALID: da "si verifica un pensare" a "c'è un pensante", controesempio con un pensiero e nessun soggetto (`lichtenberg_invalid`); VALID con `every_thought_has_thinker` (`lichtenberg_valid_with_thinker`); anche con essa, non segue un unico soggetto di TUTTI i pensieri: scambio di quantificatori, Core (`lichtenberg_no_single_subject`) | "cogito" è già troppo una volta tradotto come "io penso" (Lichtenberg); "the existence of a thinking thing, the reference of the 'I,' is more than the cogito can justify" è la lettura usuale dell'obiezione | sì (verdetto informale); scritto indipendentemente, un file Lean 4 di formal-logos dà gli stessi verdetti (si vedano le note) | https://archive.org/details/vermischteschrif02lichuoft (vol. 2, p. 96) |
 | A0055 (era K28) | Kant, Critica della ragion pura B410-411, il primo paralogismo (sostanzialità): "That which cannot be cogitated otherwise than as subject ... is therefore substance. A thinking being ... cannot be cogitated otherwise than as subject. Therefore it exists also as such, that is, as substance" | VALID se "soggetto" ha un solo senso in entrambe le premesse (`paralogism_univocal_valid`); INVALID con il soggetto reale nella maggiore e il soggetto logico del pensiero nella minore, controesempio (`paralogism_equivocation_invalid`); la FORMA a due sensi confutata da `equivocation_invalid` del Core (`paralogism_form_invalid`), lo stesso teorema di N5; VALID solo con il ponte "un soggetto logico è un soggetto reale" (`paralogism_bridge_valid`) | "the conclusion is here arrived at by a Sophisma figurae dictionis"; "Thought is taken in the two premisses in two totally different senses" (Kant, B411 e nota); attraverso l'"io" "nothing further is represented than a transcendental subject of the thoughts = X" (A346=B404, citato nella SEP, Sez. 4.4) | sì (verdetto di Kant stesso, informale); lavoro formale NUOVO | https://www.gutenberg.org/ebooks/4280 (B410-411) ; https://plato.stanford.edu/entries/kant-mind/ (Sez. 4.4) |
 | A0056 (era K29) | Hintikka 1962, la lettura performativa: "io non esisto" è "existentially inconsistent" per chi lo proferisce; Meditazione II, "ego sum, ego existo, quoties a me profertur ... necessario esse verum" | VALID: con `utterer_exists` (chiunque proferisca in un contesto vi esiste) "io non esisto" è falso in ogni contesto in cui è proferito (`hintikka_self_defeating`); CONSISTENT: un contesto in cui nessuno lo proferisce ed è vero (`hintikka_not_logically_false`), e un modello con un proferimento effettivo (`hintikka_premises_consistent`); INVALID dalla performance a "chi proferisce è una sostanza", controesempio (`hintikka_not_substance`, si veda A0055) | gli enunciati "Descartes does not exist" e simili sono "not inconsistent"; "None of them is false for logical reasons alone"; l'inconsistenza è "of performatory (performative) character" (Hintikka, Sez. 6); SEP: "the statement that 'I do not exist' is not logically incoherent" (Sez. 4.1) | sì (verdetto informale pubblicato); lavoro formale NUOVO | https://doi.org/10.2307/2183678 (Sez. 6) ; https://www.gutenberg.org/ebooks/23306 (Meditatio II) ; https://plato.stanford.edu/entries/descartes-epistemology/ (Sez. 4.1) |
 | A0057 (era K30) | Hegel, Lineamenti di filosofia del diritto par. 135 annotazione, l'obiezione del formalismo vuoto: "The rule that there should be no private property contains of itself no contradiction ... Only if it is really fixed and assumed that private property and human life should exist and be respected, is it a contradiction to commit theft or murder"; ricostruzione: Freyenhagen 2011, tesi 3 ("false positives") | CONSISTENT: nella codifica di A0036, la massima "agisci in modo che non vi sia proprietà privata" (`no_property_passes`) e il furto descritto senza l'istituzione (`theft_passes_test`) non sono autodistruttivi, quindi il test da solo non li esclude; VALID con le premesse di contenuto `owning_needs_property` e `universal_theft_abolishes`, mediante la dimostrazione di A0036 (`theft_prohibited_with_property`); modello: lo stesso atto descritto con e senza l'istituzione riceve due verdetti, come in A0038 (`theft_description_changes_verdict`) | "immoral acts could successfully pass the test"; "without the premise that property is a morally permissible institution and theft morally problematic", nulla contraddice la massima (Freyenhagen 2011, Sez. I e II); replica kantiana lì riportata: l'agente che usa un'istituzione la accetta già | sì (verdetto informale pubblicato); lavoro formale NUOVO; avvertenza interpretativa | https://archive.org/details/cu31924014578979 (par. 135, pp. 128-129) ; https://doi.org/10.1017/S0263523200000215 |
@@ -298,7 +300,9 @@ Note sull'ambito:
   universalizzabile, dunque vietata", e Singh spiega che toglierla rende inconsistente il suo sistema. Lean
   invece assume la direzione senza condizione per massime arbitrarie, come premessa `FUL` del teorema; le
   premesse risultano consistenti in un modello (`ful_model_lying_vs_honest`), ma la calibrazione rispetto a
-  Singh vale solo per l'esito, non per la derivazione. "Vietato" è un primitivo e la Formula della legge universale una
+  Singh vale solo per l'esito, non per la derivazione. "La fiducia crolla"
+  (`trust_collapses`) è il passo intermedio di Kant stesso (4:422), preso come premessa e non derivato da ciò
+  che una promessa è. "Vietato" è un primitivo e la Formula della legge universale una
   premessa su di esso, mai incorporata. Nessuna logica deontica: i connettivi diadici della logica di base
   di Singh non sono riprodotti. La lettura della contraddizione nel concetto (nel mondo universalizzato
   non vi sarebbero promesse: SEP, Kant's Moral Philosophy, Sez. 5) non è formalizzata.
@@ -320,13 +324,28 @@ Note sull'ambito:
   R. S. Silvestre, "A Brief Critical Introduction to the Ontological Argument and its Formalization:
   Anselm, Gaunilo, Descartes, Leibniz and Kant", e G. Mion, "On Kant's Hidden Ambivalence Toward
   Existential Generalization in his Critique of the Ontological Argument", entrambi nel numero speciale
-  del 2018 "Formal Approaches to the Ontological Argument" del Journal of Applied Logics. Non è stata
-  trovata alcuna versione verificata a macchina della Meditazione V o dell'obiezione di Kant, da cui
-  "lavoro nuovo".
+  del 2018 "Formal Approaches to the Ontological Argument" del Journal of Applied Logics. A quella
+  data non è stata trovata alcuna versione verificata a macchina della Meditazione V o dell'obiezione di
+  Kant, da cui "lavoro nuovo".
+- A0039-A0040, aggiunta del 2026-12-22 (letti due repository di GitHub, Lean 4, non compilati qui).
+  rravvenu-bot/Lean-PHI, `LeanPhi/Descartes/Essence.lean` (https://github.com/rravvenu-bot/Lean-PHI,
+  17 dicembre 2026): "se c'è un'istanza da qualche parte, ce n'è una ovunque" non dà un'istanza
+  (`thoughtContrast`), lo stesso verdetto di `kant_unconditional_invalid`; l'esistenza segue se ciò che
+  appartiene alla natura è vero della cosa (`assertsExistence`).
+  superpeterlinkai-png/formalization-of-philosophical-arguments-public
+  (https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public),
+  `corpus/chapters/Descartes.lean` (20 dicembre 2026): `necessaryExistence` è valido con una premessa
+  separata, che ciò che ha l'esistenza nella propria essenza ci sia, e `withoutExistentialForce` è un
+  controesempio senza di essa. Entrambi concordano con A0039, dove quel passo sta dentro `SupremelyPerfect`
+  (nota seguente). Il secondo repository ha anche, su A592-599, lo stesso concetto con e senza un'istanza
+  (`existenceBeyondMarks` in `corpus/PhilosophyLean/KantCritiques.lean`, 15 dicembre 2026), un enunciato
+  diverso da quelli di A0040.
 - Codifica di A0039/A0040: l'unica differenza è il dominio del quantificatore. In A0039 spazia sugli oggetti
   del pensiero e l'esistenza è un predicato `E`; in A0040 le cose di un mondo sono le cose che vi esistono
   (un tipo `D w` per mondo) e "esistenza necessaria" può essere letta solo come proprietà del concetto,
-  istanziazione in ogni mondo. La replica di Descartes stesso alla lettura "condizionale" (il monte e la
+  istanziazione in ogni mondo. In A0039 il passo da "appartiene all'idea" a "è vero della cosa" è una
+  premessa che sta nella definizione `SupremelyPerfect` (ogni perfezione è vera di x); Descartes la enuncia,
+  Lean non la dimostra. La replica di Descartes stesso alla lettura "condizionale" (il monte e la
   valle, Meditazione V) è riportata nella pagina, non formalizzata.
 - A0041-A0042, formalizzazioni precedenti (ricerca del 2026-12-07): OpenAlex ("Spinoza Ethics" con automated
   theorem prover, Prover9, formalization, Isabelle, proof assistant), arXiv, la ricerca di repository di
@@ -351,11 +370,13 @@ Note sull'ambito:
   di quanto Spinoza enunci).
 - Codifica di A0041: il dominio è costituito dalle cose che possono essere concepite (come in A0039),
   l'esistenza un predicato ai mondi; Def. 1 "l'essenza implica l'esistenza" è "esiste in ogni mondo", il
-  che rende Ass. 7 una conseguenza. "Attributi infiniti" (Def. 6) è letto "ogni attributo", come nella
-  dimostrazione di P14. Def. 3 è usata solo come "una sostanza è concepita per nient'altro che per sé";
-  Ass. 4 come "un effetto è concepito per mezzo della sua causa". Il corollario di P6 è dimostrato nella
-  seconda forma, breve, di Spinoza (Ass. 4 e Def. 3), non tramite P2, P3 e P5. Il passo da P4 e P1 a
-  `by_attributes` (messi da parte i modi) è preso come premessa, non derivato.
+  che rende Ass. 7 una conseguenza; il passo da "la sua natura è concepibile solo come esistente" a
+  "esiste" è dunque una premessa che sta nella definizione, non qualcosa che Lean dimostra. "Attributi
+  infiniti" (Def. 6) è letto "ogni attributo", come nella dimostrazione di P14. Def. 3 è usata solo come
+  "una sostanza è concepita per nient'altro che per sé"; Ass. 4 come "un effetto è concepito per mezzo della
+  sua causa". Il corollario di P6 è dimostrato nella seconda forma, breve, di Spinoza (Ass. 4 e Def. 3), non
+  tramite P2, P3 e P5. Il passo da P4 e P1 a `by_attributes` (messi da parte i modi) è preso come premessa,
+  non derivato.
 - A0042: l'obiezione di Bayle (Dictionnaire, "Spinoza", nota N: l'estensione, un attributo non realmente
   distinto dalla sua sostanza, ha parti esterne le une alle altre, quindi ogni parte sarebbe una
   sostanza) attacca l'unità della sostanza da un altro lato, la divisibilità dell'estensione; è riportata
@@ -461,6 +482,20 @@ Note sull'ambito:
   Paralogisms" (2018), "Kant's First Paralogism" (Philosophical Review 2010,
   doi:10.1215/00318108-2010-011), "Hintikka on Descartes's Cogito" (2009, doi:10.33112/nm.4.1.6). La
   nostra codifica è stata scritta a partire dai testi.
+- A0053-A0056, aggiunta del 2026-12-22 (letti tre repository di GitHub, Lean 4, non compilati qui):
+  moritzbrantner/formal-logos, `TruthCore/Logic/CogitoSubject.lean`
+  (https://github.com/moritzbrantner/formal-logos, nel repository dal 27 ottobre 2026, sfuggito alla
+  ricerca precedente): da "si verifica un pensiero" segue "qualche soggetto ha un pensiero" con la
+  premessa che ogni pensiero che si verifica abbia un soggetto, e non senza di essa. Gli enunciati sono
+  stati confrontati con A0054: gli stessi due verdetti. Il suo modello con due portatori di UN pensiero è un
+  enunciato diverso da `lichtenberg_no_single_subject` (nessun soggetto unico di TUTTI i pensieri); il file
+  non indica né Descartes né Lichtenberg come fonte di una tesi. rravvenu-bot/Lean-PHI,
+  `LeanPhi/Descartes/Cogito.lean` (https://github.com/rravvenu-bot/Lean-PHI, 17 dicembre 2026), e
+  superpeterlinkai-png/formalization-of-philosophical-arguments-public
+  (https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public),
+  `thinkingNow` in `corpus/chapters/Descartes.lean` (20 dicembre 2026) e `paralogism` in
+  `corpus/PhilosophyLean/KantCritiques.lean` (15 dicembre 2026), trattano la Meditazione II e il paralogismo
+  di Kant con altri enunciati; non si afferma alcun accordo con A0053, A0055 o A0056.
 - Codifica di A0053: la logica libera è quella di `Proofs/Core/Descriptions.lean` (un individuo nullo per
   "non denota nulla", il quantificatore libero `FEx`). Il controesempio fa valere "pensa" dell'individuo
   nullo: si tratta di una logica libera POSITIVA, la lettura dell'esempio di Amleto di Hintikka. Nella
@@ -520,7 +555,13 @@ Note sull'ambito:
   direttamente; la sua posizione è riportata dalla SEP "Hegel's Dialectics", Sez. 4.
 - Codifica di A0059: "un numero finito di stati" è un codice iniettivo in {0, ..., n - 1}; il tempo è dato
   dai numeri naturali e la legge da una funzione, quindi tempo infinito e determinismo sono incorporati in
-  `orbit`. Le ruote di Simmel sono osservate ai giri completi della prima ruota; la posizione della terza
+  `orbit`. Il tempo comincia da 0, quindi `recurrence_forever` mostra solo la ripetizione FUTURA, non
+  l'"has already repeated itself an infinite number of times" dell'appunto. Che lo stato presente ritorni
+  (`present_need_not_return`) si può riparare con una legge reversibile o con un passato infinito, che
+  Nietzsche enuncia (WP 1066: l'universo "never began to develop"); nessuno dei due è formalizzato qui, il
+  secondo lo è in MARKUS-LEARNING/eternal-recurrence (https://github.com/MARKUS-LEARNING/eternal-recurrence,
+  Lean 4 con Mathlib, primo commit del 12 dicembre 2026, `loop_of_finite_range`; letto il 2026-12-22, non
+  compilato qui). Le ruote di Simmel sono osservate ai giri completi della prima ruota; la posizione della terza
   ruota dopo k giri è rappresentata dall'indice k, che codifica, senza dimostrarlo, che k / pi non è mai
   un numero intero. La seconda obiezione di Simmel (che un ritorno identico sotto ogni aspetto non
   aggiunge nulla eticamente) non è formalizzata. Il testo di WP 1066 è un appunto, non un argomento
@@ -671,6 +712,9 @@ Note sull'ambito:
   esistere" ne è la negazione, quindi la conclusione è "in nessun mondo esso manca di esistere", che
   classicamente è "esiste in ogni mondo". La "ragione" del dibattito è una relazione primitiva; la
   distinzione di Copleston tra una causa e una ragione sufficiente (p. 138) non è codificata.
+  Che ogni ente contingente abbia una ragione nel modello di `russell_just_there` è una scelta del modello,
+  non una concessione di Russell: egli ammette che si cerchi la causa di un oggetto particolare (p. 139) e
+  nega che lo scienziato assuma "that everything has a cause" (p. 142).
   `copleston_regress_valid` usa `Classical.choice` (da `wf_min` e dal decidere se una ragione sia la cosa
   stessa); `copleston_valid` non usa alcun assioma. Il passo della madre è lo scambio di quantificatori:
   la SEP chiama l'accusa una fallacia di composizione e nota che alcune inferenze parte-tutto valgono in
@@ -678,7 +722,7 @@ Note sull'ambito:
   Russell è codificato come uno spazio di mondi contenente ogni combinazione di cose esistenti; che
   "necessario" si applichi solo alle proposizioni analitiche non è ulteriormente formalizzato, né lo è la
   questione, sollevata nel dibattito, se "essere necessario" abbia significato. Le citazioni sono dalla
-  ristampa del 1957 in Why I Am Not a Christian (pp. 133-141); la SEP cita la ristampa del 1964 in Hick
+  ristampa del 1957 in Why I Am Not a Christian (pp. 133-142); la SEP cita la ristampa del 1964 in Hick
   (ed.), p. 175, per "just there".
 - Codifica di A0072: i mondi portano una famiglia di qualità, la traslazione è una mappa che le preserva
   tutte, e "spazio assoluto" è l'unica premessa secondo cui il mondo attuale traslato è un altro mondo. Il
@@ -890,8 +934,9 @@ Note sull'ambito:
 - `Proofs/Classics/Spinoza.lean` - A0041: Etica I, P5, P7, P11 (prima dimostrazione) e P14 validi da
   premesse esplicite; ciascuna di P7, P11, P14 richiede una premessa che non figura tra le definizioni e
   gli assiomi di Spinoza (ogni cosa ha una causa; un Dio è tra le cose concepite; ogni sostanza ha un
-  attributo), P5 richiede due letture di attributo; Assioma 7 non usato; controesempi per ogni premessa
-  decisiva. A0042: l'obiezione di Leibniz a P5 (attributi c, d e d, e) è un modello consistente, bloccato
+  attributo), P5 richiede due letture di attributo; Assioma 7 non usato; controesempi per queste
+  tre premesse e per le due letture di attributo (uno dei due in A0042), nessuno per le letture di Def. 1,
+  Def. 3 e Ass. 4. A0042: l'obiezione di Leibniz a P5 (attributi c, d e d, e) è un modello consistente, bloccato
   solo da "ogni attributo esprime l'intera essenza".
 - `Proofs/Classics/Evil.lean` - A0043: il migliore dei mondi possibili di Leibniz, valido, con "esiste un
   mondo migliore" decisiva (un controesempio senza massimo) e, nella lettura più forte di Leibniz,

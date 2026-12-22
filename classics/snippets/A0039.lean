@@ -34,7 +34,10 @@ open Core.Modal (MProp Valid)
 /-- Necessary existence: x exists in every world (validity of Proofs/Core/Modal.lean). -/
 def NecessaryExistence {D W : Type} (E : D -> W -> Prop) (x : D) : Prop := Valid (E x)
 
-/-- Supremely perfect: x has every perfection ("ens summe perfectum"). -/
+/-- Supremely perfect: x has every perfection ("ens summe perfectum"). A premise sits in this
+    definition: every perfection IS TRUE of x, not only contained in the idea of x. Descartes
+    states the step himself: what I clearly and distinctly perceive to belong to a thing does
+    belong to it ("revera ad illam pertinere"). Lean does not prove it. -/
 def SupremelyPerfect {D : Type} (perfection : (D -> Prop) -> Prop) (x : D) : Prop :=
   forall P, perfection P -> P x
 

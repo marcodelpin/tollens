@@ -5,8 +5,14 @@ import Proofs.Core.Modal
   being from its idea; and Kant's objection, Critique of Pure Reason A592-602/B620-630:
   "being is evidently not a real predicate".
 
-  No machine-checked formalization of Meditation V or of Kant's objection was found (search
-  in classics/README.md); what can be compared is the INFORMAL verdict of the literature, here the
+  Prior formalization: the search of 2026-12-07 found no machine-checked formalization of
+  Meditation V or of Kant's objection. Since 15-20 December 2026 there are Lean 4 files on both
+  (read on 2026-12-22, notes in classics/README.md): rravvenu-bot/Lean-PHI
+  (https://github.com/rravvenu-bot/Lean-PHI) and
+  superpeterlinkai-png/formalization-of-philosophical-arguments-public
+  (https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public).
+  The encodings here are older and independent; the statements that were compared agree with
+  A0039 and A0040. The "published verdict" is the INFORMAL verdict of the literature, here the
   Stanford Encyclopedia of Philosophy, "Ontological Arguments" (G. Oppy), Sec. 5: the
   argument "God has every perfection; existence is a perfection; so God exists" is valid;
   read "BY DEFINITION, God has every perfection" it is invalid, and "the most that we can
@@ -49,7 +55,10 @@ open Core.Modal (MProp Valid)
 /-- Necessary existence: x exists in every world (validity of Proofs/Core/Modal.lean). -/
 def NecessaryExistence {D W : Type} (E : D -> W -> Prop) (x : D) : Prop := Valid (E x)
 
-/-- Supremely perfect: x has every perfection ("ens summe perfectum"). -/
+/-- Supremely perfect: x has every perfection ("ens summe perfectum"). A premise sits in this
+    definition: every perfection IS TRUE of x, not only contained in the idea of x. Descartes
+    states the step himself: what I clearly and distinctly perceive to belong to a thing does
+    belong to it ("revera ad illam pertinere"). Lean does not prove it. -/
 def SupremelyPerfect {D : Type} (perfection : (D -> Prop) -> Prop) (x : D) : Prop :=
   forall P, perfection P -> P x
 

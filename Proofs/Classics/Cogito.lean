@@ -7,12 +7,18 @@ import Proofs.Core.Equivocation
   (Discourse IV, Principles I.7 and I.10), Lichtenberg's "es denkt", Kant's first paralogism
   (Critique of Pure Reason, B410-411), and Hintikka's performative reading (1962).
 
-  No machine-checked formalization of the cogito, of Lichtenberg's objection or of the
-  paralogisms was found (search in classics/README.md). A0053 reproduces the step of a PUBLISHED
-  verdict: Hintikka (1962) shows that "B(a) -> (Ex)(x = a)" is provable only because the usual
-  logic presupposes that every singular term denotes, and that in a logic without that
-  presupposition "this we cannot do". A0054-A0056 are new formal work, compared with the informal
-  verdicts of the texts and of the Stanford Encyclopedia of Philosophy.
+  Prior formalization (searches of 2026-12-07 and 2026-12-22 in classics/README.md): Lean 4
+  files on these texts exist. moritzbrantner/formal-logos has had the step from an occurring
+  thought to a thinking subject since 27 October 2026
+  (https://github.com/moritzbrantner/formal-logos, TruthCore/Logic/CogitoSubject.lean): valid
+  with a bearer principle, with a model without it. The statements were compared with
+  `lichtenberg_valid_with_thinker` and `lichtenberg_invalid`: the same two verdicts. That file
+  attributes nothing to Descartes or Lichtenberg. Files on Meditation II and on the
+  paralogisms, with other statements, are listed in classics/README.md. A0053 reproduces the step of
+  a PUBLISHED verdict: Hintikka (1962) shows that "B(a) -> (Ex)(x = a)" is provable only because the
+  usual logic presupposes that every singular term denotes, and that in a logic without that
+  presupposition "this we cannot do". A0054-A0056 were written independently of those files and
+  are compared with the informal verdicts of the texts and of the Stanford Encyclopedia of Philosophy.
 
   Sources (checked 2026-12-07):
   - R. Descartes, Discours de la methode (1637), part IV, Project Gutenberg eBook 13846,

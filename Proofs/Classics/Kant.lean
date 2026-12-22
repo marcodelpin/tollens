@@ -77,11 +77,12 @@ def LyingPromise {P W : Type} (in_need promises_falsely gets_loan : P -> W -> Pr
     (`ful`); "trust collapses" (in a world where everyone in need promises falsely, no
     promise of the needy is believed: Kant, "no one would consider that anything was promised
     to him"; Singh's "convention of trust"); "the loan needs belief" (the lender lends only if
-    the promise is believed). Our verdict: VALID. Calibration: Singh 2022, Sec. 4.2 and Fig.
-    1, proves in Isabelle that lying is prohibited from a "convention of trust" assumption and
-    a definition of lying whose goal requires belief: AGREE. The SEP entry reaches the same
-    verdict on the contradiction-in-conception reading (in the universalized world there would
-    be no promises); that reading is not formalized here. -/
+    the promise is believed). "Trust collapses" is Kant's own intermediate step (4:422), taken
+    as a premise: Lean does not derive it from what a promise is. Our verdict: VALID. Calibration:
+    Singh 2022, Sec. 4.2 and Fig. 1, proves in Isabelle that lying is prohibited from a "convention
+    of trust" assumption and a definition of lying whose goal requires belief: AGREE. The SEP entry
+    reaches the same verdict on the contradiction-in-conception reading (in the universalized world
+    there would be no promises); that reading is not formalized here. -/
 theorem lying_promise_prohibited {P W : Type} (prohibited : Maxim P W -> Prop)
     (in_need promises_falsely gets_loan believed : P -> W -> Prop)
     (ful : FUL prohibited)

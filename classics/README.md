@@ -21,8 +21,9 @@ verdict (Singh 2022, Isabelle/HOL), and Lean reaches the same verdict from an in
 drops one of Singh's conditions (encoding note below): the agreement is on the outcome, not on the
 derivation; for A0037
 and A0038 Singh's paper treats the same cases, and the comparison is reported row by row. For A0039
-and A0040 (Descartes, Meditation V; Kant's objection) no machine-checked formalization was found:
-the "published verdict" is the informal one of the Stanford Encyclopedia of Philosophy.
+and A0040 (Descartes, Meditation V; Kant's objection) the search of 2026-12-07 found no
+machine-checked formalization; Lean 4 files published since 15 December 2026 are compared in the
+notes. The "published verdict" is the informal one of the Stanford Encyclopedia of Philosophy.
 
 A0041-A0042 (Spinoza, Ethics I; Leibniz's objection to P5) can be compared with machine-checked
 and automated work: a Coq verification of Jarrett's 1978 formalization (P1-P11), a Prover9
@@ -50,8 +51,9 @@ A0053-A0056 (Descartes's cogito read as an inference; Lichtenberg's "es denkt"; 
 paralogism; Hintikka's performative reading) are mixed. A0053 is close to calibration: Hintikka
 (1962) published the verdict that "B(a) -> (Ex)(x = a)" is provable only because the usual logic
 presupposes that every singular term denotes, and that without that presupposition "this we cannot
-do"; Lean reproduces both halves. A0054-A0056 are new formal work: no machine-checked formalization of
-the cogito, of Lichtenberg's objection or of the paralogisms was found (see the notes); the
+do"; Lean reproduces both halves. A0054-A0056 were written independently of any other formalization.
+The search of 2026-12-07 found none; one of the step from a thought to a thinker already existed
+(formal-logos, since 27 October 2026) and gives the same verdicts as A0054 (see the notes); the
 "published verdict" column reports the informal verdicts of the texts and of the literature.
 
 A0057-A0061 (Hegel: the empty formalism objection to Kant's moral law, contradiction; Nietzsche: the
@@ -196,7 +198,7 @@ ECAI 2014 and IJCAI 2016, not from that port; its countermodels are explicit Lea
 | A0051 (was K24) | The many-gods objection: Diderot, "Un iman en peut dire tout autant que Pascal"; two incompatible religions, each promising an infinite reward to its believers | with positive probability for both, both bets have infinite expected value (`many_gods_both_infinite`), no bet is strictly best (`many_gods_no_strict_best`), and the decision rule, as the only ground of a requirement, requires nothing (`many_gods_rule_selects_nothing`): the wager no longer selects a unique bet. A tie-breaking premise (bet on the more probable god) gives a unique answer (`many_gods_tiebreak_valid`, VALID with it) | "by parallel reasoning we can 'show' that rationality requires believing in various incompatible theistic hypotheses"; "there may be ties among the expected utilities--all infinite"; Schlesinger's tie-breaking principle "is not found in the Wager itself" (SEP, Sec. 5.1) | yes (informal verdict); NEW formal work | https://fr.wikisource.org/wiki/Pens%C3%A9es_philosophiques/Addition_aux_Pens%C3%A9es_philosophiques (LIX) ; https://plato.stanford.edu/entries/pascal-wager/ (Sec. 5.1) |
 | A0052 (was K25) | Hajek, "Waging War on Pascal's Wager" (2003): mixed strategies, "you toss a fair coin, and wager for God if the coin lands heads" | VALID in the encoding: a strategy that wagers for God with any positive probability has infinite expected value (`hajek_mixed_infinite`), so wholehearted wagering is not strictly better than every mixed strategy (`hajek_wholehearted_not_favoured`); the decisive premises are the positive chance and the absorbing infinity of the arithmetic | Hajek: the coin-toss strategy's expectation "is infinite"; "Nothing in his argument favors wagering for God over all of these alternative strategies"; "the Wager is simply invalid" (Sec. 1, 3.1); SEP Sec. 5.4 | yes (published verdict, from an independent encoding) | https://doi.org/10.1215/00318108-112-1-27 (Sec. 3.1; open copy http://hdl.handle.net/1885/55737) ; https://plato.stanford.edu/entries/pascal-wager/ (Sec. 5.4) |
 | A0053 (was K26) | Descartes, Discourse IV, "je pense, donc je suis"; Principles I.7 and I.10 ("in order to think it is necessary to be"), read as an inference | VALID in classical logic (`cogito_classical`), where "I exist" needs no premise at all (`cogito_classical_needs_no_thought`): the logic presupposes that the name "I" denotes. INVALID in a free logic: a non-denoting name of which "thinks" holds (`cogito_free_invalid`). VALID there with `whatever_thinks_exists` (Principles I.10) (`cogito_free_valid`); in the negative free logic of Core that premise is "thinks is atomic" (`cogito_negative_free`) | Hintikka 1962, Sec. 4: the provability of "B(a) -> (Ex)(x = a)" "does not depend on the attribute B at all" (Gassendi's "ambulo, ergo sum"); the usual logics rest on "existential presuppositions"; in a logic without them "this we cannot do" ("Hamlet did think a great many things; does it follow that he existed?") | yes (published verdict, from an independent encoding) | https://www.gutenberg.org/ebooks/13846 (IV) ; https://www.gutenberg.org/ebooks/4391 (I.7, I.10) ; https://doi.org/10.2307/2183678 (Sec. 4; reprint Doney, W. (ed.) (1967), Descartes: A Collection of Critical Essays, Anchor Books) |
-| A0054 (was K27) | Lichtenberg: "Es denkt, sollte man sagen, so wie man sagt: es blitzt. Zu sagen cogito, ist schon zu viel, so bald man es durch Ich denke uebersetzt" | INVALID: from "thinking occurs" to "there is a thinker", countermodel with one thought and no subject (`lichtenberg_invalid`); VALID with `every_thought_has_thinker` (`lichtenberg_valid_with_thinker`); even with it, one subject of ALL thoughts does not follow: quantifier shift, Core (`lichtenberg_no_single_subject`) | "cogito" is already too much once translated as "I think" (Lichtenberg); "the existence of a thinking thing, the reference of the 'I,' is more than the cogito can justify" is the usual reading of the objection | yes (informal verdict); NEW formal work | https://archive.org/details/vermischteschrif02lichuoft (vol. 2, p. 96) |
+| A0054 (was K27) | Lichtenberg: "Es denkt, sollte man sagen, so wie man sagt: es blitzt. Zu sagen cogito, ist schon zu viel, so bald man es durch Ich denke uebersetzt" | INVALID: from "thinking occurs" to "there is a thinker", countermodel with one thought and no subject (`lichtenberg_invalid`); VALID with `every_thought_has_thinker` (`lichtenberg_valid_with_thinker`); even with it, one subject of ALL thoughts does not follow: quantifier shift, Core (`lichtenberg_no_single_subject`) | "cogito" is already too much once translated as "I think" (Lichtenberg); "the existence of a thinking thing, the reference of the 'I,' is more than the cogito can justify" is the usual reading of the objection | yes (informal verdict); written independently, a Lean 4 file in formal-logos gives the same verdicts (see the notes) | https://archive.org/details/vermischteschrif02lichuoft (vol. 2, p. 96) |
 | A0055 (was K28) | Kant, Critique of Pure Reason B410-411, the first paralogism (substantiality): "That which cannot be cogitated otherwise than as subject ... is therefore substance. A thinking being ... cannot be cogitated otherwise than as subject. Therefore it exists also as such, that is, as substance" | VALID if "subject" has one sense in both premises (`paralogism_univocal_valid`); INVALID with the real subject in the major and the logical subject of thought in the minor, countermodel (`paralogism_equivocation_invalid`); the two-sense FORM refuted by Core's `equivocation_invalid` (`paralogism_form_invalid`), the same theorem as N5; VALID only with the bridge "a logical subject is a real subject" (`paralogism_bridge_valid`) | "the conclusion is here arrived at by a Sophisma figurae dictionis"; "Thought is taken in the two premisses in two totally different senses" (Kant, B411 and note); through the "I" "nothing further is represented than a transcendental subject of the thoughts = X" (A346=B404, quoted in SEP, Sec. 4.4) | yes (Kant's own verdict, informal); NEW formal work | https://www.gutenberg.org/ebooks/4280 (B410-411) ; https://plato.stanford.edu/entries/kant-mind/ (Sec. 4.4) |
 | A0056 (was K29) | Hintikka 1962, the performative reading: "I do not exist" is "existentially inconsistent" for its utterer; Meditation II, "ego sum, ego existo, quoties a me profertur ... necessario esse verum" | VALID: with `utterer_exists` (whoever utters in a context exists in it) "I do not exist" is false in every context in which it is uttered (`hintikka_self_defeating`); CONSISTENT: a context where nobody utters it and it is true (`hintikka_not_logically_false`), and a model with an actual utterance (`hintikka_premises_consistent`); INVALID from the performance to "the utterer is a substance", countermodel (`hintikka_not_substance`, see A0055) | the sentences "Descartes does not exist" and the like are "not inconsistent"; "None of them is false for logical reasons alone"; the inconsistency is "of performatory (performative) character" (Hintikka, Sec. 6); SEP: "the statement that 'I do not exist' is not logically incoherent" (Sec. 4.1) | yes (published informal verdict); NEW formal work | https://doi.org/10.2307/2183678 (Sec. 6) ; https://www.gutenberg.org/ebooks/23306 (Meditatio II) ; https://plato.stanford.edu/entries/descartes-epistemology/ (Sec. 4.1) |
 | A0057 (was K30) | Hegel, Philosophy of Right par. 135 remark, the empty formalism objection: "The rule that there should be no private property contains of itself no contradiction ... Only if it is really fixed and assumed that private property and human life should exist and be respected, is it a contradiction to commit theft or murder"; reconstruction: Freyenhagen 2011, claim 3 ("false positives") | CONSISTENT: on the encoding of A0036, the maxim "act so that there is no private property" (`no_property_passes`) and theft described without the institution (`theft_passes_test`) are not self-defeating, so the test alone does not exclude them; VALID with the content premises `owning_needs_property` and `universal_theft_abolishes`, by K9's proof (`theft_prohibited_with_property`); model: the same act described with and without the institution gets two verdicts, as in A0038 (`theft_description_changes_verdict`) | "immoral acts could successfully pass the test"; "without the premise that property is a morally permissible institution and theft morally problematic", nothing contradicts the maxim (Freyenhagen 2011, Sec. I and II); Kantian reply reported there: the agent who uses an institution already accepts it | yes (published informal verdict); NEW formal work; interpretive caveat | https://archive.org/details/cu31924014578979 (par. 135, pp. 128-129) ; https://doi.org/10.1017/S0263523200000215 |
@@ -296,11 +298,12 @@ Notes on scope:
   "not universalizable, hence prohibited", and Singh explains that removing it makes his system
   inconsistent. Lean instead assumes the unguarded direction for arbitrary maxims, as the premise
   `FUL` of the theorem; the premises are shown consistent in a model (`ful_model_lying_vs_honest`),
-  but the calibration against Singh holds for the outcome only, not for the derivation. "Prohibited" is a
-  primitive and the Formula of Universal Law a premise about it, never built in. No deontic
-  logic: the dyadic connectives of Singh's base logic are not reproduced. The
-  contradiction-in-conception reading (in the universalized world there would be no
-  promises: SEP, Kant's Moral Philosophy, Sec. 5) is not formalized.
+  but the calibration against Singh holds for the outcome only, not for the derivation. "Trust
+  collapses" (`trust_collapses`) is Kant's own intermediate step (4:422), taken as a premise and not
+  derived from what a promise is. "Prohibited" is a primitive and the Formula of Universal Law a
+  premise about it, never built in. No deontic logic: the dyadic connectives of Singh's base logic
+  are not reproduced. The contradiction-in-conception reading (in the universalized world there
+  would be no promises: SEP, Kant's Moral Philosophy, Sec. 5) is not formalized.
 - A0036, other formalizations found (not used as calibration): T. Olson, "Formalizing Kantian
   Ethics: Formula of the Universal Law Logic (FULL)", arXiv:2604.14254 (April 2026), a
   quantified modal logic with a pen-and-paper derivation that false promising is
@@ -321,13 +324,28 @@ Notes on scope:
   and G. Mion, "On Kant's Hidden Ambivalence Toward Existential Generalization in his
   Critique of the Ontological Argument", both in the 2018 special issue "Formal Approaches to
   the Ontological Argument" of the Journal of Applied Logics. No machine-checked version of
-  Meditation V or of Kant's objection was found, hence "new work".
+  Meditation V or of Kant's objection was found at that date, hence "new work".
+- A0039-A0040, addition of 2026-12-22 (two GitHub repositories read, Lean 4, not built here).
+  rravvenu-bot/Lean-PHI, `LeanPhi/Descartes/Essence.lean`
+  (https://github.com/rravvenu-bot/Lean-PHI, 17 December 2026): "if there is an instance somewhere,
+  there is one everywhere" does not give an instance (`thoughtContrast`), the verdict of
+  `kant_unconditional_invalid`; existence follows if what belongs to the nature is true of the
+  thing (`assertsExistence`). superpeterlinkai-png/formalization-of-philosophical-arguments-public
+  (https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public),
+  `corpus/chapters/Descartes.lean` (20 December 2026): `necessaryExistence` is valid with a separate
+  premise that whatever has existence in its essence is there, and `withoutExistentialForce` is a
+  countermodel without it. Both agree with A0039, where that step is inside `SupremelyPerfect` (next
+  note). The second repository also has, on A592-599, the same concept with and without an instance
+  (`existenceBeyondMarks` in `corpus/PhilosophyLean/KantCritiques.lean`, 15 December 2026), a
+  different statement from those of A0040.
 - A0039/A0040 encoding: the only difference is what the quantifier ranges over. In A0039 it ranges
   over objects of thought and existence is a predicate `E`; in A0040 the things of a world are
   the things that exist there (a type `D w` per world) and "necessary existence" can only be
-  read as a property of the concept, instantiation in every world. Descartes's own reply to
-  the "conditional" reading (the mountain and the valley, Meditation V) is reported on the
-  page, not formalized.
+  read as a property of the concept, instantiation in every world. In A0039 the step from "belongs
+  to the idea" to "is true of the thing" is a premise that sits in the definition
+  `SupremelyPerfect` (every perfection is true of x); Descartes states it, Lean does not prove it.
+  Descartes's own reply to the "conditional" reading (the mountain and the valley, Meditation V) is
+  reported on the page, not formalized.
 - A0041-A0042, prior formalizations (searched 2026-12-07): OpenAlex ("Spinoza Ethics" with
   automated theorem prover, Prover9, formalization, Isabelle, proof assistant), arXiv, the
   GitHub repository search ("spinoza ethics"), Crossref for Jarrett. Found: C. Jarrett, "The
@@ -352,11 +370,13 @@ Notes on scope:
   needs more than Spinoza states).
 - A0041 encoding: the domain is the things that can be conceived (as in A0039), existence a
   predicate at worlds; Def. 1 "essence involves existence" is "exists in every world", which
-  makes Ax. 7 a consequence. "Infinite attributes" (Def. 6) is read "every attribute", as in the
-  proof of P14. Def. 3 is used only as "a substance is conceived through nothing but itself";
-  Ax. 4 as "an effect is conceived through its cause". P6's corollary is proved in Spinoza's
-  second, short form (Ax. 4 and Def. 3), not through P2, P3 and P5. The step from P4 and P1 to
-  `by_attributes` (setting the modes aside) is taken as a premise, not derived.
+  makes Ax. 7 a consequence; the step from "its nature is only conceivable as existent" to "it
+  exists" is thus a premise that sits in the definition, not something Lean proves. "Infinite
+  attributes" (Def. 6) is read "every attribute", as in the proof of P14. Def. 3 is used only as "a
+  substance is conceived through nothing but itself"; Ax. 4 as "an effect is conceived through its
+  cause". P6's corollary is proved in Spinoza's second, short form (Ax. 4 and Def. 3), not through
+  P2, P3 and P5. The step from P4 and P1 to `by_attributes` (setting the modes aside) is taken as a
+  premise, not derived.
 - A0042: Bayle's objection (Dictionnaire, "Spinoza", remark N: extension, an attribute not
   really distinct from its substance, has parts outside one another, so each part would be a
   substance) attacks the unity of substance from another side, the divisibility of extension;
@@ -462,6 +482,20 @@ Notes on scope:
   Paralogisms" (2018), "Kant's First Paralogism" (Philosophical Review 2010,
   doi:10.1215/00318108-2010-011), "Hintikka on Descartes's Cogito" (2009,
   doi:10.33112/nm.4.1.6). Our encoding was written from the texts.
+- A0053-A0056, addition of 2026-12-22 (three GitHub repositories read, Lean 4, not built here):
+  moritzbrantner/formal-logos, `TruthCore/Logic/CogitoSubject.lean`
+  (https://github.com/moritzbrantner/formal-logos, in the repository since 27 October 2026, missed
+  by the search above): "a thought occurs" gives "some subject bears a thought" with the premise
+  that every occurring thought has a subject, and not without it. The statements were compared
+  with A0054: the same two verdicts. Its model with two bearers of ONE thought is a different
+  statement from `lichtenberg_no_single_subject` (no one subject of ALL thoughts); the file names
+  neither Descartes nor Lichtenberg as the source of a claim. rravvenu-bot/Lean-PHI,
+  `LeanPhi/Descartes/Cogito.lean` (https://github.com/rravvenu-bot/Lean-PHI, 17 December 2026), and
+  superpeterlinkai-png/formalization-of-philosophical-arguments-public
+  (https://github.com/superpeterlinkai-png/formalization-of-philosophical-arguments-public),
+  `thinkingNow` in `corpus/chapters/Descartes.lean` (20 December 2026) and `paralogism` in
+  `corpus/PhilosophyLean/KantCritiques.lean` (15 December 2026), treat Meditation II and Kant's
+  paralogism with other statements; no agreement with A0053, A0055 or A0056 is claimed.
 - A0053 encoding: the free logic is the one of `Proofs/Core/Descriptions.lean` (a null individual
   for "denotes nothing", the free quantifier `FEx`). The countermodel lets "thinks" hold of the
   null individual: that is a POSITIVE free logic, the reading of Hintikka's Hamlet example. In the
@@ -522,11 +556,18 @@ Notes on scope:
   is reported from SEP "Hegel's Dialectics", Sec. 4.
 - A0059 encoding: "finitely many states" is an injective code into {0, ..., n - 1}; time is the
   natural numbers and the law a function, so infinite time and determinism are built into
-  `orbit`. Simmel's wheels are observed at the whole turns of the first wheel; the third wheel's
-  position after k turns is represented by the index k, which encodes, without proving it, that
-  k / pi is never a whole number. Simmel's second objection (that a recurrence identical in every
-  respect adds nothing ethically) is not formalized. The text of WP 1066 is a note, not a
-  published argument; Kaufmann: "it is only in his notes that we encounter these attempts".
+  `orbit`. Time starts at 0, so `recurrence_forever` shows FUTURE repetition only, not the note's
+  "has already repeated itself an infinite number of times". That the present state returns
+  (`present_need_not_return`) can be repaired by a reversible law or by an infinite past, which
+  Nietzsche states (WP 1066: the universe "never began to develop"); neither is formalized here,
+  the second is in MARKUS-LEARNING/eternal-recurrence
+  (https://github.com/MARKUS-LEARNING/eternal-recurrence, Lean 4 with Mathlib, first commit of 12
+  December 2026, `loop_of_finite_range`; read on 2026-12-22, not built here). Simmel's wheels are
+  observed at the whole turns of the first wheel; the third wheel's position after k turns is
+  represented by the index k, which encodes, without proving it, that k / pi is never a whole
+  number. Simmel's second objection (that a recurrence identical in every respect adds nothing
+  ethically) is not formalized. The text of WP 1066 is a note, not a published argument; Kaufmann:
+  "it is only in his notes that we encounter these attempts".
 - A0060 encoding: `from_M`, `valid`, `harmful`, `tracks`, `justified` are primitive predicates of
   values. Leiter (2002) is read through the quotation in Metzger (2010, p. 15); Kail (2011) and
   Geuss (1994) through Srinivasan (2019, Sec. 4); none of the three was read directly.
@@ -671,6 +712,9 @@ Notes on scope:
   not-exist" is its negation, so the conclusion is "at no world does it fail to exist", which
   classically is "it exists at every world". The debate's "reason" is a primitive relation;
   Copleston's distinction between a cause and a sufficient reason (p. 138) is not encoded.
+  That every contingent being has a reason in the model of `russell_just_there` is a choice of the
+  model, not a concession of Russell's: he accepts asking for the cause of a particular object (p.
+  139) and denies that the scientist assumes "that everything has a cause" (p. 142).
   `copleston_regress_valid` uses `Classical.choice` (from `wf_min` and from deciding whether a
   reason is the thing itself); `copleston_valid` uses no axiom. The mother step is the quantifier
   shift: the SEP calls the charge a fallacy of composition and notes that some part-whole inferences
@@ -678,7 +722,7 @@ Notes on scope:
   (b) is encoded as a space of worlds containing every combination of existing things; that
   "necessary" applies only to analytic propositions is not further formalized, nor is the question,
   pressed in the debate, whether "necessary being" is meaningful. The quotations are from the 1957
-  reprint in Why I Am Not a Christian (pp. 133-141); the SEP cites the 1964 reprint in Hick (ed.),
+  reprint in Why I Am Not a Christian (pp. 133-142); the SEP cites the 1964 reprint in Hick (ed.),
   p. 175, for "just there".
 - A0072 encoding: worlds carry a family of qualities, the shift is a map that preserves them all, and
   "absolute space" is the single premise that the shifted actual world is another world. The PSR is
@@ -886,9 +930,10 @@ Notes on scope:
 - `Proofs/Classics/Spinoza.lean` - A0041: Ethics I, P5, P7, P11 (first proof) and P14 valid from
   named premises; each of P7, P11, P14 needs one premise not among Spinoza's definitions and
   axioms (every thing has a cause; a God is among the things conceived; every substance has an
-  attribute), P5 needs two readings of attribute; Axiom 7 unused; countermodels for each
-  decisive premise. A0042: Leibniz's objection to P5 (attributes c, d and d, e) is a consistent
-  model, blocked only by "each attribute expresses the whole essence".
+  attribute), P5 needs two readings of attribute; Axiom 7 unused; countermodels for
+  these three premises and for the two readings of attribute (one of them in A0042), none for the
+  readings of Def. 1, Def. 3 and Ax. 4. A0042: Leibniz's objection to P5 (attributes c, d and d, e)
+  is a consistent model, blocked only by "each attribute expresses the whole essence".
 - `Proofs/Classics/Evil.lean` - A0043: Leibniz's best of all possible worlds, valid, with "a best
   world exists" decisive (a countermodel with no maximum) and, in Leibniz's stronger reading,
   "no best world" inconsistent with creation; A0044: Mackie's triad with his two additional

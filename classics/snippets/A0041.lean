@@ -1,6 +1,6 @@
 /-
   A0041 (was K14) - Spinoza, Ethics I: P7, P11 (God necessarily exists), P14 (God the only substance)
-  Verdict: VALID: P5, P7, P11 and P14 follow from the premises each theorem names; P7 needs "every thing has a cause", P11 "there is a God among the things conceived", P14 "every substance has an attribute", none among Spinoza's axioms 1-7; each decisive premise has a countermodel; premises consistent
+  Verdict: VALID: P5, P7, P11 and P14 follow from the premises each theorem names; P7 needs "every thing has a cause", P11 "there is a God among the things conceived", P14 "every substance has an attribute", none among Spinoza's axioms 1-7; countermodels for these three premises and for "by_attributes" (P14), none for the readings of Def. 1, Def. 3 and Ax. 4; premises consistent
 
   STANDALONE: core Lean 4 only, no imports. The declarations below are copied
   unchanged from Proofs/Classics/Spinoza.lean of the repository (same statements, same proofs);
@@ -33,7 +33,9 @@ open Core.Modal (MProp Valid)
   x", Def. 4), `Conc x y` ("x is conceived through y"), `Produces y x` ("y is a cause of x"). -/
 
 /-- Def. 1, "that of which the essence involves existence, or that of which the nature is only
-    conceivable as existent", read as: exists in every world (validity of Core/Modal). -/
+    conceivable as existent", read as: exists in every world (validity of Core/Modal). A premise
+    sits in this reading: the step from "its nature is only conceivable as existent" to "it
+    exists", in every world and so in the actual one. Lean does not prove it. -/
 def EssenceInvolvesExistence {T W : Type} (Ex : T -> W -> Prop) (x : T) : Prop := Valid (Ex x)
 
 /-- Def. 6, God: "a substance consisting in infinite attributes"; "infinite" read as "every

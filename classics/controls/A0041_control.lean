@@ -30,7 +30,9 @@ open Core.Modal (MProp Valid)
   x", Def. 4), `Conc x y` ("x is conceived through y"), `Produces y x` ("y is a cause of x"). -/
 
 /-- Def. 1, "that of which the essence involves existence, or that of which the nature is only
-    conceivable as existent", read as: exists in every world (validity of Core/Modal). -/
+    conceivable as existent", read as: exists in every world (validity of Core/Modal). A premise
+    sits in this reading: the step from "its nature is only conceivable as existent" to "it
+    exists", in every world and so in the actual one. Lean does not prove it. -/
 def EssenceInvolvesExistence {T W : Type} (Ex : T -> W -> Prop) (x : T) : Prop := Valid (Ex x)
 
 /-- Def. 6, God: "a substance consisting in infinite attributes"; "infinite" read as "every

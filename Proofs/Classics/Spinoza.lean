@@ -23,8 +23,11 @@ import Proofs.Core.Modal
     the modes are set aside (`by_attributes`), and an attribute shared is the WHOLE essence
     shared (`whole_essence`). Axiom 7 is not used: in this encoding it follows from the reading
     of Definition 1 (`axiom7_follows`). P14 does not use P7 at all: it needs only that a God
-    is among the things conceived, not that God exists necessarily. Every decisive premise has
-    a countermodel; the premises together have a model.
+    is among the things conceived, not that God exists necessarily. The file has
+    countermodels for `psr` (P7), `god_conceivable` (P11), `has_attribute` and `by_attributes`
+    (P14), and A0042 has one for `whole_essence`. It has none for the readings of Def. 3, Ax. 4
+    and Def. 1 (`d3`, `a4`, `d1`), for `god_conceivable` in P14, or for reading "infinite
+    attributes" as "every attribute" (`God`). The premises together have a model.
   - A0042: Leibniz's objection is a CONSISTENT model: two substances, attributes {c, d} and
     {d, e}, told apart by their attributes, sharing d. P5 fails in it; so does P14 when the
     first is God with every attribute. The premise that blocks the model is `whole_essence`
@@ -65,7 +68,9 @@ open Core.Modal (MProp Valid)
   x", Def. 4), `Conc x y` ("x is conceived through y"), `Produces y x` ("y is a cause of x"). -/
 
 /-- Def. 1, "that of which the essence involves existence, or that of which the nature is only
-    conceivable as existent", read as: exists in every world (validity of Core/Modal). -/
+    conceivable as existent", read as: exists in every world (validity of Core/Modal). A premise
+    sits in this reading: the step from "its nature is only conceivable as existent" to "it
+    exists", in every world and so in the actual one. Lean does not prove it. -/
 def EssenceInvolvesExistence {T W : Type} (Ex : T -> W -> Prop) (x : T) : Prop := Valid (Ex x)
 
 /-- Def. 6, God: "a substance consisting in infinite attributes"; "infinite" read as "every

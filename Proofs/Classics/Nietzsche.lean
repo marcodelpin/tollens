@@ -31,8 +31,10 @@ import Proofs.Core.SelfApplication
   every orbit of a map is eventually periodic, and gives `Nat.succ` and the constant map on
   Bool as countermodels when finiteness or reversibility is dropped. The encoding here is
   independent (core Lean, no Mathlib, an explicit pigeonhole proof) and agrees on both
-  verdicts. No machine-checked formalization of A0060 or A0061 was found (searches in
-  classics/README.md).
+  verdicts. A later one, MARKUS-LEARNING/eternal-recurrence (Lean 4 with Mathlib, first commit
+  of 12 December 2026, https://github.com/MARKUS-LEARNING/eternal-recurrence, read on
+  2026-12-22), takes time without beginning or end and derives that every state returns. No
+  machine-checked formalization of A0060 or A0061 was found (searches in classics/README.md).
 
   Sources (checked 2026-12-07):
   - F. Nietzsche, The Joyful Wisdom (Die froehliche Wissenschaft, 1882/1887), par. 341 ("The
@@ -175,8 +177,10 @@ theorem orbit_shift {S : Type} (f : S -> S) (x : S) (i j : Nat)
   | 0 => h
   | m + 1 => congrArg f (orbit_shift f x i j h m)
 
-/-- A0059 (VALID) From some time i on, the history repeats with period j - i, for ever ("a circular
-    movement which has already repeated itself an infinite number of times"). -/
+/-- A0059 (VALID) From some time i on, the history repeats with period j - i, for ever. Time
+    starts at 0 here, so this is FUTURE repetition only. That the circular movement "has already
+    repeated itself an infinite number of times" (WP 1066) is a claim about the past, and it is
+    not shown here. -/
 theorem recurrence_forever {S : Type} (f : S -> S) (x : S) (finite_states : FinitelyManyStates S) :
     exists i j, i < j /\ forall m, orbit f x (i + m) = orbit f x (j + m) := by
   cases recurrence f x finite_states with
@@ -259,8 +263,11 @@ theorem simmel_three_wheels :
 /-- A0059 (INVALID, the present moment) Finitely many states and a deterministic law make SOME
     state recur, not necessarily THIS one (Gay Science 341: "this moment" must come again).
     Countermodel: two states, the constant law "false"; the starting state `true` never
-    returns. The repair premise is reversibility (an injective law), as in Arrowood's
-    `all_periodic`; it is not formalized here. -/
+    returns. A repair premise is reversibility (an injective law), as in Arrowood's
+    `all_periodic`. Another is an infinite past, which Nietzsche states in the same note (WP
+    1066: the universe "never began to develop"): with no first state, the present one already
+    lies on the cycle (`loop_of_finite_range` in MARKUS-LEARNING/eternal-recurrence, Lean 4).
+    Neither is formalized here. -/
 theorem present_need_not_return :
     FinitelyManyStates Bool /\
     (forall k, 0 < k -> Not (orbit (fun _ => false) true k = true)) := by
