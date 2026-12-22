@@ -169,8 +169,15 @@ the Ontological Argument in Lean 4 and TPTP THF", arXiv:2609.26806, v1 14 settem
 2026, https://arxiv.org/abs/2609.26806); il suo abstract riporta, tra gli altri risultati, che l'esistenza
 necessaria e il collasso modale di Scott richiedono solo un frame simmetrico (KB).
 `GoedelOntological.lean` è una riproduzione INDIPENDENTE, scritta a partire dagli assiomi pubblicati in
-ECAI 2014 e IJCAI 2016, non da quel port; i suoi controesempi sono termini Lean espliciti
-(`G1_needs_symmetry`, `G3_needs_A5`).
+ECAI 2014 e IJCAI 2016, non da quel port. A0028 e A0029 riproducono risultati pubblicati nel 2014 e nel
+2016 e non aggiungono risultati nuovi sull'argomento; i loro controesempi sono dimostrati in Lean
+(`G1_needs_symmetry`, `G3_needs_A5`). Lavori successivi vanno oltre: C. Benzmueller, arXiv:2609.36279
+(2026, https://arxiv.org/abs/2609.36279), su che cosa stabiliscono le dimostrazioni fatte in questo
+embedding; B. Lindheim, "A certified map of variants of Goedel's ontological argument" (19 ottobre 2026,
+https://github.com/kodakodapa/autoresearch-findings), che percorre ogni sottoinsieme degli assiomi di
+ciascuna variante su nove classi di frame, con dimostrazioni Lean e controesempi finiti; C. Muehlenbeck e
+C. Benzmueller sul collasso modale nelle varianti (Logic and Logical Philosophy, 2026,
+https://doi.org/10.12775/LLP.2026.007), citato qui dalla bibliografia di arXiv:2609.36279, non letto.
 
 | id | argomento | nostro verdetto (Lean) | verdetto pubblicato | concorda | fonte |
 |---|---|---|---|---|---|
@@ -238,7 +245,9 @@ Note sull'ambito:
 - Embedding: un embedding superficiale della logica modale di ordine superiore nel Lean di base (mondi,
   accessibilità, proposizioni `W -> Prop`, un unico dominio costante di individui, quantificatori sugli
   individui e sulle proprietà). I quantificatori sulle proprietà spaziano su TUTTE le proprietà di Lean
-  (semantica standard), non su un dominio di Henkin come negli articoli; il modello di consistenza (G2)
+  (semantica standard). L'embedding degli articoli è dichiarato fedele per i modelli i cui domini
+  proposizionali sono quelli di un modello di Henkin (arXiv:2609.36279), una classe più ampia. Il modello
+  di consistenza (G2)
   soddisfa gli assiomi anche su tutte le proprietà, e le dimostrazioni (G1, G3, G4) istanziano solo
   proprietà definibili da un lambda-termine (l'essere simile a Dio, NE, la negazione di una proprietà, la
   proprietà vuota, "essere tale che p").
@@ -249,9 +258,11 @@ Note sull'ambito:
   note di Scott (appendici A e B). Il risultato 6 di ECAI 2014 cita Sobel 2004; IJCAI 2016, sez. 2,
   cita Sobel 1987.
 - Il testo di Goedel del 1970 (Collected Works III, 1995, p. 403) enuncia la Definizione 2 senza il
-  congiunto "phi(x)". La nota introduttiva di R. M. Adams (1995) osserva già che così l'esistenza
+  congiunto "phi(x)". La nota introduttiva di R. M. Adams (1995) osserva che così l'esistenza
   necessaria non è vera di nulla, e che un foglio precedente non datato (appendice B) definisce
-  l'essenza con il congiunto.
+  l'essenza con il congiunto. Questo è un difetto della definizione; che gli assiomi siano inconsistenti
+  era rimasto, secondo l'articolo IJCAI 2016, "unnoticed until 2013", quando lo rilevò il dimostratore
+  Leo-II.
 - A0029 usa solo gli ingredienti che l'articolo IJCAI 2016 nomina (essenza di Goedel, NE, A1a, A2, A5);
   qualsiasi insieme più grande che li contenga (la lista completa di Goedel) è inconsistente a fortiori.
 - Codifica di A0031: l'embedding di Blumson della logica libera negativa di O&Z: un individuo nullo per "non

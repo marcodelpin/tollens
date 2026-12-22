@@ -167,8 +167,15 @@ Variants of the Ontological Argument in Lean 4 and TPTP THF", arXiv:2609.26806, 
 2026, v3 1 October 2026, https://arxiv.org/abs/2609.26806); its abstract reports, among other
 results, that Scott's necessary existence and modal collapse need only a symmetric frame (KB).
 `GoedelOntological.lean` is an INDEPENDENT reproduction, written from the axioms published in
-ECAI 2014 and IJCAI 2016, not from that port; its countermodels are explicit Lean terms
-(`G1_needs_symmetry`, `G3_needs_A5`).
+ECAI 2014 and IJCAI 2016, not from that port. A0028 and A0029 reproduce results published in 2014 and
+2016 and add no new result on the argument; their countermodels are proved in Lean
+(`G1_needs_symmetry`, `G3_needs_A5`). Later work goes further: C. Benzmueller, arXiv:2609.36279 (2026,
+https://arxiv.org/abs/2609.36279), on what proofs made in this embedding establish; B. Lindheim, "A
+certified map of variants of Goedel's ontological argument" (19 October 2026,
+https://github.com/kodakodapa/autoresearch-findings), which goes through every subset of the axioms of
+each variant over nine frame classes, with Lean proofs and finite countermodels; C. Muehlenbeck and C.
+Benzmueller on modal collapse in the variants (Logic and Logical Philosophy, 2026,
+https://doi.org/10.12775/LLP.2026.007), cited here from the reference list of arXiv:2609.36279, not read.
 
 | id | argument | our verdict (Lean) | published verdict | agree | source |
 |---|---|---|---|---|---|
@@ -235,8 +242,9 @@ ECAI 2014 and IJCAI 2016, not from that port; its countermodels are explicit Lea
 Notes on scope:
 - Embedding: a shallow embedding of higher-order modal logic in core Lean (worlds, accessibility,
   propositions `W -> Prop`, one constant domain of individuals, quantifiers over individuals and
-  over properties). Property quantifiers range over ALL Lean properties (standard semantics), not
-  over a Henkin domain as in the papers; the consistency model (G2) satisfies the axioms even over
+  over properties). Property quantifiers range over ALL Lean properties (standard semantics).
+  The embedding of the papers is stated to be faithful for models whose propositional domains are those
+  of a Henkin model (arXiv:2609.36279), a wider class. The consistency model (G2) satisfies the axioms even over
   all properties, and the proofs (G1, G3, G4) only instantiate properties definable by a lambda
   term (God-likeness, NE, the negation of a property, the empty property, "being such that p").
 - The frame condition is an explicit hypothesis (`symm`, logic KB), never built in.
@@ -245,9 +253,10 @@ Notes on scope:
   UP, ch. IV sec. 6), which also transcribes Goedel's 1970 notes and Scott's notes (Appendices A
   and B). ECAI 2014 finding 6 cites Sobel 2004; IJCAI 2016 Sec. 2 cites Sobel 1987.
 - Goedel's 1970 text (Collected Works III, 1995, p. 403) states Definition 2 without the conjunct
-  "phi(x)". R. M. Adams' introductory note there (1995) already observes that this makes necessary
+  "phi(x)". R. M. Adams' introductory note there (1995) observes that this makes necessary
   existence true of nothing, and that an undated earlier sheet (Appendix B) defines essence with
-  the conjunct.
+  the conjunct. That is a defect of the definition; that the axioms are inconsistent was, by the
+  account of the IJCAI 2016 paper, "unnoticed until 2013", when the prover Leo-II detected it.
 - A0029 uses only the ingredients the IJCAI 2016 paper names (Goedel's essence, NE, A1a, A2, A5);
   any larger set containing them (Goedel's full list) is inconsistent a fortiori.
 - A0031 encoding: Blumson's embedding of O&Z's negative free logic: a null individual for
