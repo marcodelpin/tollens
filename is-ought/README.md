@@ -42,7 +42,7 @@ is right.
 | id | argument | verdict (Lean) | premise that decides |
 |----|----------|----------------|----------------------|
 | A0149 | Hume 1740, Treatise 3.1.1.27: from the being of a God and an observation concerning human affairs to "this act ought to be done" | INVALID from the facts alone: the same two facts about the same act are compatible with its being one that ought to be done and with its not being one (`IO1_facts_alone_countermodel`); VALID with the bridge premise named, mark `+` (`IO1_with_bridge`) | the bridge premise "if a God exists, every act with the observed feature ought to be done", a moral premise RECONSTRUCTED here; the reply of A0150 says where such premises may come from |
-| A0150 | Reid 1788, essay V, chapter VII, reply to Hume's demand for a reason why "ought" should be a deduction from other relations; applied here to the second consequence Hume draws, that vice and virtue are not perceived by reason | VALID: Hume's conclusion from his premises, mark `+` (`IO2_hume_not_by_reason`); INVALID: the same conclusion without the premise on what reason discovers (`IO2_first_principles_countermodel`); VALID: Reid's conclusion that moral truths are perceived by reason, from his premises, mark `+` (`IO2_reid_by_reason`); INCONSISTENT: Hume's three premises with one self-evident first principle of morals, mark `+` (`IO2_where_they_part`); both take "reason" in one sense, which Reid says Hume does not | `twoKinds`, "reason discovers only relations, matters of fact, and what is deduced from them", which Hume states without the last clause and which the reply is incompatible with; `selfEvident`, "the first principles of morals are perceived without deduction", which Reid states and Hume's premises exclude |
+| A0150 | Reid 1788, essay V, chapter VII, reply to Hume's demand for a reason why "ought" should be a deduction from other relations; applied here to the second consequence Hume draws, that vice and virtue are not perceived by reason | VALID: Hume's conclusion from his premises, mark `+` (`IO2_hume_not_by_reason`); INVALID: the same conclusion without the premise on what reason discovers (`IO2_first_principles_countermodel`); VALID: Reid's conclusion that moral truths are perceived by reason, from his premises, mark `+` (`IO2_reid_by_reason`); INCONSISTENT: Hume's three premises with one self-evident first principle of morals, mark `+` (`IO2_where_they_part`); one sense of "reason" is used for both authors; Reid says that Hume's is narrower | `twoKinds`, "reason discovers only relations, matters of fact, and what is deduced from them", which Hume states without the last clause and which the reply is incompatible with; `selfEvident`, "the first principles of morals are perceived without deduction", which Reid states and Hume's premises exclude |
 | A0151 | Restall and Russell 2010, answer to the objection that logic itself crosses from "is" to "ought": sentences sorted by what happens when a model is extended with further worlds | VALID: the barrier theorem (`IO3_barrier`); VALID: no set of fact sentences that can be true together entails an "ought" sentence (`IO3_facts_never_give_ought`); VALID with no premise: the mixed sentence "fact, or ought" is neither preserved nor fragile (`IO3_mixed_outside_barrier`), and the bridge sentence "if fact, then ought" is not a fact sentence (`IO3_bridge_not_factual`) | the definitions of "fact sentence" and of "fragile", and the condition that the premises can be true together; the definition of a model carries one more condition, that at least one world is ideal |
 
 ### Premises in words and their sources
@@ -63,8 +63,8 @@ is right.
 - **Reid's premises (A0150)**: Reid 1788 (F0179), essay V, chapter VII: "The first principles of morals are
   not deductions. They are self-evident; and their truth, like that of other axioms, is perceived
   without reasoning or deduction. And moral truths, that are not self-evident, are deduced, not from
-  relations quite different from them, but from the first principles of morals." That it is
-  reason which perceives them comes a few lines later: "by reason, we are to judge of what we ought to do,
+  relations quite different from them, but from the first principles of morals." That this is the work of
+  reason is read from a line that follows shortly: "by reason, we are to judge of what we ought to do,
   as well as of what we ought to believe". These give `selfEvident` and `deduced`; `carries`, that deduction carries what reason perceives from premise to
   conclusion, is RECONSTRUCTED.
 - **Preserved, fragile, fact sentence, ideal world (A0151)**: Restall and Russell 2010 (F0180),
@@ -98,8 +98,9 @@ right and wrong? *Argument*: Hume's three premises on one side, Reid's three on 
 each conclusion follows from its own premises; Reid grants that the first principles of morals are not
 deduced from anything else, so he refuses Hume's demand for a reason for the step of A0149
 ("This is to demand a reason for what does not exist"), and the two sides part on `twoKinds` against
-`selfEvident`. Reid does not discuss `twoKinds` in this passage; that it is what gives way is the result of
-the formalization. *Open*: whether any moral principle is self-evident (the reply needs this), and whether
+`selfEvident`. Reid does not discuss `twoKinds` in this passage. What Lean shows
+is that it must go if `selfEvident`, `newRelation` and `noDeduction` are all kept and some first
+principle is a moral claim; it does not say which of them to give up. *Open*: whether any moral principle is self-evident (the reply needs this), and whether
 reason has only the two operations Hume lists (his conclusion needs this). Hume argues for his
 premises in the rest of 3.1.1; those arguments are not formalized.
 

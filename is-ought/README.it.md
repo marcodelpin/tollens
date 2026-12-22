@@ -43,7 +43,7 @@ non dice mai quale parte abbia ragione.
 | id | argomento | verdetto (Lean) | premessa che decide |
 |----|-----------|-----------------|---------------------|
 | A0149 | Hume 1740, Treatise 3.1.1.27: dall'esistenza di un Dio e da un'osservazione sulle faccende umane a "quest'atto si deve compiere" | INVALIDO dai soli fatti: gli stessi due fatti sullo stesso atto sono compatibili con il suo essere un atto che si deve compiere e con il suo non esserlo (`IO1_facts_alone_countermodel`); VALIDO con la premessa ponte dichiarata, segno `+` (`IO1_with_bridge`) | la premessa ponte "se esiste un Dio, ogni atto con la caratteristica osservata si deve compiere", premessa morale RICOSTRUITA qui; la replica di A0150 dice da dove possono venire premesse simili |
-| A0150 | Reid 1788, saggio V, capitolo VII, replica alla richiesta di Hume di una ragione per cui il "deve" sarebbe dedotto da altre relazioni; applicata qui alla seconda conseguenza che Hume trae, cioè che vizio e virtù non sono percepiti dalla ragione | VALIDO: la conclusione di Hume dalle sue premesse, segno `+` (`IO2_hume_not_by_reason`); INVALIDO: la stessa conclusione senza la premessa su ciò che la ragione scopre (`IO2_first_principles_countermodel`); VALIDO: la conclusione di Reid, che le verità morali sono percepite dalla ragione, dalle sue premesse, segno `+` (`IO2_reid_by_reason`); INCONSISTENTE: le tre premesse di Hume con un primo principio della morale evidente di per sé, segno `+` (`IO2_where_they_part`); le une e l'altro prendono "ragione" in un solo senso, cosa che secondo Reid Hume non fa | `twoKinds`, "la ragione scopre soltanto relazioni, materie di fatto e ciò che se ne deduce", che Hume enuncia senza l'ultima clausola e con cui la replica è incompatibile; `selfEvident`, "i primi principi della morale sono percepiti senza deduzione", che Reid enuncia e le premesse di Hume escludono |
+| A0150 | Reid 1788, saggio V, capitolo VII, replica alla richiesta di Hume di una ragione per cui il "deve" sarebbe dedotto da altre relazioni; applicata qui alla seconda conseguenza che Hume trae, cioè che vizio e virtù non sono percepiti dalla ragione | VALIDO: la conclusione di Hume dalle sue premesse, segno `+` (`IO2_hume_not_by_reason`); INVALIDO: la stessa conclusione senza la premessa su ciò che la ragione scopre (`IO2_first_principles_countermodel`); VALIDO: la conclusione di Reid, che le verità morali sono percepite dalla ragione, dalle sue premesse, segno `+` (`IO2_reid_by_reason`); INCONSISTENTE: le tre premesse di Hume con un primo principio della morale evidente di per sé, segno `+` (`IO2_where_they_part`); per i due autori si usa un solo senso di "ragione"; secondo Reid quello di Hume è più ristretto | `twoKinds`, "la ragione scopre soltanto relazioni, materie di fatto e ciò che se ne deduce", che Hume enuncia senza l'ultima clausola e con cui la replica è incompatibile; `selfEvident`, "i primi principi della morale sono percepiti senza deduzione", che Reid enuncia e le premesse di Hume escludono |
 | A0151 | Restall e Russell 2010, risposta all'obiezione che la logica stessa passi dall'"è" al "deve": enunciati classificati secondo ciò che accade quando un modello è esteso con altri mondi | VALIDO: il teorema di barriera (`IO3_barrier`); VALIDO: nessun insieme di enunciati di fatto che possano essere veri insieme implica un enunciato di dovere (`IO3_facts_never_give_ought`); VALIDO senza premesse: l'enunciato misto "fatto, oppure dovere" non è né conservato né fragile (`IO3_mixed_outside_barrier`), e l'enunciato ponte "se fatto, allora dovere" non è un enunciato di fatto (`IO3_bridge_not_factual`) | le definizioni di "enunciato di fatto" e di "fragile", e la condizione che le premesse possano essere vere insieme; la definizione di modello porta un'altra condizione, che almeno un mondo sia ideale |
 
 ### Le premesse in parole e le loro fonti
@@ -64,8 +64,8 @@ non dice mai quale parte abbia ragione.
 - **Le premesse di Reid (A0150)**: Reid 1788 (F0179), saggio V, capitolo VII: i primi principi della morale
   non sono deduzioni; sono evidenti di per sé, e la loro verità, come quella di altri assiomi, è
   percepita senza ragionamento né deduzione; le verità morali non evidenti di per sé sono dedotte non da
-  relazioni del tutto diverse, ma dai primi principi della morale. Che sia la ragione a percepirli
-  lo dice poche righe dopo: è con la ragione che giudichiamo ciò che dobbiamo fare, come ciò che dobbiamo
+  relazioni del tutto diverse, ma dai primi principi della morale. Che questo sia opera della
+  ragione si ricava da una riga poco più avanti: è con la ragione che giudichiamo ciò che dobbiamo fare, come ciò che dobbiamo
   credere. Da qui `selfEvident` e `deduced`;
   `carries`, cioè che la deduzione trasporti dalla premessa alla conclusione ciò che la ragione
   percepisce, è RICOSTRUITA.
@@ -101,7 +101,9 @@ e l'ingiusto? *Argomento*: le tre premesse di Hume da una parte, le tre di Reid 
 ogni conclusione segue dalle proprie premesse; Reid concede che i primi principi della morale non siano
 dedotti da altro, perciò respinge la richiesta di Hume di una ragione per il passaggio di A0149 (sarebbe
 chiedere una ragione di ciò che non esiste), e le due parti si dividono su `twoKinds` contro `selfEvident`.
-Reid in questo brano non discute `twoKinds`: che sia quella a cedere è un risultato della formalizzazione. *Resta aperto*: se qualche principio morale sia evidente di per sé (la replica ne ha bisogno), e
+Reid in questo brano non discute `twoKinds`. Lean mostra che deve cadere se si
+tengono `selfEvident`, `newRelation` e `noDeduction` e se qualche primo principio è una tesi morale; non
+dice a quale rinunciare. *Resta aperto*: se qualche principio morale sia evidente di per sé (la replica ne ha bisogno), e
 se la ragione abbia soltanto le due operazioni elencate da Hume (la sua conclusione ne ha bisogno).
 Hume argomenta a favore delle sue premesse nel resto di 3.1.1; quegli argomenti non sono formalizzati.
 
