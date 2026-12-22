@@ -156,6 +156,10 @@ A0156	argument	knowledge,knowledge/induction	knowledge/snippets/A0156.lean	Hume,
 A0157	argument	knowledge,knowledge/induction	knowledge/snippets/A0157.lean	Hume, no argument for uniformity; Reichenbach's reply		3	lean	4 not met: no calibration against a published formal result
 A0158	argument	knowledge,knowledge/descartes	knowledge/snippets/A0158.lean	the Cartesian circle: Arnauld's objection		3	lean	4 not met: no calibration against a published formal result
 A0159	argument	knowledge,knowledge/descartes	knowledge/snippets/A0159.lean	Descartes's reply to Arnauld: what is perceived now and what is remembered		3	lean	4 not met: no calibration against a published formal result
+A0160	argument	calculation,calculation/mises	calculation/snippets/A0160.lean	Mises 1920, no private ownership, no market, no prices, no calculation; the static state		3	lean	4 not met: no calibration against a published formal result
+A0161	argument	calculation,calculation/hayek	calculation/snippets/A0161.lean	Hayek 1945, dispersed knowledge and one mind; whether it reaches a board that fixes prices		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+A0162	argument	calculation,calculation/lange	calculation/snippets/A0162.lean	Lange's reply to Mises: market price and index of alternatives		3	lean	4 not met: no calibration against a published formal result
+A0163	argument	calculation,calculation/lange	calculation/snippets/A0163.lean	Taylor and Lange, right valuations by trial and error, still and moving		3	lean	4 not met: no calibration against a published formal result
 F0001	source	abortion	abortion/POSITIONS.md	Warren 1973				
 F0002	source	abortion	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)				
 F0003	source	abortion	abortion/POSITIONS.md	McMahan				
@@ -349,3 +353,9 @@ F0191	source	knowledge	knowledge/README.md	Reichenbach 1938, Experience and Pred
 F0192	source	knowledge	knowledge/README.md	Descartes 1641, Meditations III and V (Haldane and Ross, volume I; Adam and Tannery, volume VII; archive.org)				
 F0193	source	knowledge	knowledge/README.md	Arnauld 1641, Fourth Objections to the Meditations (Haldane and Ross, volume II; Adam and Tannery, volume VII; archive.org)				
 F0194	source	knowledge	knowledge/README.md	Descartes 1641, Second and Fourth Replies (Haldane and Ross, volume II; Adam and Tannery, volume VII; archive.org)				
+F0195	source	calculation	calculation/README.md	Mises 1920, Economic Calculation in the Socialist Commonwealth (in Hayek, ed., Collectivist Economic Planning, 1935; archive.org)				
+F0196	source	calculation	calculation/README.md	Hayek 1945, The Use of Knowledge in Society, American Economic Review 35 (https://www.econlib.org/library/Essays/hykKnw.html)				
+F0197	source	calculation	calculation/README.md	Lange 1938, On the Economic Theory of Socialism (in Lippincott, ed.; archive.org)				
+F0198	source	calculation	calculation/README.md	Taylor 1929, The Guidance of Production in a Socialist State (in Lippincott, ed., 1938; archive.org)				
+F0199	source	calculation	calculation/README.md	Barone 1908, The Ministry of Production in the Collectivist State (in Hayek, ed., 1935; archive.org)				
+F0200	source	calculation	calculation/README.md	Hayek 1935, The Present State of the Debate (in Collectivist Economic Planning; archive.org)				

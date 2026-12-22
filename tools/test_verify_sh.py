@@ -142,7 +142,7 @@ class TopicTotalsGate(unittest.TestCase):
         end = text.index("# --- every snippet declaration must be the library declaration")
         block = text[start:end]
         # a fake check_id: every item compiles its snippet; the control of rulings is ACCEPTED
-        script = ('all_ok=1; EOL_IDS=a; FREEWILL_IDS=b; RULING_IDS=c; ANIMAL_IDS=d; EDIT_IDS=e; ISOUGHT_IDS=f; IDENTITY_IDS=g; KNOWLEDGE_IDS=h\n'
+        script = ('all_ok=1; EOL_IDS=a; FREEWILL_IDS=b; RULING_IDS=c; ANIMAL_IDS=d; EDIT_IDS=e; ISOUGHT_IDS=f; IDENTITY_IDS=g; KNOWLEDGE_IDS=h; CALC_IDS=i\n'
                   'check_id() { total=$((total+1)); snip_ok=$((snip_ok+1)); '
                   '[ "$2" = rulings ] || ctl_ok=$((ctl_ok+1)); }\n%s\necho "all_ok=$all_ok"\n' % block)
         r = subprocess.run(["bash", "-c", script], capture_output=True, text=True)

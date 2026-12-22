@@ -53,3 +53,4 @@ import Proofs.AnimalEthics.MarginalCases
 import Proofs.IsOught.Hume
 import Proofs.PersonalIdentity.Locke
 import Proofs.Knowledge.Classics
+import Proofs.Calculation.Debate

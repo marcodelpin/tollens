@@ -5,7 +5,8 @@
 # arguments (classics), economics (economics), social choice (social-choice), vagueness (vagueness), end
 # of life (end-of-life), free will (free-will), court rulings (rulings), animal ethics (animal-ethics),
 # opposing editorials (editorials), is and ought (is-ought), personal
-# identity (personal-identity), what we can know (knowledge);
+# identity (personal-identity), what we can know (knowledge),
+# the socialist calculation debate (calculation);
 # <topic> is the directory of the id's table:
 #   <topic>/snippets/<id>.lean           standalone Lean file (core only): MUST compile, no error, no sorry,
 #                                one `#print axioms` report per `#print axioms` command, and only the
@@ -95,6 +96,7 @@ EDIT_IDS=$(topic_ids editorials)
 ISOUGHT_IDS=$(topic_ids is-ought)
 IDENTITY_IDS=$(topic_ids personal-identity)
 KNOWLEDGE_IDS=$(topic_ids knowledge)
+CALC_IDS=$(topic_ids calculation)
 snip_ok=0; ctl_ok=0; total=0
 all_ok=1
 
@@ -155,8 +157,8 @@ trap 'rm -rf "$WORK"' EXIT
 "$PYTHON" tools/claims.py copies-prepare "$WORK" || { echo "COPY-CHECK FAIL: copies-prepare"; all_ok=0; }
 
 # --- the ID lists must match the files exactly, each table in its own topic directory ---
-TOPICS="abortion classics economics social-choice vagueness end-of-life free-will rulings animal-ethics editorials is-ought personal-identity knowledge"
-listed=$(printf '%s\n' $IDS $CLASSIC_IDS $ECON_IDS $SOC_IDS $VAGUE_IDS $EOL_IDS $FREEWILL_IDS $RULING_IDS $ANIMAL_IDS $EDIT_IDS $ISOUGHT_IDS $IDENTITY_IDS $KNOWLEDGE_IDS | sort)
+TOPICS="abortion classics economics social-choice vagueness end-of-life free-will rulings animal-ethics editorials is-ought personal-identity knowledge calculation"
+listed=$(printf '%s\n' $IDS $CLASSIC_IDS $ECON_IDS $SOC_IDS $VAGUE_IDS $EOL_IDS $FREEWILL_IDS $RULING_IDS $ANIMAL_IDS $EDIT_IDS $ISOUGHT_IDS $IDENTITY_IDS $KNOWLEDGE_IDS $CALC_IDS | sort)
 dups=$(printf '%s\n' "$listed" | uniq -d | paste -sd' ' -)
 if [ -n "$dups" ]; then echo "ID-CHECK FAIL: duplicate ids in ids.tsv: $dups"; all_ok=0; fi
 for t in $TOPICS; do
@@ -326,6 +328,12 @@ echo "== What we can know =="
 snip_ok=0; ctl_ok=0; total=0
 for id in $KNOWLEDGE_IDS; do check_id "$id" knowledge; done
 echo "TOTAL $total what we can know items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
+{ [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
+
+echo "== The calculation debate =="
+snip_ok=0; ctl_ok=0; total=0
+for id in $CALC_IDS; do check_id "$id" calculation; done
+echo "TOTAL $total calculation debate items: snippets OK $snip_ok/$total, controls REJECTED $ctl_ok/$total"
 { [ "$snip_ok" -eq "$total" ] && [ "$ctl_ok" -eq "$total" ]; } || all_ok=0
 
 # --- every snippet declaration must be the library declaration it copies (elaborated, pp.all) ---
