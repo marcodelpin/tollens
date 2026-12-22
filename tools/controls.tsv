@@ -358,3 +358,13 @@ A0150	A0150.2	IO2_reid_by_reason_control	tactic-assumption	proof-only
 A0150	A0150.3	IO2_where_they_part_control	tactic-assumption	model:IO2_first_principles_countermodel
 A0151	A0151.1	IO3_barrier_control	tactic-assumption	proof-only
 A0151	A0151.2	IO3_facts_never_give_ought_control	tactic-assumption	proof-only
+A0153	A0153.1	SP1_general_is_boy_control	tactic-assumption	model:SP1_no_transitivity_model
+A0153	A0153.2	SP1_general_is_not_boy_control	tactic-assumption	model:SP1_two_facts_models
+A0153	A0153.3	SP1_brave_officer_control	tactic-assumption	model:SP1_no_transitivity_model
+A0154	A0154.1	SP2_general_is_boy_by_chain_control	tactic-assumption	proof-only
+A0154	A0154.2	SP2_transitivity_follows_control	tactic-assumption	proof-only
+A0154	A0154.3	SP2_direct_limit_fails_control	tactic-assumption	proof-only
+A0154	A0154.4	SP2_unrecalled_stage_control	tactic-assumption	proof-only
+A0155	A0155.1	SP3_prince_in_cobbler_control	tactic-assumption	proof-only
+A0155	A0155.2	SP3_same_man_other_person_control	tactic-assumption	proof-only
+A0155	A0155.3	SP3_presumption_control	tactic-assumption	model:SP3_exchange_model
