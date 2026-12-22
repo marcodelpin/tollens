@@ -17,7 +17,7 @@ namespace Knowledge.Classics
 --   conceivable [Hume's premise]: a change in the course of nature can be conceived (Treatise 1.3.6.5, F0189; Enquiry 4.18, F0190)
 --   noRefutation [Hume's premise]: no demonstrative argument proves a claim whose contrary can be conceived (Enquiry 4.18, F0190; Treatise 1.3.6.5, F0189)
 --   experienceSupposes [Hume's premise]: every argument from experience supposes uniformity (Enquiry 4.19 and 4.21, F0190: "all these arguments are founded on the supposition of that resemblance")
---   noCircle [Hume's premise]: an argument that supposes a claim does not prove that claim; Enquiry 4.19 (F0190) says it of uniformity ("taking that for granted, which is the very point in question"), the general law is RECONSTRUCTED
+--   noCircle [Hume's premise]: an argument that supposes uniformity does not prove it (Enquiry 4.19, F0190: "going in a circle, and taking that for granted, which is the very point in question"; 4.21: "It is impossible, therefore, that any arguments from experience can prove this resemblance")
 /-- A0157 (VALID) Hume's fork closed on both sides: no argument proves that the unobserved cases resemble
     the observed ones. -/
 theorem KN2_no_argument_for_uniformity {Arg Claim : Type}
@@ -27,11 +27,11 @@ theorem KN2_no_argument_for_uniformity {Arg Claim : Type}
     (conceivable : ContraryConceivable uniformity)
     (noRefutation : forall a c, Demonstrative a -> ContraryConceivable c -> Not (Proves a c))
     (experienceSupposes : forall a, FromExperience a -> Supposes a uniformity)
-    (noCircle : forall a c, Supposes a c -> Not (Proves a c)) :
+    (noCircle : forall a, Supposes a uniformity -> Not (Proves a uniformity)) :
     forall a, Not (Proves a uniformity) := by
-  have noCircle : forall a c, Supposes a c -> Not (Proves a c) := by assumption
+  have noCircle : forall a, Supposes a uniformity -> Not (Proves a uniformity) := by assumption
   exact fun a => (twoKinds a).elim (fun d => noRefutation a uniformity d conceivable)
-    (fun e => noCircle a uniformity (experienceSupposes a e))
+    (fun e => noCircle a (experienceSupposes a e))
 
 /-- Two arguments: a demonstration in geometry, and one from past meals to the next. -/
 inductive Reasoning where
@@ -53,7 +53,7 @@ theorem KN2_hume_model :
       ContraryConceivable Thesis.uniformity /\
       (forall a c, Demonstrative a -> ContraryConceivable c -> Not (Proves a c)) /\
       (forall a, FromExperience a -> Supposes a Thesis.uniformity) /\
-      (forall a c, Supposes a c -> Not (Proves a c)) /\
+      (forall a, Supposes a Thesis.uniformity -> Not (Proves a Thesis.uniformity)) /\
       (Proves Reasoning.geometry Thesis.theorem_ /\ Proves Reasoning.meals Thesis.bread) := by
   refine Exists.intro (fun a => a = Reasoning.geometry) (Exists.intro (fun a => a = Reasoning.meals)
     (Exists.intro (fun a c => (a = Reasoning.geometry /\ c = Thesis.theorem_) \/
@@ -70,10 +70,10 @@ theorem KN2_hume_model :
     | inl h => exact k h.2
     | inr h => exact nomatch d.symm.trans h.1
   . exact fun _ h => And.intro h rfl
-  . intro a c s p
+  . intro a _ p
     cases p with
-    | inl h => exact nomatch s.2.symm.trans h.2
-    | inr h => exact nomatch s.2.symm.trans h.2
+    | inl h => exact nomatch h.2
+    | inr h => exact nomatch h.2
   . exact And.intro (Or.inl (And.intro rfl rfl)) (Or.inr (And.intro rfl rfl))
 
 /-- A0157 (CONSISTENT) Without `noCircle` the other four premises of Hume allow an argument from experience
@@ -111,9 +111,11 @@ def Settles (value : Nat -> Ratio) (p : Ratio) : Prop :=
 
 -- KN2_rule_finds_limit (VALID). One line per hypothesis, what it means:
 --   rule [definition]: the rule of induction: at every place the value posited for the limit is the frequency observed up to there (Reichenbach 1938, section 39, F0191: "consider the last h^n obtained as our best value")
---   someMethod [Reichenbach's premise]: the frequency has a limit, and some method of positing values leads to it (Reichenbach 1938, section 39, F0191: "if there is any method which leads to the limit of the frequency")
+--   someMethod [Reichenbach's premise]: the frequency has a limit, and some method of positing values leads to it (Reichenbach 1938, section 39, F0191: "if there is any method which leads to the limit of the frequency"; "if there is a limit of the frequency"); limits that are fractions only
 /-- A0157 (VALID) Reichenbach's reply to Hume: if any method leads to the limit of the frequency, the
-    rule of induction does. No premise says that there is a limit. -/
+    rule of induction does. That there is a limit is part of the hypothesis: `someMethod` contains it, as in
+    his "if there is a limit of the frequency". The posits settle because the frequencies do; the other
+    method does no work in the proof. -/
 theorem KN2_rule_finds_limit (frequency posit : Nat -> Ratio)
     (rule : forall n, posit n = frequency n)
     (someMethod : exists (other : Nat -> Ratio) (p : Ratio), Settles frequency p /\ Settles other p) :

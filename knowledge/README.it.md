@@ -37,15 +37,16 @@ premesse; non dice mai chi ha ragione.
   verdetto non poggi su premesse che si contraddicono.
 - "Uniformità": che i casi non osservati somiglino a quelli osservati. "La regola": che tutto ciò che è percepito chiaramente
   e distintamente sia vero.
-- "Stadio": un momento della ricerca di chi medita; gli stadi sono numerati a partire da un primo.
+- "Stadio": un momento della ricerca di chi medita; gli stadi sono numerati a partire da un primo,
+  e questa è un'assunzione di questa pagina (vedi "Un primo stadio").
 
 ## Gli insiemi di premesse
 
 | id | argomento | verdetto (Lean) | premessa che decide |
 |----|-----------|-----------------|---------------------|
 | A0156 | Hume, Treatise 1.3.6 ed Enquiry 4: dal pane mangiato in passato, che ha nutrito, al pane non ancora mangiato | INVALIDO dai soli casi osservati (`KN1_observed_countermodel`); VALIDO con la premessa che i casi non osservati somiglino a quelli osservati (`KN1_with_uniformity`); INCONSISTENTE: quella premessa intesa di ogni carattere quale che sia, con una cosa osservata e una no, segno `+` (`KN1_uniformity_for_every_feature`); CONSISTENTE: due qualsiasi di quelle tre (`KN1_two_of_three_models`) | `uniformity`, per la coppia di caratteri in questione; Hume la nomina e non la ritiene dimostrabile |
-| A0157 | Hume, Enquiry 4.18-4.21 e Treatise 1.3.6.4-7: nessun argomento prova l'uniformità; Reichenbach 1938, sezione 39, risposta a Hume: la regola dell'induzione si può giustificare senza provare vera la sua conclusione | VALIDO: nessun argomento prova l'uniformità, segno `+` (`KN2_no_argument_for_uniformity`); CONSISTENTE: le altre premesse con un argomento dall'esperienza che suppone l'uniformità e la prova, una volta tolta `noCircle` (`KN2_circle_allowed_model`); VALIDO: se un metodo qualsiasi porta al limite di una frequenza, vi porta la regola dell'induzione (`KN2_rule_finds_limit`); INVALIDO: che il valore posto ora sia vicino al limite (`KN2_present_value_countermodel`) | per Hume `noCircle`, "un argomento che suppone una tesi non la prova", con la sua divisione degli argomenti in due generi; per Reichenbach che cosa conti come giustificare una regola, che è detto in parole e non è una premessa |
-| A0158 | Arnauld, Quarte Obiezioni, contro Descartes: certi della regola soltanto perché Dio esiste, certi di Dio soltanto per percezione chiara | VALIDO: nessuno è mai certo che Dio esista, né della regola, segno `+` (`KN3_no_certainty`); INCONSISTENTE: le stesse tre premesse e qualcuno che è certo che Dio esista, segno `+` (`KN3_circle`); CONSISTENTE: ogni insieme ottenuto togliendo una delle quattro (`KN3_sure_of_theorem_model`, `KN3_one_left_out_models`) | nessuna da sola: ognuna delle quattro serve alla contraddizione, e il verdetto non sceglie fra loro; la risposta di A0159 riguarda `perceptionThroughRule` |
+| A0157 | Hume, Enquiry 4.18-4.21 e Treatise 1.3.6.4-7: nessun argomento prova l'uniformità; Reichenbach 1938, sezione 39, risposta a Hume: la regola dell'induzione si può giustificare senza provare vera la sua conclusione | VALIDO: nessun argomento prova l'uniformità (`KN2_no_argument_for_uniformity`); CONSISTENTE: le altre premesse con un argomento dall'esperienza che suppone l'uniformità e la prova, una volta tolta `noCircle` (`KN2_circle_allowed_model`); VALIDO: se una frequenza ha un limite e un metodo qualsiasi vi porta, vi porta la regola dell'induzione (`KN2_rule_finds_limit`); INVALIDO: che il valore posto ora sia vicino al limite (`KN2_present_value_countermodel`) | per Hume `noCircle`, "un argomento che suppone l'uniformità non la prova", con la sua divisione degli argomenti in due generi; per Reichenbach che cosa conti come giustificare una regola, che è detto in parole e non è una premessa |
+| A0158 | Arnauld, Quarte Obiezioni, contro Descartes: certi della regola soltanto perché Dio esiste, certi di Dio soltanto per percezione chiara | VALIDO: nessuno è mai certo che Dio esista, né della regola, segno `+` (`KN3_no_certainty`); INCONSISTENTE: le stesse due premesse e qualcuno che è certo che Dio esista, segno `+` (`KN3_circle`); CONSISTENTE: ogni insieme ottenuto togliendo una delle tre (`KN3_sure_of_theorem_model`, `KN3_one_left_out_models`), e tutte e tre quando la ricerca non ha un primo stadio (`KN3_endless_stages_model`) | nessuna da sola: ognuna delle tre, e un primo stadio, serve alla contraddizione, e il verdetto non sceglie fra loro; la risposta di A0159 riguarda `ruleBeforeGod` |
 | A0159 | Descartes, Quarte Risposte (con le Seconde), risposta ad Arnauld: ciò che percepiamo chiaramente ora è distinto da ciò che ricordiamo di avere percepito chiaramente | VALIDO: badando alle prove si è certi di Dio senza essere prima certi della regola (`KN4_present_without_rule`); VALIDO: dopo di ciò, quel che si ricorda come percepito chiaramente è certo, segno `+` (`KN4_remembered_after_god`); INVALIDO: lo stesso, se al ricordo serve una certezza di Dio che valga in quello stesso momento (`KN4_remembered_now_countermodel`); INVALIDO: dall'essere certi che Dio esista all'esistenza di Dio (`KN4_sure_not_true_countermodel`); VALIDO con la regola stessa come premessa (`KN4_true_with_rule`) | `presentSure`, "chi percepisce chiaramente qualcosa, mentre vi bada, ne è certo", che parla di certezza e non di verità |
 
 ### Le premesse in parole e le loro fonti
@@ -58,8 +59,7 @@ premesse; non dice mai chi ha ragione.
   l'abbiamo avuta, e che il corso della natura continui sempre uniformemente lo stesso". Qui è enunciata per una sola coppia di
   caratteri, l'aspetto del pane e il suo nutrire.
 - **L'uniformità di ogni carattere (A0156)**: `everyFeature` è RICOSTRUITA. È la lettura più larga delle parole "debbano
-  somigliare"; Hume non la enuncia. Di alcune somiglianze scrive che nessuno vi si affida: "Nulla è tanto simile quanto le uova;
-  eppure nessuno, per questa somiglianza apparente, si aspetta lo stesso gusto e sapore in tutte" (E 4.20). `seen` e `unseen`
+  somigliare"; Hume non la enuncia. `seen` e `unseen`
   dicono soltanto che una cosa è stata osservata e una no.
 - **Il bivio di Hume (A0157)**: `twoKinds` è E 4.18: "Tutti i ragionamenti si possono dividere in due generi, cioè il ragionamento
   dimostrativo, o che riguarda le relazioni di idee, e il ragionamento morale, o che riguarda le materie di fatto e l'esistenza"; del secondo
@@ -70,19 +70,24 @@ premesse; non dice mai chi ha ragione.
   astratto", al che aggiunge "a priori". `experienceSupposes` è E 4.21: "È impossibile, dunque, che un argomento dall'esperienza possa provare questa
   somiglianza del passato al futuro; poiché tutti questi argomenti sono fondati sulla supposizione di quella somiglianza."
 - **Il circolo (A0157)**: E 4.19: provare l'uniformità con argomenti che riguardano l'esistenza "deve essere evidentemente girare in un
-  circolo, e dare per concesso ciò che è proprio il punto in questione". `noCircle` ne fa una legge per ogni tesi, e questa è RICOSTRUITA. Il
-  Treatise lo dice delle cause: "Lo stesso principio non può essere insieme causa ed effetto di un altro" (T 1.3.6.7).
+  circolo, e dare per concesso ciò che è proprio il punto in questione". `noCircle` lo dice soltanto dell'uniformità, come Hume qui e nel
+  "dunque" di E 4.21; non si usa una legge per ogni tesi. Il Treatise ha un principio di questo genere sulle cause: "Lo stesso principio non può essere insieme causa ed effetto di un altro" (T 1.3.6.7).
 - **Reichenbach (A0157)**: sezione 39 (F0191). `someMethod` e la conclusione: "se c'è un metodo che porta al limite della
-  frequenza, il principio induttivo farà lo stesso". `rule` è il procedimento che descrive: possiamo continuare e considerare
+  frequenza, il principio induttivo farà lo stesso". `someMethod` contiene il limite, come le parole che seguono: "se c'è un limite della
+  frequenza, il principio induttivo è una condizione sufficiente per trovarlo". `rule` è il procedimento che descrive: possiamo continuare e considerare
   sempre l'ultima frequenza osservata "come il nostro valore migliore". `Settles` è la sua definizione di limite, con 1/d al posto
   del suo numero piccolo.
 - **Arnauld (A0158)**: Quarte Obiezioni (F0193): "Il solo scrupolo che mi resta è come si possa evitare un ragionamento circolare nel dire: la sola
   ragione sicura che abbiamo per credere che ciò che percepiamo chiaramente e distintamente sia vero è il fatto che Dio esiste. Ma possiamo essere
   certi che Dio esiste soltanto perché lo percepiamo chiaramente ed evidentemente; dunque, prima di essere certi che Dio esiste, dovremmo
-  essere certi che tutto ciò che percepiamo chiaramente ed evidentemente è vero." Le tre clausole danno
-  `ruleThroughGod`, `godByPerception` e `perceptionThroughRule`. "Prima" è parola di Arnauld nell'ultima (in latino "priusquam"); nella prima clausola
-  l'ordine nel tempo è RICOSTRUITO. Arnauld trae l'ultima soltanto per Dio; la legge per ogni percezione chiara, di cui il suo "dunque" ha
-  bisogno, è RICOSTRUITA.
+  essere certi che tutto ciò che percepiamo chiaramente ed evidentemente è vero." La prima clausola dà
+  `ruleThroughGod`, l'ultima `ruleBeforeGod`, soltanto per Dio, come egli la enuncia. "Prima" è parola di Arnauld nell'ultima (in latino "priusquam"); nella
+  prima clausola l'ordine nel tempo è RICOSTRUITO. La clausola di mezzo, che siamo certi di Dio soltanto per percezione chiara, è la ragione da cui
+  trae l'ultima con "dunque". I teoremi prendono l'ultima clausola come premessa: perciò non hanno bisogno di quella di mezzo, e non mettono alla
+  prova il "dunque". Arnauld esprime uno scrupolo e chiede come si possa evitare il circolo; che nessuno sia mai certo è la conseguenza che questa
+  pagina trae dalle due premesse, non una sua tesi.
+- **Un primo stadio (A0158)**: gli stadi sono i numeri naturali, dunque la ricerca ne ha un primo. Questa assunzione è RICOSTRUITA: nessuno dei due
+  autori la enuncia. Con stadi precedenti senza fine le due premesse sono compatibili con qualcuno che è certo di Dio (`KN3_endless_stages_model`).
 - **Che cosa Descartes dice della prima clausola (A0158)**: nelle Quarte Risposte (F0194) ripete le due tesi come proprie. Nella
   Meditazione III (F0192) dice delle due verità, che Dio esiste e che non è ingannatore: "senza la conoscenza di queste due
   verità non vedo come io possa mai essere certo di alcunché". `reached` è la Meditazione V: "dopo che ho riconosciuto che c'è un Dio".
@@ -93,10 +98,14 @@ premesse; non dice mai chi ha ragione.
   chiaramente "quando badiamo abbastanza da vicino alle ragioni da cui dipende la nostra conoscenza di esse" Descartes dice che
   "non possiamo allora dubitarne". `attended`, `later` e `recalled` sono la situazione che la risposta descrive;
   `ruleNotYet` è quella di Arnauld: chi medita non è ancora certo della regola quando arriva a Dio.
-- **Una volta, o in quel momento (A0159)**: "se non sapessimo" non dice quando. `rememberedSure` lo intende come "una volta, a uno stadio
+- **Una volta, o in quel momento (A0159)**: "se non sapessimo" non dice quando, e i testi ammettono entrambe le letture. `rememberedSure` lo intende come "una volta, a uno stadio
   precedente"; questa clausola è RICOSTRUITA dalla Meditazione V: "dopo che ho riconosciuto che c'è un Dio" (in latino "Postquam vero percepi Deum esse"),
   "anche se non bado più alle ragioni per cui ho giudicato vero questo, purché ricordi di averlo percepito chiaramente
   e distintamente, non si può addurre alcuna ragione contraria che possa mai farmi dubitare della sua verità". L'altra lettura è il controesempio.
+  In suo favore c'è il numero 4 delle Seconde Risposte, a cui le Quarte rimandano: lì si chiede se possiamo avere la stessa certezza delle conclusioni
+  "durante il tempo in cui ricordiamo che sono state dedotte da principi primi evidenti", e la risposta è che "la possiedono coloro che, in virtù della
+  loro conoscenza di Dio, sono consapevoli che la facoltà di intendere data da lui deve tendere alla verità" (in latino "qui Deum sic norunt ut
+  intelligant"), al presente. Lo stesso passo rimanda poi alla fine della Meditazione V.
 - **La regola (A0159)**: `clearTrue` è la Meditazione III: "posso stabilire come regola generale che tutte le cose che percepisco molto
   chiaramente e molto distintamente sono vere"; Descartes vi scrive che "gli sembra" di poterlo già fare.
 
@@ -105,7 +114,8 @@ premesse; non dice mai chi ha ragione.
 - A0156: `KN1_uniform_model`, con un pane mangiato e uno nuovo.
 - A0157: `KN2_hume_model` per le cinque premesse di Hume: vi si trovano una dimostrazione che prova un teorema e un argomento
   dall'esperienza che prova che il pane nutrirà; `KN2_present_value_countermodel` soddisfa anche le premesse di `KN2_rule_finds_limit`.
-- A0158: `KN3_sure_of_theorem_model`, dove qualcuno è certo di un teorema e nessuno di Dio o della regola.
+- A0158: `KN3_sure_of_theorem_model`, dove qualcuno è certo di un teorema e nessuno di Dio o della regola. Le premesse parlano
+  soltanto di Dio e della regola, e lasciano quindi aperto come si sia certi del teorema.
 - A0159: `KN4_reply_model` soddisfa insieme le premesse dei tre teoremi VALIDI.
 
 ## A che cosa risponde ogni riga
@@ -115,33 +125,37 @@ non dicono nulla di un pane non ancora mangiato; si aggiunga che i casi non osse
 *Mostra*: il passo ha bisogno di una premessa che non è fra le osservazioni. Quella premessa non si può intendere di ogni
 carattere quale che sia: "è stato osservato" è un carattere che tutti i casi osservati hanno in comune e nessuno degli altri ha. Chi si affida
 all'uniformità, dunque, vi si affida per alcuni caratteri e non per altri. *Aperto*: per quali caratteri, e su che base. Hume non nega che
-l'inferenza si faccia, né che sia giusto farla: "Ammetterò, se volete, che l'una proposizione si possa giustamente inferire
+l'inferenza si faccia, e ammette che possa essere giusta: "Ammetterò, se volete, che l'una proposizione si possa giustamente inferire
 dall'altra: so di fatto che la si inferisce sempre" (E 4.16). La sua domanda è con quale ragionamento.
 
 **A0157.** *Domanda*: la premessa mancante si può provare? *Argomento*: non con una dimostrazione, perché un cambiamento nel corso della
-natura si può concepire; non dall'esperienza, perché ogni argomento dall'esperienza suppone la premessa. *Mostra*: con `noCircle`
+natura si può concepire; non dall'esperienza, perché ogni argomento dall'esperienza suppone la premessa. *Mostra*: `noCircle`
+da sola esclude soltanto gli argomenti che suppongono l'uniformità. Il teorema aggiunge che non ne restano altri: gli argomenti sono di due generi, quelli
+dall'esperienza la suppongono tutti, e quelli dimostrativi falliscono per un'altra ragione, che il contrario si può concepire. Dunque
 nessun argomento prova l'uniformità, e nel testimone gli argomenti dall'esperienza provano comunque altre cose, supponendola.
 Senza `noCircle` le altre premesse lasciano posto a un argomento dall'esperienza che prova l'uniformità mentre la suppone. La risposta
 di Reichenbach lascia in piedi il risultato di Hume: delle sue due obiezioni dice che "sono rimaste incrollabili per due secoli, e penso
 che lo resteranno finché ci sarà una filosofia scientifica". Risponde invece a un assunto che trova in Hume, che "ogni applicazione giustificata
 dell'inferenza induttiva presupponga una dimostrazione che la conclusione è vera". Il suo esempio è un medico che dice: "Non so se
 un'operazione salverà quest'uomo, ma se c'è un rimedio, è un'operazione." Allo stesso modo la regola dell'induzione trova il limite di
-una frequenza se lo trova un metodo qualsiasi. *Aperto*: il prezzo, che egli stesso dichiara. Un limite può non esserci: "Il mondo può essere così
+una frequenza se lo trova un metodo qualsiasi. La prova è breve: la regola pone le frequenze stesse, perciò i valori posti si assestano perché si
+assestano le frequenze, e l'altro metodo non fa alcun lavoro. Anche Reichenbach dice che "possiamo inferire dalla definizione del limite" che la regola
+vi porta "se c'è un limite". *Aperto*: il prezzo, che egli stesso dichiara. Un limite può non esserci: "Il mondo può essere così
 disordinato che ci è impossibile costruire serie con un limite." Il valore tenuto oggi può esserne lontano, come mostra il controesempio:
 non sappiamo, scrive, se il numero dei casi sia già abbastanza grande. E la regola non è sola: dice che anche altri metodi convergono, e preferisce
 questa come "il valore del rischio più piccolo". Se una regola giustificata in questo senso risponda a ciò che chiede Hume, il "fondamento di questa inferenza" (E
 4.21), è il punto in cui i due si separano.
 
 **A0158.** *Domanda*: le due tesi di Descartes formano un circolo? *Argomento*: per essere certi di Dio bisogna prima essere certi della regola,
-per essere certi della regola bisogna prima essere certi di Dio, e una ricerca ha un primo stadio. *Mostra*: sulle tre premesse nessuno
-arriva mai né all'una né all'altra certezza; con la premessa che Descartes vi sia arrivato, una contraddizione. Le due tesi di Descartes da sole
-non danno contraddizione: il terzo modello di `KN3_one_left_out_models` ha prima Dio, per percezione chiara, e poi la regola. Il circolo ha bisogno di
-tutte e quattro le premesse; la terza è quella che Arnauld trae con "dunque". *Aperto*: se Descartes vi sia impegnato. La frase della Meditazione
+per essere certi della regola bisogna prima essere certi di Dio, e una ricerca ha un primo stadio. *Mostra*: sulle due premesse nessuno
+arriva mai né all'una né all'altra certezza, conseguenza che questa pagina trae dove Arnauld chiede come evitare il circolo; con la premessa che Descartes vi sia arrivato, una contraddizione. Le due tesi di Descartes da sole
+non danno contraddizione: il secondo modello di `KN3_one_left_out_models` ha prima Dio, per percezione chiara, e poi la regola. La contraddizione ha bisogno
+delle due premesse, dell'arrivo e di un primo stadio; la seconda premessa, `ruleBeforeGod`, è quella che Arnauld trae con "dunque". *Aperto*: se Descartes vi sia impegnato. La frase della Meditazione
 III citata sopra, che senza le due verità non vede come possa mai essere certo di alcunché, parla a favore; la risposta di A0159 parla contro.
 
 **A0159.** *Domanda*: la distinzione della risposta evita il circolo, e a quale prezzo? *Argomento*: finché si bada alle prove di Dio non serve
 alcuna regola per essere certi; la conoscenza di Dio serve per ciò che è soltanto ricordato, e a quel punto Dio è conosciuto. *Mostra*: in
-questa lettura la contraddizione di A0158 non nasce, perché `perceptionThroughRule` non è concessa per la percezione presente. Restano due cose da
+questa lettura la contraddizione di A0158 non nasce, perché `ruleBeforeGod` non è concessa: Dio è conosciuto per percezione presente, senza la regola. Restano due cose da
 pagare. La prima riguarda la memoria: se la certezza di Dio di cui il ricordo ha bisogno dovesse essere rinnovata a ogni momento,
 allora, una volta che non si bada più alle prove, sarebbe essa stessa qualcosa di ricordato, e la certezza del teorema non seguirebbe; segue se avere
 conosciuto Dio una volta basta. La seconda riguarda la verità: la risposta dà la certezza, e il passo a "Dio esiste" manca se non si assume la
@@ -183,7 +197,8 @@ Controllate negli snippet; lì non si cambia nulla.
 - **Causa e abitudine.** La spiegazione che Hume stesso dà di ciò che ci porta all'inferenza, "certi principi che associano fra loro le idee di questi
   oggetti" (T 1.3.6.12), riguarda la mente e non ha una riga.
 - **L'assunzione migliore.** La conclusione di Reichenbach è che la regola è giustificata, la "scommessa migliore". Il teorema enuncia il fatto
-  sui limiti su cui la costruisce; che questo fatto giustifichi una regola è una sua tesi, soltanto in parole. Le frequenze qui sono serie di frazioni qualsiasi.
+  sui limiti su cui la costruisce; che questo fatto giustifichi una regola è una sua tesi, soltanto in parole. Le frequenze qui sono serie di frazioni qualsiasi, e
+  sono coperti soltanto i limiti che sono frazioni.
 - **Certezza.** "Certo" è un solo predicato per Arnauld e Descartes. Descartes separa il conoscere chiaramente dalla "vera scienza" (Seconde
   Risposte, numero 3, sull'ateo), e dice di avere parlato soltanto della scienza "di quelle conclusioni che possono tornare alla memoria senza che
   si badi più alle prove". Letta così, la frase della Meditazione III è più stretta delle sue parole, e `Sure` sta per più di una cosa.
@@ -224,7 +239,7 @@ Controllate negli snippet; lì non si cambia nulla.
 | 4.6 | n/a: nessun conteggio su un gruppo |
 | 4.7 | sì: fra Hume e Reichenbach il punto è se giustificare un'inferenza richieda di mostrare vera la sua conclusione; fra Arnauld e Descartes, se essere certi per percezione chiara presente abbia prima bisogno della regola; sono entrambe tesi su che cosa giustifichi, si argomentano e possono restare aperte. Accordo: Reichenbach accetta le due obiezioni di Hume; Descartes accetta le prime due tesi che Arnauld riporta |
 | 4.8, 4.10 | n/a: pagina Markdown semplice, senza colore né impaginazione di stampa |
-| 4.9 | sì: segno `+` sui cinque verdetti con una premessa ricostruita |
+| 4.9 | sì: segno `+` sui quattro verdetti con una premessa ricostruita |
 | 5.1 | revisione umana: ancora nessuna; agli autori non si può chiedere |
 | 5.3 | sì |
 

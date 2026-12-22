@@ -99,7 +99,7 @@ theorem KN1_two_of_three_models :
 --   conceivable [Hume's premise]: a change in the course of nature can be conceived (Treatise 1.3.6.5, F0189; Enquiry 4.18, F0190)
 --   noRefutation [Hume's premise]: no demonstrative argument proves a claim whose contrary can be conceived (Enquiry 4.18, F0190; Treatise 1.3.6.5, F0189)
 --   experienceSupposes [Hume's premise]: every argument from experience supposes uniformity (Enquiry 4.19 and 4.21, F0190: "all these arguments are founded on the supposition of that resemblance")
---   noCircle [Hume's premise]: an argument that supposes a claim does not prove that claim; Enquiry 4.19 (F0190) says it of uniformity ("taking that for granted, which is the very point in question"), the general law is RECONSTRUCTED
+--   noCircle [Hume's premise]: an argument that supposes uniformity does not prove it (Enquiry 4.19, F0190: "going in a circle, and taking that for granted, which is the very point in question"; 4.21: "It is impossible, therefore, that any arguments from experience can prove this resemblance")
 /-- A0157 (VALID) Hume's fork closed on both sides: no argument proves that the unobserved cases resemble
     the observed ones. -/
 theorem KN2_no_argument_for_uniformity {Arg Claim : Type}
@@ -109,11 +109,11 @@ theorem KN2_no_argument_for_uniformity {Arg Claim : Type}
     (conceivable : ContraryConceivable uniformity)
     (noRefutation : forall a c, Demonstrative a -> ContraryConceivable c -> Not (Proves a c))
     (experienceSupposes : forall a, FromExperience a -> Supposes a uniformity)
-    (noCircle : forall a c, Supposes a c -> Not (Proves a c)) :
+    (noCircle : forall a, Supposes a uniformity -> Not (Proves a uniformity)) :
     forall a, Not (Proves a uniformity) := by
-  have noCircle : forall a c, Supposes a c -> Not (Proves a c) := by assumption
+  have noCircle : forall a, Supposes a uniformity -> Not (Proves a uniformity) := by assumption
   exact fun a => (twoKinds a).elim (fun d => noRefutation a uniformity d conceivable)
-    (fun e => noCircle a uniformity (experienceSupposes a e))
+    (fun e => noCircle a (experienceSupposes a e))
 
 /-- Two arguments: a demonstration in geometry, and one from past meals to the next. -/
 inductive Reasoning where
@@ -135,7 +135,7 @@ theorem KN2_hume_model :
       ContraryConceivable Thesis.uniformity /\
       (forall a c, Demonstrative a -> ContraryConceivable c -> Not (Proves a c)) /\
       (forall a, FromExperience a -> Supposes a Thesis.uniformity) /\
-      (forall a c, Supposes a c -> Not (Proves a c)) /\
+      (forall a, Supposes a Thesis.uniformity -> Not (Proves a Thesis.uniformity)) /\
       (Proves Reasoning.geometry Thesis.theorem_ /\ Proves Reasoning.meals Thesis.bread) := by
   refine Exists.intro (fun a => a = Reasoning.geometry) (Exists.intro (fun a => a = Reasoning.meals)
     (Exists.intro (fun a c => (a = Reasoning.geometry /\ c = Thesis.theorem_) \/
@@ -152,10 +152,10 @@ theorem KN2_hume_model :
     | inl h => exact k h.2
     | inr h => exact nomatch d.symm.trans h.1
   . exact fun _ h => And.intro h rfl
-  . intro a c s p
+  . intro a _ p
     cases p with
-    | inl h => exact nomatch s.2.symm.trans h.2
-    | inr h => exact nomatch s.2.symm.trans h.2
+    | inl h => exact nomatch h.2
+    | inr h => exact nomatch h.2
   . exact And.intro (Or.inl (And.intro rfl rfl)) (Or.inr (And.intro rfl rfl))
 
 /-- A0157 (CONSISTENT) Without `noCircle` the other four premises of Hume allow an argument from experience
@@ -193,9 +193,11 @@ def Settles (value : Nat -> Ratio) (p : Ratio) : Prop :=
 
 -- KN2_rule_finds_limit (VALID). One line per hypothesis, what it means:
 --   rule [definition]: the rule of induction: at every place the value posited for the limit is the frequency observed up to there (Reichenbach 1938, section 39, F0191: "consider the last h^n obtained as our best value")
---   someMethod [Reichenbach's premise]: the frequency has a limit, and some method of positing values leads to it (Reichenbach 1938, section 39, F0191: "if there is any method which leads to the limit of the frequency")
+--   someMethod [Reichenbach's premise]: the frequency has a limit, and some method of positing values leads to it (Reichenbach 1938, section 39, F0191: "if there is any method which leads to the limit of the frequency"; "if there is a limit of the frequency"); limits that are fractions only
 /-- A0157 (VALID) Reichenbach's reply to Hume: if any method leads to the limit of the frequency, the
-    rule of induction does. No premise says that there is a limit. -/
+    rule of induction does. That there is a limit is part of the hypothesis: `someMethod` contains it, as in
+    his "if there is a limit of the frequency". The posits settle because the frequencies do; the other
+    method does no work in the proof. -/
 theorem KN2_rule_finds_limit (frequency posit : Nat -> Ratio)
     (rule : forall n, posit n = frequency n)
     (someMethod : exists (other : Nat -> Ratio) (p : Ratio), Settles frequency p /\ Settles other p) :
@@ -244,85 +246,82 @@ inductive Truth where
 
 -- KN3_no_certainty (VALID). One line per hypothesis, what it means:
 --   ruleThroughGod [Descartes's premise]: whoever is sure of the rule at a stage has been sure at an earlier stage that God exists (as Arnauld reports it, F0193: "the only secure reason we have for believing that what we clearly and distinctly perceive is true, is the fact that God exists"; the word "earlier" is RECONSTRUCTED)
---   godByPerception [Descartes's premise]: whoever is sure that God exists is so by clear perception (as Arnauld reports it, F0193: "only because we clearly and evidently perceive that")
---   perceptionThroughRule [Arnauld's premise]: whatever one is sure of by clear perception, one has been sure of the rule at an earlier stage; Arnauld draws it for God only, with a "therefore" (F0193: "prior to being certain that God exists"), the general law is RECONSTRUCTED
-/-- A0158 (VALID) Arnauld's objection: on the three premises nobody is ever sure that God exists, nor of
-    the rule. The stages of the inquiry are numbered from a first one. -/
-theorem KN3_no_certainty (Sure ByPerception : Nat -> Truth -> Prop)
+--   ruleBeforeGod [Arnauld's premise]: whoever is sure at a stage that God exists has been sure of the rule at an earlier stage (F0193: "prior to being certain that God exists, we should be certain that whatever we clearly and evidently perceive is true"); he draws it, with a "therefore", from the claim that we are sure of God only by clear perception
+--   the stages (natural numbers) [definition]: RECONSTRUCTED: the inquiry has a first stage; no source read here says so, and without it the premises are consistent (KN3_endless_stages_model)
+/-- A0158 (VALID) On the two premises of Arnauld's objection nobody is ever sure that God exists, nor of the
+    rule, if the inquiry has a first stage. Arnauld asks how the circle is to be avoided; that nobody is ever
+    sure is the consequence drawn here. -/
+theorem KN3_no_certainty (Sure : Nat -> Truth -> Prop)
     (ruleThroughGod : forall t, Sure t Truth.rule -> exists s, s < t /\ Sure s Truth.god)
-    (godByPerception : forall t, Sure t Truth.god -> ByPerception t Truth.god)
-    (perceptionThroughRule : forall t c, ByPerception t c -> exists s, s < t /\ Sure s Truth.rule) :
+    (ruleBeforeGod : forall t, Sure t Truth.god -> exists s, s < t /\ Sure s Truth.rule) :
     forall t, Not (Sure t Truth.god) /\ Not (Sure t Truth.rule) := by
-  have perceptionThroughRule :
-    forall t c, ByPerception t c -> exists s, s < t /\ Sure s Truth.rule := by assumption
+  have ruleBeforeGod : forall t, Sure t Truth.god -> exists s, s < t /\ Sure s Truth.rule := by assumption
   intro t
   induction t using Nat.strongRecOn with
   | ind t ih =>
     exact And.intro
-      (fun g => (perceptionThroughRule t Truth.god (godByPerception t g)).elim
+      (fun g => (ruleBeforeGod t g).elim
         (fun s h => (ih s h.1).2 h.2))
       (fun r => (ruleThroughGod t r).elim (fun s h => (ih s h.1).1 h.2))
 
 -- KN3_circle (INCONSISTENT). One line per hypothesis, what it means:
 --   ruleThroughGod [Descartes's premise]: as in KN3_no_certainty (F0193); the word "earlier" is RECONSTRUCTED
---   godByPerception [Descartes's premise]: as in KN3_no_certainty (F0193)
---   perceptionThroughRule [Arnauld's premise]: as in KN3_no_certainty (F0193); the general law is RECONSTRUCTED
+--   ruleBeforeGod [Arnauld's premise]: as in KN3_no_certainty (F0193)
 --   reached [Descartes's premise]: at some stage the meditator is sure that God exists (Meditation V, F0192: "after I have recognised that there is a God")
-/-- A0158 (INCONSISTENT) The circle: Arnauld's three premises, and that someone is at some stage sure that
-    God exists. -/
-theorem KN3_circle (Sure ByPerception : Nat -> Truth -> Prop) (n : Nat)
+--   the stages (natural numbers) [definition]: RECONSTRUCTED: as in KN3_no_certainty, there is a first one
+/-- A0158 (INCONSISTENT) The circle: the same two premises, and that someone is at some stage sure that God
+    exists. -/
+theorem KN3_circle (Sure : Nat -> Truth -> Prop) (n : Nat)
     (ruleThroughGod : forall t, Sure t Truth.rule -> exists s, s < t /\ Sure s Truth.god)
-    (godByPerception : forall t, Sure t Truth.god -> ByPerception t Truth.god)
-    (perceptionThroughRule : forall t c, ByPerception t c -> exists s, s < t /\ Sure s Truth.rule)
+    (ruleBeforeGod : forall t, Sure t Truth.god -> exists s, s < t /\ Sure s Truth.rule)
     (reached : Sure n Truth.god) :
     False := by
   have reached : Sure n Truth.god := by assumption
-  exact (KN3_no_certainty Sure ByPerception ruleThroughGod godByPerception perceptionThroughRule n).1
-    reached
+  exact (KN3_no_certainty Sure ruleThroughGod ruleBeforeGod n).1 reached
 
-/-- A0158 (CONSISTENT) Witness: the three premises of KN3_no_certainty, with someone who is sure of a
-    theorem, though not by clear perception as the premises understand it. -/
+/-- A0158 (CONSISTENT) Witness: the two premises of KN3_no_certainty, with someone who is sure of a
+    theorem. -/
 theorem KN3_sure_of_theorem_model :
-    exists (Sure ByPerception : Nat -> Truth -> Prop),
+    exists Sure : Nat -> Truth -> Prop,
       (forall t, Sure t Truth.rule -> exists s, s < t /\ Sure s Truth.god) /\
-      (forall t, Sure t Truth.god -> ByPerception t Truth.god) /\
-      (forall t c, ByPerception t c -> exists s, s < t /\ Sure s Truth.rule) /\
+      (forall t, Sure t Truth.god -> exists s, s < t /\ Sure s Truth.rule) /\
       Sure 0 Truth.triangle :=
-  Exists.intro (fun _ c => c = Truth.triangle) (Exists.intro (fun _ _ => False)
-    (And.intro (fun _ h => nomatch h) (And.intro (fun _ h => nomatch h)
-      (And.intro (fun _ _ h => h.elim) rfl))))
+  Exists.intro (fun _ c => c = Truth.triangle)
+    (And.intro (fun _ h => nomatch h) (And.intro (fun _ h => nomatch h) rfl))
 
-/-- A0158 (CONSISTENT) Someone is sure that God exists, with any two of the three premises: without
-    `ruleThroughGod` (the rule first, then God by perception); without `godByPerception` (God first, by
-    another way, then the rule); without `perceptionThroughRule` (God first, by perception, then the rule). -/
+/-- A0158 (CONSISTENT) Someone is sure that God exists, with either of the two premises left out: without
+    `ruleThroughGod` (the rule first, then God); without `ruleBeforeGod` (God first, then the rule). In the
+    second model both claims of Descartes hold, also that one is sure of God only by clear perception. -/
 theorem KN3_one_left_out_models :
-    (exists (Sure ByPerception : Nat -> Truth -> Prop),
-      (forall t, Sure t Truth.god -> ByPerception t Truth.god) /\
-      (forall t c, ByPerception t c -> exists s, s < t /\ Sure s Truth.rule) /\
+    (exists Sure : Nat -> Truth -> Prop,
+      (forall t, Sure t Truth.god -> exists s, s < t /\ Sure s Truth.rule) /\
       Sure 1 Truth.god) /\
-    (exists (Sure ByPerception : Nat -> Truth -> Prop),
-      (forall t, Sure t Truth.rule -> exists s, s < t /\ Sure s Truth.god) /\
-      (forall t c, ByPerception t c -> exists s, s < t /\ Sure s Truth.rule) /\
-      Sure 0 Truth.god /\ Sure 1 Truth.rule) /\
     (exists (Sure ByPerception : Nat -> Truth -> Prop),
       (forall t, Sure t Truth.rule -> exists s, s < t /\ Sure s Truth.god) /\
       (forall t, Sure t Truth.god -> ByPerception t Truth.god) /\
       Sure 0 Truth.god /\ Sure 1 Truth.rule) := by
-  refine And.intro ?_ (And.intro ?_ ?_)
-  . exact Exists.intro (fun t c => c = Truth.rule \/ 0 < t) (Exists.intro (fun t _ => 0 < t)
-      (And.intro (fun _ h => h.elim (fun e => nomatch e) id)
-        (And.intro (fun _ _ h => Exists.intro 0 (And.intro h (Or.inl rfl)))
-          (Or.inr Nat.zero_lt_one))))
-  . exact Exists.intro (fun t c => c = Truth.god \/ 0 < t) (Exists.intro (fun _ _ => False)
+  refine And.intro ?_ ?_
+  . exact Exists.intro (fun t c => c = Truth.rule \/ 0 < t)
       (And.intro (fun _ h => h.elim (fun e => nomatch e)
           (fun p => Exists.intro 0 (And.intro p (Or.inl rfl))))
-        (And.intro (fun _ _ h => h.elim)
-          (And.intro (Or.inl rfl) (Or.inr Nat.zero_lt_one)))))
+        (Or.inr Nat.zero_lt_one))
   . exact Exists.intro (fun t c => c = Truth.god \/ 0 < t) (Exists.intro (fun _ _ => True)
       (And.intro (fun _ h => h.elim (fun e => nomatch e)
           (fun p => Exists.intro 0 (And.intro p (Or.inl rfl))))
         (And.intro (fun _ _ => trivial)
           (And.intro (Or.inl rfl) (Or.inr Nat.zero_lt_one)))))
+
+/-- A0158 (CONSISTENT) Without a first stage there is no contradiction: when every stage has an earlier one
+    (here the stages are the integers), the two premises hold together with someone who is sure that God
+    exists. -/
+theorem KN3_endless_stages_model :
+    exists Sure : Int -> Truth -> Prop,
+      (forall t, Sure t Truth.rule -> exists s, s < t /\ Sure s Truth.god) /\
+      (forall t, Sure t Truth.god -> exists s, s < t /\ Sure s Truth.rule) /\
+      Sure 0 Truth.god :=
+  Exists.intro (fun _ _ => True)
+    (And.intro (fun t _ => Exists.intro (t - 1) (And.intro (by omega) trivial))
+      (And.intro (fun t _ => Exists.intro (t - 1) (And.intro (by omega) trivial)) trivial))
 
 /-! ## A0159 - Descartes's reply: what is perceived now and what is remembered -/
 
@@ -331,17 +330,17 @@ theorem KN3_one_left_out_models :
 --   attended [fact, stipulated]: at stage s the meditator attends to the proofs that God exists (Fourth Replies, F0194: "we have attended to the proofs that established this fact")
 --   ruleNotYet [fact, stipulated]: before stage s the meditator is not sure of the rule (the situation Arnauld describes, F0193)
 /-- A0159 (VALID) Descartes's reply to Arnauld, first half: the meditator is sure that God exists while
-    attending to the proofs, and Arnauld's step, that certainty by clear perception needs the rule
-    first, fails for what is perceived now. -/
+    attending to the proofs, and Arnauld's step (`ruleBeforeGod` of A0158), that to be sure of God one
+    must first be sure of the rule, fails. -/
 theorem KN4_present_without_rule (Sure Attends : Nat -> Truth -> Prop) (s : Nat)
     (presentSure : forall t c, Attends t c -> Sure t c)
     (attended : Attends s Truth.god)
     (ruleNotYet : forall r, r < s -> Not (Sure r Truth.rule)) :
     Sure s Truth.god /\
-      Not (forall t c, Attends t c -> Sure t c -> exists r, r < t /\ Sure r Truth.rule) := by
+      Not (forall t, Sure t Truth.god -> exists r, r < t /\ Sure r Truth.rule) := by
   have presentSure : forall t c, Attends t c -> Sure t c := by assumption
   have sure : Sure s Truth.god := presentSure s Truth.god attended
-  exact And.intro sure (fun step => (step s Truth.god attended sure).elim
+  exact And.intro sure (fun step => (step s sure).elim
     (fun r h => ruleNotYet r h.1 h.2))
 
 -- KN4_remembered_after_god (VALID). One line per hypothesis, what it means:

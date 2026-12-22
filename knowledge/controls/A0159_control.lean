@@ -22,17 +22,17 @@ inductive Truth where
 --   attended [fact, stipulated]: at stage s the meditator attends to the proofs that God exists (Fourth Replies, F0194: "we have attended to the proofs that established this fact")
 --   ruleNotYet [fact, stipulated]: before stage s the meditator is not sure of the rule (the situation Arnauld describes, F0193)
 /-- A0159 (VALID) Descartes's reply to Arnauld, first half: the meditator is sure that God exists while
-    attending to the proofs, and Arnauld's step, that certainty by clear perception needs the rule
-    first, fails for what is perceived now. -/
+    attending to the proofs, and Arnauld's step (`ruleBeforeGod` of A0158), that to be sure of God one
+    must first be sure of the rule, fails. -/
 theorem KN4_present_without_rule (Sure Attends : Nat -> Truth -> Prop) (s : Nat)
     (presentSure : forall t c, Attends t c -> Sure t c)
     (attended : Attends s Truth.god)
     (ruleNotYet : forall r, r < s -> Not (Sure r Truth.rule)) :
     Sure s Truth.god /\
-      Not (forall t c, Attends t c -> Sure t c -> exists r, r < t /\ Sure r Truth.rule) := by
+      Not (forall t, Sure t Truth.god -> exists r, r < t /\ Sure r Truth.rule) := by
   have presentSure : forall t c, Attends t c -> Sure t c := by assumption
   have sure : Sure s Truth.god := presentSure s Truth.god attended
-  exact And.intro sure (fun step => (step s Truth.god attended sure).elim
+  exact And.intro sure (fun step => (step s sure).elim
     (fun r h => ruleNotYet r h.1 h.2))
 
 -- KN4_remembered_after_god (VALID). One line per hypothesis, what it means:
@@ -148,10 +148,10 @@ theorem KN4_present_without_rule_twin (Sure Attends : Nat -> Truth -> Prop) (s :
     (attended : Attends s Truth.god)
     (ruleNotYet : forall r, r < s -> Not (Sure r Truth.rule)) :
     Sure s Truth.god /\
-      Not (forall t c, Attends t c -> Sure t c -> exists r, r < t /\ Sure r Truth.rule) := by
+      Not (forall t, Sure t Truth.god -> exists r, r < t /\ Sure r Truth.rule) := by
   have presentSure : forall t c, Attends t c -> Sure t c := by assumption
   have sure : Sure s Truth.god := presentSure s Truth.god attended
-  exact And.intro sure (fun step => (step s Truth.god attended sure).elim
+  exact And.intro sure (fun step => (step s sure).elim
     (fun r h => ruleNotYet r h.1 h.2))
 
 theorem KN4_remembered_after_god_twin (Sure Attends Recalls : Nat -> Truth -> Prop) (s t : Nat) (c : Truth)
@@ -178,10 +178,10 @@ theorem KN4_present_without_rule_control (Sure Attends : Nat -> Truth -> Prop) (
     (attended : Attends s Truth.god)
     (ruleNotYet : forall r, r < s -> Not (Sure r Truth.rule)) :
     Sure s Truth.god /\
-      Not (forall t c, Attends t c -> Sure t c -> exists r, r < t /\ Sure r Truth.rule) := by
+      Not (forall t, Sure t Truth.god -> exists r, r < t /\ Sure r Truth.rule) := by
   have presentSure : forall t c, Attends t c -> Sure t c := by assumption
   have sure : Sure s Truth.god := presentSure s Truth.god attended
-  exact And.intro sure (fun step => (step s Truth.god attended sure).elim
+  exact And.intro sure (fun step => (step s sure).elim
     (fun r h => ruleNotYet r h.1 h.2))
 
 -- CONTROL A0159.2 KN4_remembered_after_god: the premise on memory removed
