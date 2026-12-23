@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      # installs the toolchain of lean-toolchain, fetches the Mathlib cache, runs `lake build`
+      # installs the toolchain of lean-toolchain and runs `lake build`
       - uses: leanprover/lean-action@v1
       - name: lake build has no sorry
         shell: bash
@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: bash verify.sh
 
-  # API documentation: building docs for the Mathlib dependency is expensive, so it runs only on
+  # API documentation: it runs only on
   # a manual dispatch, after the build job succeeded.
   docs:
     if: github.event_name == 'workflow_dispatch'
