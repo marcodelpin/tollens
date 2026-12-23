@@ -1,4 +1,5 @@
-"""The list of theorems the ablation tool reads (tools/ablation.tsv) against the published rows.
+"""The list of theorems the ablation tool reads (tools/ablation.tsv) against the published rows, in the
+repository of the current directory (tools/topics.py says how it is found).
 
 `python3 -m unittest tools/test_ablation.py`. The answers themselves need Lean: tools/Ablation.lean.
 """
@@ -10,6 +11,9 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import claims  # noqa: E402
+import topics  # noqa: E402
+
+ROOT = topics.find_root()
 
 HEADER = ["id", "topic", "verdict", "theorem"]
 
@@ -23,10 +27,21 @@ STEPS = {
 COMMENT_WORD = re.compile(r"(?:\S+ \((VALID|INCONSISTENT)\b|(VALID|INCONSISTENT):)")
 
 
+def read(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        return f.read()
+
+
+def ids_elsewhere():
+    """The ids of the rows that live in another repository."""
+    name = topics.repo(ROOT)["elsewhere"]
+    return {line.split("\t")[0] for line in read(name).splitlines()[1:]} if name else set()
+
+
 def comment_words():
     """{last part of the name: the verdict words that open the comments of the theorems so named}"""
     out = {}
-    for path in glob.glob(os.path.join(claims.ROOT, "Proofs", "**", "*.lean"), recursive=True):
+    for path in glob.glob(os.path.join(ROOT, topics.library(ROOT), "**", "*.lean"), recursive=True):
         with open(path, encoding="utf-8") as f:
             text = f.read()
         for doc, name in re.findall(r"/--((?:(?!-/).)*)-/\s*(?:@\[[^\]]*\]\s*)?(?:theorem|lemma)\s+([^\s(:{\[]+)", text, re.S):
@@ -39,9 +54,10 @@ def comment_words():
 def verdicts():
     """{id: (topic, verdict keywords of the English row)}"""
     out = {}
-    for topic, pages in claims.TABLE_PAGES.items():
+    for t in topics.load(ROOT):
+        topic = t["topic"]
         id_table, col = False, None
-        for kind, _, item in claims.markdown_tables(claims.read(pages[0]).splitlines()):
+        for kind, _, item in claims.markdown_tables(read(t["page_en"]).splitlines()):
             if kind == "header":
                 id_table, _, col = claims.table_header(item)
             elif kind == "row" or kind not in ("text", "header"):
@@ -80,7 +96,7 @@ def problems(rows, table, library, declared):
 
 
 def snippet_names(topic, aid):
-    text = claims.read(os.path.relpath(claims.snippet_path(topic, aid), claims.ROOT))
+    text = read(f"{topic}/snippets/{aid}.lean")
     return {n.split(".")[-1] for n in re.findall(r"(?m)^\s*(?:theorem|lemma)\s+([^\s(:{\[]+)", text)}
 
 
@@ -108,35 +124,39 @@ class List(unittest.TestCase):
                 self.assertTrue(any(want in p for p in self.run_on(rows)), self.run_on(rows))
 
     def test_published(self):
-        lines = [l.split("\t") for l in claims.read("tools/ablation.tsv").splitlines()]
+        lines = [l.split("\t") for l in read("tools/ablation.tsv").splitlines()]
         self.assertEqual(lines[0], HEADER)
         _, library = claims.library_names()
         table = verdicts()
-        self.assertGreater(len(table), 100)
+        published = [l.split("\t") for l in read("ids.tsv").splitlines()[1:]]
+        self.assertEqual(sorted(table), sorted(l[0] for l in published if l[1] == "argument"))
         self.assertEqual(problems(lines[1:], table, set(library), snippet_names), [])
 
     def test_the_word_is_that_of_the_comment(self):
-        lines = [l.split("\t") for l in claims.read("tools/ablation.tsv").splitlines()[1:]]
+        lines = [l.split("\t") for l in read("tools/ablation.tsv").splitlines()[1:]]
         words = comment_words()
         said = [(l, words[l[3].split(".")[-1]]) for l in lines if l[3].split(".")[-1] in words]
-        self.assertGreater(len(said), 250)
+        # most comments open with the word: 263 of 304 when the test was written
+        self.assertGreater(len(said), len(lines) * 0.7)
         self.assertEqual([l for l, w in said if l[2] not in w], [])
 
     def test_every_step_is_listed_and_differs_from_its_row(self):
-        lines = {(l[0], l[2], l[3]) for l in (x.split("\t") for x in claims.read("tools/ablation.tsv").splitlines()[1:])}
-        table = verdicts()
+        lines = {(l[0], l[2], l[3]) for l in (x.split("\t") for x in read("tools/ablation.tsv").splitlines()[1:])}
+        table, elsewhere = verdicts(), ids_elsewhere()
         for step in STEPS:
+            if step[0] in elsewhere:
+                continue
             with self.subTest(step):
                 self.assertIn(step, lines)
                 self.assertNotIn(step[1], table[step[0]][1])
 
     def test_nothing_listed_inconsistent_has_a_model(self):
-        report = [l.split("\t") for l in claims.read("tools/ablation-report.tsv").splitlines()[1:]]
+        report = [l.split("\t") for l in read("tools/ablation-report.tsv").splitlines()[1:]]
         self.assertEqual([l for l in report if l[2] == "INCONSISTENT" and l[5] == "TOGETHER"], [])
 
     def test_report_answers_for_the_same_theorems(self):
-        lines = [l.split("\t") for l in claims.read("tools/ablation.tsv").splitlines()[1:]]
-        report = [l.split("\t") for l in claims.read("tools/ablation-report.tsv").splitlines()[1:]]
+        lines = [l.split("\t") for l in read("tools/ablation.tsv").splitlines()[1:]]
+        report = [l.split("\t") for l in read("tools/ablation-report.tsv").splitlines()[1:]]
         self.assertEqual({tuple(l) for l in lines}, {tuple(l[:4]) for l in report})
 
 

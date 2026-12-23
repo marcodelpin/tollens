@@ -29,11 +29,11 @@ jobs:
       # every declaration of the library, cited by a snippet or not, rests on the standard axioms only
       - name: axiom audit of the whole library
         shell: bash
-        run: lake env lean tools/AxiomAudit.lean
+        run: lake env lean $(python3 tools/lean_entry.py AxiomAudit)
       # the report on the premises (needed, idle, together) is what the library gives; about a minute
       - name: premise ablation
         shell: bash
-        run: lake env lean tools/Ablation.lean
+        run: lake env lean $(python3 tools/lean_entry.py Ablation)
       - name: verify.sh (snippets, negative controls, axioms)
         shell: bash
         run: bash verify.sh

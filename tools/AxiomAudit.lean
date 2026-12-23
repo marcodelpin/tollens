@@ -5,7 +5,9 @@ import Proofs
 /-!
 # Axiom audit of the whole library
 
-Run from the repository root, after `lake build`: `lake env lean tools/AxiomAudit.lean`.
+Run from the repository root, after `lake build`:
+`lake env lean $(python3 tools/lean_entry.py AxiomAudit)`. `tools/lean_entry.py` puts the library of
+`topics.tsv` in the two lines that name one, `import Proofs` and `let library`.
 
 `#print axioms` in a snippet reports on the theorems that snippet names. A library theorem that no
 snippet names has no such report. This script closes that gap: it walks every constant declared in
@@ -15,8 +17,9 @@ through other constants, and fails when one of them is not among the three stand
 `axiom` all fail here.
 
 * The modules are those compiled in this repository, whatever their name: the packages under
-  `.lake/packages` and the Lean toolchain are left out. A `.lean` file under `Proofs/` that
-  `Proofs.lean` does not reach through its imports is neither built nor audited, so it fails.
+  `.lake/packages` (this repository too, when another one uses it as its engine) and the Lean
+  toolchain are left out. A `.lean` file under `Proofs/` that `Proofs.lean` does not reach through
+  its imports is neither built nor audited, so it fails.
 * A file that starts with the `module` keyword hides its private declarations from the files that
   import it, this one included, so it fails too.
 * A constant is selected by the module that declares it, not by its name, so private declarations
@@ -27,6 +30,7 @@ through other constants, and fails when one of them is not among the three stand
 
 open Lean Elab Command in
 run_cmd do
+  let library : Name := `Proofs
   let env <- getEnv
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let outside (c : Name) : CommandElabM (List Name) := do
@@ -34,12 +38,12 @@ run_cmd do
   -- positive control: a filter that lets `sorryAx` through would make every count below worthless
   if (<- outside ``sorryAx).isEmpty then
     throwError "axiom audit: the filter does not see sorryAx"
-  let files := (<- System.FilePath.walkDir "Proofs").filter (fun f => f.extension == some "lean")
-  let onDisk : List Name := `Proofs :: files.toList.map fun f =>
+  let files := (<- System.FilePath.walkDir library.toString).filter (fun f => f.extension == some "lean")
+  let onDisk : List Name := library :: files.toList.map fun f =>
     (f.withExtension "").components.foldl (fun n s => Name.str n s) Name.anonymous
   let missing := onDisk.filter (fun m => !env.header.moduleNames.contains m)
   unless files.size > 0 && missing.isEmpty do
-    throwError "axiom audit: {files.size} file(s) under Proofs/, not reached by Proofs.lean: {missing}"
+    throwError "axiom audit: {files.size} file(s) under {library}/, not reached by {library}.lean: {missing}"
   -- compiled here: the .olean lies in this repository's build directory, not in a package's
   let compiledHere (m : Name) : IO Bool := do
     let path := (<- findOLean m).toString
