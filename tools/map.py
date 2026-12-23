@@ -168,9 +168,9 @@ TEXT = {
         "with_ours": ["a premise of ours", "premises of ours"], "with_example": "an example of {0}", "with_text": ["a premise read in {0}", "premises read in {0}"],
         "with_case": ["a condition assumed for the case", "conditions assumed for the case"], "with_fact": ["a fact taken with no source", "facts taken with no source"], "with_none": ["a premise with no source stated", "premises with no source stated"],
         "cannot_part": "## Which premises cannot all hold",
-        "no_sides": "No premise of this debate is given here to someone who holds it, so the map draws no sides. Each line below is a set of\n"
-                    "premises that, as Lean proved, cannot all hold; its card shows them. One person can hold premises of several lines, and\n"
-                    "premises of both ends of one line.",
+        "no_sides": "The map does not say who holds a premise, so it draws no sides; a box can still name the text that states or reports its\n"
+                    "premise. Each line below is a set of premises that, as Lean proved, cannot all hold; its card shows them. One person can\n"
+                    "hold premises of several lines, and premises of both ends of one line.",
         "proved_points": "{0}: Lean proved, in `{1}` ({2}), that the {3} premises of its card cannot all hold.",
         "lead_no_sides": "This page is a view of what Lean checked for [this debate]({0}). It is not a verdict on the question, and it draws no\n"
                          "sides: no text is said to hold a set of premises. It is made by `tools/map.py` from the checked theorems and from\n"
@@ -238,7 +238,7 @@ TEXT = {
         "table": "## One premise set aside",
         "table_head": "| set aside | conclusions | clash | behind it |",
         "table_text": "Each row sets one premise aside, in every theorem where it stands, and leaves the others assumed.",
-        "one": "one at a time:<br/>{0}", "none_uses": "no conclusion uses it: each still **FOLLOWS** from its own premises", "no_point": "none", "others": "{0}: the others {1}",
+        "one": "one at a time:<br/>{0}", "none_uses": "no conclusion uses it: each still **FOLLOWS** from its own premises", "none_here": "none: no theorem of this page has a conclusion", "no_point": "none", "others": "{0}: the others {1}",
         "cards": "## The theorems, one by one",
         "cards_text": "Each card gives the premises of one theorem and what happens when one of them is set aside. NEEDED: Lean checked a model\n"
                       "where the other premises hold and the conclusion does not. IDLE: Lean checked a proof without it. {0}: the\n"
@@ -249,7 +249,7 @@ TEXT = {
         "together": "{0}, all together", "idle_set": "IDLE: proof without any of them", "several_rest": "any other two or more among {0}",
         "several": "two or more among {0}", "several_no_model": "nobody asked about them together",
         "inside": "{0} condition(s) stand inside the conclusion, without a name: part of what it says, so not a switch.",
-        "states": "Of the {0} ways to assume or set aside these premises, {1} are answered and {2} are NOT STUDIED.",
+        "states": "{3} {0} ways to assume or set aside these premises, {1} are answered and {2} are NOT STUDIED.",
         "links": "[Open the proof in the browser]({0}) - [open its negative control]({1}): the same statement with a premise removed or weakened, which must fail.",
         "browser": "The browser editor runs the current stable Lean, not always the version of this repository. The reference check is\n"
                    "`verify.sh`.",
@@ -277,9 +277,9 @@ TEXT = {
         "part_no_sides": "It draws no sides: no text is said to hold a set of premises.",
         "part_no_clash": "Nothing on this page is a clash: no theorem of this part says that some premises cannot all hold. That is not a proof that the\n"
                          "texts agree.",
-        "no_sides_part": "No premise of this page is given to someone who holds it, so the page draws no sides. Each line below is a set of premises that,\n"
-                         "as Lean proved, cannot all hold; its card shows them. One person can hold premises of several lines, and premises of both\n"
-                         "ends of one line.",
+        "no_sides_part": "The page does not say who holds a premise, so it draws no sides; a box can still name the text that states or reports its\n"
+                         "premise. Each line below is a set of premises that, as Lean proved, cannot all hold; its card shows them. One person can\n"
+                         "hold premises of several lines, and premises of both ends of one line.",
         "elsewhere": "## In the other parts\n\n"
                      "These theorems have their card in another part. Each uses a premise or reaches a conclusion of this page, or bears on its\n"
                      "question too.",
@@ -321,9 +321,10 @@ TEXT = {
         "with_ours": ["una premessa nostra", "premesse nostre"], "with_example": "un esempio di {0}", "with_text": ["una premessa letta in {0}", "premesse lette in {0}"],
         "with_case": ["una condizione ammessa per il caso", "condizioni ammesse per il caso"], "with_fact": ["un fatto preso senza fonte", "fatti presi senza fonte"], "with_none": ["una premessa senza fonte dichiarata", "premesse senza fonte dichiarata"],
         "cannot_part": "## Quali premesse non possono valere tutte insieme",
-        "no_sides": "Qui nessuna premessa di questo dibattito \u00e8 attribuita a qualcuno che la sostiene, quindi la mappa non disegna parti. Ogni\n"
-                    "riga qui sotto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono valere tutte; la sua scheda le mostra.\n"
-                    "Una stessa persona pu\u00f2 sostenere premesse di pi\u00f9 righe, e premesse ai due capi di una stessa riga.",
+        "no_sides": "La mappa non dice chi sostiene una premessa, quindi non disegna parti; un riquadro pu\u00f2 per\u00f2 nominare il testo che\n"
+                    "afferma o riporta la sua premessa. Ogni riga qui sotto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono\n"
+                    "valere tutte; la sua scheda le mostra. Una stessa persona pu\u00f2 sostenere premesse di pi\u00f9 righe, e premesse ai due capi di una\n"
+                    "stessa riga.",
         "proved_points": "{0}: Lean ha dimostrato, in `{1}` ({2}), che le {3} premesse della sua scheda non possono valere tutte.",
         "lead_no_sides": "Questa pagina \u00e8 una vista di ci\u00f2 che Lean ha verificato per [questo dibattito]({0}). Non \u00e8 un verdetto sulla questione, e\n"
                          "non disegna parti: di nessun testo si dice che sostiene un insieme di premesse. La produce `tools/map.py` dai teoremi\n"
@@ -394,7 +395,7 @@ TEXT = {
         "table_head": "| messa da parte | conclusioni | scontro | che cosa c'\u00e8 dietro |",
         "table_text": "Ogni riga mette da parte una premessa, in ogni teorema in cui compare, e lascia ammesse le altre.",
         "one": "una alla volta:<br/>{0}",
-        "none_uses": "nessuna conclusione la usa: ognuna **SEGUE** ancora dalle sue premesse", "no_point": "nessuno", "others": "{0}: le altre {1}",
+        "none_uses": "nessuna conclusione la usa: ognuna **SEGUE** ancora dalle sue premesse", "none_here": "nessuna: nessun teorema di questa pagina ha una conclusione", "no_point": "nessuno", "others": "{0}: le altre {1}",
         "cards": "## I teoremi, uno per uno",
         "cards_text": "Ogni scheda d\u00e0 le premesse di un teorema e ci\u00f2 che accade quando una di esse \u00e8 messa da parte. NEEDED (serve): Lean ha\n"
                       "verificato un modello in cui le altre premesse valgono e la conclusione no. IDLE (inattiva): Lean ha verificato una\n"
@@ -406,7 +407,7 @@ TEXT = {
         "together": "{0}, tutte insieme", "idle_set": "IDLE: dimostrazione che fa a meno di tutte", "several_rest": "altre due o pi\u00f9 fra {0}",
         "several": "due o pi\u00f9 fra {0}", "several_no_model": "nessuno ha posto la domanda per tutte insieme",
         "inside": "Condizioni che stanno dentro la conclusione, senza nome: {0}. Sono parte di ci\u00f2 che dice, quindi non si possono mettere da parte.",
-        "states": "Dei {0} modi di ammettere o mettere da parte queste premesse, {1} hanno una risposta e {2} sono NON STUDIATI.",
+        "states": "{3} {0} modi di ammettere o mettere da parte queste premesse, {1} hanno una risposta e {2} sono NON STUDIATI.",
         "links": "[Apri la dimostrazione nel browser]({0}) - [apri il suo controllo negativo]({1}): lo stesso enunciato con una premessa tolta o indebolita, che deve fallire.",
         "browser": "L'editor nel browser usa la versione stabile corrente di Lean, non sempre quella di questo repository. Il controllo di\n"
                    "riferimento \u00e8 `verify.sh`.",
@@ -435,9 +436,10 @@ TEXT = {
         "part_no_sides": "Non disegna parti: di nessun testo si dice che sostiene un insieme di premesse.",
         "part_no_clash": "Nulla su questa pagina \u00e8 uno scontro: nessun teorema di questa sezione dice che certe premesse non possono valere tutte. Questo\n"
                          "non dimostra che i testi siano d'accordo.",
-        "no_sides_part": "Nessuna premessa di questa pagina \u00e8 attribuita a qualcuno che la sostiene, quindi la pagina non disegna parti. Ogni riga\n"
-                         "qui sotto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono valere tutte; la sua scheda le mostra. Una\n"
-                         "stessa persona pu\u00f2 sostenere premesse di pi\u00f9 righe, e premesse ai due capi di una stessa riga.",
+        "no_sides_part": "La pagina non dice chi sostiene una premessa, quindi non disegna parti; un riquadro pu\u00f2 per\u00f2 nominare il testo che\n"
+                         "afferma o riporta la sua premessa. Ogni riga qui sotto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono\n"
+                         "valere tutte; la sua scheda le mostra. Una stessa persona pu\u00f2 sostenere premesse di pi\u00f9 righe, e premesse ai due capi di una\n"
+                         "stessa riga.",
         "elsewhere": "## Nelle altre sezioni della mappa\n\n"
                      "Questi teoremi hanno la scheda in un'altra sezione. Ciascuno usa una premessa o arriva a una conclusione di questa pagina,\n"
                      "oppure riguarda anche la sua domanda.",
@@ -454,6 +456,12 @@ TEXT = {
 
 
 # --- what Lean said -------------------------------------------------------------------------------------------
+
+def of_the(n):
+    """"of the" in Italian before a number: "degli" where its name starts with a vowel (otto, undici, ottanta, ottocento)"""
+    first = f"{n:,}".split(",")[0]
+    return "Del" if n == 1 else "Degli" if first[0] == "8" or first == "11" else "Dei"
+
 
 class Theorem:
     """One theorem of tools/ablation-report.tsv with the two lists that answer a switch state."""
@@ -1318,6 +1326,10 @@ class Page:
         """` (part 2)`, with its link, after the name of a theorem of another part"""
         return f" ([{self.t['in_part'].format(self.d.divided.index(self.d.home[x]) + 1)}]({self.page(x)}#card-{x.name}))" if self.page(x) else ""
 
+    def unused(self):
+        """the words for a premise that no conclusion uses; where every theorem is a clash, nothing "still follows" """
+        return self.t["none_uses" if any(not x.is_clash for n in self.d.shown for x, _ in n.at) else "none_here"]
+
     def all_switches(self):
         t, grouped = self.t, {}
         for node in self.d.shown:
@@ -1331,7 +1343,7 @@ class Page:
                 else:
                     goals.append(f"{self.label(self.d.node(x))} **{word}**{self.beside(x)}")
                 why.append(f"`{x.short}`: {self.behind(x, p)}")
-            cells = (" ".join(goals) or t["none_uses"], *(["; ".join(points) or t["no_point"]] if self.d.reached else []), "<br/>".join(dict.fromkeys(why)))
+            cells = (" ".join(goals) or self.unused(), *(["; ".join(points) or t["no_point"]] if self.d.reached else []), "<br/>".join(dict.fromkeys(why)))
             grouped.setdefault(cells, []).append(node)
         out = [t["table"], "", t["aside"], "", t["table_text"] + " " + t["open_means"], ""]
         out += [t["table_head"], "|---|---|---|---|"] if self.d.reached else [t["table_head_no_clash"], "|---|---|---|"]
@@ -1398,7 +1410,7 @@ class Page:
             out.append(f"| {t['several_rest' if x.sets else 'several'].format(names)} | {t[NOT_STUDIED]} | {t['several_no_model']} |" + (" -" + end if end else ""))
         total, answered, rest = x.states()
         out += [""] + ([t["rest"].format(t[TOGETHER if x.is_clash else OPEN])] if len(free) < len(x.words) else [])
-        out += [t["states"].format(total, answered, rest)] + ([t["inside"].format(x.inside)] if x.inside else [])
+        out += [t["states"].format(total, answered, rest, "Of the" if self.lang == "en" else of_the(total))] + ([t["inside"].format(x.inside)] if x.inside else [])
         return out + ["", t["links"].format(*self.links(x)), "", "</details>", ""]
 
     def links(self, x):

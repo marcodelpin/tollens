@@ -209,7 +209,7 @@ siano vere non si decide qui.
 | Un ordinamento socialista non ha prezzi di mercato per i beni capitali. (`noMarketPrice`) | RESTA APERTA | NEEDED: modello trovato dalla ricerca | [punto 1](#point-1) |
 
 Messa da parte insieme ad altre qualsiasi, una premessa con risposta RESTA APERTA dà ancora RESTA APERTA: meno premesse non danno mai di più.
-Dei 8 modi di ammettere o mettere da parte queste premesse, 8 hanno una risposta e 0 sono NON STUDIATI.
+Degli 8 modi di ammettere o mettere da parte queste premesse, 8 hanno una risposta e 0 sono NON STUDIATI.
 Condizioni che stanno dentro la conclusione, senza nome: 1. Sono parte di ciò che dice, quindi non si possono mettere da parte.
 
 [Apri la dimostrazione nel browser](https://live.lean-lang.org/#url=https://raw.githubusercontent.com/marcodelpin/tollens/main/calculation/snippets/A0162.lean) - [apri il suo controllo negativo](https://live.lean-lang.org/#url=https://raw.githubusercontent.com/marcodelpin/tollens/main/calculation/controls/A0162_control.lean): lo stesso enunciato con una premessa tolta o indebolita, che deve fallire.
@@ -435,7 +435,7 @@ siano vere non si decide qui.
 | Il caso considerato: alla fine del periodo non c'è né eccedenza né carenza. (`neither`) | RESTA APERTA | NEEDED: modello trovato dalla ricerca | - |
 
 Messa da parte insieme ad altre qualsiasi, una premessa con risposta RESTA APERTA dà ancora RESTA APERTA: meno premesse non danno mai di più.
-Dei 8 modi di ammettere o mettere da parte queste premesse, 8 hanno una risposta e 0 sono NON STUDIATI.
+Degli 8 modi di ammettere o mettere da parte queste premesse, 8 hanno una risposta e 0 sono NON STUDIATI.
 
 [Apri la dimostrazione nel browser](https://live.lean-lang.org/#url=https://raw.githubusercontent.com/marcodelpin/tollens/main/calculation/snippets/A0163.lean) - [apri il suo controllo negativo](https://live.lean-lang.org/#url=https://raw.githubusercontent.com/marcodelpin/tollens/main/calculation/controls/A0163_control.lean): lo stesso enunciato con una premessa tolta o indebolita, che deve fallire.
 

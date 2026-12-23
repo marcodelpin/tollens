@@ -12,6 +12,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from itertools import combinations
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1055,6 +1056,27 @@ class Parts(Base):
         self.assertNotIn(tool.TEXT["en"]["elsewhere"].split("\n")[0], self.read(self.PAGES[2]))
         # the switch table of the other part still gives the state of the clash
         self.assertIn("CAN HOLD TOGETHER", supply.split(tool.TEXT["en"]["cards"])[0])
+
+    def test_a_page_with_no_conclusion_does_not_say_that_each_follows(self):
+        """a stub: every clash of the fixture shares a premise with a theorem that has a conclusion"""
+        theorem = lambda clash: SimpleNamespace(is_clash=clash)  # noqa: E731
+        for held, key in (([True, True], "none_here"), ([True, False], "none_uses")):
+            shown = [SimpleNamespace(at=[(theorem(c), "h")]) for c in held]
+            for lang in ("en", "it"):
+                page = SimpleNamespace(t=tool.TEXT[lang], d=SimpleNamespace(shown=shown))
+                self.assertEqual(tool.Page.unused(page), tool.TEXT[lang][key])
+
+    def test_the_words_on_no_sides_do_not_deny_the_names_in_the_boxes(self):
+        for lang, denied in (("en", "is given"), ("it", "attribuita")):
+            for key in ("no_sides", "no_sides_part"):
+                self.assertNotIn(denied, tool.TEXT[lang][key])
+
+    def test_the_italian_article_before_the_count_of_states(self):
+        self.assertEqual([tool.of_the(n) for n in (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 8192)],
+                         ["Del", "Dei", "Dei", "Degli", "Dei", "Dei", "Dei", "Dei", "Dei", "Dei", "Degli"])
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertNotIn("Dei 8 ", self.read(MADE[1]))
+        self.assertIn("Degli 8 ", self.read(MADE[1]))
 
     def test_a_list_of_links_never_states_a_conclusion_bare(self):
         """out of its card, "The delay is not acceptable." reads as a claim of the page"""
