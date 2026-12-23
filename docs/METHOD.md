@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **16** (2026-12-23)
+Method guide version: **17** (2026-12-23)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -677,7 +677,10 @@ looks for tool names, file names, test labels and revision notes in the publishe
   the analyst. A clash is drawn only from an INCONSISTENT theorem. The box names who holds the premise, which is not always who
   wrote the text: a premise that two sides hold carries both tags in its comment, and a view that a text reports is given to its
   holder, with the text it is read in. A clash inside one author, or with a reading of ours, is not shown as a disagreement
-  between two sides, and a map in which nobody is said to hold a premise draws no sides. A premise is "set aside", never "denied" or "off",
+  between two sides, and a map in which nobody is said to hold a premise draws no sides. When a premise of a clash has no holder, the
+  page says that the map does not name two sides, never that nobody disagrees. A condition of an example names whose example it
+  is, when its comment says so (`(McMahan's example`): it is neither a claim of that author nor an assumption of ours. A conclusion
+  names every holder and, by rule, what else it rests on. A premise is "set aside", never "denied" or "off",
   and a state nobody asked about stays NOT STUDIED.
 - **Why.** A drawing is read faster than a page and trusted more. A line that no theorem supports, a colour for a side, or a
   shared box shown without saying who declared it, would be taken for something Lean proved.
@@ -787,3 +790,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 14 | 2026-12-23 | the comparison page listed as missing several things that had been built, and some projects had changed since they were read | 5.4 | what goes stale in silence needs a moment at which it is looked at, and a form that a program can check | it concerns no analysis page; the comparison page was rewritten by function |
 | 15 | 2026-12-23 | two premises counted as one were compared by eye only | 4.12 | Lean can compare the form of two statements, and a pair with a value in the place of a variable, or an opposite sign, looks alike to the eye; the meaning stays declared by us | a map already written needs its pages written again; they say that the form is not checked, until its repository adds `tools/same-form.tsv` |
 | 16 | 2026-12-23 | a map gave a premise held by both sides to one of them, called a reported view only "attributed", and showed a clash inside one author as two sides parting | 4.12 | a reader takes the name in the box for the holder, and the heading for a disagreement; a debate in which nobody is said to hold a premise has no sides to draw | a map already written needs its pages written again; its text changes where it has one of these cases |
+| 17 | 2026-12-23 | a map said that a point was not a disagreement where it had only given no holder to a premise, named one author for a conclusion that also used a premise of ours and an example of another author, and had no way to say whose example a condition belongs to | 4.12 | what the map does not attribute is a limit of the map, not a fact about the authors; a reader takes the names over a conclusion for all those it rests on | a map already written needs its pages written again; its text changes where a clash has a premise with no holder, where a conclusion rests on more than its holders, or where a comment names an example |

@@ -374,7 +374,7 @@ Conclusion: With a premise of ours, not of Hayek, no board can come to fix the p
 flowchart LR
   dispersed["Hayek 1945, STATED IN THE TEXT<br/>For every mind there is a relevant fact that cannot be given to it.<br/>(dispersed)"]:::plain
   settingNeedsAll["A READING OF OURS, RECONSTRUCTED<br/>Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this.<br/>(settingNeedsAll)"]:::plain
-  noBoard(["From premises held by: Hayek 1945.<br/>With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply."]):::plain
+  noBoard(["From premises held by: Hayek 1945. With: a premise of ours.<br/>With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply."]):::plain
   dispersed -->|"NEEDED"| noBoard
   settingNeedsAll -->|"NEEDED"| noBoard
   classDef plain fill:#ffffff,stroke:#222222,color:#111111
@@ -448,7 +448,7 @@ flowchart LR
   lowerAfter["Taylor 1929, STATED IN THE TEXT, in part RECONSTRUCTED<br/>After a surplus the valuation is lowered, and that the step is one unit is ours.<br/>(lower)"]:::plain
   raiseAfter["Taylor 1929, STATED IN THE TEXT, in part RECONSTRUCTED<br/>After a deficit the valuation is raised, and that the step is one unit is ours.<br/>(raise)"]:::plain
   still["A READING OF OURS, RECONSTRUCTED<br/>The right valuation stays the same during the trials. Neither Taylor nor Lange states this.<br/>(still)"]:::plain
-  someTrial(["From the premises of Taylor 1929:<br/>If the right valuation stays where it is, some trial reaches it."]):::plain
+  someTrial(["From premises held by: Taylor 1929. With: a premise of ours.<br/>If the right valuation stays where it is, some trial reaches it."]):::plain
   highSurplusEach -->|"NOT STUDIED"| someTrial
   lowDeficitEach -->|"NOT STUDIED"| someTrial
   lowerAfter -->|"NOT STUDIED"| someTrial

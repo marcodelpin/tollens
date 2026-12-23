@@ -378,7 +378,7 @@ Conclusione: Con una premessa nostra, non di Hayek, nessun ufficio può arrivare
 flowchart LR
   dispersed["Hayek 1945, AFFERMATA NEL TESTO<br/>Per ogni mente c'è un fatto rilevante che non le può essere dato.<br/>(dispersed)"]:::plain
   settingNeedsAll["UNA LETTURA NOSTRA, RICOSTRUITA<br/>Chi può fissare i prezzi che pareggiano domanda e offerta può ricevere ogni fatto rilevante. Hayek non lo afferma.<br/>(settingNeedsAll)"]:::plain
-  noBoard(["Da premesse sostenute da: Hayek 1945.<br/>Con una premessa nostra, non di Hayek, nessun ufficio può arrivare a fissare i prezzi che equilibrano domanda e offerta."]):::plain
+  noBoard(["Da premesse sostenute da: Hayek 1945. Con: una premessa nostra.<br/>Con una premessa nostra, non di Hayek, nessun ufficio può arrivare a fissare i prezzi che equilibrano domanda e offerta."]):::plain
   dispersed -->|"NEEDED"| noBoard
   settingNeedsAll -->|"NEEDED"| noBoard
   classDef plain fill:#ffffff,stroke:#222222,color:#111111
@@ -452,7 +452,7 @@ flowchart LR
   lowerAfter["Taylor 1929, AFFERMATA NEL TESTO, in parte RICOSTRUITA<br/>Dopo un'eccedenza la valutazione è abbassata, e che il passo sia di un'unità lo diciamo noi.<br/>(lower)"]:::plain
   raiseAfter["Taylor 1929, AFFERMATA NEL TESTO, in parte RICOSTRUITA<br/>Dopo una carenza la valutazione è alzata, e che il passo sia di un'unità lo diciamo noi.<br/>(raise)"]:::plain
   still["UNA LETTURA NOSTRA, RICOSTRUITA<br/>La valutazione giusta resta la stessa durante i tentativi. Né Taylor né Lange lo affermano.<br/>(still)"]:::plain
-  someTrial(["Dalle premesse di Taylor 1929:<br/>Se la valutazione giusta resta dov'è, qualche tentativo la raggiunge."]):::plain
+  someTrial(["Da premesse sostenute da: Taylor 1929. Con: una premessa nostra.<br/>Se la valutazione giusta resta dov'è, qualche tentativo la raggiunge."]):::plain
   highSurplusEach -->|"NON STUDIATO"| someTrial
   lowDeficitEach -->|"NON STUDIATO"| someTrial
   lowerAfter -->|"NON STUDIATO"| someTrial

@@ -43,7 +43,17 @@ that both hold it: the box names both, and has a thin border in a clash between 
 "attributed by one source to another" is shown as "HOLDER, as reported in TEXT", the text being the sources that the
 comment names and that are not by the holder. A clash is where the sides part when no single holder holds all its
 premises that have one; a clash inside one author, or with a reading of ours, has a heading of its own. A map in which
-no premise has a holder draws no sides at all: it lists the clashes and gives the cards.
+no premise has a holder draws no sides at all: it lists the clashes and gives the cards. A clash with a premise that is
+given to no holder (not a fact, a definition, a reading of ours or a condition of an example) stands under a third heading:
+who disagrees there is not known from the map, and the page does not say that nobody does.
+
+A condition of an example. A comment tagged `[fact, stipulated]` with `(McMahan's example` in its words says whose example
+it is. The box names that author, with the text it is reported in, and does not say that the author holds it as a fact. A
+row `holder` gives the name to show. Two examples in one box are refused.
+
+A conclusion names every holder whose premises it uses, then what else it rests on: a premise of ours, an example, the
+texts of others, what is assumed for the case, a premise with no source stated. A definition with no source is not
+counted, nor a premise read in a text of one of those holders. The tool finds this in the records, and prints it in the box alone.
 
 For an INCONSISTENT theorem the row `conclusion` is the clash: its label is the TITLE of that point of
 disagreement, with no full stop ("how long a wait is acceptable"); the tool writes "CANNOT ALL HOLD" and the
@@ -86,6 +96,7 @@ RESERVED = re.compile(r"end|default|style|class|classdef|click|graph|flowchart|s
 BAD_SIGN = re.compile(r"[\"|<>`\[\]{}#;]")
 BAD_WORD = re.compile(r"\b(?:true|false|wrong|refuted|ver[oaie]|fals[oaie]|sbagliat[oaie]|confutat[oaie])\b", re.I)
 UNNAMED = "(unnamed"
+EXAMPLE = re.compile(r"\(([A-Z][\w-]+)'s example\b")  # in a comment tagged `fact, stipulated`: whose example the condition is of
 WORDS = ("NEEDED", "IDLE", "UNKNOWN", "OUT OF REACH")
 FOLLOWS, OPEN, CLASH, TOGETHER, NOT_STUDIED = "FOLLOWS", "LEFT OPEN", "CANNOT ALL HOLD", "CAN HOLD TOGETHER", "NOT STUDIED"
 ADDED = "added by us"
@@ -106,6 +117,15 @@ TEXT = {
         "one_side": "## Where no two sides part\n\n"
                     "Lean proved that the premises of each point below cannot all hold. Those that have a holder have the same one: the\n"
                     "others are nobody's, or a reading of ours. So the point is not a disagreement between two sides.",
+        "no_holder": "## Where the map does not name two sides\n\n"
+                     "Lean proved that the premises of each point below cannot all hold. In each of them at least one premise is given to no\n"
+                     "holder, and those that have a holder, if any, have the same one. That is a limit of what this map attributes, not a sign\n"
+                     "that nobody disagrees: an objection can come from authors that the texts name.",
+        "thin_no_holder": "- **Thin border**: a premise that every side of the point holds, or that nobody is said to hold, or that stands only in\n"
+                          "  points where the map does not name two sides.",
+        "example": "CONDITION OF AN EXAMPLE OF {0}", "held_with": "From premises held by: {0}. With: {1}.",
+        "with_ours": ["a premise of ours", "premises of ours"], "with_example": "an example of {0}", "with_text": ["a premise read in {0}", "premises read in {0}"],
+        "with_case": ["a condition assumed for the case", "conditions assumed for the case"], "with_none": ["a premise with no source stated", "premises with no source stated"],
         "cannot_part": "## Which premises cannot all hold",
         "no_sides": "No premise of this debate is given here to someone who holds it, so the map draws no sides. Each line below is a set of\n"
                     "premises that, as Lean proved, cannot all hold; its card shows them. One person can hold premises of several lines, and\n"
@@ -203,6 +223,16 @@ TEXT = {
                     "Lean ha dimostrato che le premesse di ciascun punto qui sotto non possono valere tutte. Quelle attribuite a qualcuno\n"
                     "sono attribuite alla stessa parte: le altre non sono di nessuno, o sono una lettura nostra. Il punto non \u00e8 quindi un\n"
                     "disaccordo fra due parti.",
+        "no_holder": "## Dove la mappa non nomina due parti\n\n"
+                     "Lean ha dimostrato che le premesse di ciascun punto qui sotto non possono valere tutte. In ognuno almeno una premessa\n"
+                     "non \u00e8 attribuita a nessuno, e quelle attribuite a qualcuno, se ce ne sono, sono attribuite alla stessa parte. \u00c8 un limite\n"
+                     "di ci\u00f2 che questa mappa attribuisce, non un segno che nessuno sia in disaccordo: un'obiezione pu\u00f2 venire da autori\n"
+                     "che i testi nominano.",
+        "thin_no_holder": "- **Bordo sottile**: una premessa che tutte le parti di quel punto sostengono, o che non \u00e8 attribuita a nessuno, o che sta\n"
+                          "  solo in punti dove la mappa non nomina due parti.",
+        "example": "CONDIZIONE DI UN ESEMPIO DI {0}", "held_with": "Da premesse sostenute da: {0}. Con: {1}.",
+        "with_ours": ["una premessa nostra", "premesse nostre"], "with_example": "un esempio di {0}", "with_text": ["una premessa letta in {0}", "premesse lette in {0}"],
+        "with_case": ["una condizione ammessa per il caso", "condizioni ammesse per il caso"], "with_none": ["una premessa senza fonte dichiarata", "premesse senza fonte dichiarata"],
         "cannot_part": "## Quali premesse non possono valere tutte insieme",
         "no_sides": "Qui nessuna premessa di questo dibattito \u00e8 attribuita a qualcuno che la sostiene, quindi la mappa non disegna parti. Ogni\n"
                     "riga qui sotto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono valere tutte; la sua scheda le mostra.\n"
@@ -414,6 +444,7 @@ class Node:
         self.openly = []   # the members whose row says `= different form`
         self.records = []  # the records of tools/premises.tsv, one per premise
         self.sides, self.status = [], []
+        self.example = ""  # the author of the example of which the premise is a condition
 
     @property
     def side(self):
@@ -619,6 +650,10 @@ class Debate:
                 sides = self.sides(r)
                 if sides and sides not in held:
                     held.append(sides)
+            examples = list(dict.fromkeys(example_of(r) for r in node.records))
+            if len(examples) > 1:
+                self.fail(f"{self.rel}:{node.line}: TWO EXAMPLES in one node, {node.id}: " + " and ".join(x or "none" for x in examples))
+            node.example = self.holder(examples[0]) if examples and examples[0] else ""
             node.status = list(dict.fromkeys(node.status))
             node.sides = list(dict.fromkeys(s for sides in held for s in sides))
             if len({frozenset(sides) for sides in held}) > 1:
@@ -632,12 +667,12 @@ class Debate:
                 self.fail(f"{self.rel}:{node.line}: TWO SIDES in one node, {node.id}: "
                           + " and ".join(", ".join(h) or "no side" for h in held))
         for word in self.names:
-            if not any(word in node.sides for node in self.nodes.values()):
+            if not any(word in (*node.sides, node.example) for node in self.nodes.values()):
                 self.fail(f"{self.rel}: BAD HOLDER {word}: no premise of the map is held by it")
         for word in self.texts:
             if not any(word in r["sources"].split(",") for node in self.nodes.values() for r in node.records):
                 self.fail(f"{self.rel}: BAD TEXT {word}: no premise of the map names it")
-        held = dict.fromkeys(s for node in self.nodes.values() for s in node.sides if s != ADDED)
+        held = dict.fromkeys(s for node in self.nodes.values() for s in (*node.sides, node.example) if s not in ("", ADDED))
         for side in held if self.names else []:
             if side not in self.names and side not in self.titles:
                 self.fail(f"{self.rel}: NO NAME for the holder {side}: write its row, part `holder`")
@@ -662,10 +697,10 @@ class Debate:
     def reported_in(self, node):
         """the texts that attribute a premise to its holder: the sources its comments name, without the holder's own"""
         out = []
-        for r in node.records if node.side not in ("", ADDED) else []:
+        for r in node.records if node.side not in ("", ADDED) or node.example else []:
             if r["status"] == sources.ATTRIBUTED:
                 named = [f for f in r["sources"].split(",") if f]
-                own = {f for m in sources.HOLDER.finditer(r["tag"]) for f in self.written_by(m.group(1))}
+                own = {f for name in [m.group(1) for m in sources.HOLDER.finditer(r["tag"])] + [example_of(r)] if name for f in self.written_by(name)}
                 out += [f for f in named if f not in own] or named
         return list(dict.fromkeys(out))
 
@@ -696,6 +731,34 @@ class Debate:
         held = [set(self.node(clash, p).sides) for p in clash.words if self.held(self.node(clash, p))]
         return bool(held) and not set.intersection(*held)
 
+    def ours(self, node):
+        """a premise that a person of this project wrote and that nobody is said to hold"""
+        return node.side == ADDED or not node.side and all(s == (sources.RECONSTRUCTED, False) for s in node.status)
+
+    def no_holder(self, clash):
+        """whether a premise of the clash is given to no holder: then the map cannot say that no two sides part there"""
+        return any(not self.held(n) and not self.ours(n) and not n.example
+                   and any(s in (sources.NOT_STATED, sources.STATED, sources.ATTRIBUTED) for s, _ in n.status)
+                   for n in (self.node(clash, p) for p in clash.words))
+
+    def others_of(self, goal):
+        """{(kind, name): [premises]}: what a conclusion rests on beside the premises of its holders, each premise once"""
+        out = {}
+        holders = [s for t, _ in goal.at for s in self.holders(t)]
+        own = set(holders) | {f for t, _ in goal.at for p in t.words for r in self.node(t, p).records
+                              for m in sources.HOLDER.finditer(r["tag"]) for f in self.written_by(m.group(1))}
+        for node in dict.fromkeys(self.node(t, p) for t, _ in goal.at for p in t.words):
+            named = list(dict.fromkeys(f for r in node.records for f in r["sources"].split(",") if f))
+            if self.held(node) or not named and all(s == sources.DEFINITION for s, _ in node.status) \
+                    or own & set(named) and not self.ours(node) and not node.example:
+                continue
+            kinds = [("ours", "")] if self.ours(node) else [("example", node.example)] if node.example else [("text", f) for f in named] or \
+                [("case" if any(s == sources.BARE_FACT for s, _ in node.status) else "none", "")]
+            for kind in kinds:
+                out.setdefault(kind, []).append(node)
+        order = ("ours", "example", "text", "case", "none")
+        return dict(sorted(out.items(), key=lambda x: order.index(x[0][0])))
+
     @property
     def sided(self):
         """whether any premise has a holder; else the page names no sides"""
@@ -717,6 +780,12 @@ class Debate:
                 if any(self.held(self.node(t, p)) for p in here):
                     out.append((t, here))
         return out
+
+
+def example_of(record):
+    """the author whose example a stipulated condition belongs to, as its comment names them, or ''"""
+    m = EXAMPLE.search(sources.unquoted(record["comment"])) if "stipulated" in record["tag"] else None
+    return m.group(1) if m else ""
 
 
 def elsewhere(root):
@@ -784,6 +853,8 @@ class Page:
     def status(self, node):
         if node.side == ADDED:
             return self.t[ADDED]
+        if node.example and not node.side:
+            return ""  # the box says whose example it is
         out = []
         for s, part in node.status:
             word = self.t["unread"] if s == sources.NOT_STATED and unread(node) else self.t[s]
@@ -798,8 +869,11 @@ class Page:
         """who holds a premise and in whose text it is read: its holders, or nobody but us, else the sources its comment names"""
         if node.side == ADDED:
             return ""
-        if not node.side and all(s == (sources.RECONSTRUCTED, False) for s in node.status):
+        if self.d.ours(node):
             return self.t["ours"]
+        if node.example and not node.side:
+            who, texts = self.t["example"].format(self.source(node.example)), ", ".join(self.source(f) for f in self.d.reported_in(node))
+            return self.t["reported"].format(who, texts) if texts else who
         named = node.sides or dict.fromkeys(f for r in node.records for f in r["sources"].split(",") if f)
         who, texts = (", ".join(self.source(f) for f in x) for x in (named, self.d.reported_in(node)))
         return self.t["reported"].format(who, texts) if texts else who
@@ -820,10 +894,18 @@ class Page:
             sides = list(dict.fromkeys(s for t, _ in node.at for s in self.d.holders(t)))
             form = self.t["from_held" if any(s in self.d.names for s in sides) else "from"]
             head = form.format(", ".join(self.source(s) for s in sides)) if sides else self.t["conclusion"]
+            more = [self.other(kind, name, len(nodes)) for (kind, name), nodes in self.d.others_of(node).items()] if sides else []
+            if more:
+                head = self.t["held_with"].format(", ".join(self.source(s) for s in sides), "; ".join(more))
             return f'{node.id}(["{head}<br/>{self.label(node)}"]):::plain'
         head = ", ".join(x for x in (self.who(node), self.status(node)) if x)
         style = "added" if node.side == ADDED else "disputed" if self.d.disputed(node) else "plain"
         return f'{node.id}["{head}<br/>{self.label(node)}<br/>({", ".join(node.names)})"]:::{style}'
+
+    def other(self, kind, name, count):
+        """one item of what a conclusion rests on beside the premises of its holders"""
+        said = self.t["with_" + kind]
+        return (said if isinstance(said, str) else said[count > 1]).format(self.source(name) if name else "")
 
     def diagram(self, clashes):
         """the clashes, their members and the conclusions of the members, one group per point"""
@@ -866,7 +948,9 @@ class Page:
         if not clashes:
             return out + [t["no_clash"], ""]
         # one diagram for each point: side by side, three points are four times as wide as a page of GitHub
-        for head, group in ((None, [c for c in clashes if self.d.parts(c)]), (t["one_side"], [c for c in clashes if not self.d.parts(c)])):
+        rest = [c for c in clashes if not self.d.parts(c)]
+        for head, group in ((None, [c for c in clashes if self.d.parts(c)]), (t["one_side"], [c for c in rest if not self.d.no_holder(c)]),
+                            (t["no_holder"], [c for c in rest if self.d.no_holder(c)])):
             if group and head:
                 out += ([""] if out else []) + [head, ""]
             for c in group:
@@ -875,7 +959,7 @@ class Page:
         named = set(clashes) | {x for c in clashes for x, _ in self.d.drawn(c)}
         if any(x not in named for x in self.d.order):
             out += ["", t["apart"]]
-        return out + ["", t["legend"] + ("\n" + t["thin"] if self.d.shared else ""), "", *self.texts()]
+        return out + ["", t["legend"] + ("\n" + t["thin_no_holder" if any(self.d.no_holder(c) for c in rest) else "thin"] if self.d.shared else ""), "", *self.texts()]
 
     def proof(self, c):
         """the line of one clash: its title, its theorem, how many premises"""
@@ -1039,6 +1123,7 @@ def argdown(debate):
         tags = []
         if node.kind == "premise":
             who = node.sides if debate.held(node) else [f for r in node.records for f in r["sources"].split(",") if f]
+            who = who + ([f"example-of-{node.example}"] if node.example else [])
             tags = ["#" + x for x in dict.fromkeys(who + (["added"] if node.side == ADDED else ["source-not-read" if s == sources.NOT_STATED and unread(node) else tag[s] for s, _ in node.status]))]
         data = " {declared: true}" if len(node.at) > 1 or node.side == ADDED else ""
         out.append(" ".join([f"[{node.id}]: {node.label['en']}", *tags]) + data)
@@ -1068,7 +1153,7 @@ def export(debates):
     for d in debates:
         nodes = [{"id": n.id, "kind": n.kind, "label_en": n.label["en"], "label_it": n.label["it"], "side": n.side,
                   "status": [s for s, _ in n.status], "disputed": d.disputed(n), "declared": len(n.at) > 1 or n.side == ADDED,
-                  **({"sides": n.sides} if len(n.sides) > 1 else {}),
+                  **({"sides": n.sides} if len(n.sides) > 1 else {}), **({"example_of": n.example} if n.example else {}),
                   "at": [{"theorem": t.name, "part": p or "conclusion"} for t, p in n.at]} for n in d.nodes.values()]
         rows = []
         for t in d.order:

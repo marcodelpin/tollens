@@ -66,6 +66,19 @@ class Base(unittest.TestCase):
     def theorem(self, debate, short):
         return next(t for t in debate.order if t.short == short)
 
+    def tag(self, old, new, *theorems):
+        """write another tag for the premises of some theorems"""
+        lines = self.read("tools/premises.tsv").splitlines(True)
+        found = [i for i, l in enumerate(lines) if any(t in l for t in theorems) and old in l]
+        self.assertTrue(found, theorems)
+        for i in found:
+            lines[i] = lines[i].replace(old, new)
+        self.write("tools/premises.tsv", "".join(lines))
+
+    def page(self, rel=MADE[0]):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        return self.read(rel)
+
 
 class Pages(Base):
     def test_write_makes_every_file_and_the_check_then_passes(self):
@@ -558,19 +571,6 @@ class Sets(Base):
 class Holders(Base):
     """who holds a premise, in whose text it is read, and which clashes set two sides apart"""
 
-    def tag(self, old, new, *theorems):
-        """write another tag for the premises of some theorems"""
-        lines = self.read("tools/premises.tsv").splitlines(True)
-        found = [i for i, l in enumerate(lines) if any(t in l for t in theorems) and old in l]
-        self.assertTrue(found, theorems)
-        for i in found:
-            lines[i] = lines[i].replace(old, new)
-        self.write("tools/premises.tsv", "".join(lines))
-
-    def page(self, rel=MADE[0]):
-        self.assertEqual(self.run_tool("--write"), 0, self.out)
-        return self.read(rel)
-
     def test_a_premise_that_both_sides_hold_names_both_and_is_not_disputed(self):
         self.tag("Ambrosi's premise", "Ambrosi's premise; Sola's premise", "N1_law_against_popular_will\tstands", "N1_readings_inconsistent\tstands")
         text = self.page()
@@ -673,6 +673,114 @@ class Holders(Base):
         self.write(MAP, self.read(MAP) + "F0101\t-\ttext\tThe entry\tLa voce\n")
         self.assertIn("**F0101** The entry, https://example.org/entry ([tollens](https://github.com/marcodelpin/tollens/blob/main/classics/README.md))",
                       self.page())
+
+
+class Contributors(Base):
+    """whose premises a point and a conclusion rest on: nothing is said that the records do not give"""
+
+    def record(self, premise, theorems, **cells):
+        """write some cells of the record of a premise, in the theorems whose full name holds one of `theorems`"""
+        lines = self.read("tools/premises.tsv").splitlines()
+        head = lines[0].split("\t")
+        found = [i for i, l in enumerate(lines) if l.split("\t")[3] == premise and any(t in l for t in theorems)]
+        self.assertTrue(found, premise)
+        for i in found:
+            c = lines[i].split("\t")
+            for k, v in cells.items():
+                c[head.index(k)] = v
+            lines[i] = "\t".join(c)
+        self.write("tools/premises.tsv", "\n".join(lines) + "\n")
+
+    BOTH = ("N1_law_against_popular_will", "N1_readings_inconsistent")
+
+    def example(self, **cells):
+        """`rejected` becomes a condition of an example of Doe, read in Ambrosi's text"""
+        cells = {"tag": "fact, stipulated", "status": "attributed by one source to another", "sources": "F0176",
+                 "comment": "the vote was a refusal (Doe's example, as reported in F0176)", **cells}
+        self.record("rejected", self.BOTH, **cells)
+
+    def names(self, *rows):
+        self.write(MAP, self.read(MAP) + "Ambrosi\t-\tholder\tAmbrosi 2026\tAmbrosi 2026\nSola\t-\tholder\tSola 2026\tSola 2026\n"
+                   + "".join(r + "\n" for r in rows))
+
+    def test_a_clash_with_a_premise_of_nobody_is_not_called_no_disagreement(self):
+        self.tag("Sola's premise", "Ambrosi's premise", "N1_readings_inconsistent\t", "N1_reply_not_against")
+        self.record("fear", ("N1_",), tag="moral premise", status="not stated", reconstructed="", sources="", comment="fear moved the vote")
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            t, text = tool.TEXT[lang], self.page(rel)
+            self.assertNotIn(t["one_side"], text)
+            self.assertNotIn(t["thin"], text)
+            part, other = text.split(t["no_holder"])
+            self.assertNotIn("subgraph point_1", part)
+            self.assertIn("subgraph point_1", other)
+            self.assertIn(t["thin_no_holder"], other)
+        self.assertNotRegex(tool.TEXT["en"]["no_holder"], r"not a disagreement|no two sides part")
+        self.assertNotRegex(tool.TEXT["it"]["no_holder"], r"non \S+ quindi un|non si separano")
+
+    def test_a_clash_of_one_holder_and_a_reading_of_ours_keeps_its_words(self):
+        self.tag("Sola's premise", "moral premise", "N1_readings_inconsistent\t", "N1_reply_not_against")
+        text = self.page()
+        self.assertIn(tool.TEXT["en"]["one_side"], text)
+        self.assertIn(tool.TEXT["en"]["thin"], text)
+        self.assertNotIn(tool.TEXT["en"]["no_holder"], text)
+
+    def test_the_two_kinds_of_point_on_one_page(self):
+        self.tag("Sola's premise", "moral premise", "N1_readings_inconsistent\t", "N1_reply_not_against")
+        self.record("hS", ("N5_",), tag="moral premise", status="not stated", reconstructed="", sources="", comment="the wait may be long")
+        self.record("horizon", ("N2_delay_acceptable",), tag="moral premise", status="not stated", reconstructed="", sources="",
+                    comment="the wait may be long")
+        text = self.page()
+        self.assertIn("subgraph point_1", text.split(tool.TEXT["en"]["one_side"])[1].split(tool.TEXT["en"]["no_holder"])[0])
+        self.assertIn(tool.TEXT["en"]["thin_no_holder"], text)
+
+    def test_a_conclusion_names_a_premise_of_ours(self):
+        self.record("stands", self.BOTH, tag="moral premise")
+        self.record("against", ("N1_law_against",), tag="Ambrosi's premise", status="stated by the source", sources="F0176")
+        self.assertIn('lawAgainst(["From premises held by: Ambrosi 2026. With: a premise of ours.<br/>', self.page())
+        self.assertIn('lawAgainst(["Da premesse sostenute da: Ambrosi 2026. Con: una premessa nostra.<br/>', self.read(MADE[1]))
+
+    def test_a_conclusion_names_the_other_texts_and_what_has_no_source(self):
+        self.record("noVote", self.BOTH, sources="F0177")
+        self.record("law", ("N1_",), status="not stated", tag="moral premise", sources="")
+        self.assertIn("From premises held by: Ambrosi 2026. With: a premise read in Sola 2026; a premise with no source stated.<br/>", self.page())
+
+    def test_a_premise_read_in_the_text_of_the_holder_adds_nobody(self):
+        text = self.page()  # `law` names both texts, `rejected` that of Ambrosi alone
+        self.assertIn('lawAgainst(["From the premises of Ambrosi 2026:<br/>', text)
+        self.assertNotIn("With:", text)
+
+    def test_a_condition_of_an_example_names_whose_example_it_is(self):
+        self.example()
+        self.names("Doe\t-\tholder\tDoe 1999\tDoe 1999")
+        text = self.page()
+        self.assertIn('rejected["CONDITION OF AN EXAMPLE OF Doe 1999, as reported in Ambrosi 2026<br/>', text)
+        self.assertIn('rejected["CONDIZIONE DI UN ESEMPIO DI Doe 1999, come riportato in Ambrosi 2026<br/>', self.read(MADE[1]))
+        self.assertRegex(text, r'lawAgainst\(\["From premises held by: Ambrosi 2026\. With: an example of Doe 1999[.;]')
+        self.assertIn("#example-of-Doe", self.read(MADE[2]))
+        node = next(n for n in json.loads(self.read(MADE[3]))["topics"][0]["nodes"] if n["id"] == "rejected")
+        self.assertEqual((node["example_of"], node["side"], node["disputed"]), ("Doe", "", False))
+
+    def test_a_condition_of_an_example_with_no_text_is_not_assumed_by_us(self):
+        self.example(status="fact without a source", sources="", comment="the vote was a refusal (Doe's example)")
+        text = self.page()
+        self.assertIn('rejected["CONDITION OF AN EXAMPLE OF Doe<br/>', text)
+        self.assertNotIn(tool.TEXT["en"]["for_case"], text)
+
+    def test_the_words_of_an_example_in_a_quotation_or_under_another_tag_name_nobody(self):
+        for cells in ({"comment": 'the vote was a refusal ("Doe\'s example", F0176)'}, {"tag": "moral premise"}):
+            with self.subTest(cells):
+                self.example(**cells)
+                self.assertNotIn("EXAMPLE OF", self.page())
+
+    def test_the_author_of_an_example_needs_a_name_when_the_map_gives_names(self):
+        self.example()
+        self.names()
+        self.fails("NO NAME for the holder Doe")
+
+    def test_two_examples_in_one_node(self):
+        self.example()
+        self.record("rejected", self.BOTH[1:], comment="the vote was a refusal (Roe's example, as reported in F0176)")
+        self.fails("TWO EXAMPLES in one node, rejected: Doe and Roe")
 
 
 class NoMap(Base):

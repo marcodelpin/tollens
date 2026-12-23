@@ -53,11 +53,20 @@ argomenti sembra dimostrato uguale.
 9. **Uno scontro non è sempre un disaccordo fra due parti.** Le parti si separano quando nessuno, da solo, sostiene tutte le premesse
    dello scontro che sono attribuite a qualcuno. Uno scontro dentro un solo autore, o fra un autore e una lettura nostra, sta sotto un
    titolo a parte.
+   Quando una premessa dello scontro non è attribuita a nessuno, la pagina dice soltanto che la mappa non nomina due parti: chi è in
+   disaccordo lì non si ricava dai dati, e il testo può nominarlo.
 10. **Una mappa può non avere parti.** Quando nessuna premessa è attribuita a qualcuno, la pagina lo dice: elenca gli scontri, le
     premesse messe da parte e le schede, e non parla di parti. Una stessa persona può sostenere premesse ai due capi di uno scontro.
 11. **Una fonte può essere registrata nell'altro repository**, quello che `elsewhere` in `repo.tsv` nomina. La pagina la elenca con un
     link alla sua pagina di là. Una fonte che il registro dà come non letta è mostrata come indicata e non letta, mai come se
     affermasse la premessa.
+12. **Una conclusione nomina tutto ciò su cui poggia.** Il riquadro dà chi ne sostiene le premesse e poi, per regola, il resto: una
+    premessa nostra, un esempio, i testi di altri, ciò che è ammesso per il caso, una premessa senza fonte dichiarata. Non si contano una
+    definizione senza fonte, né una premessa letta in un testo di chi è già nominato. Una conclusione le cui premesse non sono attribuite
+    a nessuno conserva la sola parola "Conclusione".
+13. **Una condizione di un esempio appartiene all'esempio.** Il commento nomina l'autore (`(McMahan's example, as reported in F0168)`,
+    sotto l'etichetta `[fact, stipulated]`), e il riquadro dice di chi è l'esempio e dove è riportato. L'autore non risulta per questo
+    sostenere la premessa: una condizione posta per un esempio non è una tesi. Una condizione che non nomina nessuno resta "ammessa per il caso".
 
 ## Limiti
 
@@ -71,6 +80,8 @@ argomenti sembra dimostrato uguale.
   pubblicato ha insiemi così, A0146, con 4 stati.
 - Che un modello scritto a mano risponda per una premessa è letto dal controllo negativo. Lo strumento controlla che il controllo tolga
   solo quella premessa, lasci le altre parola per parola, e che il modello sia un teorema. Non controlla che il modello sia adatto.
+- L'autore di un esempio è letto da una sola forma di parole del commento, subito dopo una parentesi aperta. In qualsiasi altra forma non è
+  visto, e il riquadro mostra la premessa come prima.
 - Un nome usato dalle due parti dentro lo stesso teorema è letto come una cosa sola. La pagina lo dice, e non elenca i nomi.
 - Ogni punto ha il suo diagramma, da sinistra a destra, di al massimo 9 riquadri (24 quando il punto è uno solo): i tre
   punti del primo dibattito in un solo disegno erano larghi quattro volte una pagina di GitHub.

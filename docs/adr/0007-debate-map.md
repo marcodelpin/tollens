@@ -47,10 +47,18 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
    ("Mises 1920, as reported in Lange 1938"); a row `text` of `map.tsv` gives a text its short name.
 9. **A clash is not always a disagreement between two sides.** The sides part when no single holder holds all the premises of the
    clash that have a holder. A clash inside one author, or between an author and a reading of ours, stands under a heading of its own.
+   When a premise of the clash is given to no holder, the page says only that the map does not name two sides: who disagrees there is
+   not known from the data, and the text may name them.
 10. **A map may have no sides.** When no premise has a holder, the page says so: it lists the clashes, the switches and the cards,
     and speaks of no side. One person can hold premises of both ends of a clash.
 11. **A source may be registered in the other repository**, the one that `elsewhere` in `repo.tsv` names. The page lists it with a
     link to its page there. A source that the register says was not read is shown as named and not read, never as stating the premise.
+12. **A conclusion names all that it rests on.** The box gives the holders of its premises, then, by rule, the rest: a premise of ours,
+    an example, the texts of others, what is assumed for the case, a premise with no source stated. A definition with no source is
+    not counted, nor a premise read in a text of one of those holders. A conclusion with no holder keeps the plain word "Conclusion".
+13. **A condition of an example belongs to the example.** The comment names the author (`(McMahan's example, as reported in F0168)`,
+    under the tag `[fact, stipulated]`), and the box says whose example it is and where it is reported. The author does not become a
+    holder: a condition set for an example is not a claim. A condition that names nobody stays "assumed for the case".
 
 ## Limits
 
@@ -63,6 +71,8 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
   and so does a set for which the search gave no answer. On this date one published theorem has such sets, A0146, with 4 states.
 - That a model written by hand answers for a premise is read from the negative control. The tool checks that the control leaves out that
   premise alone, keeps the others word for word, and that the model is a theorem. It does not check that the model fits.
+- The author of an example is read from one form of words in the comment, just after an opening bracket. In any other form it is not seen,
+  and the box shows the premise as before.
 - A name used by both sides inside one theorem is read as one thing. The page says this, and does not list the names.
 - Each point has its own diagram, from left to right, of at most 9 boxes (24 when there is a single point): the three
   points of the first debate in one drawing were four times as wide as a page of GitHub.
