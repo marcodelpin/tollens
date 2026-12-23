@@ -123,9 +123,23 @@ copre circa 63.800 dichiarazioni, per la maggior parte del nucleo di Lean che la
 
 Comando, dalla radice del repository dopo `lake build`, su una macchina senza `bubblewrap`:
 `lake check --paranoid --inadvisably-no-sandbox`. Richiede circa 12 minuti e 1,6 GB di memoria; con
-`bubblewrap` installato si omette l'ultima opzione. Si esegue a mano prima di una pubblicazione, non nella
-CI.
+`bubblewrap` installato si omette l'ultima opzione.
 
 Che cosa aggiunge: una dimostrazione accettata per un difetto di un verificatore dovrebbe superare anche
 gli altri. Che cosa non aggiunge: non dice nulla sulla fedeltà di un enunciato alla sua fonte, e gli
 snippet sono coperti attraverso le dichiarazioni della libreria che copiano, non da soli.
+
+## Aggiornamento 2026-12-23: i verificatori esterni girano nella CI
+
+Fino a questa data il controllo si eseguiva a mano, e questa pagina diceva che si eseguiva prima di una
+pubblicazione. Per alcune pubblicazioni del 22 e del 23 dicembre 2026 non è stato fatto. È stato rifatto il 23 dicembre,
+ed entrambi i repository sono stati accettati.
+
+Ora un lavoro della CI, `checkers`, esegue `lake check --paranoid` a ogni push, qui e in tollens-debates,
+dentro l'ambiente isolato. `tools/kernels.py` legge il rapporto e dà esito positivo solo se ciascuna delle sei
+verifiche vi compare con successo. Conta quando si aggiorna Lean: Lean 4.38 per il momento non include
+`lean4lean` e `nanoda`, e senza quell'elenco il lavoro continuerebbe a passare con due verificatori in meno di quelli che questa
+pagina nomina.
+
+Il lavoro parte dopo un push: per circa un quarto d'ora una versione è pubblica prima che se ne conosca
+l'esito.

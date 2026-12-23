@@ -112,8 +112,20 @@ kernel, by its `paranoid` variant and by four external checkers: `lean4lean`, `n
 
 Command, from the repository root after `lake build`, on a machine without `bubblewrap`:
 `lake check --paranoid --inadvisably-no-sandbox`. It takes about 12 minutes and 1.6 GB of memory; with
-`bubblewrap` installed, leave the last option out. It is run by hand before a release, not in the CI.
+`bubblewrap` installed, leave the last option out.
 
 What this adds: a proof accepted because of a defect in one checker would have to pass the others too.
 What it does not add: it says nothing about whether a statement is a faithful reading of its source, and
 the snippets are covered through the library declarations they copy, not on their own.
+
+## Update 2026-12-23: the external checkers run in the CI
+
+Until this date the check was run by hand, and this page said that it was run before a release. On some
+releases of 22 and 23 December 2026 it was not. It was run again on 23 December, and both repositories were accepted.
+
+Now a job of the CI, `checkers`, runs `lake check --paranoid` at every push, here and in tollens-debates,
+inside the sandbox. `tools/kernels.py` reads the report and passes only if each of the six checks is in it with a
+success. This matters when Lean is updated: Lean 4.38 stops bundling `lean4lean` and `nanoda` for the time
+being, and without that list the job would go on passing with two checkers fewer than this page names.
+
+The job runs after a push, so a version is public for about a quarter of an hour before its result is known.
