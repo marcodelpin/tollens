@@ -132,7 +132,7 @@ every row.
 ## Related work
 
 Projects near Tollens (ontologies with checked certificates, philosophy in Lean, argument maps, checking
-tools, law and social choice), read on 22 December 2026, and what they do that Tollens does not:
+tools, law and social choice), the day we read each, and, function by function, what they do and what Tollens does:
 [`docs/RELATED-WORK.md`](docs/RELATED-WORK.md).
 
 ## How to verify

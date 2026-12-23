@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **13** (2026-12-23)
+Method guide version: **14** (2026-12-23)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -716,6 +716,20 @@ looks for tool names, file names, test labels and revision notes in the publishe
   fact premises)."
 - **Check.** Written: the version line, the search level and the checklist are present.
 
+### 5.4 Keep the comparison with other projects up to date (G)
+
+- **Rule.** This rule concerns the repository, not a single page. A change that adds or extends a function updates its row
+  in [`RELATED-WORK.md`](RELATED-WORK.md) and in the Italian twin, in the same commit: yes, in part or no, since when, a link, and
+  what ours does not do. Before a release the projects that changed since the last reading are read
+  again, the sentences that stopped being true are corrected, and the date of reading is moved.
+- **Why.** A comparison ages on both sides. A reader who finds one stale line has no reason to trust the others.
+- **Example.** The map of a debate gets a link to its ADR in the row "Argument map", with the date and the
+  limit "one topic has a map so far".
+- **Check.** Mechanical for the form: `tools/test_related.py` fails when an ADR has no link in the table, when the links,
+  the projects in bold, the status or the date of a row and its twin differ, when a status is not one of the three words, or when a date is in the future. By hand, with the
+  network: `tools/related.py --since-page` lists the projects to read again. That a sentence about another
+  project is true is checked only by reading.
+
 ## How the guide changes
 
 - The guide has one integer version. One refinement is one commit that edits the rule (or adds
@@ -764,3 +778,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 11 | 2026-12-22 | a control showed only that one proof uses a premise, and nothing asked whether the premises of a VALID can hold together | 3.3 | a small model, or a proof without the premise, answers both questions and Lean can check it | every page: the report covers all the rows; what it leaves UNKNOWN or OUT OF REACH stays open |
 | 12 | 2026-12-23 | nobody could ask which premises rest on a document without reading every comment | 2.12 | the comments already say it in an almost regular form; a program can read them and keep the answer as data | eight topics are covered; the others are counted, not checked |
 | 13 | 2026-12-23 | a reader could not see in one place where two sides part, nor what a conclusion loses without a premise | 4.12 | the theorems and the ablation report already hold the answer; a drawing must not look like a verdict or hide what was declared | pages already written need no map; one is added topic by topic |
+| 14 | 2026-12-23 | the comparison page listed as missing several things that had been built, and some projects had changed since they were read | 5.4 | what goes stale in silence needs a moment at which it is looked at, and a form that a program can check | it concerns no analysis page; the comparison page was rewritten by function |

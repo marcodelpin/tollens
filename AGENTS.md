@@ -35,6 +35,12 @@ A refinement is one commit that, in both `docs/METHOD.md` and `docs/METHOD.it.md
 A refinement that changes a contract (the verdict vocabulary, the depth criteria, what a checker
 accepts) also gets an ADR in `docs/adr/`.
 
+## The comparison page
+
+A change that adds or extends a function updates its row in `docs/RELATED-WORK.md` and its twin in the same
+commit (rule 5.4 of the guide). `tools/test_related.py` checks the form. Before a release run
+`python3 tools/related.py --since-page` (it needs the network) and read again the projects it lists.
+
 ## Text rules
 
 - English files are ASCII only; each has an Italian twin `.it.md` in proper Italian.

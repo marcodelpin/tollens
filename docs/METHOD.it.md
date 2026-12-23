@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **13** (2026-12-23)
+Versione della guida al metodo: **14** (2026-12-23)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -778,6 +778,20 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 - **Controllo.** Scritto: la riga della versione, il livello di ricerca e la lista di controllo sono
   presenti.
 
+### 5.4 Tenere aggiornato il confronto con gli altri progetti (G)
+
+- **Regola.** Questa regola riguarda il repository, non una singola pagina. Una modifica che aggiunge o estende una funzione ne
+  aggiorna la riga in [`RELATED-WORK.it.md`](RELATED-WORK.it.md) e nella pagina inglese, nello stesso commit: sì, in parte o no, da quando, un
+  collegamento, e che cosa la nostra non fa. Prima di una pubblicazione si rileggono i progetti cambiati
+  dopo l'ultima lettura, si correggono le frasi che non sono più vere e si aggiorna la data della lettura.
+- **Perché.** Un confronto invecchia da tutte e due le parti. Chi trova una riga superata non ha motivo di fidarsi delle altre.
+- **Esempio.** La mappa di un dibattito ha il collegamento alla sua ADR nella riga "Mappa degli argomenti", con la data e il
+  limite "finora ha una mappa un solo tema".
+- **Controllo.** Meccanico per la forma: `tools/test_related.py` fallisce quando un'ADR non ha un collegamento nella tabella, quando i collegamenti, i progetti in grassetto, lo stato o la data
+  di una riga e della sua gemella non coincidono, quando lo stato non è una delle tre parole o quando una data è nel futuro. A mano, con la
+  rete: `tools/related.py --since-page` elenca i progetti da rileggere. Che una frase su un altro progetto sia
+  vera si controlla solo leggendo.
+
 ## Come cambia la guida
 
 - La guida ha una sola versione, un numero intero. Un raffinamento è un solo commit che modifica la
@@ -827,3 +841,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 11 | 2026-12-22 | un controllo mostrava solo che una dimostrazione usa una premessa, e nulla chiedeva se le premesse di un VALIDO possono valere insieme | 3.3 | un modello piccolo, o una dimostrazione senza la premessa, risponde a entrambe le domande e Lean può verificarlo | ogni pagina: il rapporto copre tutte le righe; ciò che lascia UNKNOWN o OUT OF REACH resta aperto |
 | 12 | 2026-12-23 | nessuno poteva chiedere quali premesse poggiano su un documento senza leggere tutti i commenti | 2.12 | i commenti lo dicono già in una forma quasi regolare; un programma può leggerli e conservare la risposta come dati | sono coperti otto temi; gli altri sono contati, non controllati |
 | 13 | 2026-12-23 | chi legge non poteva vedere in un solo posto dove due parti si separano, né che cosa perde una conclusione senza una premessa | 4.12 | i teoremi e il rapporto di ablazione contengono già la risposta; un disegno non deve sembrare un verdetto né nascondere ciò che è stato dichiarato | le pagine già scritte non hanno bisogno di una mappa; se ne aggiunge una tema per tema |
+| 14 | 2026-12-23 | la pagina di confronto dava per mancanti diverse cose già costruite, e alcuni progetti erano cambiati dopo la lettura | 5.4 | ciò che invecchia in silenzio ha bisogno di un momento in cui lo si guarda, e di una forma che un programma possa controllare | non riguarda le pagine di analisi; la pagina di confronto è stata riscritta per funzione |

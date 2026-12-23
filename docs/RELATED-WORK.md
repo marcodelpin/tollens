@@ -3,13 +3,21 @@
 # Related work - projects near Tollens
 
 Tollens checks arguments with the proof assistant Lean: premises are declared, and Lean says whether
-the conclusion follows. This page describes projects that do something close to it, for people who
-build ontologies, study philosophy or write software.
+the conclusion follows. This page describes projects that do something close to it.
 
-Date of the reading: 22 December 2026. For each project we read the README and the files behind our
-sentences; for the two works on Goedel, the abstract and the author's summary. We ran none of them.
-If a line is wrong or out of date, please open an issue. "Our" rows are those of this repository and of
+For each project we read the README and the files behind our sentences; for the two works on Goedel, the
+abstract and the author's summary. We ran none of them. If a line is wrong or out of date, please open an
+issue. "Our" rows are those of this repository and of
 [tollens-debates](https://github.com/marcodelpin/tollens-debates), which holds the contested public debates.
+
+## When we read them
+
+[`tools/related.py`](../tools/related.py) lists what changed since.
+
+| Date of reading | Projects |
+|---|---|
+| 23 December 2026 | Open Ontologies, formal, Lean Init IDE, Formalizing Philosophical Texts, Machine-Verified Ethics, formal-logos, Argdown, CMDDR, LogiKEy |
+| 22 December 2026 | all the others on this page |
 
 ## Open Ontologies
 
@@ -17,11 +25,11 @@ If a line is wrong or out of date, please open an issue. "Our" rows are those of
 ontologies in OWL and RDFS. It derives consequences, checks data against SHACL shapes, and shows the
 effects of a change before the change is applied.
 
-Its engine does not ask to be trusted. The derivations of its rule-based reasoner can
-be written to a file, a certificate, which names the rule and the premises of every step. The project
-itself says which results carry no certificate, such as the unsatisfiability
-answers of its tableaux reasoner. A separate checker, written in Lean, reads the
-certificate and refuses it if one step is wrong.
+The derivations of its rule-based reasoner can
+be written to a file, a certificate, which names the rule and the premises of every step. A separate checker,
+written in Lean, reads the certificate and refuses it if one step is wrong. The project itself
+says what carries no certificate: the unsatisfiability answers of its OWL DL command. Its library can now certify some
+of them, but [no command calls that part yet](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md).
 
 | Question | What the project says |
 |---|---|
@@ -31,19 +39,8 @@ certificate and refuses it if one step is wrong.
 
 Tollens draws the same line between "it follows" and "it is true". The difference is in the starting
 point. Open Ontologies starts from data and rules that are already formal. Tollens starts from
-arguments in ordinary language: their premises must first be reconstructed, and Lean cannot say
-whether the reconstruction is faithful to the text.
-
-Tollens took up two practices after reading this project:
-
-- **An audit of the whole library**, in use since 22 December 2026.
-  [`tools/AxiomAudit.lean`](../tools/AxiomAudit.lean) checks which axioms every proof in the library
-  rests on, including the proofs that no page cites.
-- **The consistency of premises**, in use since 22 December 2026. There, it is a proof that the semantics of the
-  checker has models; here, it concerns the premises of each argument. Anything follows from
-  premises that contradict each other. [`tools/Ablation.lean`](../tools/Ablation.lean) looks for a
-  model in which all the premises of a theorem hold; [the report](PREMISES.md) counts the theorems where it
-  found none, and [`tools/ablation-report.tsv`](../tools/ablation-report.tsv) lists them.
+arguments in ordinary language,
+whose premises must first be reconstructed.
 
 ## Ontologies and arguments together
 
@@ -59,23 +56,18 @@ bridge, is named: "if a God exists, every act with the observed feature ought to
 |---|---|---|
 | The source | Author, work, paragraph (Treatise 3.1.1.27), and the link to Reid's reply (A0150) | Whether the formal version is faithful to the paragraph |
 | The terms | One identifier and one definition for "act", "observed feature", "ought" | Whether the author uses the word in that sense |
-| The two facts | The statement that a God exists and the statement that a given act has the feature, each with its source | Whether each statement is true |
+| The two facts | The two statements, each with its source | Whether each statement is true |
 | The bridge | A label: moral premise, reconstructed, stated by no source | Whether to accept it |
 
 The [Catholic Semantic Canon](https://github.com/CatholicOS/ontology-semantic-canon) (Apache-2.0)
 shows what the middle column can look like in one field. Its README describes a formal ontology of
 Scripture, Tradition and the Magisterium, which records how the sources relate "in terms of authority,
-chronology, and theological weight". An argument that cites such a source could point to its
-entry there, if it has one, and a reader could see which premises rest on which document. Whether a premise is true would
-remain outside the proof. Tollens takes no position on religion, and this idea speaks only for us.
+chronology, and theological weight".
+Tollens takes no position on religion, and this idea speaks only for us.
 
-One part of the first row now exists. [`sources.json`](sources.json) records, for five topics here and three in tollens-debates, which document and which
-passage each premise comes from ([page](SOURCES.md)). Two projects gave us the idea; we copied no code and no data:
-
-- **Open Ontologies** showed that such statements are worth keeping as data that a program can question.
-- **[CMDDR](https://github.com/CatholicOS/cmddr)** (CC BY-NC-ND 4.0) curates one identifier for each document of the
-  Magisterium, and points to a passage by the document's identifier and the section or paragraph. We read its README on
-  23 December 2026. It also records the authority of documents and passages; our records give no weight to a source.
+One part of the first row now exists, as data ([`sources.json`](sources.json), [page](SOURCES.md)). The idea comes from Open Ontologies and from
+[CMDDR](https://github.com/CatholicOS/cmddr) (CC BY-NC-ND 4.0), which curates one identifier for each document of the Magisterium.
+CMDDR also records the authority of documents and passages; our records give no weight to a source. We copied no code and no data.
 
 ## Other projects
 
@@ -96,12 +88,13 @@ passage each premise comes from ([page](SOURCES.md)). Two projects gave us the i
 | [Argunauts](https://github.com/debatelab/argunauts-starter) | AI agents map a text, rebuild its arguments and check validity with the solver Z3 | Covers the path from text to premises | AGPL-3.0 |
 | [Ipsissima](https://github.com/jgsw/ipsissima) | Opens Argdown maps beside the passages they come from | Shows what loses support if a claim is false | MIT; its MCP server GPL-3.0-or-later |
 | **Checking tools** | | | |
-| [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | The prover Vampire finds a finite countermodel; Lean checks it | Gave us the idea of searching for countermodels by machine; ours uses no external prover | MIT |
+| [lean-countermodel](https://github.com/exponentlabshq/lean-countermodel) | The prover Vampire finds a finite countermodel; Lean checks it | First tried on Spinoza, who is among our classics too | MIT |
 | [Common Ground](https://github.com/ysmouhib/common-ground) | Checks arguments in first-order logic and finds where positions conflict | Same interest in where the sides part | MIT |
 | [formal](https://github.com/yamafaktory/formal) | Checks properties of program code stated in Lean | Same warning: a proof concerns the formal version | MIT |
 | [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Runs Lean inside the browser | Another way for readers to check a row without installing Lean | Apache-2.0 or MulanPSL-2.0 |
-| **Law and social choice** | | | |
-| [lean-us-law](https://github.com/lexifina/lean-us-law) | Encodes United States federal law and lists faults, marking which are proved | Our [abortion laws page](https://github.com/marcodelpin/tollens-debates/blob/HEAD/abortion/LAWS.md), in tollens-debates, compares laws with proclaimed principles | CC0-1.0 |
+| **Law, norms and social choice** | | | |
+| [LogiKEy](https://github.com/cbenzmueller/LogiKEy) | Embeds many logics, those of obligation among them, in Isabelle/HOL, for ethical and legal reasoning | Treats what is due as a logic; for us it is mostly a premise | none published |
+| [lean-us-law](https://github.com/lexifina/lean-us-law) | Encodes United States federal law and, in part, the law of 27 states, and lists faults, marking which are proved | Our [abortion laws page](https://github.com/marcodelpin/tollens-debates/blob/HEAD/abortion/LAWS.md), in tollens-debates, compares laws with proclaimed principles | CC0-1.0 |
 | [EconCSLib](https://github.com/gametheoryinlean/EconCSLib) | A library for game theory and social choice | Proves Arrow's theorem for any finite number of voters; our row A0100 has two | Apache-2.0 |
 | **Goedel's ontological argument** | | | |
 | [C. Benzmueller, Lean 4 port](https://arxiv.org/abs/2609.26806) | Carries the Isabelle/HOL study of Goedel's and Scott's variants to Lean 4 | Covers more than our rows A0028 and A0029, written independently | paper CC BY 4.0 |
@@ -110,31 +103,40 @@ passage each premise comes from ([page](SOURCES.md)). Two projects gave us the i
 ## What we did not find elsewhere
 
 These are results of searches, not claims to be first. The searches of 8 December 2026 covered arXiv,
-OpenAlex, GitHub and a general search engine; PhilPapers could not be read. We did not find:
+OpenAlex, GitHub and a general search engine; PhilPapers could not be read. On 23 December 2026 we repeated only the
+first, in GitHub's search of Lean code, and compared the third with the projects read that day. We did not find:
 
 - a machine-checked formalization of the public debate on abortion, with the arguments of its sides;
 - a comparison of the abortion laws of many legal systems with the principles each one proclaims;
 - a separate control file for every argument of a collection, which must fail to compile once a premise
-  is removed or changed. Negative controls as such are not new: Open Ontologies, Common
-  Ground and lean-countermodel have them.
+  is removed or changed. Negative controls as such are not new: see the table below.
 
-## What other projects do and Tollens does not
+## Function by function
 
-- **Countermodels in the general case**: lean-countermodel uses the prover Vampire, Common Ground works in first-order
-  logic. The countermodels in our snippets are written by hand. A tool of ours,
-  [`tools/Ablation.lean`](../tools/Ablation.lean), looks for small ones in core Lean and drops each premise in turn; the
-  idea comes from [formal-logos](https://github.com/moritzbrantner/formal-logos), lean-countermodel and YangmingLean, the code is our own.
-- **Quotations checked by machine**: Eternal Recurrence has a script, run by hand, that compares its German quotations
-  with the critical edition; Common Ground and Ipsissima compare quotations with the source text. The idea of
-  our own check comes from them (`tools/quotes.py`, written anew): it covers four topics; in the others
-  quotations are checked by reading.
-- **Argument maps**: Argdown, Ipsissima, Argunauts. A tool of ours, [`tools/map.py`](../tools/map.py), draws the map of a debate
-  from the checked theorems and exports it in Argdown's syntax ([ADR 0007](adr/0007-debate-map.md)). The idea of the map comes from
-  Argdown. The idea of setting a premise aside to see what still follows comes from the switches of Eternal Recurrence's
-  [guided page](https://markus-learning.github.io/eternal-recurrence/). We copied no code. Their switches answer on the page
-  as you click; ours are tables, answered in advance.
-- **Lean on the reader's own device, in the browser**: Lean Init IDE, without sending the code to a server. A single row of Tollens
-  can be pasted into https://live.lean-lang.org; checking the whole library needs Lean.
-- **A second formalization**: Open Ontologies has parallel formalizations in Isabelle and Rocq. Tollens has
-  one, in Lean; before a release four external checkers replay its proofs
-  ([how](adr/0001-verifier-contract.md)), as formal does with an independent kernel.
+A project in **bold** goes further than Tollens on that function, and stands first. Where an
+idea is theirs the row says so; we copied no code.
+The kernel is the small part of a proof assistant that checks every proof.
+
+| Function | Who does it, and how | Tollens | What ours does not do |
+|---|---|---|---|
+| Inference checked by a small kernel | All those under "Philosophy in Lean" and "Checking tools", with Lean; LogiKEy with Isabelle. Argunauts relies on the solver Z3 | yes, since 9 December 2026: `verify.sh`, [ADR 0002](adr/0002-verifier-scope.md) | Nothing here checks that the formal version is faithful to the text |
+| Premises declared and tagged | **formal-logos** keeps source, passage, claim and statement as separate records. Lean-PHI records added premises apart from the author's | yes, since 9 December 2026: a tag beside each premise ([guide](METHOD.md), rule 2.2) | A premise has no record of its own shared between arguments |
+| Negative control per argument | Open Ontologies (forged certificates), lean-countermodel and Common Ground have controls, not one per argument. formal changes the program to test the property | yes, since 9 December 2026: `tools/controls.tsv`, [ADR 0001](adr/0001-verifier-contract.md) | A control shows that the published proof uses a premise, not that every proof must |
+| Audit of axioms | **Eternal Recurrence** also publishes the axioms of every declaration. formal, formal-logos, Common Ground and Open Ontologies audit their proofs | yes, since 22 December 2026: [`tools/AxiomAudit.lean`](../tools/AxiomAudit.lean); the idea comes from Open Ontologies | No published list |
+| Consistency of premises, countermodels | **lean-countermodel** searches with the prover Vampire, **Common Ground** in first-order logic with Z3, **LogiKEy** with Nitpick; Ipsissima offers one for a formalized step | in part, since 22 December 2026: [`tools/Ablation.lean`](../tools/Ablation.lean), [ADR 0004](adr/0004-premise-ablation.md); ideas from Open Ontologies, formal-logos, lean-countermodel and YangmingLean | Models of at most three elements per type; [many premises](PREMISES.md) are out of reach; the countermodels in the snippets are written by hand |
+| Premises tried one by one, combinations | **YangmingLean** decides all 4,096 combinations of its theses, **B. Lindheim** every subset of the axioms, **Common Ground** lists the minimal sets that give a conclusion, **Eternal Recurrence** proves what still follows without each premise; Argunauts and lean-countermodel test which premises are needed | in part, since 22 December 2026: same tool | Combinations only where a known proof or model settles them; the others are NOT STUDIED |
+| Quotations against sources | **Ipsissima** checks a whole reconstruction word for word; **Common Ground** refuses a quotation that is not in the text. Eternal Recurrence has a script run by hand | in part, since 22 December 2026: [`tools/quotes.py`](../tools/quotes.py), [ADR 0003](adr/0003-quotation-ledger.md); the idea comes from these three | Four topics here, none in tollens-debates; the rest is checked by reading |
+| Sources as data, identifiers of documents | **CMDDR** curates the identifiers; **formal-logos** pins the exact edition and passage | in part, since 23 December 2026: [`tools/sources.py`](../tools/sources.py), [ADR 0005](adr/0005-sources-as-data.md) | Five topics here, three in tollens-debates; the text of the passage is not stored |
+| Argument map | **Argdown** draws support and attack from a simple text, **Ipsissima** puts the map beside the source, **Argunauts** makes one from a text. Formalizing Philosophical Texts lists which proofs use which | yes, since 23 December 2026: [`tools/map.py`](../tools/map.py), [ADR 0007](adr/0007-debate-map.md), from the checked theorems; the idea comes from Argdown | One topic has a map so far, in tollens-debates; support and attack are drawn only when they are theorems |
+| Premise switches | They answer on the page: **Eternal Recurrence** ([guided page](https://markus-learning.github.io/eternal-recurrence/)), **YangmingLean** (explorer), **Ipsissima** (suppose a claim false), **Common Ground** (dispute a premise), **formal-logos** ([explorer](https://moritzbrantner.github.io/formal-logos/answers/): accept or deny propositions) | in part, since 23 December 2026: tables made in advance, same tool; the idea comes from Eternal Recurrence | Nothing to click |
+| Map in Argdown's syntax | **Ipsissima** opens and edits it; Argunauts writes it | yes, since 23 December 2026: `map.argdown`, made by the same tool | Export only: an Argdown file cannot be read in |
+| From text to premises, by an AI agent | **Argunauts** has a team of agents, **Common Ground** a command that calls a language model. Ipsissima and Lean-PHI equip the reader's own assistant | in part, since 10 December 2026: a [guide](METHOD.md) for a person or an agent | No program that does it |
+| Permitted, forbidden, due (deontic logic) | **LogiKEy** has standard, dyadic and input/output logics, with examples from law. **formal-logos** has conditional obligation in Lean. **lean-us-law** labels each rule of the law by kind (duty, prohibition, permission and others), with its exact words | in part, since 9 December 2026: standard deontic logic in [`Proofs/Core/Deontic.lean`](../Proofs/Core/Deontic.lean) | No conditional obligation, no duty that arises from a breach; most rows take "permissible" as a plain predicate |
+| Ontologies | **Open Ontologies** reasons over them, **Catholic Semantic Canon** is one | no | No ontology of the terms, no OWL or RDF |
+| Editor, drawing while you type | **Argdown** (sandbox and VS Code), **Ipsissima** (map editor), **Lean Init IDE** (Lean, with the goals beside) | no | Pages and maps are files made by a program |
+| Lean in the browser, without a server | **Lean Init IDE** runs it on the reader's device | no | A row can be pasted into https://live.lean-lang.org, which sends it to a server; the whole library needs Lean installed |
+| Second formalization in another prover | **Open Ontologies** has its rule checker in Isabelle and Rocq too; **C. Benzmueller** carries an Isabelle study to Lean | no | Four external checkers replay our proofs before a release: that tests the kernel, not our definitions |
+| Whose step fails | **Lean-PHI** looks for the first unsupported step and asks whether the author, or someone the author rejects, takes it | in part, since 9 December 2026: a countermodel for INVALID, and RECONSTRUCTED on a premise that we added ([README](../README.md)) | The step is not located in the text, and no field says who takes it |
+| Engine for a collection of your own | **Open Ontologies**, **Argdown**, **Common Ground**, **Ipsissima** and **formal** are installable tools, **Argunauts** is a template repository | yes, since 23 December 2026: a Lake dependency, [ADR 0006](adr/0006-two-repositories.md) | Needs Lean and some work by hand; we know of no user but tollens-debates |
+| Languages of the pages | **Machine-Verified Ethics** has its README in 15; Open Ontologies in three. Lean Init IDE, Lean-PHI and Formalizing Philosophical Texts have Chinese and English | yes, since 9 December 2026: every page in English and Italian | Comments in the Lean files are in English only |
+| Review by human experts | **LogiKEy** rests on papers in scholarly journals. lean-countermodel publishes a review and says that an AI wrote it | no | Nobody yet |

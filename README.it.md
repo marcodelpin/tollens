@@ -146,8 +146,8 @@ per ogni riga.
 ## Lavori affini
 
 I progetti vicini a Tollens (ontologie con certificati verificati, filosofia in Lean, mappe di
-argomenti, strumenti di verifica, diritto e scelta sociale), letti il 22 dicembre 2026, e che cosa fanno
-che Tollens non fa: [`docs/RELATED-WORK.it.md`](docs/RELATED-WORK.it.md).
+argomenti, strumenti di verifica, diritto e scelta sociale), il giorno in cui li abbiamo letti e, funzione
+per funzione, che cosa fanno loro e che cosa fa Tollens: [`docs/RELATED-WORK.it.md`](docs/RELATED-WORK.it.md).
 
 ## Come verificare
 
