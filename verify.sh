@@ -56,6 +56,9 @@
 # premise and conclusion of the listed theorems has a row, a clash is a theorem that Lean proved
 # INCONSISTENT, every answered switch state has a proof or a model behind it, and MAP.md, its Italian
 # twin, map.argdown and docs/map.json are the ones the data give (docs/adr/0007-debate-map.md).
+# Same form (`tools/SameForm.lean`): when tools/same-form.tsv exists, Lean reads every two premises that a map
+# counts as one and says whether one becomes the other by renaming variables; the file must be what it says.
+# It runs with the copy check, and SKIP_COPY_CHECK=1 skips it too. The meaning is not checked.
 # Unit tests (`python3 -m unittest tools/test_<name>.py`, every such file): the tests of the
 # checkers, each failing on the mistake it was written for; among them the voice test: no page and
 # no Lean comment tells a side which argument to use, and the withdrawn sentences stay withdrawn.
@@ -319,6 +322,20 @@ else
   "$LAKE" env "$LEAN" --json "$WORK/Library.lean" > "$WORK/Library.out" 2>&1
   if ! copycheck=$("$PYTHON" "$TOOLS/claims.py" copies-compare "$WORK" 2>&1); then all_ok=0; fi
   printf '%s\n' "$copycheck"
+fi
+
+# --- the premises that the maps count as one: tools/same-form.tsv is what Lean says of their form ---
+# (it needs the built library too; without the file the maps say that the form is not checked)
+if [ -f tools/same-form.tsv ] && [ "$copy_skipped" -eq 1 ]; then
+  echo "SAME-FORM SKIPPED (SKIP_COPY_CHECK=1)"
+elif [ -f tools/same-form.tsv ]; then
+  if ! entry=$("$PYTHON" "$TOOLS/lean_entry.py" SameForm 2>&1); then
+    printf '%s\n' "$entry"; echo "SAME-FORM FAIL: tools/lean_entry.py"; all_ok=0
+  elif ! formcheck=$(env -u SAME_FORM_OUT "${LAKE:-lake}" env "$LEAN" "$(printf '%s' "$entry" | tr -d '\r')" 2>&1); then
+    printf '%s\n' "$formcheck"; echo "SAME-FORM FAIL: tools/same-form.tsv"; all_ok=0
+  else
+    printf '%s\n' "$formcheck" | grep 'same form:'
+  fi
 fi
 
 [ -n "${KEEP:-}" ] && { mkdir -p "$KEEP" && cp "$WORK"/*.out "$KEEP"/; }

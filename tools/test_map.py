@@ -367,6 +367,157 @@ class Planted(Base):
         self.fails("its column `sources` is not `yes`")
 
 
+class Forms(Base):
+    """tools/same-form.tsv, which tools/SameForm.lean writes; testdata/same-form.tsv is what it said of these theorems"""
+
+    def setUp(self):
+        super().setUp()
+        shutil.copy(os.path.join(HERE, "testdata", "same-form.tsv"), os.path.join(self.root, tool.FORMS))
+
+    def line(self, node, word, kind, detail):
+        """write another answer for the first pair of a node"""
+        lines = self.read(tool.FORMS).splitlines()
+        i = next(i for i, l in enumerate(lines) if l.split("\t")[1] == node)
+        lines[i] = "\t".join(lines[i].split("\t")[:6] + [word, kind, detail])
+        self.write(tool.FORMS, "\n".join(lines) + "\n")
+
+    def section(self, rel, title):
+        return self.read(rel).split(title)[1].split("\n## ")[0]
+
+    def test_the_page_gives_the_renaming_and_says_what_is_declared(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("9 pairs counted as one, 9 of the same form, 0 of a different form", self.out)
+        text = self.section(MADE[0], "## Counted as one premise (declared by us)")
+        self.assertEqual(len(re.findall(r"^\| (?!premise|---)", text, re.M)), 9)
+        self.assertEqual(text.count("| SAME FORM, but a bare name"), 3)
+        self.assertIn("| SAME FORM, with `D=DA`, `N=NA` |", text)
+        self.assertIn("| SAME FORM, with the same names |", text)
+        self.assertIn("That the two mean the same is declared by us, and Lean did not check it.", text)
+        self.assertNotIn("neither that the statements have the same form", text)
+        text = self.section(MADE[1], "## Contate come una sola premessa (dichiarato da noi)")
+        self.assertIn("| STESSA FORMA, con `H=HA` |", text)
+        self.assertIn("lo dichiariamo noi, e Lean non lo ha verificato", text)
+        self.assertEqual(len(json.loads(self.read(MADE[3]))["topics"][0]["forms"]), 9)
+        self.assertEqual(self.run_tool(), 0, self.out)
+
+    def test_without_the_file_the_page_says_that_the_form_is_not_checked(self):
+        os.remove(os.path.join(self.root, tool.FORMS))
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("9 pairs counted as one, form not checked", self.out)
+        self.assertIn("neither that the statements have the same form, nor that they mean the same", self.read(MADE[0]))
+        self.assertNotIn("SAME FORM", "".join(self.read(rel) for rel in MADE))
+        self.assertNotIn("forms", json.loads(self.read(MADE[3]))["topics"][0])
+
+    def test_a_pair_of_different_form_is_refused(self):
+        for why in ("`H < 8` against `8 <= H`", "`D` is a variable and `391` is not", "`D` and `N` would both be `N`"):
+            with self.subTest(why):
+                self.line("horizonA", tool.DIFFERENT, tool.STATEMENT, why)
+                self.fails("DIFFERENT FORM in one node, horizonA: horizon of Editorials.Delay.N2_delay_too_long and hA of "
+                           "Editorials.Disagreement.N5_horizon_inconsistent: " + why)
+
+    def test_a_pair_of_different_form_passes_when_the_map_says_so_and_the_page_shows_it(self):
+        self.line("horizonA", tool.DIFFERENT, tool.STATEMENT, "`H < 8` against `HA <= 7`")
+        self.change(MAP, "N5_horizon_inconsistent\thA\t=\t=", "N5_horizon_inconsistent\thA\t= different form\t= different form")
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("8 of the same form, 1 of a different form", self.out)
+        self.assertEqual(self.read(MADE[0]).count("| **DIFFERENT FORM**: we count them as one all the same"), 1)
+        self.assertEqual(self.read(MADE[1]).count("| **FORMA DIVERSA**: le contiamo comunque come una sola"), 1)
+
+    def test_a_different_form_declared_where_lean_finds_the_same(self):
+        self.change(MAP, "N5_horizon_inconsistent\thA\t=\t=", "N5_horizon_inconsistent\thA\t= different form\t= different form")
+        self.fails("hA of Editorials.Disagreement.N5_horizon_inconsistent says `= different form`", "gives no pair of horizonA where it does")
+
+    def test_the_mark_stands_in_both_columns_and_never_on_the_first_row(self):
+        text = self.read(MAP)
+        self.change(MAP, "N5_horizon_inconsistent\thA\t=\t=", "N5_horizon_inconsistent\thA\t= different form\t=")
+        self.fails("BAD LABEL, horizonA has its labels on line")
+        first = next(l for l in text.splitlines() if l.startswith("horizonA\t"))
+        self.write(MAP, text.replace(first, "\t".join(first.split("\t")[:3] + ["= different form"] * 2)))
+        self.fails("BAD LABEL, label_en of horizonA: the first row of a node carries the label")
+
+    def test_a_declared_pair_with_no_line(self):
+        lines = self.read(tool.FORMS).splitlines(True)
+        self.write(tool.FORMS, "".join(l for l in lines if "\tvolume\t" not in l))
+        self.fails("tools/same-form.tsv: NO LINE for volume, volume of Editorials.Sufficiency.N3_no_nuclear_needed and volume of "
+                   "Editorials.Disagreement.N5_sufficiency_inconsistent")
+
+    def test_every_two_members_of_a_node_are_a_pair(self):
+        debate = self.debate()
+        node = debate.nodes["horizonA"]
+        node.at.insert(0, (debate.order[-1], "dates"))
+        pairs = [(a[0].short, b[0].short) for a, b in debate.pairs(node)]
+        self.assertEqual(pairs, [("N2_delay_too_long", "N5_horizon_inconsistent"), ("N2_delay_too_long", "N5_disputed_premises_decide"),
+                                 ("N5_horizon_inconsistent", "N5_disputed_premises_decide")])
+
+    def test_a_stale_table(self):
+        text = self.read(tool.FORMS)
+        self.change(MAP, "volume\tEditorials.Disagreement.N5_sufficiency_inconsistent\tvolume\t=\t=",
+                    "volumeTwo\tEditorials.Disagreement.N5_sufficiency_inconsistent\tvolume\tOther.\tAltro.")
+        self.fails("STALE LINE for volume Editorials.Sufficiency.N3_no_nuclear_needed volume")
+        self.setUp()
+        self.write(tool.FORMS, text + text.splitlines()[-1].replace("editorials", "gone") + "\n")
+        self.fails("same-form.tsv:11: STALE LINE, gone has no map")
+
+    def test_bad_lines(self):
+        text = self.read(tool.FORMS)
+        for old, new, words in (("topic\tnode", "node\ttopic", "same-form.tsv:1: BAD LINE, the header"), ("\tH=HA", "", "9 fields expected"),
+                                ("SAME FORM", "TRUE", "are not words of tools/SameForm.lean"), ("bare name", "atom", "are not words")):
+            with self.subTest(new):
+                self.write(tool.FORMS, text.replace(old, new, 1))
+                self.fails(words)
+        self.write(tool.FORMS, text + text.splitlines()[-1] + "\n")
+        self.fails("DUPLICATE line for mixShort")
+
+    def test_the_page_is_stale_when_the_answer_changes(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.change(tool.FORMS, "H=HA", "H=HB")
+        self.assertEqual(self.run_tool(), 1)
+        self.assertIn("editorials/MAP.md: STALE", self.out)
+
+
+class Sets(Base):
+    """tools/switch-report.tsv, which tools/Ablation.lean writes: premises that are IDLE one at a time, set aside together"""
+    THREE = ["demand", "solarShort", "solarInMix"]
+
+    def sets(self, *rows):
+        head = "A0146\teditorials\tVALID\tEditorials.Demand.N4_nuclear_needed\t"
+        self.write(tool.SWITCHES, "id\ttopic\tverdict\ttheorem\tpremises\tword\tdetail\n"
+                   + "".join(f"{head}{', '.join(names)}\t{word}\tx\n" for names, word in rows))
+
+    def test_a_proof_without_three_answers_every_smaller_set(self):
+        self.sets((self.THREE, "IDLE"))
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("128 switch states, 126 answered, 2 NOT STUDIED", self.out)
+        text = self.read(MADE[0])
+        self.assertIn("| `demand`, `solarShort`, `solarInMix`, all together | FOLLOWS | IDLE: proof without any of them | - |", text)
+        self.assertNotIn("two or more among `demand`, `solarShort`", text)
+        self.assertIn("| `demand`, `solarShort`, `solarInMix`, tutte insieme | SEGUE |", self.read(MADE[1]))
+
+    def test_a_model_without_two_leaves_the_larger_set_open_and_the_others_not_studied(self):
+        self.sets((self.THREE[:2], "NEEDED"))
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        t = self.theorem(self.debate(), "N4_nuclear_needed")
+        self.assertEqual([t.answer(self.THREE), t.answer(self.THREE[:2]), t.answer(self.THREE[1:])], ["LEFT OPEN", "LEFT OPEN", "NOT STUDIED"])
+        self.assertIn("| `demand`, `solarShort`, all together | LEFT OPEN |", self.read(MADE[0]))
+        self.assertIn("| any other two or more among `demand`, `solarShort`, `solarInMix` | NOT STUDIED |", self.read(MADE[0]))
+
+    def test_no_answer_stays_not_studied(self):
+        self.sets((self.THREE[:2], "UNKNOWN"))
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("122 answered, 6 NOT STUDIED", self.out)
+
+    def test_a_proof_and_a_model_for_one_set(self):
+        self.sets((self.THREE, "IDLE"), (self.THREE[:2], "NEEDED"))
+        self.fails("CONTRADICTION: Editorials.Demand.N4_nuclear_needed without demand, solarShort")
+
+    def test_a_set_with_a_premise_that_is_not_idle(self):
+        for names in (["demand", "mixShort"], ["demand"], ["demand", "gone"]):
+            with self.subTest(names):
+                self.sets((names, "IDLE"))
+                self.assertEqual(self.run_tool(), 1)
+                self.assertIn("switch-report.tsv:2: Editorials.Demand.N4_nuclear_needed without " + ", ".join(names), self.out)
+
+
 class NoMap(Base):
     def test_a_repository_without_the_column_has_no_map(self):
         rows = [l.rsplit("\t", 1)[0] for l in self.read("topics.tsv").splitlines()]

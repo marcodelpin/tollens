@@ -12,7 +12,8 @@ no map). The column `sources` of that topic must be `yes`: sides and status word
 and one per conclusion of EVERY theorem that tools/ablation.tsv lists for the topic:
 
     node      id of the box: a letter, then letters, digits or `_`. Two rows with one node id are the
-              declaration "these are the same premise" (declared by us, not checked by Lean).
+              declaration "these are the same premise". The meaning is declared by us; Lean checks the
+              form alone, see below.
     theorem   full name, as in tools/ablation-report.tsv (`Editorials.Delay.N2_delay_too_long`)
     part      the name of a premise, as in tools/ablation-report.tsv, or `conclusion`.
               `(unnamed 5)` gets no row: it is part of what the conclusion says, not a switch.
@@ -33,6 +34,14 @@ cards are printed in the order in which their theorems first appear in the file.
 characters, none of `" | < > ` [ ] { } # ;` and none of the words true, false, wrong, refuted (vero, falso,
 sbagliato, confutato, with their endings). The tool adds the source id, the status word (FACT, RECONSTRUCTED,
 ...) and the Lean name: do not write them in the label.
+
+The form of the pairs. tools/SameForm.lean writes `tools/same-form.tsv`: for every two rows of one node, whether
+one statement becomes the other when its variables are renamed one to one, and the renaming. A pair of
+DIFFERENT FORM is refused, unless the map says so openly: `= different form` in both label columns of the row that
+differs, instead of `=`. The page then shows it. Without the file the page says that the form is not checked.
+
+Several premises at once. Two premises that are IDLE one at a time may each do the work of the other. When
+tools/Ablation.lean has written `tools/switch-report.tsv`, its answers count too; else such a state is NOT STUDIED.
 """
 import json
 import os
@@ -46,6 +55,12 @@ import topics as config  # noqa: E402
 
 HEADER = ["node", "theorem", "part", "label_en", "label_it"]
 EXPORT = "docs/map.json"
+FORMS = "tools/same-form.tsv"
+FORMS_HEADER = ["topic", "node", "theorem", "part", "other_theorem", "other_part", "word", "kind", "detail"]
+SWITCHES = "tools/switch-report.tsv"  # what tools/Ablation.lean said of two premises or more set aside together
+SAME, DIFFERENT = "SAME FORM", "DIFFERENT FORM"
+BARE, STATEMENT = "bare name", "statement"
+OPENLY = "= different form"
 MAX_NODES, MAX_POINT, MAX_LABEL = 24, 9, 120
 NODE = re.compile(r"[A-Za-z]\w*", re.A)
 RESERVED = re.compile(r"end|default|style|class|classdef|click|graph|flowchart|subgraph|linkstyle|point_\d+|plain|disputed|added|clash", re.I)
@@ -84,6 +99,15 @@ TEXT = {
         "same_text": "A box that stands in more than one theorem is there because we declared that the premise is the same. Lean did not check\n"
                      "this: neither that the statements have the same form, nor that they mean the same. The comments of the two Lean files\n"
                      "stand side by side, so that a reader can judge.",
+        "same_text_form": "A box that stands in more than one theorem is there because we declared that the premise is the same. For each pair Lean\n"
+                          "checked the form alone: one statement becomes the other when its variables are renamed one to one, and the table gives the\n"
+                          "renaming. That the two mean the same is declared by us, and Lean did not check it. A premise that is a bare name has the\n"
+                          "form of any other bare name, so there the check says nothing. The comments of the two Lean files stand side by side, so\n"
+                          "that a reader can judge.",
+        "form_head": "| premise | in one theorem | in another | form, checked by Lean |",
+        "form_same": "SAME FORM, with {0}", "form_names": "SAME FORM, with the same names", "form_bare": "SAME FORM, but a bare name: any other would match",
+        "form_closed": "SAME FORM, with no variable",
+        "form_different": "**DIFFERENT FORM**: we count them as one all the same (the difference is in `tools/same-form.tsv`)",
         "same_head": "| premise | in one theorem | in another |", "same_none": "None: every box stands in one theorem.", "no_comment": "(no comment)",
         "same_conclusion": "Conclusions counted as one, declared by us too: {0}.",
         "table": "## One premise set aside",
@@ -97,6 +121,7 @@ TEXT = {
                       "that it speaks of this premise is read from the negative control that names it, and Lean did not check that.",
         "card_head": "| set aside | result | behind it | where the sides part |",
         "rest": "Set aside together with any others, a premise answered {0} gives {0} again: fewer premises never give more.",
+        "together": "{0}, all together", "idle_set": "IDLE: proof without any of them", "several_rest": "any other two or more among {0}",
         "several": "two or more among {0}", "several_no_model": "nobody asked about them together",
         "inside": "{0} condition(s) stand inside the conclusion, without a name: part of what it says, so not a switch.",
         "states": "Of the {0} ways to assume or set aside these premises, {1} are answered and {2} are NOT STUDIED.",
@@ -147,6 +172,15 @@ TEXT = {
         "same_text": "Un riquadro che sta in pi\u00f9 di un teorema \u00e8 l\u00ec perch\u00e9 abbiamo dichiarato che la premessa \u00e8 la stessa. Lean non lo ha\n"
                      "verificato: n\u00e9 che gli enunciati abbiano la stessa forma, n\u00e9 che significhino la stessa cosa. I commenti dei due file\n"
                      "Lean, in inglese, stanno fianco a fianco, cos\u00ec che chi legge possa giudicare.",
+        "same_text_form": "Un riquadro che sta in pi\u00f9 di un teorema \u00e8 l\u00ec perch\u00e9 abbiamo dichiarato che la premessa \u00e8 la stessa. Di ogni\n"
+                          "coppia Lean ha verificato solo la forma: un enunciato diventa l'altro rinominando le sue variabili una a una, e la\n"
+                          "tabella d\u00e0 i nomi. Che i due significhino la stessa cosa lo dichiariamo noi, e Lean non lo ha verificato. Una premessa\n"
+                          "che \u00e8 un solo nome ha la forma di qualsiasi altro nome, quindi l\u00ec la verifica non dice nulla. I commenti dei due file\n"
+                          "Lean, in inglese, stanno fianco a fianco, cos\u00ec che chi legge possa giudicare.",
+        "form_head": "| premessa | in un teorema | in un altro | forma, verificata da Lean |",
+        "form_same": "STESSA FORMA, con {0}", "form_names": "STESSA FORMA, con gli stessi nomi", "form_bare": "STESSA FORMA, ma \u00e8 un solo nome: qualsiasi altro andrebbe bene",
+        "form_closed": "STESSA FORMA, senza variabili",
+        "form_different": "**FORMA DIVERSA**: le contiamo comunque come una sola (la differenza \u00e8 in `tools/same-form.tsv`)",
         "same_head": "| premessa | in un teorema | in un altro |", "same_none": "Nessuna: ogni riquadro sta in un solo teorema.",
         "no_comment": "(nessun commento)", "same_conclusion": "Conclusioni contate come una sola, anche queste dichiarate da noi: {0}.",
         "table": "## Una premessa messa da parte",
@@ -162,6 +196,7 @@ TEXT = {
                       "che lo nomina, e questo Lean non lo ha verificato.",
         "card_head": "| messa da parte | risultato | che cosa c'\u00e8 dietro | dove le parti si separano |",
         "rest": "Messa da parte insieme ad altre qualsiasi, una premessa con risposta {0} d\u00e0 ancora {0}: meno premesse non danno mai di pi\u00f9.",
+        "together": "{0}, tutte insieme", "idle_set": "IDLE: dimostrazione che fa a meno di tutte", "several_rest": "altre due o pi\u00f9 fra {0}",
         "several": "due o pi\u00f9 fra {0}", "several_no_model": "nessuno ha posto la domanda per tutte insieme",
         "inside": "Condizioni che stanno dentro la conclusione, senza nome: {0}. Sono parte di ci\u00f2 che dice, quindi non si possono mettere da parte.",
         "states": "Dei {0} modi di ammettere o mettere da parte queste premesse, {1} hanno una risposta e {2} sono NON STUDIATI.",
@@ -197,6 +232,7 @@ class Theorem:
         self.short = self.name.split(".")[-1]
         self.together, self.words, self.details, self.inside = "", {}, {}, 0
         self.hand = {}  # premise: the model a person wrote for the theorem without it
+        self.sets = {}  # frozenset of premises, each IDLE alone: the word for all of them set aside together
 
     def add(self, row):
         if row["premise"] == "(all together)":
@@ -215,12 +251,13 @@ class Theorem:
         if self.verdict == "INCONSISTENT" and not self.is_clash:
             return []
         every = frozenset(self.words)
-        return [every] + [every - {p} for p, w in self.words.items() if w == "IDLE"]
+        return [every] + [every - {p} for p, w in self.words.items() if w == "IDLE"] + [every - s for s, w in self.sets.items() if w == "IDLE"]
 
     def modelled(self):
         """sets of premises that hold in a model where the conclusion does not"""
         every = frozenset(self.words)
-        return [every - {p} for p, w in self.words.items() if w == "NEEDED" or p in self.hand]
+        return [every - {p} for p, w in self.words.items() if w == "NEEDED" or p in self.hand] \
+            + [every - s for s, w in self.sets.items() if w == "NEEDED"]
 
     def answer(self, aside):
         """the result when the premises of `aside` are not assumed; more premises never give less"""
@@ -244,6 +281,13 @@ def theorems(root, only=None):
     for _, r in sources.table(root, "tools/ablation-report.tsv"):
         if r and (only is None or r["topic"] in only):
             out.setdefault((r["id"], r["theorem"]), Theorem(r)).add(r)
+    for n, r in sources.table(root, SWITCHES) if os.path.exists(os.path.join(root, SWITCHES)) else []:
+        if r and (only is None or r["topic"] in only):
+            t, names = out.get((r["id"], r["theorem"])), r["premises"].split(", ")
+            if t is None or len(set(names)) < 2 or r["word"] not in WORDS or any(t.words.get(p) != "IDLE" for p in names):
+                raise config.ConfigError(f"{SWITCHES}:{n}: {r['theorem']} without {r['premises']}: not a theorem and two or more of its "
+                                         "IDLE premises with a word of the report. Run tools/Ablation.lean again")
+            t.sets[frozenset(names)] = r["word"]
     controls = "tools/controls.tsv"
     for _, r in sources.table(root, controls) if os.path.exists(os.path.join(root, controls)) else []:
         if r and r["claim"].startswith("model:"):
@@ -298,6 +342,7 @@ class Node:
     def __init__(self, nid, kind, en, it, line):
         self.id, self.kind, self.label, self.line = nid, kind, {"en": en, "it": it}, line
         self.at = []       # (theorem, premise name, or None for a conclusion)
+        self.openly = []   # the members whose row says `= different form`
         self.records = []  # the records of tools/premises.tsv, one per premise
         self.sides, self.status = [], []
 
@@ -327,8 +372,10 @@ class Debate:
             self.fail(f"topics.tsv: {self.topic} has a map and its column `sources` is not `yes`")
         self.read_rows()
         self.check_cover()
+        self.forms = None  # {(member, member): line of tools/same-form.tsv}; None: no such file, nothing checked
         if not self.problems:
             self.describe()
+            self.check_forms()
         if not self.problems:
             self.clashes = [t for t in self.order if t.is_clash]
             self.problems += audit(self)
@@ -366,8 +413,11 @@ class Debate:
                     self.fail(f"{at}: BAD NODE {nid}: letters, digits and `_`, and no word that Mermaid keeps for itself")
                 self.check_label(at, nid, kind, en, it)
                 self.nodes[nid] = Node(nid, kind, en, it, n)
+            elif (en, it) == (OPENLY, OPENLY):
+                self.nodes[nid].openly.append((t, part))
             elif (en, it) != ("=", "="):
-                self.fail(f"{at}: BAD LABEL, {nid} has its labels on line {self.nodes[nid].line}: write `=` here")
+                self.fail(f"{at}: BAD LABEL, {nid} has its labels on line {self.nodes[nid].line}: write `=` here"
+                          f" (or `{OPENLY}` in both columns)")
             node = self.nodes[nid]
             if node.kind != kind:
                 self.fail(f"{at}: MIXED NODE {nid} is a {node.kind} on line {node.line} and a {kind} here")
@@ -383,7 +433,7 @@ class Debate:
     def check_label(self, at, nid, kind, en, it):
         for column, label in (("label_en", en), ("label_it", it)):
             why = None
-            if label == "=":
+            if label in ("=", OPENLY):
                 why = "the first row of a node carries the label"
             elif len(label) > MAX_LABEL:
                 why = f"{len(label)} characters, at most {MAX_LABEL}"
@@ -412,6 +462,59 @@ class Debate:
                     self.fail(f"{self.rel}: NO ROW for {part} of {t.name}")
         self.expected = sum(len(t.words) + 1 for t in self.report.values())
         self.examined = len(self.part)
+
+    def pairs(self, node):
+        """every two members of a node, `(theorem, part)`, the theorem that comes first in the file first"""
+        members = sorted(((t, p or "conclusion") for t, p in node.at), key=lambda m: self.order.index(m[0]))
+        return list(combinations(members, 2))
+
+    def check_forms(self):
+        """every declared pair has its line in tools/same-form.tsv, and no pair of different form passes in silence"""
+        if not os.path.exists(os.path.join(self.root, FORMS)):
+            return
+        found, wanted = {}, {}
+        for n, line in enumerate(sources.read(self.root, FORMS).splitlines(), 1):
+            cells = line.split("\t")
+            if n == 1 or len(cells) != len(FORMS_HEADER):
+                if cells != FORMS_HEADER:
+                    self.fail(f"{FORMS}:{n}: BAD LINE, " + ("the header is not " + " ".join(FORMS_HEADER) if n == 1 else f"{len(FORMS_HEADER)} fields expected"))
+                continue
+            r = dict(zip(FORMS_HEADER, cells))
+            if r["topic"] != self.topic:
+                continue
+            key = tuple(cells[1:6])
+            if key in found:
+                self.fail(f"{FORMS}:{n}: DUPLICATE line for {' '.join(key)}")
+            if r["word"] not in (SAME, DIFFERENT) or r["kind"] not in (BARE, STATEMENT) or not r["detail"]:
+                self.fail(f"{FORMS}:{n}: BAD LINE, {r['word']!r} and {r['kind']!r} are not words of tools/SameForm.lean")
+            found[key] = r
+        again = "run tools/SameForm.lean with SAME_FORM_OUT=. (its first lines say how)"
+        self.forms = {}
+        for node in self.nodes.values():
+            differ = set()
+            for a, b in self.pairs(node):
+                key = (node.id, a[0].name, a[1], b[0].name, b[1])
+                wanted[key] = True
+                if key not in found:
+                    self.fail(f"{FORMS}: NO LINE for {node.id}, {a[1]} of {a[0].name} and {b[1]} of {b[0].name}: {again}")
+                    continue
+                r = self.forms[(a, b)] = found[key]
+                if r["word"] == DIFFERENT:
+                    differ |= {a, b}
+                    if a not in node.openly and b not in node.openly:
+                        self.fail(f"{self.rel}:{node.line}: DIFFERENT FORM in one node, {node.id}: {a[1]} of {a[0].name} and {b[1]} of {b[0].name}: "
+                                  f"{r['detail']}. Give them two nodes, or write `{OPENLY}` in both label columns of the row that differs")
+            for m in node.openly:
+                if m not in differ:
+                    self.fail(f"{self.rel}: {m[1]} of {m[0].name} says `{OPENLY}`, and {FORMS} gives no pair of {node.id} where it does")
+        for key in found:
+            if key not in wanted:
+                self.fail(f"{FORMS}: STALE LINE for {' '.join(key)}, which {self.rel} does not declare: {again}")
+
+    def shown_pairs(self, node):
+        """the first member with each other one, and any other pair of different form"""
+        pairs = self.pairs(node)
+        return [(a, b) for a, b in pairs if a == pairs[0][0] or self.forms and self.forms[(a, b)]["word"] == DIFFERENT]
 
     def describe(self):
         """the side and the status of every premise, from tools/premises.tsv"""
@@ -485,6 +588,8 @@ def audit(debate):
     for _, r in sources.table(debate.root, "tools/ablation-report.tsv"):
         if r and r["topic"] == debate.topic:
             rows[(r["theorem"], r["premise"])] = r
+    sets = [(r["theorem"], set(r["premises"].split(", ")), r["word"])
+            for _, r in (sources.table(debate.root, SWITCHES) if os.path.exists(os.path.join(debate.root, SWITCHES)) else []) if r]
     for t in debate.clashes + [t for t in debate.order if t.verdict == "INCONSISTENT" and t not in debate.clashes]:
         r = rows.get((t.name, "(all together)"), {"verdict": "", "word": "no word"})
         if (r["verdict"], r["word"]) != ("INCONSISTENT", "CONTRADICTORY"):
@@ -500,8 +605,10 @@ def audit(debate):
         for k in range(len(every) + 1):
             for aside in combinations(t.words, k):
                 said = t.answer(aside)
-                proof = not aside or k == 1 and rows.get((t.name, aside[0]), {}).get("word") == "IDLE"
-                model = any(rows.get((t.name, p), {}).get("word") == "NEEDED" or p in t.hand for p in aside)
+                proof = not aside or k == 1 and rows.get((t.name, aside[0]), {}).get("word") == "IDLE" \
+                    or any(n == t.name and w == "IDLE" and set(aside) <= s for n, s, w in sets)
+                model = any(rows.get((t.name, p), {}).get("word") == "NEEDED" or p in t.hand for p in aside) \
+                    or any(n == t.name and w == "NEEDED" and s <= set(aside) for n, s, w in sets)
                 want = [CLASH, TOGETHER] if t.verdict == "INCONSISTENT" else [FOLLOWS, OPEN]
                 if proof and model:
                     problems.append(f"{debate.rel}: CONTRADICTION: {t.name} without {', '.join(aside)} has a proof and a model")
@@ -609,12 +716,29 @@ class Page:
             if len(node.at) < 2:
                 continue
             if node.kind == "conclusion":
-                conclusions.append(f"{self.label(node)} (" + ", ".join(f"`{x.short}`" for x, _ in node.at) + ")")
+                forms = "".join(f"; `{a.short}`, `{b.short}`: {self.form(((a, p), (b, q)))}" for (a, p), (b, q) in self.d.shown_pairs(node)) \
+                    if self.d.forms is not None else ""
+                conclusions.append(f"{self.label(node)} (" + ", ".join(f"`{x.short}`" for x, _ in node.at) + forms + ")")
                 continue
-            said = [f"`{x.short}`, `{p}`: {self.cell(r['comment']) or t['no_comment']}" for (x, p), r in zip(node.at, node.records)]
-            rows += [f"| {self.label(node)} | {said[0]} | {other} |" for other in said[1:]]
-        out = [t["same"], ""] + ([t["same_text"], "", t["same_head"], "|---|---|---|", *rows] if rows else [t["same_none"]]) + [""]
+            said = {(x, p): f"`{x.short}`, `{p}`: {self.cell(r['comment']) or t['no_comment']}" for (x, p), r in zip(node.at, node.records)}
+            for a, b in self.d.shown_pairs(node):
+                rows.append(f"| {self.label(node)} | {said[a]} | {said[b]} |" + (f" {self.form((a, b))} |" if self.d.forms is not None else ""))
+        checked = self.d.forms is not None
+        head = [t["same_text_form"], "", t["form_head"], "|---|---|---|---|"] if checked else [t["same_text"], "", t["same_head"], "|---|---|---|"]
+        out = [t["same"], ""] + ([*head, *rows] if rows else [t["same_none"]]) + [""]
         return out + ([t["same_conclusion"].format("; ".join(conclusions)), ""] if conclusions else [])
+
+    def form(self, pair):
+        """what Lean said of the form of a pair, with the variables that change their name"""
+        r = self.d.forms[pair]
+        if r["word"] == DIFFERENT:
+            return self.t["form_different"]
+        if r["kind"] == BARE:
+            return self.t["form_bare"]
+        if r["detail"] == "-":
+            return self.t["form_closed"]
+        changed = [x for x in r["detail"].split(", ") if len(set(x.split("="))) > 1]
+        return self.t["form_same"].format(", ".join(f"`{x}`" for x in changed)) if changed else self.t["form_names"]
 
     def behind(self, t, p):
         """the proof or the model behind the answer for one premise"""
@@ -669,9 +793,16 @@ class Page:
             where = ", ".join(self.point_link(c) for c in self.d.points_of(node) if c is not x) or "-"
             out.append(f"| {self.label(node)} (`{p}`) | {t[x.answer([p])]} | {self.behind(x, p)} | {where} |")
         free = [p for p, w in x.words.items() if w != "NEEDED" and p not in x.hand]
-        if len(free) > 1:
+        for s, word in x.sets.items():
+            # the largest sets that can go, and the smallest that cannot: the others follow from them
+            if word == "IDLE" and not any(w == "IDLE" and s < o for o, w in x.sets.items()) or word == "NEEDED":
+                names = ", ".join(f"`{p}`" for p in x.words if p in s)
+                why = t["idle_set"] if word == "IDLE" else t["found"]
+                out.append(f"| {t['together'].format(names)} | {t[x.answer(s)]} | {why} | - |")
+        unknown = [c for k in range(2, len(free) + 1) for c in combinations(free, k) if x.answer(c) == NOT_STUDIED]
+        if unknown:
             names = ", ".join(f"`{p}`" for p in free)
-            out.append(f"| {t['several'].format(names)} | {t[NOT_STUDIED]} | {t['several_no_model']} | - |")
+            out.append(f"| {t['several_rest' if x.sets else 'several'].format(names)} | {t[NOT_STUDIED]} | {t['several_no_model']} | - |")
         total, answered, rest = x.states()
         out += [""] + ([t["rest"].format(t[TOGETHER if x.is_clash else OPEN])] if len(free) < len(x.words) else [])
         out += [t["states"].format(total, answered, rest)] + ([t["inside"].format(x.inside)] if x.inside else [])
@@ -711,6 +842,8 @@ def argdown(debate):
            "subTitle: \"A view. Argdown checks nothing here; each argument names the Lean theorem that does.\"", "===", "",
            "// #reconstructed: not written in the text. #added: in none of the texts, added to compare them.",
            "// declared: true marks what a person declared and Lean did not check (one box in several theorems).", ""]
+    if debate.forms is not None:
+        out[-1:] = [f"// Of a box in several theorems Lean checked the form alone, not the meaning: {FORMS}.", ""]
     tag = {sources.RECONSTRUCTED: "reconstructed", sources.FACT: "fact", sources.BARE_FACT: "fact #no-source", sources.STATED: "stated",
            sources.ATTRIBUTED: "reported", sources.DEFINITION: "definition", sources.NOT_STATED: "source-not-stated"}
     for node in debate.nodes.values():
@@ -743,6 +876,8 @@ def export(debates):
                     "from a set in `sufficient` that it contains, is left open by a set in `modelled` that contains it, and is else "
                     "NOT STUDIED. `declared` marks what a person declared and Lean did not check.",
            "generated_by": "tools/map.py", "topics": []}
+    if any(d.forms is not None for d in debates):
+        out["about"] += " `forms` gives what Lean said of the form alone of every two statements declared as one, never of their meaning."
     for d in debates:
         nodes = [{"id": n.id, "kind": n.kind, "label_en": n.label["en"], "label_it": n.label["it"], "side": n.side,
                   "status": [s for s, _ in n.status], "disputed": d.disputed(n), "declared": len(n.at) > 1 or n.side == ADDED,
@@ -755,6 +890,8 @@ def export(debates):
                          "sufficient": [sorted(s) for s in t.sufficient()], "modelled": [sorted(s) for s in t.modelled()],
                          "states": {"all": total, "answered": answered, "not_studied": rest}})
         out["topics"].append({"topic": d.topic, "nodes": nodes, "theorems": rows})
+        if d.forms is not None:
+            out["topics"][-1]["forms"] = [{k: r[k] for k in FORMS_HEADER[1:]} for r in d.forms.values()]
     return json.dumps(out, indent=1, ensure_ascii=True) + "\n"
 
 
@@ -809,6 +946,11 @@ def main(argv):
     except (config.ConfigError, OSError) as e:
         print(f"map: {e}")
         return 1
+    if os.path.exists(os.path.join(root, FORMS)):
+        known = {d.topic for d in debates}
+        for n, line in enumerate(sources.read(root, FORMS).splitlines()[1:], 2):
+            if line.split("\t")[0] not in known:
+                problems.append(f"{FORMS}:{n}: STALE LINE, {line.split(chr(9))[0]} has no map")
     if not debates and not problems and not os.path.exists(os.path.join(root, EXPORT)):
         print("map: no topic of topics.tsv has a map, nothing to do")
         return 0
@@ -835,6 +977,10 @@ def main(argv):
             line += f"; {len(d.order)} theorems, {kinds.count('premise')} premises, {kinds.count('conclusion')} conclusions, " \
                     f"{kinds.count('clash')} clashes; {sum(c[0] for c in counts)} switch states, " \
                     f"{sum(c[1] for c in counts)} answered, {sum(c[2] for c in counts)} NOT STUDIED"
+            words = [r["word"] for r in d.forms.values()] if d.forms is not None else []
+            pairs = sum(len(d.pairs(n)) for n in d.nodes.values())
+            line += f"; {pairs} pairs counted as one, " + (f"{words.count(SAME)} of the same form, {words.count(DIFFERENT)} of a different form"
+                                                           if d.forms is not None else "form not checked")
         print(line)
     print(f"map: {len(problems)} problem(s)" + (", nothing written" if write and problems else ""))
     return 1 if problems else 0

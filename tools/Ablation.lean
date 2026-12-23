@@ -11,7 +11,8 @@ Run from the repository root, after `lake build`:
 `topics.tsv` in the lines `import Proofs`, `def libraries` and `def adrFolder`.
 Without arguments it fails when the committed report differs from what the library gives.
 `ABLATION_ONLY=<topic>,A0041` restricts the run to topics or argument ids; `ABLATION_OUT=.` writes
-the report: `tools/ablation-report.tsv`, `docs/PREMISES.md`, `docs/PREMISES.it.md`. The theorems come from `tools/ablation.tsv`, never from the text of a verdict.
+the report: `tools/ablation-report.tsv`, `docs/PREMISES.md`, `docs/PREMISES.it.md`, and `tools/switch-report.tsv`
+when a theorem has two premises or more that are IDLE one at a time (see `several`). The theorems come from `tools/ablation.tsv`, never from the text of a verdict.
 
 For each theorem the tool reads the ELABORATED statement, splits it into data, premises and conclusion
 (the hypotheses of a quantified conclusion and the fields of a structure included), and asks:
@@ -921,8 +922,8 @@ def reason (e : Exception) : MetaM String := do
   let r := "out of reach: "
   return if s.startsWith r then (s.drop r.length).toString else (s.take 90).toString
 
-def ablate (name : Name) (refuted : Bool) (maxSize budget : Nat) : MetaM (Array Answer ** Nat) := do
-  let info <- getConstInfo name
+def ablateInfo (info : ConstantInfo) (refuted : Bool) (maxSize budget : Nat) : MetaM (Array Answer ** Nat) := do
+  let name := info.name
   let type := info.type.instantiateLevelParams info.levelParams (info.levelParams.map fun _ => .zero)
   let (names, binders, types, falsum) <- withProblem #[] refuted type fun p =>
     return (p.prems.map (fun z => z.name), p.prems.map (fun z => z.binder), p.types, p.concl.isConstOf ``False)
@@ -1040,6 +1041,49 @@ def ablate (name : Name) (refuted : Bool) (maxSize budget : Nat) : MetaM (Array 
     out := out.push { premise := names[i]!.toString (escape := false), word := w, detail := d }
   return (out, rejected)
 
+def ablate (name : Name) (refuted : Bool) (maxSize budget : Nat) : MetaM (Array Answer ** Nat) := do
+  ablateInfo (<- getConstInfo name) refuted maxSize budget
+
+/-- The statement without the binders at those places, or `none` when something else speaks of one of them. -/
+def dropBinders (info : ConstantInfo) (gone : Array Nat) : MetaM (Option Expr) :=
+  forallTelescope info.type fun xs concl => do
+    let out := gone.map fun i => xs[i]!
+    let keep := xs.filter fun x => !out.contains x
+    let speaks (e : Expr) := out.any fun h => e.containsFVar h.fvarId!
+    if speaks concl then return none
+    for x in keep do if speaks (<- inferType x) then return none
+    return some (<- mkForallFVars keep concl)
+
+/-- Two premises that are IDLE one at a time may each do the work of the other. For every set of two or more of
+    them, the smaller sets first: does the conclusion follow without them all? The question is put to
+    `ablateInfo` as the last premise of the set, in the statement that already lacks the others: it is asked only when
+    that statement was proved. A set that contains one with a model has that model, so it is not asked. The words are
+    those of one premise: `IDLE` a proof without the whole set, `NEEDED` a model without it. -/
+def several (name : Name) (refuted : Bool) (maxSize budget : Nat) (as : Array Answer) : MetaM (Array Answer) := do
+  let info <- getConstInfo name
+  let type := info.type.instantiateLevelParams info.levelParams (info.levelParams.map fun _ => .zero)
+  let binders <- withProblem #[] refuted type fun p => return p.prems.map fun z => (z.name.toString (escape := false), z.binder)
+  let idle := binders.filterMap fun (n, b) => match b with
+    | some b => if (binders.filter (fun z => z.1 == n)).size == 1 && !n.startsWith "(" &&
+        as.any (fun a => a.premise == n && a.word == "IDLE") then some (n, b) else none
+    | none => none
+  if idle.size < 2 || idle.size > 6 then return #[]
+  let mut proved : Array Nat := (Array.range idle.size).map fun i => 2 ^ i
+  let mut out := #[]
+  for size in [2:idle.size + 1] do
+    for code in [1:2 ^ idle.size] do
+      let set := (Array.range idle.size).filter code.testBit
+      unless set.size == size do continue
+      -- every smaller set has to be proved: with one of them open, so is this one
+      unless set.all (fun i => proved.contains (code - 2 ^ i)) do continue
+      let last := idle[set.back!]!
+      let some less <- dropBinders info (set.pop.map fun i => idle[i]!.2) | continue
+      let (got, _) <- ablateInfo (.axiomInfo { name, levelParams := info.levelParams, type := less, isUnsafe := false }) refuted maxSize budget
+      let some a := got.find? (fun a => a.premise == last.1) | continue
+      if a.word == "IDLE" then proved := proved.push code
+      out := out.push { a with premise := ", ".intercalate (set.map fun i => idle[i]!.1).toList, detail := a.detail.replace "without it" "without them" }
+  return out
+
 /-- The theorem is listed INCONSISTENT and its premises have a model: the list is wrong. -/
 def misfiled (verdict : String) (as : Array Answer) : Bool :=
   verdict == "INCONSISTENT" && as.any (fun a => a.word == "TOGETHER")
@@ -1062,6 +1106,11 @@ theorem over_nat (P : Nat -> Prop) (zero : P 0) (step : forall n, P n -> P (n + 
 theorem idle_unused (p q : Prop) (h : p) (extra : q) : p := h
 
 theorem idle_used (p q : Prop) (h : p) (extra : p /\ q) : p := extra.1
+
+/-- Each of `h` and `again` is idle alone, and one of them is needed. -/
+theorem repeated (p q : Prop) (h : p) (again : p) (extra : q) : p := h
+
+theorem idle_all (p q r : Prop) (h : p) (x : q) (y : r) (z : q /\ r) : p := h
 
 structure Rule (T : Type) where
   Good : T -> Prop
@@ -1103,6 +1152,13 @@ def expected : List (Name ** Bool ** List (String ** String)) := [
   (`Editorials.Delay.N2_delay_too_long, false, [("horizon", "NEEDED")]),
   (`Editorials.Delay.N2_delay_acceptable, false, [("horizon", "NEEDED")])]
 
+def expectedSeveral : List (Name ** List (String ** String)) := [
+  (``Fixture.repeated, [("h, again", "NEEDED"), ("h, extra", "IDLE"), ("again, extra", "IDLE")]),
+  (``Fixture.idle_all, [("x, y", "IDLE"), ("x, z", "IDLE"), ("y, z", "IDLE"), ("x, y, z", "IDLE")]),
+  (``Fixture.idle_unused, []),
+  (`Editorials.Demand.N4_nuclear_needed, [("demand, solarShort", "IDLE"), ("demand, solarInMix", "IDLE"),
+    ("solarShort, solarInMix", "IDLE"), ("demand, solarShort, solarInMix", "IDLE")])]
+
 end Ablation
 
 -- the certificate compares elements: the enumerated types of the library that have no decidable equality get one
@@ -1130,6 +1186,11 @@ run_cmd liftTermElabM do
     for (p, w) in want do
       unless got.any (fun a => a.premise == p && a.word == w) do
         bad := bad.push s!"{n}: {p} should be {w}; got {got.map fun a => (a.premise, a.word, a.detail)}"
+  for (n, want) in expectedSeveral do
+    unless env.contains n do continue
+    let got <- several n false 3 60000 (<- ablate n false 3 60000).1
+    unless got.toList.map (fun a => (a.premise, a.word)) == want do
+      bad := bad.push s!"{n}: several premises at once should be {want}; got {got.map fun a => (a.premise, a.word, a.detail)}"
   -- a false certificate must be refused, or no word above means anything
   let refused <- try certify {} (<- mkEq (mkNatLit 1) (mkNatLit 2)); pure false catch _ => pure true
   unless refused do bad := bad.push "the kernel accepted a false certificate"
@@ -1224,12 +1285,17 @@ run_cmd liftTermElabM do
   let mut res : Array (Row ** Array Answer) := #[]
   let mut open_ := 0
   let mut wrong : Array String := #[]
+  let mut sets : String := ""
+  let mut asked := 0
   for r in part do
     unless (<- getEnv).contains r.name do throwError "ablation: {r.id}: no theorem {r.name} in the library"
     let (as, rej) <- ablate r.name (r.verdict == "INCONSISTENT") maxSize budget
     open_ := open_ + rej
     if misfiled r.verdict as then wrong := wrong.push s!"{r.id} {r.name}"
     res := res.push (r, as)
+    for a in <- several r.name (r.verdict == "INCONSISTENT") maxSize budget as do
+      asked := asked + 1
+      sets := sets ++ s!"{r.id}\t{r.topic}\t{r.verdict}\t{r.name}\t{a.premise}\t{a.word}\t{a.detail}\n"
   unless wrong.isEmpty do
     throwError "ablation: listed INCONSISTENT in tools/ablation.tsv, and the premises have a model: {", ".intercalate wrong.toList}"
   let mut report := "id\ttopic\tverdict\ttheorem\tpremise\tword\tdetail\n"
@@ -1237,8 +1303,14 @@ run_cmd liftTermElabM do
     let head := s!"{r.id}\t{r.topic}\t{r.verdict}\t{r.name}"
     if as.isEmpty then report := report ++ s!"{head}\t-\tNO PREMISES\t-\n"
     for a in as do report := report ++ s!"{head}\t{a.premise}\t{a.word}\t{a.detail}\n"
-  let files := [("tools/ablation-report.tsv", report), ("docs/PREMISES.md", summary false part res),
+  let switches := "tools/switch-report.tsv"
+  let mut files := [("tools/ablation-report.tsv", report), ("docs/PREMISES.md", summary false part res),
     ("docs/PREMISES.it.md", summary true part res)]
+  -- no such set, no file; a repository that never wrote it is told, and passes: its maps say NOT STUDIED
+  if asked > 0 || (<- System.FilePath.pathExists switches) then
+    if (<- System.FilePath.pathExists switches) || (<- IO.getEnv "ABLATION_OUT").isSome then
+      files := files ++ [(switches, "id\ttopic\tverdict\ttheorem\tpremises\tword\tdetail\n" ++ sets)]
+    else logInfo m!"ablation: {asked} set(s) of premises that are IDLE one at a time have an answer, and there is no {switches}"
   let words := ["NEEDED", "IDLE", "TOGETHER", "CONTRADICTORY", "UNKNOWN", "OUT OF REACH"]
   let counts := words.map fun w => s!"{w} {(res.flatMap (fun z => z.2)).filter (fun z => z.word == w) |>.size}"
   logInfo m!"ablation: {part.size} theorems, up to {maxSize} elements per type, {budget} steps per question, \

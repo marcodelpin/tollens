@@ -153,6 +153,7 @@ git clone https://github.com/marcodelpin/tollens.git && cd tollens
 lake build                          # the whole library (needed by the copy check of verify.sh)
 bash verify.sh                      # every row: snippets, controls, axioms, copies
 lake env lean $(python3 tools/lean_entry.py Ablation)   # is each premise needed, can they stand together (docs/PREMISES.md)
+lake env lean $(python3 tools/lean_entry.py SameForm)   # have two premises that a map counts as one the same form (docs/adr/0007-debate-map.md)
 python3 tools/sources.py on F0197    # which premises rest on this document (docs/SOURCES.md)
 python3 tools/map.py states           # premises set aside: how many cases are answered, how many NOT STUDIED (docs/adr/0007-debate-map.md)
 lean classics/snippets/A0045.lean   # one row
@@ -177,7 +178,7 @@ with the declarations of `Proofs/`, also needs `lake` and the library built with
 (`SKIP_COPY_CHECK=1` skips it, and the run then ends with `RESULT: PARTIAL`, exit 3). On Windows
 run it from Git Bash or WSL; `tools/ids.py` uses `fcntl` where it exists and `msvcrt` on Windows. `lake build` builds the whole library and downloads
 nothing but the toolchain: the library has no dependency. CI runs `lake build` (failing on any `sorry`),
-the two tools that read the library (`tools/AxiomAudit.lean`, `tools/Ablation.lean`) and `bash verify.sh` on every push. The warnings `not explicitly referenced` printed by `lake build`
+the two tools that read the whole library (`tools/AxiomAudit.lean`, `tools/Ablation.lean`), `tools/SameForm.lean` and `bash verify.sh` on every push. The warnings `not explicitly referenced` printed by `lake build`
 for unused hypotheses are intended: they show premises that carry no weight.
 
 ## Your own collection

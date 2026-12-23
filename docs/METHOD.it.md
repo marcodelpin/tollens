@@ -731,14 +731,17 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 - **Regola.** Un tema con più teoremi su una stessa questione può avere una mappa (`<topic>/map.tsv`, da cui `tools/map.py`
   ricava `MAP.it.md`). Chi fa l'analisi scrive una frase breve per ogni premessa e per ogni conclusione, nelle due lingue, con parole
   che ciascuna parte accetterebbe come proprie. Due righe condividono un riquadro solo quando chi fa l'analisi ha letto i due
-  commenti e ritiene che enuncino la stessa premessa. Uno scontro è disegnato solo da un teorema INCONSISTENTE. Una premessa è
+  commenti e ritiene che enuncino la stessa premessa. Poi Lean confronta la forma dei due enunciati (`tools/SameForm.lean`): una coppia di
+  forma diversa ha due riquadri, oppure la mappa dice apertamente che le forme sono diverse. La stessa forma non è un motivo per
+  unire due premesse: il significato lo dichiara sempre chi fa l'analisi. Uno scontro è disegnato solo da un teorema INCONSISTENTE. Una premessa è
   "messa da parte", mai "negata" o "spenta", e uno stato su cui nessuno ha posto la domanda resta NON STUDIATO.
 - **Perché.** Un disegno si legge più in fretta di una pagina e riceve più fiducia. Una linea che nessun teorema sostiene, un colore per
   una parte, o un riquadro condiviso senza dire chi lo ha dichiarato, passerebbero per cose dimostrate da Lean.
 - **Esempio.** La premessa `horizon` di `N2_delay_too_long` e `hA` di `N5_horizon_inconsistent` hanno due nomi e un solo riquadro;
-  `horizon` di `N2_delay_acceptable` ha lo stesso nome della prima, dice l'opposto e ha un riquadro suo.
+  `horizon` di `N2_delay_acceptable` ha lo stesso nome della prima, dice l'opposto e ha un riquadro suo: Lean trova `H < 8` contro `8 <= H`.
 - **Controllo.** Meccanico per la forma: `verify.sh` fallisce su una premessa senza riga, su un riquadro con due parti, su uno scontro che non
-  è un teorema INCONSISTENTE, su una risposta senza dimostrazione né modello e su una pagina diversa dai suoi dati. Letto da una
+  è un teorema INCONSISTENTE, su una risposta senza dimostrazione né modello, su una coppia di forma diversa che la mappa non
+  ammette (quando il repository del tema ha `tools/same-form.tsv`) e su una pagina diversa dai suoi dati. Letto da una
   persona: se le frasi sono neutrali, e se due premesse in un riquadro sono la stessa ([ADR 0007](adr/0007-debate-map.it.md)).
 
 ## 5. Rivedere
@@ -842,3 +845,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 12 | 2026-12-23 | nessuno poteva chiedere quali premesse poggiano su un documento senza leggere tutti i commenti | 2.12 | i commenti lo dicono già in una forma quasi regolare; un programma può leggerli e conservare la risposta come dati | sono coperti otto temi; gli altri sono contati, non controllati |
 | 13 | 2026-12-23 | chi legge non poteva vedere in un solo posto dove due parti si separano, né che cosa perde una conclusione senza una premessa | 4.12 | i teoremi e il rapporto di ablazione contengono già la risposta; un disegno non deve sembrare un verdetto né nascondere ciò che è stato dichiarato | le pagine già scritte non hanno bisogno di una mappa; se ne aggiunge una tema per tema |
 | 14 | 2026-12-23 | la pagina di confronto dava per mancanti diverse cose già costruite, e alcuni progetti erano cambiati dopo la lettura | 5.4 | ciò che invecchia in silenzio ha bisogno di un momento in cui lo si guarda, e di una forma che un programma possa controllare | non riguarda le pagine di analisi; la pagina di confronto è stata riscritta per funzione |
+| 15 | 2026-12-23 | due premesse contate come una sola erano confrontate solo a occhio | 4.12 | Lean può confrontare la forma di due enunciati, e una coppia con un valore al posto di una variabile, o con il segno opposto, a occhio sembra uguale; il significato resta dichiarato da noi | una mappa già scritta resta valida e dice che la forma non è verificata, finché il suo repository non aggiunge `tools/same-form.tsv` |

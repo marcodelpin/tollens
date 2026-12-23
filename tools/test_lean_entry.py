@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for tools/lean_entry.py (standard library only): python3 -m unittest tools/test_lean_entry.py -v
 
-They read the two Lean tools as they are, so a tool that names the library in a new place fails here."""
+They read the three Lean tools as they are, so a tool that names the library in a new place fails here."""
 import os
 import re
 import subprocess
@@ -14,7 +14,7 @@ sys.path.insert(0, HERE)
 import lean_entry  # noqa: E402
 import topics  # noqa: E402
 
-TOOLS = ("AxiomAudit", "Ablation")
+TOOLS = ("AxiomAudit", "Ablation", "SameForm")
 ENGINE_URL = topics.repo(os.path.dirname(HERE))["url"]
 
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""The two Lean tools, for the library of the repository that is checked.
+"""The three Lean tools, for the library of the repository that is checked.
 
     lake env lean $(python3 tools/lean_entry.py AxiomAudit)
     lake env lean $(python3 tools/lean_entry.py Ablation)
+    lake env lean $(python3 tools/lean_entry.py SameForm)
 
 from the root of the repository, after `lake build`; a repository that uses this one as its engine
 writes `.lake/packages/tollens/tools/lean_entry.py`. Lean reads the name of an imported module from
@@ -19,6 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import topics  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = ("AxiomAudit", "Ablation", "SameForm")
 ENGINE = "Proofs"
 WORK = ".lake/lean-entry"
 ADR = 'def adrFolder : String := "%s"'
@@ -66,8 +68,8 @@ def write(tool, root):
 
 
 def main(argv):
-    if len(argv) != 1 or argv[0] not in ("AxiomAudit", "Ablation"):
-        print("usage: lean_entry.py AxiomAudit | Ablation", file=sys.stderr)
+    if len(argv) != 1 or argv[0] not in TOOLS:
+        print("usage: lean_entry.py " + " | ".join(TOOLS), file=sys.stderr)
         return 2
     root = topics.find_root()
     try:

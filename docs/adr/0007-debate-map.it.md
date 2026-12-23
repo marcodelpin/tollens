@@ -4,7 +4,7 @@
 
 - Stato: accettata
 - Data: 2026-12-23
-- Ambito: `tools/map.py`, la colonna `map` di `topics.tsv`, `<topic>/map.tsv`, `<topic>/MAP.it.md`, `<topic>/map.argdown`, `docs/map.json`
+- Ambito: `tools/map.py`, `tools/SameForm.lean`, `tools/same-form.tsv`, la colonna `map` di `topics.tsv`, `<topic>/map.tsv`, `<topic>/MAP.it.md`, `<topic>/map.argdown`, `docs/map.json`
 - Precisa: [ADR 0004](0004-premise-ablation.it.md), [ADR 0005](0005-sources-as-data.it.md)
 
 ## Contesto
@@ -25,12 +25,17 @@ argomenti sembra dimostrato uguale.
    unito a tutte le sue premesse. Nessuna linea nasce dal fatto che due premesse hanno lo stesso nome o sembrano opposte.
 4. **Anche una freccia è un teorema**, e porta la parola del rapporto di ablazione per quella premessa, oppure dice
    quante premesse non sono disegnate.
-5. **"La stessa premessa" lo diciamo noi.** Oggi Lean non lo verifica: né la forma dei due enunciati, né il loro
-   significato. La pagina lo dice e mette fianco a fianco i commenti dei due file Lean. Un riquadro non può unire premesse di
+5. **"La stessa premessa" lo diciamo noi; Lean verifica solo la forma.** Per ogni due premesse in un riquadro, `tools/SameForm.lean`
+   chiede se un enunciato diventa l'altro rinominando le sue variabili una a una: mai una variabile in un valore, mai due
+   variabili in una, e una sola rinominazione per tutte le coppie degli stessi due teoremi. Le risposte sono in `tools/same-form.tsv`,
+   che `verify.sh` confronta con la libreria. Una coppia di forma diversa è rifiutata, a meno che la mappa non dica `= different form` nella
+   riga che differisce; in quel caso la pagina lo mostra. La pagina stampa i nomi cambiati, dice che il significato è dichiarato da noi e
+   mette fianco a fianco i commenti dei due file Lean. Un repository senza quel file tiene la sua mappa, e la pagina dice che la forma
+   non è verificata. Un riquadro non può unire premesse di
    due parti, due elementi dello stesso teorema, o una premessa e una conclusione.
 6. **Una premessa ha due posizioni, ammessa e messa da parte.** Non esiste la posizione "negata". Le risposte sono SEGUE, RESTA APERTA, NON
    POSSONO VALERE TUTTE, POSSONO VALERE INSIEME e NON STUDIATO, e vengono da due elenchi per teorema:
-   - insiemi di premesse di cui è dimostrato che bastano: tutte, e tutte tranne una che è IDLE;
+   - insiemi di premesse di cui è dimostrato che bastano: tutte, tutte tranne una che è IDLE, e tutte tranne più d'una quando è dimostrato che non servono insieme;
    - insiemi che valgono in un modello in cui la conclusione non vale: tutte tranne una che è NEEDED, oppure tutte tranne quella che
      un controllo negativo toglie, quando il controllo nomina un modello scritto a mano.
 
@@ -42,8 +47,13 @@ argomenti sembra dimostrato uguale.
 
 ## Limiti
 
+- La forma è confrontata segno per segno: `H < 8` e `8 > H` contano come diverse, e nessuna definizione è aperta. Una premessa che è una
+  sola variabile (`rejected : Rejected2011`) ha la forma di ogni altra premessa di quel tipo: lì la verifica non dice nulla, e la pagina lo dice.
 - Due fatti atomici scambiati allo stesso modo in due teoremi superano ogni controllo. Lo mostrano solo le frasi e i commenti.
-- Due premesse che sono IDLE una alla volta sono NON STUDIATE insieme: ciascuna può fare il lavoro dell'altra.
+- Due premesse che sono IDLE una alla volta possono fare ciascuna il lavoro dell'altra. `tools/Ablation.lean` pone a Lean la domanda per ogni
+  loro insieme (al massimo 6 premesse) e scrive le risposte in `tools/switch-report.tsv`; un repository senza quel file mostra quegli
+  stati come NON STUDIATI, e lo stesso vale per un insieme su cui la ricerca non ha dato risposta. A questa data un solo teorema
+  pubblicato ha insiemi così, A0146, con 4 stati.
 - Che un modello scritto a mano risponda per una premessa è letto dal controllo negativo. Lo strumento controlla che il controllo tolga
   solo quella premessa, lasci le altre parola per parola, e che il modello sia un teorema. Non controlla che il modello sia adatto.
 - Un nome usato dalle due parti dentro lo stesso teorema è letto come una cosa sola. La pagina lo dice, e non elenca i nomi.

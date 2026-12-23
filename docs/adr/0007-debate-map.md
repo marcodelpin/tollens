@@ -4,7 +4,7 @@
 
 - Status: accepted
 - Date: 2026-12-23
-- Scope: `tools/map.py`, the column `map` of `topics.tsv`, `<topic>/map.tsv`, `<topic>/MAP.md`, `<topic>/map.argdown`, `docs/map.json`
+- Scope: `tools/map.py`, `tools/SameForm.lean`, `tools/same-form.tsv`, the column `map` of `topics.tsv`, `<topic>/map.tsv`, `<topic>/MAP.md`, `<topic>/map.argdown`, `docs/map.json`
 - Refines: [ADR 0004](0004-premise-ablation.md), [ADR 0005](0005-sources-as-data.md)
 
 ## Context
@@ -23,12 +23,16 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
    all its premises. No line is drawn because two premises share a name or look opposed.
 4. **An arrow is a theorem too**, and carries the word of the ablation report for that premise, or says how many premises
    are not drawn.
-5. **"The same premise" is said by us.** Lean does not check it today: not the form of the two statements, and not
-   their meaning. The page says so and puts the comments of the two Lean files side by side. A box cannot join premises of two
+5. **"The same premise" is said by us; Lean checks the form alone.** For every two premises in one box, `tools/SameForm.lean` asks
+   whether one statement becomes the other when its variables are renamed one to one: never a variable to a value, never two
+   variables to one, and one renaming for all the pairs of the same two theorems. The answers are in `tools/same-form.tsv`,
+   which `verify.sh` compares with the library. A pair of different form is refused, unless the map says `= different form` in the row
+   that differs; the page then shows it. The page prints the renaming, says that the meaning is declared by us, and puts the
+   comments of the two Lean files side by side. A repository without the file keeps its map, and the page says that the form is not checked. A box cannot join premises of two
    sides, two parts of one theorem, or a premise and a conclusion.
 6. **A switch has two positions, assumed and set aside.** There is no position "denied". The answers are FOLLOWS, LEFT OPEN,
    CANNOT ALL HOLD, CAN HOLD TOGETHER and NOT STUDIED, and come from two lists per theorem:
-   - sets of premises proved sufficient: all of them, and all but one that is IDLE;
+   - sets of premises proved sufficient: all of them, all but one that is IDLE, and all but several that were proved idle together;
    - sets that hold in a model where the conclusion does not: all but one that is NEEDED, or all but the one that a negative control
      drops when the control names a model written by hand.
 
@@ -38,8 +42,12 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
 
 ## Limits
 
+- The form is compared sign by sign: `H < 8` and `8 > H` count as different, and no definition is unfolded. A premise that is one
+  variable alone (`rejected : Rejected2011`) has the form of any other such premise: there the check says nothing, and the page says so.
 - Two atomic facts swapped in the same way in two theorems pass every check. Only the sentences and the comments show it.
-- Two premises that are IDLE one at a time are NOT STUDIED together: each may do the work of the other.
+- Two premises that are IDLE one at a time may each do the work of the other. `tools/Ablation.lean` asks Lean about every set of them
+  (at most 6 premises) and writes the answers in `tools/switch-report.tsv`; a repository without that file shows such states as NOT STUDIED,
+  and so does a set for which the search gave no answer. On this date one published theorem has such sets, A0146, with 4 states.
 - That a model written by hand answers for a premise is read from the negative control. The tool checks that the control leaves out that
   premise alone, keeps the others word for word, and that the model is a theorem. It does not check that the model fits.
 - A name used by both sides inside one theorem is read as one thing. The page says this, and does not list the names.

@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **14** (2026-12-23)
+Method guide version: **15** (2026-12-23)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -672,14 +672,17 @@ looks for tool names, file names, test labels and revision notes in the publishe
 - **Rule.** A topic with several theorems on one question can have a map (`<topic>/map.tsv`, from which `tools/map.py` makes
   `MAP.md`). The analyst writes one short sentence per premise and per conclusion, in both languages, in words that each
   side would accept as its own. Two rows share a box only when the analyst has read both comments and holds that they state the
-  same premise. A clash is drawn only from an INCONSISTENT theorem. A premise is "set aside", never "denied" or "off",
+  same premise. Lean then compares the form of the two statements (`tools/SameForm.lean`): a pair of different form gets two boxes,
+  or the map says openly that the forms differ. The same form is no reason to join two premises: the meaning is still declared by
+  the analyst. A clash is drawn only from an INCONSISTENT theorem. A premise is "set aside", never "denied" or "off",
   and a state nobody asked about stays NOT STUDIED.
 - **Why.** A drawing is read faster than a page and trusted more. A line that no theorem supports, a colour for a side, or a
   shared box shown without saying who declared it, would be taken for something Lean proved.
 - **Example.** The premise `horizon` of `N2_delay_too_long` and `hA` of `N5_horizon_inconsistent` have two names and one box; `horizon`
-  of `N2_delay_acceptable` has the same name as the first, says the opposite, and has its own box.
+  of `N2_delay_acceptable` has the same name as the first, says the opposite, and has its own box: Lean finds `H < 8` against `8 <= H`.
 - **Check.** Mechanical for the form: `verify.sh` fails on a premise without a row, a box with two sides, a clash that is no INCONSISTENT
-  theorem, an answer without a proof or a model, and a page that differs from its data. Read by a person: whether the sentences
+  theorem, an answer without a proof or a model, a pair of different form that the map does not admit (when the topic's repository has
+  `tools/same-form.tsv`), and a page that differs from its data. Read by a person: whether the sentences
   are neutral, and whether two premises in one box are the same ([ADR 0007](adr/0007-debate-map.md)).
 
 ## 5. Review
@@ -779,3 +782,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 12 | 2026-12-23 | nobody could ask which premises rest on a document without reading every comment | 2.12 | the comments already say it in an almost regular form; a program can read them and keep the answer as data | eight topics are covered; the others are counted, not checked |
 | 13 | 2026-12-23 | a reader could not see in one place where two sides part, nor what a conclusion loses without a premise | 4.12 | the theorems and the ablation report already hold the answer; a drawing must not look like a verdict or hide what was declared | pages already written need no map; one is added topic by topic |
 | 14 | 2026-12-23 | the comparison page listed as missing several things that had been built, and some projects had changed since they were read | 5.4 | what goes stale in silence needs a moment at which it is looked at, and a form that a program can check | it concerns no analysis page; the comparison page was rewritten by function |
+| 15 | 2026-12-23 | two premises counted as one were compared by eye only | 4.12 | Lean can compare the form of two statements, and a pair with a value in the place of a variable, or an opposite sign, looks alike to the eye; the meaning stays declared by us | a map already written stays valid and says that the form is not checked, until its repository adds `tools/same-form.tsv` |

@@ -1,0 +1,10 @@
+topic	node	theorem	part	other_theorem	other_part	word	kind	detail
+editorials	rejected	Editorials.Referendum.N1_law_against_popular_will	rejected	Editorials.Referendum.N1_readings_inconsistent	rejected	SAME FORM	bare name	Rejected2011=Rejected2011
+editorials	noVote	Editorials.Referendum.N1_law_against_popular_will	noVote	Editorials.Referendum.N1_readings_inconsistent	noVote	SAME FORM	bare name	NoVoteSince=NoVoteSince
+editorials	stands	Editorials.Referendum.N1_law_against_popular_will	stands	Editorials.Referendum.N1_readings_inconsistent	stands	SAME FORM	statement	Rejected2011=Rejected2011, NoVoteSince=NoVoteSince, StillTheWill=StillTheWill
+editorials	fear	Editorials.Referendum.N1_reply_not_against	fear	Editorials.Referendum.N1_readings_inconsistent	fear	SAME FORM	bare name	FearDriven=FearDriven
+editorials	noStand	Editorials.Referendum.N1_reply_not_against	noStand	Editorials.Referendum.N1_readings_inconsistent	noStand	SAME FORM	statement	FearDriven=FearDriven, StillTheWill=StillTheWill
+editorials	horizonA	Editorials.Delay.N2_delay_too_long	horizon	Editorials.Disagreement.N5_horizon_inconsistent	hA	SAME FORM	statement	H=HA
+editorials	horizonS	Editorials.Delay.N2_delay_acceptable	horizon	Editorials.Disagreement.N5_horizon_inconsistent	hS	SAME FORM	statement	H=HS
+editorials	volume	Editorials.Sufficiency.N3_no_nuclear_needed	volume	Editorials.Disagreement.N5_sufficiency_inconsistent	volume	SAME FORM	statement	D=DA, N=NA
+editorials	mixShort	Editorials.Demand.N4_nuclear_needed	mixShort	Editorials.Disagreement.N5_sufficiency_inconsistent	mixShort	SAME FORM	statement	N=NS, D=DS

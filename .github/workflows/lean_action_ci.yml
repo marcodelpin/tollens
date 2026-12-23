@@ -34,6 +34,10 @@ jobs:
       - name: premise ablation
         shell: bash
         run: lake env lean $(python3 tools/lean_entry.py Ablation)
+      # two premises that a map counts as one have the same form; its own fixtures run even when no topic has a map
+      - name: same form
+        shell: bash
+        run: lake env lean $(python3 tools/lean_entry.py SameForm)
       - name: verify.sh (snippets, negative controls, axioms)
         shell: bash
         run: bash verify.sh
@@ -79,6 +83,7 @@ jobs:
           test "$(git -C .lake/packages/tollens rev-parse HEAD)" = "$(git -C ../engine rev-parse HEAD)"
           lake env lean "$(python3 .lake/packages/tollens/tools/lean_entry.py AxiomAudit)"
           lake env lean "$(python3 .lake/packages/tollens/tools/lean_entry.py Ablation)"
+          lake env lean "$(python3 .lake/packages/tollens/tools/lean_entry.py SameForm)"
           bash verify.sh
 
   # API documentation: it runs only on
