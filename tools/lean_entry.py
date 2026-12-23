@@ -32,7 +32,7 @@ def lines_to_change(tool, library, url):
     if tool == "Ablation":
         out.append((f"def libraries : List Name := [`{ENGINE}]",
                     f"def libraries : List Name := [`{library}, `{ENGINE}]"))
-        out.append((ADR % "adr/", ADR % (url + "/blob/master/docs/adr/")))
+        out.append((ADR % "adr/", ADR % (url + "/blob/HEAD/docs/adr/")))
     return out
 
 

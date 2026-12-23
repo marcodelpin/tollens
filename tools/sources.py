@@ -378,9 +378,10 @@ def short(r, lang):
     return f"| {r['id']} | `{r['theorem'].split('.')[-1]}` | `{r['premise']}` | {word} | {said} |"
 
 
-def page_block(premises, lang, example="F0197"):
+def page_block(premises, lang, example=None):
     """the generated part of docs/SOURCES.md: counts, then the two questions with their rows"""
     en = lang == "en"
+    command = "python3 " + os.path.relpath(os.path.abspath(__file__), config.find_root())
     names = STATUSES if en else [STATUS_IT[s] for s in STATUSES]
     out = ["| topic | " .replace("topic", "topic" if en else "argomento") + " | ".join(names) + (" | total |" if en else " | totale |"),
            "|---" * (len(STATUSES) + 2) + "|"]
@@ -390,17 +391,19 @@ def page_block(premises, lang, example="F0197"):
         out.append(f"| {topic or ('all' if en else 'tutti')} | " + " | ".join(map(str, count + [len(rows)])) + " |")
     head = "| row | theorem | premise | status | passage |" if en else "| riga | teorema | premessa | stato | passo |"
     head += "\n|---|---|---|---|---|"
-    rest, ours = resting_on(premises, example)
-    out += ["", ("### Which premises rest on %s?" if en else "### Quali premesse poggiano su %s?") % example, "",
-            f"`python3 tools/sources.py on {example}`", "", head, *(short(r, lang) for r in rest)]
+    rest, ours = resting_on(premises, example) if example else ([], [])
+    if example:
+        out += ["", ("### Which premises rest on %s?" if en else "### Quali premesse poggiano su %s?") % example, "",
+                f"`{command} on {example}`", "", head, *(short(r, lang) for r in rest)]
     if ours:
         out += ["", "Reconstructed by us, with the document named in the comment:" if en else
                 "Ricostruite da noi, con il documento nominato nel commento:", "", head, *(short(r, lang) for r in ours)]
     bare = [r for r in without_source(premises) if r["status"] == BARE_FACT]
     out += ["", "### Which facts have no source?" if en else "### Quali fatti non hanno una fonte?", "",
-            "`python3 tools/sources.py without`" + (" lists them with the other premises that name none." if en else
+            f"`{command} without`" + (" lists them with the other premises that name none." if en else
                                                     " li elenca con le altre premesse che non ne nominano."),
-            "", head, *(short(r, lang) for r in bare)]
+            "", *([head, *(short(r, lang) for r in bare)] if bare else
+                  ["None in the topics of the table." if en else "Nessuno negli argomenti della tabella."])]
     return "\n".join(out)
 
 
@@ -488,8 +491,9 @@ def main(argv, covered=None):
     documents, more = source_records(root, register, write)
     problems += more
     made = {EXPORT: export(premises, documents, register)}
+    example = config.repo(root)["example_source"] if os.path.exists(os.path.join(root, "repo.tsv")) else None
     for lang, rel in PAGES.items():
-        made[rel] = with_block(read(root, rel), page_block(premises, lang))
+        made[rel] = with_block(read(root, rel), page_block(premises, lang, example))
     if write:
         made[PREMISES], made[SOURCES] = tsv(PREMISE_HEADER, premises), tsv(SOURCE_HEADER, documents)
         for rel, text in made.items():

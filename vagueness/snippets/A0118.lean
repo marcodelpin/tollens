@@ -40,7 +40,7 @@ def imp (D a b : Nat) : Nat := min D (D - a + b)
     with status min(d, N) (the model named in the price column of C7: growth that stops at
     day N, before birth), every day-by-day tolerance conditional "status at d + 1, so status
     at d" has degree at least N - 1 on the scale 0..N: nearly true, never wholly true before
-    day N, wholly true from day N on. G1 and G2 (Proofs/Abortion/Phase2Gradualism.lean) are
+    day N, wholly true from day N on. G1 and G2 (Debates/Abortion/Phase2Gradualism.lean of tollens-debates) are
     the costs of the two other places to stop the growth. -/
 theorem V9_gradualism_as_degrees (N : Nat)
     -- [degree premise] the status scale has at least three values

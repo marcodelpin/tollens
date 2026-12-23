@@ -28,6 +28,7 @@ prints them:
     url          its public address
     id_floor     ids.py allocates new ids from this number up
     elsewhere    register of the ids that live in another repository, or `-`
+    example_source   optional: the source of the first question on docs/SOURCES.md
 
 The root is the current directory when it holds `topics.tsv`, else the parent of this file: a
 repository that uses the engine as a Lake dependency runs the tools from its own root. TOLLENS_ROOT
@@ -41,6 +42,7 @@ FIELDS = ["topic", "lean", "page_en", "page_it", "heading", "noun", "table", "la
 ALLOWED = {"table": {"positions", "standard"}, "pairs": {"yes", "no"},
            "calibration": {"agree", "section"}, "quotes": {"yes", "no"}, "sources": {"yes", "no"}}
 REPO_KEYS = ["name", "url", "id_floor", "elsewhere"]
+REPO_OPTIONAL = ["example_source"]
 CORE = "Core"
 
 
@@ -96,7 +98,7 @@ def repo(root=None):
     out = {}
     for n, line in _lines(root or find_root(), "repo.tsv"):
         key, sep, value = line.partition("\t")
-        if not sep or key not in REPO_KEYS or key in out or not value.strip():
+        if not sep or key not in REPO_KEYS + REPO_OPTIONAL or key in out or not value.strip():
             raise ConfigError(f"repo.tsv:{n}: one of {', '.join(REPO_KEYS)}, once, with a value")
         out[key] = value
     missing = [k for k in REPO_KEYS if k not in out]
@@ -105,6 +107,7 @@ def repo(root=None):
     if not out["id_floor"].isdigit():
         raise ConfigError("repo.tsv: id_floor is not a number")
     out["id_floor"] = int(out["id_floor"])
+    out.setdefault("example_source", None)
     if out["elsewhere"] == "-":
         out["elsewhere"] = None
     return out
@@ -185,7 +188,7 @@ def main(argv):
                     return 0
             print(f"topics.py: no topic {argv[1]}", file=sys.stderr)
             return 1
-        if len(argv) == 2 and argv[0] == "repo" and argv[1] in REPO_KEYS:
+        if len(argv) == 2 and argv[0] == "repo" and argv[1] in REPO_KEYS + REPO_OPTIONAL:
             value = repo(root)[argv[1]]
             print("-" if value is None else value)
             return 0

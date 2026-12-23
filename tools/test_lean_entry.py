@@ -76,7 +76,7 @@ class LeanEntry(unittest.TestCase):
         text = code(self.made("Ablation"))
         self.assertIn("def libraries : List Name := [`Debates, `Proofs]\n", text)
         self.assertEqual(text.count("Proofs"), 1)
-        self.assertIn(f'"{ENGINE_URL}/blob/master/docs/adr/"', text)
+        self.assertIn(f'"{ENGINE_URL}/blob/HEAD/docs/adr/"', text)
 
     def test_a_tool_without_the_line_is_refused(self):
         for tool in TOOLS:
