@@ -236,10 +236,6 @@ def records(aid):
     return _RECORDS[ROOT].get(aid, [])
 
 
-def of_the_case(record):
-    return record["tag"] == sources.CASE or "stipulated" in record["tag"]
-
-
 def other_groups():
     """[(words, ids)]: what criterion 2 does not ask and `derive` counts"""
     out = []
@@ -253,7 +249,7 @@ def other_groups():
 
 def premises(aid, topic):
     """(met, note) for criterion 2."""
-    bare = list(dict.fromkeys(r["premise"] for r in records(aid) if r["status"] == sources.BARE_FACT and not of_the_case(r)))
+    bare = list(dict.fromkeys(r["premise"] for r in records(aid) if r["status"] == sources.BARE_FACT and not sources.of_the_case(r)))
     if bare:
         return False, f"{len(bare)} premise(s) recorded as a fact without a source ({', '.join(bare[:4])}{', ...' if len(bare) > 4 else ''})"
     page = named_in(aid, section_bullets(topic, lambda h: "premises" in h and "source" in h))

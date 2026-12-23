@@ -54,14 +54,16 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
 11. **A source may be registered in the other repository**, the one that `elsewhere` in `repo.tsv` names. The page lists it with a
     link to its page there. A source that the register says was not read is shown as named and not read, never as stating the premise.
 12. **A conclusion names all that it rests on.** The box gives the holders of its premises, then, by rule, the rest: a premise of ours,
-    an example, the texts of others, what is assumed for the case, a premise with no source stated. A definition with no source is
+    an example, the texts of others, what is assumed for the case, a fact taken with no source, a premise with no source stated. A definition with no source is
     not counted, nor a premise read in a text of one of those holders. A conclusion with no holder keeps the plain word "Conclusion".
     The sentence of the box, written by a person, does not say it a second time.
 13. **A condition of an example belongs to the example.** The comment names the author (`(McMahan's example, as reported in F0168)`,
     under the tag `[fact, stipulated]`), and the box says whose example it is and where it is reported. The author does not become a
     holder: a condition set for an example is not a claim. A condition that names nobody stays "assumed for the case".
 14. **A case with no text named has a tag of its own**, `[condition of the case]`. It is shown as "assumed for the case, not a claim
-    of ours", and a comment with this tag that names a text is refused.
+    of ours", and a comment with this tag that names a text is refused. A claim about the world recorded as a fact with no source is
+    another thing, and has other words: "taken as a fact, no source given; not a claim of ours". The legend explains each of the two
+    that the page uses.
 15. **A map with no checked clash has no section on where the sides part.** Its lead says that nothing in it is a clash, and that this
     does not show that the texts agree. The card of a theorem without named premises says that it is proved from the definitions in its
     statement, and that whether they describe the case well is not decided there.

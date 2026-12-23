@@ -272,14 +272,44 @@ class Planted(Base):
         for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
             self.assertIn(tool.TEXT[lang]["apart"], self.read(rel))
 
-    def test_a_fact_of_no_text_is_assumed_for_the_case(self):
-        text = self.read("tools/premises.tsv")
-        self.write("tools/premises.tsv", "".join(
-            re.sub(r"F\d{4}(,F\d{4})*", "", l.replace("Ambrosi's premise", "fact")) if "\trejected\t" in l else l
-            for l in text.splitlines(True)))
+    def rejected_without_a_text(self, tag):
+        """the premise `rejected` names no text any more and has another tag"""
+        lines = [l.split("\t") for l in self.read("tools/premises.tsv").splitlines(True)]
+        for c in lines:
+            if c[3] == "rejected":
+                c[4:] = [tag, *(re.sub(r"F\d{4}(,F\d{4})*", "", x) for x in c[5:])]
+        self.write("tools/premises.tsv", "".join("\t".join(c) for c in lines))
+
+    def test_a_fact_of_no_text_is_taken_as_a_fact_and_not_assumed_for_the_case(self):
+        self.rejected_without_a_text("fact")
         self.assertEqual(self.run_tool("--write"), 0, self.out)
-        self.assertIn('rejected["ASSUMED FOR THE CASE, not a claim of ours<br/>', self.read(MADE[0]))
-        self.assertIn('rejected["AMMESSA PER IL CASO, non una nostra tesi<br/>', self.read(MADE[1]))
+        for rel, box, case, line in (
+                (MADE[0], "TAKEN AS A FACT, no source given; not a claim of ours", "ASSUMED FOR THE CASE", "- **TAKEN AS A FACT**: "),
+                (MADE[1], "PRESA COME FATTO, senza fonte; non una nostra tesi", "AMMESSA PER IL CASO", "- **PRESA COME FATTO**: ")):
+            page = self.read(rel)
+            self.assertIn(f'rejected["{box}<br/>', page)
+            self.assertNotIn(case, page)
+            self.assertEqual(page.count(line), 1)
+        self.assertIn("a fact taken with no source", self.read(MADE[0]))
+        self.assertIn("un fatto preso senza fonte", self.read(MADE[1]))
+        self.assertNotIn("for the case", self.read(MADE[0]))
+
+    def test_a_stipulated_fact_of_no_text_is_assumed_for_the_case(self):
+        self.rejected_without_a_text("fact, stipulated")
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        for rel, box, fact, line in (
+                (MADE[0], "ASSUMED FOR THE CASE, not a claim of ours", "TAKEN AS A FACT", "- **ASSUMED FOR THE CASE**: "),
+                (MADE[1], "AMMESSA PER IL CASO, non una nostra tesi", "PRESA COME FATTO", "- **AMMESSA PER IL CASO**: ")):
+            page = self.read(rel)
+            self.assertIn(f'rejected["{box}<br/>', page)
+            self.assertNotIn(fact, page)
+            self.assertEqual(page.count(line), 1)
+        self.assertIn("a condition assumed for the case", self.read(MADE[0]))
+
+    def test_a_map_without_such_a_box_has_no_line_on_it(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        for words in ("TAKEN AS A FACT", "ASSUMED FOR THE CASE"):
+            self.assertNotIn(words, self.read(MADE[0]))
 
     def test_a_reconstruction_without_a_holder_is_ours(self):
         text = self.read("tools/premises.tsv")
@@ -922,6 +952,36 @@ class Texts(Base):
         debate.order = debate.order[:tool.MAX_POINT]
         self.assertEqual(tool.Page(debate, "en").card_list(), [])
         self.assertNotIn("card-", "".join(tool.Page(debate, "en").card(debate.order[0])))
+
+
+class TwoRowsOneTheorem(Base):
+    """a theorem that two rows of the table rest on has one card, with the ids of both"""
+    NAME = "Editorials.Disagreement.N5_horizon_inconsistent"
+
+    def second_row(self, change=lambda rel, line: line):
+        for rel in ("tools/ablation.tsv", "tools/ablation-report.tsv", "tools/premises.tsv"):
+            lines = self.read(rel).splitlines(True)
+            twins = [change(rel, "A0999" + l[5:]) for l in lines if f"\t{self.NAME}\t" in l.replace("\n", "\t")]
+            self.assertTrue(twins, rel)
+            self.write(rel, "".join(lines + twins))
+
+    def test_one_card_names_both_rows(self):
+        self.second_row()
+        for rel in MADE[:2]:
+            page = self.page(rel)
+            self.assertIn("### A0147, A0999 `N5_horizon_inconsistent`", page)
+            self.assertEqual(page.count("`N5_horizon_inconsistent`\n\n"), 1)
+        said = [x for x in json.loads(self.read("docs/map.json"))["topics"][0]["theorems"] if "also" in x]
+        self.assertEqual([(x["argument"], x["also"], x["theorem"]) for x in said], [("A0147", ["A0999"], self.NAME)])
+        self.assertIn("42 rows of map.tsv used of 42 expected", self.out)
+
+    def test_two_answers_for_one_theorem_stop_the_map(self):
+        self.second_row(lambda rel, l: l.replace("NEEDED", "UNKNOWN") if rel.endswith("report.tsv") else l)
+        self.fails(f"{self.NAME} belongs to two rows", "answers them differently")
+
+    def test_two_records_for_one_premise_stop_the_map(self):
+        self.second_row(lambda rel, l: l.replace("horizon", "delay") if rel.endswith("premises.tsv") and "\thA\t" in l else l)
+        self.fails("has one record in A0147 and another in A0999")
 
 
 if __name__ == "__main__":

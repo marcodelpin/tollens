@@ -228,6 +228,11 @@ def status(tags, words, whole, sources, register):
     return STATED if sources else NOT_STATED
 
 
+def of_the_case(record):
+    """whether the tag declares a condition that sets what the theorem is about, and not a claim about the world"""
+    return record["tag"] == CASE or "stipulated" in record["tag"]
+
+
 def statuses(premises):
     """the statuses that the tables list: the one of a condition of the case only when a premise has it"""
     return STATUSES + [CASE] * any(r["status"] == CASE for r in premises)

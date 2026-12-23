@@ -52,7 +52,12 @@ it is. The box names that author, with the text it is reported in, and does not 
 row `holder` gives the name to show. Two examples in one box are refused.
 
 A condition of the case with no text named. The tag `[condition of the case]` says it (tools/sources.py): the box reads
-"ASSUMED FOR THE CASE, not a claim of ours", as it does for a `[fact, stipulated]` whose comment names no text.
+"ASSUMED FOR THE CASE, not a claim of ours", as it does for a `[fact, stipulated]` whose comment names no text. A plain
+`[fact]` whose comment names no text is another thing, a claim about the world: its box reads "TAKEN AS A FACT, no source
+given; not a claim of ours". The legend has a line for each of the two that a box of the page says.
+
+Two rows of the table on one theorem. The theorem has one card and one box, with the ids of both rows. The two must have
+the same answers in the report and the same record of each premise, else the map stops.
 
 A map with no checked clash has no section on where the sides part, no column for a clash and no word about sides, and its
 first lines say that nothing in it is a clash. A theorem with no named premise has a card with words of its own. The title
@@ -64,7 +69,7 @@ of the map name, in the comment of a premise or as its holder: a register can ho
 (MAX_POINT, as many as the boxes of one point) opens the section of the cards with a list of links to them.
 
 A conclusion names every holder whose premises it uses, then what else it rests on: a premise of ours, an example, the
-texts of others, what is assumed for the case, a premise with no source stated. A definition with no source is not
+texts of others, what is assumed for the case, a fact taken with no source, a premise with no source stated. A definition with no source is not
 counted, nor a premise read in a text of one of those holders. The tool finds this in the records, and prints it in the box alone.
 
 For an INCONSISTENT theorem the row `conclusion` is the clash: its label is the TITLE of that point of
@@ -139,7 +144,7 @@ TEXT = {
                           "  points where the map does not name two sides.",
         "example": "CONDITION OF AN EXAMPLE OF {0}", "held_with": "From premises held by: {0}. With: {1}.",
         "with_ours": ["a premise of ours", "premises of ours"], "with_example": "an example of {0}", "with_text": ["a premise read in {0}", "premises read in {0}"],
-        "with_case": ["a condition assumed for the case", "conditions assumed for the case"], "with_none": ["a premise with no source stated", "premises with no source stated"],
+        "with_case": ["a condition assumed for the case", "conditions assumed for the case"], "with_fact": ["a fact taken with no source", "facts taken with no source"], "with_none": ["a premise with no source stated", "premises with no source stated"],
         "cannot_part": "## Which premises cannot all hold",
         "no_sides": "No premise of this debate is given here to someone who holds it, so the map draws no sides. Each line below is a set of\n"
                     "premises that, as Lean proved, cannot all hold; its card shows them. One person can hold premises of several lines, and\n"
@@ -177,7 +182,10 @@ TEXT = {
         "bare": "Conclusion: {0} Lean's word is {1}. The theorem has no premise with a name: it is proved from the definitions in its\n"
                 "statement, so there is nothing to set aside. Whether those definitions describe the case well is not decided here.",
         "links_bare": "[Open the proof in the browser]({0}) - [open its negative control]({1}): a changed statement, which must fail.",
-        "ours": "A READING OF OURS", "for_case": "ASSUMED FOR THE CASE, not a claim of ours", "from_held": "From premises held by: {0}.", "from": "From the premises of {0}:", "conclusion": "Conclusion:", "more": ["{0}", "{0}, 1 premise not drawn", "{0}, {1} premises not drawn"],
+        "ours": "A READING OF OURS", "for_case": "ASSUMED FOR THE CASE, not a claim of ours", "as_fact": "TAKEN AS A FACT, no source given; not a claim of ours",
+        "for_case_means": "- **ASSUMED FOR THE CASE**: it only sets the example the theorem is about; nobody claims it of the world.",
+        "as_fact_means": "- **TAKEN AS A FACT**: it says something of the world, and its comment names no source; we did not check it.",
+        "from_held": "From premises held by: {0}.", "from": "From the premises of {0}:", "conclusion": "Conclusion:", "more": ["{0}", "{0}, 1 premise not drawn", "{0}, {1} premises not drawn"],
         "apart": "A theorem named in no point has only its card: no theorem here sets it against the others. That is a sign neither of\n"
                  "agreement nor of refutation.",
         "without": "{0}, follows without it (IDLE)",
@@ -266,7 +274,7 @@ TEXT = {
                           "  solo in punti dove la mappa non nomina due parti.",
         "example": "CONDIZIONE DI UN ESEMPIO DI {0}", "held_with": "Da premesse sostenute da: {0}. Con: {1}.",
         "with_ours": ["una premessa nostra", "premesse nostre"], "with_example": "un esempio di {0}", "with_text": ["una premessa letta in {0}", "premesse lette in {0}"],
-        "with_case": ["una condizione ammessa per il caso", "condizioni ammesse per il caso"], "with_none": ["una premessa senza fonte dichiarata", "premesse senza fonte dichiarata"],
+        "with_case": ["una condizione ammessa per il caso", "condizioni ammesse per il caso"], "with_fact": ["un fatto preso senza fonte", "fatti presi senza fonte"], "with_none": ["una premessa senza fonte dichiarata", "premesse senza fonte dichiarata"],
         "cannot_part": "## Quali premesse non possono valere tutte insieme",
         "no_sides": "Qui nessuna premessa di questo dibattito \u00e8 attribuita a qualcuno che la sostiene, quindi la mappa non disegna parti. Ogni\n"
                     "riga qui sotto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono valere tutte; la sua scheda le mostra.\n"
@@ -305,7 +313,10 @@ TEXT = {
         "bare": "Conclusione: {0} La parola di Lean \u00e8 {1}. Il teorema non ha premesse con un nome: \u00e8 dimostrato a partire dalle definizioni\n"
                 "del suo enunciato, quindi non c'\u00e8 nulla da mettere da parte. Se quelle definizioni descrivano bene il caso non si decide qui.",
         "links_bare": "[Apri la dimostrazione nel browser]({0}) - [apri il suo controllo negativo]({1}): un enunciato modificato, che deve fallire.",
-        "ours": "UNA LETTURA NOSTRA", "for_case": "AMMESSA PER IL CASO, non una nostra tesi", "from_held": "Da premesse sostenute da: {0}.", "from": "Dalle premesse di {0}:", "conclusion": "Conclusione:", "more": ["{0}", "{0}, 1 premessa non disegnata", "{0}, {1} premesse non disegnate"],
+        "ours": "UNA LETTURA NOSTRA", "for_case": "AMMESSA PER IL CASO, non una nostra tesi", "as_fact": "PRESA COME FATTO, senza fonte; non una nostra tesi",
+        "for_case_means": "- **AMMESSA PER IL CASO**: fissa solo l'esempio di cui parla il teorema; nessuno la afferma del mondo.",
+        "as_fact_means": "- **PRESA COME FATTO**: dice qualcosa del mondo, e il suo commento non nomina una fonte; non l'abbiamo verificata.",
+        "from_held": "Da premesse sostenute da: {0}.", "from": "Dalle premesse di {0}:", "conclusion": "Conclusione:", "more": ["{0}", "{0}, 1 premessa non disegnata", "{0}, {1} premesse non disegnate"],
         "apart": "Un teorema che non compare in alcun punto ha solo la sua scheda: qui nessun teorema lo mette a confronto con gli altri.\n"
                  "Non \u00e8 segno n\u00e9 di accordo n\u00e9 di confutazione.",
         "without": "{0}, segue anche senza (IDLE)",
@@ -381,6 +392,7 @@ class Theorem:
     def __init__(self, row):
         self.id, self.topic, self.verdict, self.name = row["id"], row["topic"], row["verdict"], row["theorem"]
         self.short = self.name.split(".")[-1]
+        self.also = []  # the other rows of the table that rest on the same theorem: one card for all of them
         self.together, self.words, self.details, self.inside = "", {}, {}, 0
         self.hand = {}  # premise: the model a person wrote for the theorem without it
         self.sets = {}  # frozenset of premises, each IDLE alone: the word for all of them set aside together
@@ -392,6 +404,11 @@ class Theorem:
             self.inside += 1
         elif row["premise"] != "-":
             self.words[row["premise"]], self.details[row["premise"]] = row["word"], row["detail"]
+
+    @property
+    def rows(self):
+        """the ids of every row that rests on this theorem, `A0002, A0027`"""
+        return ", ".join([self.id, *self.also])
 
     @property
     def is_clash(self):
@@ -448,6 +465,25 @@ def theorems(root, only=None):
                     if p:
                         t.hand[p] = r["claim"][len("model:"):].split("@")[0]
     return out
+
+
+def one_each(report):
+    """(the report with one entry per theorem, the names that two rows answer differently)
+
+    Two rows may rest on one theorem: Lean's answer is about the theorem, so the entry of the first row stands for
+    both, with the ids of the others in `also`."""
+    out, first, differ = {}, {}, []
+    for key, t in report.items():
+        one = first.setdefault(t.name, t)
+        if one is t:
+            out[key] = t
+        elif (one.verdict, one.together, one.words, one.inside, one.sets) != (t.verdict, t.together, t.words, t.inside, t.sets):
+            differ.append(t.name)
+        else:
+            one.also.append(t.id)
+            for p, model in t.hand.items():
+                one.hand.setdefault(p, model)
+    return out, differ
 
 
 def statement(text, name):
@@ -514,7 +550,7 @@ class Debate:
         self.topic, self.rel, self.problems = row["topic"], row["map"], []
         self.pages = {"en": row["page_en"], "it": row["page_it"]}
         self.root, self.repo = root, repo
-        self.report = theorems(root, {self.topic})
+        self.report, self.differ = one_each(theorems(root, {self.topic}))
         self.nodes, self.order, self.part = {}, [], {}
         self.records = {(r["id"], r["theorem"], r["premise"]): r
                         for _, r in sources.table(root, sources.PREMISES) if r and r["topic"] == self.topic}
@@ -550,9 +586,8 @@ class Debate:
         if not lines or lines[0].split("\t") != HEADER:
             return self.fail(f"{self.rel}:1: BAD LINE, the header is not " + " ".join(HEADER))
         names = {t.name: t for t in self.report.values()}
-        repeated = [t.name for t in self.report.values() if names[t.name] is not t]
-        for name in repeated:
-            self.fail(f"{self.rel}: {name} belongs to two rows of tools/ablation.tsv: a map cannot tell them apart")
+        for name in self.differ:
+            self.fail(f"{self.rel}: {name} belongs to two rows of tools/ablation.tsv, and tools/ablation-report.tsv answers them differently")
         for n, line in enumerate(lines[1:], 2):
             at, cells = f"{self.rel}:{n}", line.split("\t")
             if len(cells) != len(HEADER) or not all(c.strip() for c in cells):
@@ -628,7 +663,7 @@ class Debate:
         """every premise and every conclusion of the listed theorems has its row"""
         listed = {(r["id"], r["theorem"], r["verdict"]) for _, r in sources.table(self.root, "tools/ablation.tsv")
                   if r and r["topic"] == self.topic}
-        for key in sorted(listed ^ {(t.id, t.name, t.verdict) for t in self.report.values()}):
+        for key in sorted(listed ^ {(aid, t.name, t.verdict) for t in self.report.values() for aid in [t.id, *t.also]}):
             self.fail(f"tools/ablation.tsv and tools/ablation-report.tsv differ on {' '.join(key)}")
         for t in self.report.values():
             for part in [*t.words, "conclusion"]:
@@ -699,6 +734,10 @@ class Debate:
                 if r is None:
                     self.fail(f"{sources.PREMISES}: NO RECORD of {p} ({t.name}), which {self.rel} draws")
                     continue
+                for aid in t.also:
+                    twin = self.records.get((aid, t.name, p))
+                    if twin is None or any(twin[k] != r[k] for k in ("tag", "status", "reconstructed", "sources", "comment")):
+                        self.fail(f"{sources.PREMISES}: {p} ({t.name}) has one record in {t.id} and another in {aid}")
                 node.records.append(r)
                 node.status.append((r["status"], r["reconstructed"] == "in part"))
                 sides = self.sides(r)
@@ -811,10 +850,11 @@ class Debate:
                     or own & set(named) and not self.ours(node) and not node.example:
                 continue
             kinds = [("ours", "")] if self.ours(node) else [("example", node.example)] if node.example else [("text", f) for f in named] or \
-                [("case" if any(s in (sources.BARE_FACT, sources.CASE) for s, _ in node.status) else "none", "")]
+                [("case" if any(sources.of_the_case(r) for r in node.records) else
+                  "fact" if any(s == sources.BARE_FACT for s, _ in node.status) else "none", "")]
             for kind in kinds:
                 out.setdefault(kind, []).append(node)
-        order = ("ours", "example", "text", "case", "none")
+        order = ("ours", "example", "text", "case", "fact", "none")
         return dict(sorted(out.items(), key=lambda x: order.index(x[0][0])))
 
     @property
@@ -919,9 +959,11 @@ class Page:
             if s == sources.ATTRIBUTED and self.d.reported_in(node):
                 word = ""  # said beside the holder
             elif s == sources.BARE_FACT and not self.who(node):
-                word = self.t["for_case"]  # no text is named: nobody states it, and we do not either
+                # no text is named: a condition of the case is claimed by nobody, a claim about the world lacks its source
+                kinds = {sources.of_the_case(r) for r in node.records if r["status"] == s}
+                word = " / ".join(self.t[k] for k, case in (("for_case", True), ("as_fact", False)) if case in kinds)
             out.append(", ".join(x for x in (word, self.t["in part"] if part else "") if x))
-        return " / ".join(x for x in out if x)
+        return " / ".join(dict.fromkeys(x for x in out if x))
 
     def who(self, node):
         """who holds a premise and in whose text it is read: its holders, or nobody but us, else the sources its comment names"""
@@ -977,7 +1019,7 @@ class Page:
         for c in clashes:
             title = self.t["point"].format(self.d.point(c))
             leads = self.d.drawn(c)
-            ids = ", ".join(dict.fromkeys([t.id for t, _ in leads] + [c.id]))
+            ids = ", ".join(dict.fromkeys([t.rows for t, _ in leads] + [c.rows]))
             group = [f'  subgraph point_{self.d.point(c)}["{title} - {self.label(self.d.node(c))} ({ids})"]', "    direction LR"]
             size = 0
             for node in [self.d.node(c, p) for p in c.words] + [self.d.node(c)] + [self.d.node(t) for t, _ in leads]:
@@ -991,9 +1033,9 @@ class Page:
                 rest = len(t.words) - len(used)
                 goal = self.d.part[(t, "conclusion")]
                 if used:
-                    text = self.t["more"][min(rest, 2)].format(t.id, rest)
+                    text = self.t["more"][min(rest, 2)].format(t.rows, rest)
                     group.append(f"    {' & '.join(self.d.part[(t, p)] for p in used)} -->|\"{text}\"| {goal}")
-                group += [f"    {self.d.part[(t, p)]} -.->|\"{self.t['without'].format(t.id)}\"| {goal}" for p in here if p not in used]
+                group += [f"    {self.d.part[(t, p)]} -.->|\"{self.t['without'].format(t.rows)}\"| {goal}" for p in here if p not in used]
             groups.append(size)
             lines += group + ["  end"]
         if len(clashes) == 1 and len(self.d.clashes) > 1 and groups[0] > MAX_POINT:
@@ -1005,11 +1047,11 @@ class Page:
     def sides_part(self):
         clashes, t = self.d.clashes, self.t
         if not clashes:
-            return [t["legend_no_clash"] + self.ids_line(), "", *self.texts()]
+            return [t["legend_no_clash"] + self.last_lines(), "", *self.texts()]
         if not self.d.sided:
             out = [t["cannot_part"], ""]
             out += [t["no_sides"], "", *(self.proof(c) for c in clashes)]
-            return out + ["", t["legend_no_sides"] + self.ids_line(), "", *self.texts()]
+            return out + ["", t["legend_no_sides"] + self.last_lines(), "", *self.texts()]
         out = [t["part"], ""] if any(self.d.parts(c) for c in clashes) else []
         # one diagram for each point: side by side, three points are four times as wide as a page of GitHub
         rest = [c for c in clashes if not self.d.parts(c)]
@@ -1023,17 +1065,19 @@ class Page:
         named = set(clashes) | {x for c in clashes for x, _ in self.d.drawn(c)}
         if any(x not in named for x in self.d.order):
             out += ["", t["apart"]]
-        return out + ["", t["legend"] + ("\n" + t["thin_no_holder" if any(self.d.no_holder(c) for c in rest) else "thin"] if self.d.shared else "") + self.ids_line(), "", *self.texts()]
+        return out + ["", t["legend"] + ("\n" + t["thin_no_holder" if any(self.d.no_holder(c) for c in rest) else "thin"] if self.d.shared else "") + self.last_lines(), "", *self.texts()]
 
-    def ids_line(self):
-        """the line of the legend on the ids, when a box can have one"""
-        return "\n" + self.t["ids"] if any(self.d.cited(n) for n in self.d.nodes.values()) else ""
+    def last_lines(self):
+        """the lines of the legend that only some pages need: a condition of the case, a fact without a source, the ids"""
+        said = [self.status(n) for n in self.d.nodes.values() if n.kind == "premise"]
+        lines = [self.t[k + "_means"] for k in ("for_case", "as_fact") if any(self.t[k] in x for x in said)]
+        return "".join("\n" + x for x in lines + [self.t["ids"]] * any(self.d.cited(n) for n in self.d.nodes.values()))
 
     def proof(self, c):
         """the line of one clash: its title, its theorem, how many premises"""
         name = self.t["point"].format(self.d.point(c))
         return f'- <a id="point-{self.d.point(c)}"></a>' + self.t["proved" if self.d.sided else "proved_points"].format(
-            f"**{name}, {self.label(self.d.node(c))}**", c.short, c.id, len(c.words))
+            f"**{name}, {self.label(self.d.node(c))}**", c.short, c.rows, len(c.words))
 
     def texts(self):
         """the sources of the topic that a record names, then those of another topic or repository, with their link"""
@@ -1113,11 +1157,11 @@ class Page:
         if len(self.d.order) <= MAX_POINT:
             return []
         said = [(x, self.label(self.d.node(x))) for x in self.d.order]
-        return [f"- [{x.id} `{x.short}`](#card-{x.name}): " + (f"{self.t[CLASH]}: {label}" if x.is_clash else label) for x, label in said] + [""]
+        return [f"- [{x.rows} `{x.short}`](#card-{x.name}): " + (f"{self.t[CLASH]}: {label}" if x.is_clash else label) for x, label in said] + [""]
 
     def heading(self, x):
         """the heading of a card, with the place that the list links to"""
-        return ([f'<a id="card-{x.name}"></a>', ""] if len(self.d.order) > MAX_POINT else []) + [f"### {x.id} `{x.short}`", ""]
+        return ([f'<a id="card-{x.name}"></a>', ""] if len(self.d.order) > MAX_POINT else []) + [f"### {x.rows} `{x.short}`", ""]
 
     def card(self, x):
         t, goal = self.t, self.d.node(x)
@@ -1220,7 +1264,7 @@ def argdown(debate):
         data = " {declared: true}" if len(node.at) > 1 or node.side == ADDED else ""
         out.append(" ".join([f"[{node.id}]: {node.label['en']}", *tags]) + data)
     for x in debate.order:
-        data = [f'row: "{x.id}"', f'verdict: "{x.verdict}"', f'lean: "{x.name}"']
+        data = [f'row: "{x.rows}"', f'verdict: "{x.verdict}"', f'lean: "{x.name}"']
         for key, names in (("idle", [p for p, w in x.words.items() if w == "IDLE"]),
                            ("notStudied", [p for p in x.words if x.answer([p]) == NOT_STUDIED])):
             data += [f"{key}: [" + ", ".join(f'"{p}"' for p in names) + "]"] if names else []
@@ -1250,7 +1294,7 @@ def export(debates):
         rows = []
         for t in d.order:
             total, answered, rest = t.states()
-            rows.append({"argument": t.id, "theorem": t.name, "verdict": t.verdict, "clash": t.is_clash, "conclusion": d.part[(t, "conclusion")],
+            rows.append({"argument": t.id, **({"also": t.also} if t.also else {}), "theorem": t.name, "verdict": t.verdict, "clash": t.is_clash, "conclusion": d.part[(t, "conclusion")],
                          "premises": [{"name": p, "node": d.part[(t, p)], "word": w, "model_by_hand": t.hand.get(p, "")} for p, w in t.words.items()],
                          "sufficient": [sorted(s) for s in t.sufficient()], "modelled": [sorted(s) for s in t.modelled()],
                          "states": {"all": total, "answered": answered, "not_studied": rest}})
