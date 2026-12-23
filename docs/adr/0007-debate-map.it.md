@@ -44,11 +44,15 @@ argomenti sembra dimostrato uguale.
 7. **Una parte non ha colore.** Colore e bordo segnano uno scontro, una premessa che vi appartiene e una premessa aggiunta da
    noi. Le parole vero, falso, sbagliato e confutato compaiono solo nella frase fissa che dice che cosa non significa
    mettere da parte una premessa.
+8. **Chi ha scritto il testo non è sempre chi sostiene la premessa.** Una sentenza riferisce le tesi di altri. Chi la sostiene si
+   legge nell'etichetta del commento Lean (`[Court's premise]`), una riga `holder` di `map.tsv` dà il nome mostrato in ciascuna
+   lingua, e una premessa ricostruita che non risulta sostenuta da nessuno è mostrata come una lettura nostra.
 
 ## Limiti
 
 - La forma è confrontata segno per segno: `H < 8` e `8 > H` contano come diverse, e nessuna definizione è aperta. Una premessa che è una
   sola variabile (`rejected : Rejected2011`) ha la forma di ogni altra premessa di quel tipo: lì la verifica non dice nulla, e la pagina lo dice.
+- Le rinominazioni si confrontano fra due teoremi alla volta, non in catena attraverso un terzo.
 - Due fatti atomici scambiati allo stesso modo in due teoremi superano ogni controllo. Lo mostrano solo le frasi e i commenti.
 - Due premesse che sono IDLE una alla volta possono fare ciascuna il lavoro dell'altra. `tools/Ablation.lean` pone a Lean la domanda per ogni
   loro insieme (al massimo 6 premesse) e scrive le risposte in `tools/switch-report.tsv`; un repository senza quel file mostra quegli

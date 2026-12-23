@@ -39,11 +39,15 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
    A set that contains a sufficient one follows; a set contained in a modelled one is left open; any other is NOT STUDIED.
 7. **A side has no colour.** Colour and border mark a clash, a premise that belongs to one, and a premise added by us. The words
    true, false, wrong and refuted appear only in the fixed sentence that says what a switch does not mean.
+8. **Who wrote the text is not always who holds the premise.** A court ruling reports the views of others. The holder is read
+   from the tag in the Lean comment (`[Court's premise]`), a row `holder` of `map.tsv` gives the name shown in each language, and
+   a reconstructed premise that nobody is said to hold is shown as a reading of ours.
 
 ## Limits
 
 - The form is compared sign by sign: `H < 8` and `8 > H` count as different, and no definition is unfolded. A premise that is one
   variable alone (`rejected : Rejected2011`) has the form of any other such premise: there the check says nothing, and the page says so.
+- Renamings are compared two theorems at a time, not chained through a third.
 - Two atomic facts swapped in the same way in two theorems pass every check. Only the sentences and the comments show it.
 - Two premises that are IDLE one at a time may each do the work of the other. `tools/Ablation.lean` asks Lean about every set of them
   (at most 6 premises) and writes the answers in `tools/switch-report.tsv`; a repository without that file shows such states as NOT STUDIED,

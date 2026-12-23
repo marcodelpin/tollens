@@ -727,7 +727,7 @@ looks for tool names, file names, test labels and revision notes in the publishe
   again, the sentences that stopped being true are corrected, and the date of reading is moved.
 - **Why.** A comparison ages on both sides. A reader who finds one stale line has no reason to trust the others.
 - **Example.** The map of a debate gets a link to its ADR in the row "Argument map", with the date and the
-  limit "one topic has a map so far".
+  limit "two topics have a map so far".
 - **Check.** Mechanical for the form: `tools/test_related.py` fails when an ADR has no link in the table, when the links,
   the projects in bold, the status or the date of a row and its twin differ, when a status is not one of the three words, or when a date is in the future. By hand, with the
   network: `tools/related.py --since-page` lists the projects to read again. That a sentence about another
@@ -782,4 +782,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 12 | 2026-12-23 | nobody could ask which premises rest on a document without reading every comment | 2.12 | the comments already say it in an almost regular form; a program can read them and keep the answer as data | eight topics are covered; the others are counted, not checked |
 | 13 | 2026-12-23 | a reader could not see in one place where two sides part, nor what a conclusion loses without a premise | 4.12 | the theorems and the ablation report already hold the answer; a drawing must not look like a verdict or hide what was declared | pages already written need no map; one is added topic by topic |
 | 14 | 2026-12-23 | the comparison page listed as missing several things that had been built, and some projects had changed since they were read | 5.4 | what goes stale in silence needs a moment at which it is looked at, and a form that a program can check | it concerns no analysis page; the comparison page was rewritten by function |
-| 15 | 2026-12-23 | two premises counted as one were compared by eye only | 4.12 | Lean can compare the form of two statements, and a pair with a value in the place of a variable, or an opposite sign, looks alike to the eye; the meaning stays declared by us | a map already written stays valid and says that the form is not checked, until its repository adds `tools/same-form.tsv` |
+| 15 | 2026-12-23 | two premises counted as one were compared by eye only | 4.12 | Lean can compare the form of two statements, and a pair with a value in the place of a variable, or an opposite sign, looks alike to the eye; the meaning stays declared by us | a map already written needs its pages written again; they say that the form is not checked, until its repository adds `tools/same-form.tsv` |

@@ -239,6 +239,34 @@ class Planted(Base):
         lines[i] = "\t".join([node, theorem, part, "=", "="])
         self.write(MAP, "\n".join(lines) + "\n")
 
+    def test_holder_has_a_name_in_both_languages(self):
+        text = self.read(MAP)
+        self.write(MAP, text + "Ambrosi\t-\tholder\tMr. Ambrosi\tAmbrosi, autore\n")
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("stands[\"Mr. Ambrosi, RECONSTRUCTED", self.read(MADE[0]))
+        self.assertIn("Da premesse sostenute da: Ambrosi, autore.", self.read(MADE[1]))
+        self.write(MAP, text + "Nobody\t-\tholder\tNobody\tNessuno\n")
+        self.fails("BAD HOLDER Nobody: no premise of the map is held by it")
+
+    def test_a_map_that_names_holders_names_them_all(self):
+        text = self.read("tools/premises.tsv")
+        self.write("tools/premises.tsv", text.replace("Sola's premise", "Someone's premise"))
+        self.write(MAP, self.read(MAP) + "Ambrosi\t-\tholder\tMr. Ambrosi\tAmbrosi, autore\n")
+        self.fails("NO NAME for the holder Someone: write its row, part `holder`")
+
+    def test_a_theorem_in_no_point_is_said_to_be_apart(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            self.assertIn(tool.TEXT[lang]["apart"], self.read(rel))
+
+    def test_a_reconstruction_without_a_holder_is_ours(self):
+        text = self.read("tools/premises.tsv")
+        self.write("tools/premises.tsv", "".join(
+            l.replace("Ambrosi's premise", "moral premise") if "N1_law_against_popular_will\tstands\t" in l
+            or "N1_readings_inconsistent\tstands\t" in l else l for l in text.splitlines(True)))
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn('stands["A READING OF OURS, RECONSTRUCTED<br/>', self.read(MADE[0]))
+
     def test_facts_of_two_texts_in_one_node(self):
         first = next(l.split("\t")[0] for l in self.read(MAP).splitlines()
                      if l.split("\t")[1:3] == ["Editorials.Delay.N2_delay_too_long", "dates"])

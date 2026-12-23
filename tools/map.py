@@ -27,6 +27,12 @@ and one per conclusion of EVERY theorem that tools/ablation.tsv lists for the to
     horizonA  Editorials.Disagreement.N5_horizon_inconsistent  hA       =                            =
     X2        Editorials.Disagreement.N5_horizon_inconsistent  conclusion  how long a wait is acceptable  quanto ...
 
+A row whose part is `holder` gives the name of someone who holds premises, as the pages show it. The node is the word
+of the comments ("Court" for "[Court's premise]"), the theorem is `-`. A text that reports the views of others needs
+it: who wrote the text is not who holds the premise.
+
+    Court     -                                             holder      Constitutional Court         Corte costituzionale
+
 For an INCONSISTENT theorem the row `conclusion` is the clash: its label is the TITLE of that point of
 disagreement, with no full stop ("how long a wait is acceptable"); the tool writes "CANNOT ALL HOLD" and the
 number of statements by itself, so "These three statements cannot all hold." is refused there. Points and
@@ -84,7 +90,9 @@ TEXT = {
         "part": "## Where the sides part", "point": "Point {0}", "texts": "The texts: ",
         "no_clash": "Lean checked no clash among the premises of this debate, so the map draws none. That none was found is not a proof\n"
                     "that the texts agree.",
-        "from": "From the premises of {0}:", "conclusion": "Conclusion:", "more": ["{0}", "{0}, 1 premise not drawn", "{0}, {1} premises not drawn"],
+        "ours": "A READING OF OURS", "from_held": "From premises held by: {0}.", "from": "From the premises of {0}:", "conclusion": "Conclusion:", "more": ["{0}", "{0}, 1 premise not drawn", "{0}, {1} premises not drawn"],
+        "apart": "A theorem named in no point has only its card: no theorem here sets it against the others. That is a sign neither of\n"
+                 "agreement nor of refutation.",
         "without": "{0}, follows without it (IDLE)",
         "proved": "{0}: Lean proved, in `{1}` ({2}), that the {3} statements joined to the six-sided box cannot all hold.",
         "legend": "How to read it:\n\n"
@@ -156,7 +164,9 @@ TEXT = {
         "part": "## Dove le parti si separano", "point": "Punto {0}", "texts": "I testi: ",
         "no_clash": "Lean non ha verificato alcuno scontro fra le premesse di questo dibattito, quindi la mappa non ne disegna. Non averne\n"
                     "trovati non dimostra che i testi siano d'accordo.",
-        "from": "Dalle premesse di {0}:", "conclusion": "Conclusione:", "more": ["{0}", "{0}, 1 premessa non disegnata", "{0}, {1} premesse non disegnate"],
+        "ours": "UNA LETTURA NOSTRA", "from_held": "Da premesse sostenute da: {0}.", "from": "Dalle premesse di {0}:", "conclusion": "Conclusione:", "more": ["{0}", "{0}, 1 premessa non disegnata", "{0}, {1} premesse non disegnate"],
+        "apart": "Un teorema che non compare in alcun punto ha solo la sua scheda: qui nessun teorema lo mette a confronto con gli altri.\n"
+                 "Non \u00e8 segno n\u00e9 di accordo n\u00e9 di confutazione.",
         "without": "{0}, segue anche senza (IDLE)",
         "proved": "{0}: Lean ha dimostrato, in `{1}` ({2}), che le {3} affermazioni unite al riquadro a sei lati non possono valere tutte.",
         "legend": "Come si legge:\n\n"
@@ -370,6 +380,7 @@ class Debate:
                        if r and r["kind"] == "source" and r["path"].split("/")[0] == self.topic}
         if row["sources"] != "yes":
             self.fail(f"topics.tsv: {self.topic} has a map and its column `sources` is not `yes`")
+        self.names = {}  # holder: {"en": name, "it": name}
         self.read_rows()
         self.check_cover()
         self.forms = None  # {(member, member): line of tools/same-form.tsv}; None: no such file, nothing checked
@@ -397,6 +408,9 @@ class Debate:
                 self.fail(f"{at}: BAD LINE, {len(HEADER)} non-empty fields expected")
                 continue
             nid, name, part, en, it = cells
+            if part == "holder":
+                self.read_holder(at, nid, name, en, it)
+                continue
             t = names.get(name)
             if t is None:
                 self.fail(f"{at}: NO SUCH THEOREM {name} in tools/ablation-report.tsv for {self.topic}")
@@ -429,6 +443,14 @@ class Debate:
             self.part[(t, part)] = nid
             if t not in self.order:
                 self.order.append(t)
+
+    def read_holder(self, at, word, name, en, it):
+        """the name a reader is shown for a holder that the comments call `word` ("Court's premise")"""
+        if name != "-" or word in self.names:
+            self.fail(f"{at}: BAD HOLDER {word}: one row, with `-` as the theorem")
+        elif not en.isascii() or any(len(x) > 40 or BAD_SIGN.search(x) or BAD_WORD.search(x) or x.endswith(".") for x in (en, it)):
+            self.fail(f"{at}: BAD HOLDER {word}: a name of at most 40 characters, with no full stop")
+        self.names.setdefault(word, {"en": en, "it": it})
 
     def check_label(self, at, nid, kind, en, it):
         for column, label in (("label_en", en), ("label_it", it)):
@@ -540,6 +562,13 @@ class Debate:
             if any(h != held[0] for h in held):
                 self.fail(f"{self.rel}:{node.line}: TWO SIDES in one node, {node.id}: "
                           + " and ".join(", ".join(h) or "no side" for h in held))
+        for word in self.names:
+            if not any(word in node.sides for node in self.nodes.values()):
+                self.fail(f"{self.rel}: BAD HOLDER {word}: no premise of the map is held by it")
+        held = dict.fromkeys(s for node in self.nodes.values() for s in node.sides if s != ADDED)
+        for side in held if self.names else []:
+            if side not in self.names and side not in self.titles:
+                self.fail(f"{self.rel}: NO NAME for the holder {side}: write its row, part `holder`")
 
     def side(self, record):
         if "comparison premise" in record["comment"]:
@@ -547,6 +576,8 @@ class Debate:
         m = sources.HOLDER.search(record["tag"])
         if not m:
             return ""
+        if m.group(1) in self.names:
+            return m.group(1)
         word = sources.HOLDER_WORD.get(m.group(1), m.group(1))
         known = [f for f, title in self.titles.items() if re.search(r"\b%s\b" % re.escape(word), title.split(",")[0])]
         return known[0] if len(known) == 1 else m.group(1)
@@ -643,14 +674,18 @@ class Page:
         return " / ".join(self.t[s] + (", " + self.t["in part"] if part else "") for s, part in node.status)
 
     def who(self, node):
-        """the text a premise comes from: its holder, else the sources its comment names"""
+        """who holds a premise: its holder, or nobody but us, else the sources its comment names"""
         if node.side == ADDED:
             return ""
+        if not node.side and all(s == (sources.RECONSTRUCTED, False) for s in node.status):
+            return self.t["ours"]
         ids = [node.side] if node.side else dict.fromkeys(f for r in node.records for f in r["sources"].split(",") if f)
         return ", ".join(self.source(f) for f in ids)
 
     def source(self, fid):
         """the name a reader knows a text by, `Ambrosi 2026`: the words of its title before the first comma"""
+        if fid in self.d.names:
+            return self.d.names[fid][self.lang]
         name = self.d.titles.get(fid, "").split(",")[0].strip()
         return name if 0 < len(name) <= 40 and '"' not in name else fid
 
@@ -659,7 +694,8 @@ class Page:
             return f'{node.id}{{{{"{self.t[CLASH]}<br/>{node.at[0][0].short}"}}}}:::clash'
         if node.kind == "conclusion":
             sides = list(dict.fromkeys(s for t, _ in node.at for s in self.d.holders(t)))
-            head = self.t["from"].format(", ".join(self.source(s) for s in sides)) if sides else self.t["conclusion"]
+            form = self.t["from_held" if any(s in self.d.names for s in sides) else "from"]
+            head = form.format(", ".join(self.source(s) for s in sides)) if sides else self.t["conclusion"]
             return f'{node.id}(["{head}<br/>{self.label(node)}"]):::plain'
         head = ", ".join(x for x in (self.who(node), self.status(node)) if x)
         style = "added" if node.side == ADDED else "disputed" if self.d.disputed(node) else "plain"
@@ -708,6 +744,9 @@ class Page:
             name = t["point"].format(self.d.point(c))
             out.append(f'- <a id="point-{self.d.point(c)}"></a>' + t["proved"].format(
                 f"**{name}, {self.label(self.d.node(c))}**", c.short, c.id, len(c.words)))
+        named = set(clashes) | {x for c in clashes for x, _ in self.d.drawn(c)}
+        if any(x not in named for x in self.d.order):
+            out += ["", t["apart"]]
         return out + ["", t["legend"], "", t["texts"] + "; ".join(f"**{f}** {title}" for f, title in self.d.titles.items()) + ".", ""]
 
     def declared(self):

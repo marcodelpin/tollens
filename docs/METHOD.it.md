@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **14** (2026-12-23)
+Versione della guida al metodo: **15** (2026-12-23)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -789,7 +789,7 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
   dopo l'ultima lettura, si correggono le frasi che non sono più vere e si aggiorna la data della lettura.
 - **Perché.** Un confronto invecchia da tutte e due le parti. Chi trova una riga superata non ha motivo di fidarsi delle altre.
 - **Esempio.** La mappa di un dibattito ha il collegamento alla sua ADR nella riga "Mappa degli argomenti", con la data e il
-  limite "finora ha una mappa un solo tema".
+  limite "finora hanno una mappa due temi".
 - **Controllo.** Meccanico per la forma: `tools/test_related.py` fallisce quando un'ADR non ha un collegamento nella tabella, quando i collegamenti, i progetti in grassetto, lo stato o la data
   di una riga e della sua gemella non coincidono, quando lo stato non è una delle tre parole o quando una data è nel futuro. A mano, con la
   rete: `tools/related.py --since-page` elenca i progetti da rileggere. Che una frase su un altro progetto sia
@@ -845,4 +845,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 12 | 2026-12-23 | nessuno poteva chiedere quali premesse poggiano su un documento senza leggere tutti i commenti | 2.12 | i commenti lo dicono già in una forma quasi regolare; un programma può leggerli e conservare la risposta come dati | sono coperti otto temi; gli altri sono contati, non controllati |
 | 13 | 2026-12-23 | chi legge non poteva vedere in un solo posto dove due parti si separano, né che cosa perde una conclusione senza una premessa | 4.12 | i teoremi e il rapporto di ablazione contengono già la risposta; un disegno non deve sembrare un verdetto né nascondere ciò che è stato dichiarato | le pagine già scritte non hanno bisogno di una mappa; se ne aggiunge una tema per tema |
 | 14 | 2026-12-23 | la pagina di confronto dava per mancanti diverse cose già costruite, e alcuni progetti erano cambiati dopo la lettura | 5.4 | ciò che invecchia in silenzio ha bisogno di un momento in cui lo si guarda, e di una forma che un programma possa controllare | non riguarda le pagine di analisi; la pagina di confronto è stata riscritta per funzione |
-| 15 | 2026-12-23 | due premesse contate come una sola erano confrontate solo a occhio | 4.12 | Lean può confrontare la forma di due enunciati, e una coppia con un valore al posto di una variabile, o con il segno opposto, a occhio sembra uguale; il significato resta dichiarato da noi | una mappa già scritta resta valida e dice che la forma non è verificata, finché il suo repository non aggiunge `tools/same-form.tsv` |
+| 15 | 2026-12-23 | due premesse contate come una sola erano confrontate solo a occhio | 4.12 | Lean può confrontare la forma di due enunciati, e una coppia con un valore al posto di una variabile, o con il segno opposto, a occhio sembra uguale; il significato resta dichiarato da noi | di una mappa già scritta vanno riscritte le pagine; dicono che la forma non è verificata, finché il suo repository non aggiunge `tools/same-form.tsv` |
