@@ -1,0 +1,1273 @@
+{
+ "about": "What Lean checked for each debate, as boxes and switches. A premise set aside is not denied. A state follows from a set in `sufficient` that it contains, is left open by a set in `modelled` that contains it, and is else NOT STUDIED. `declared` marks what a person declared and Lean did not check. `forms` gives what Lean said of the form alone of every two statements declared as one, never of their meaning.",
+ "generated_by": "tools/map.py",
+ "topics": [
+  {
+   "topic": "calculation",
+   "nodes": [
+    {
+     "id": "commonOwnership",
+     "kind": "premise",
+     "label_en": "In a socialist order the means of production are not privately owned.",
+     "label_it": "In un ordinamento socialista i mezzi di produzione non sono propriet\u00e0 privata.",
+     "side": "",
+     "status": [
+      "definition"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_no_calculation",
+       "part": "socialism"
+      }
+     ]
+    },
+    {
+     "id": "exchangeNeedsOwners",
+     "kind": "premise",
+     "label_en": "Production-goods can be exchanged only where the means of production are privately owned.",
+     "label_it": "I beni di produzione si scambiano solo dove i mezzi di produzione sono propriet\u00e0 privata.",
+     "side": "F0195",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_no_calculation",
+       "part": "ownership"
+      }
+     ]
+    },
+    {
+     "id": "noMarketNoPricing",
+     "kind": "premise",
+     "label_en": "Where there is no free market, for us that of production-goods, there is no pricing mechanism.",
+     "label_it": "Dove non c'\u00e8 un libero mercato, per noi quello dei beni di produzione, non c'\u00e8 un meccanismo dei prezzi.",
+     "side": "F0195",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_no_calculation",
+       "part": "noMarket"
+      }
+     ]
+    },
+    {
+     "id": "noPricingNoCalc",
+     "kind": "premise",
+     "label_en": "Without a pricing mechanism there is no economic calculation.",
+     "label_it": "Senza un meccanismo dei prezzi non c'\u00e8 calcolo economico.",
+     "side": "F0195",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_no_calculation",
+       "part": "noPricing"
+      }
+     ]
+    },
+    {
+     "id": "noCalcNoEconomy",
+     "kind": "premise",
+     "label_en": "Where the data change, without economic calculation there is no rational economy.",
+     "label_it": "Dove i dati cambiano, senza calcolo economico non c'\u00e8 un'economia razionale.",
+     "side": "F0195",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_no_calculation",
+       "part": "noEconomy"
+      }
+     ]
+    },
+    {
+     "id": "noCalculation",
+     "kind": "conclusion",
+     "label_en": "No socialist order can calculate or, where the data change, have a rational economy.",
+     "label_it": "Nessun ordinamento socialista pu\u00f2 calcolare n\u00e9, dove i dati cambiano, avere un'economia razionale.",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_no_calculation",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "calcNeedsIndex",
+     "kind": "premise",
+     "label_en": "Calculation needs an index of the terms on which alternatives are offered.",
+     "label_it": "Il calcolo ha bisogno di un indice delle condizioni a cui le alternative sono offerte.",
+     "side": "F0197",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_only_market_index",
+       "part": "needsIndex"
+      }
+     ]
+    },
+    {
+     "id": "onlyMarketIndex",
+     "kind": "premise",
+     "label_en": "An index of the alternatives exists only where there are market prices. Lange rejects this.",
+     "label_it": "Un indice delle alternative esiste solo dove ci sono prezzi di mercato. Lange lo respinge.",
+     "side": "F0195",
+     "status": [
+      "attributed by one source to another"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_only_market_index",
+       "part": "onlyMarket"
+      }
+     ]
+    },
+    {
+     "id": "noMarketPrice",
+     "kind": "premise",
+     "label_en": "A socialist order has no market prices for capital goods.",
+     "label_it": "Un ordinamento socialista non ha prezzi di mercato per i beni capitali.",
+     "side": "F0197",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": true,
+     "sides": [
+      "F0197",
+      "F0195"
+     ],
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_only_market_index",
+       "part": "noMarketPrice"
+      },
+      {
+       "theorem": "Calculation.Debate.KC3_both_sides",
+       "part": "noMarketPrice"
+      }
+     ]
+    },
+    {
+     "id": "noCalculationWide",
+     "kind": "conclusion",
+     "label_en": "Mises's conclusion, with price in the wide sense: no socialist order can calculate.",
+     "label_it": "La conclusione di Mises, con prezzo in senso ampio: nessun ordinamento socialista pu\u00f2 calcolare.",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_only_market_index",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "threeData",
+     "kind": "premise",
+     "label_en": "Given preferences, the terms of the alternatives and resources, the problem of choice is soluble.",
+     "label_it": "Date le preferenze, le condizioni delle alternative e le risorse, il problema della scelta \u00e8 risolubile.",
+     "side": "F0197",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+       "part": "threeData"
+      }
+     ]
+    },
+    {
+     "id": "termsFromRest",
+     "kind": "premise",
+     "label_en": "Given preferences, resources and production functions, the terms of the alternatives are given: in part ours.",
+     "label_it": "Date preferenze, risorse e funzioni di produzione, sono date le condizioni delle alternative: in parte \u00e8 nostro.",
+     "side": "F0197",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+       "part": "termsFromRest"
+      }
+     ]
+    },
+    {
+     "id": "sameData",
+     "kind": "premise",
+     "label_en": "Preferences and resources are given in a socialist economy at least as much as in a capitalist one.",
+     "label_it": "Preferenze e risorse sono date in un'economia socialista almeno quanto in una capitalistica.",
+     "side": "F0197",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+       "part": "sameData"
+      }
+     ]
+    },
+    {
+     "id": "sameTechnique",
+     "kind": "premise",
+     "label_en": "Socialist administrators know the production functions as much, or as little, as capitalist entrepreneurs.",
+     "label_it": "Gli amministratori socialisti conoscono, o ignorano, le funzioni di produzione quanto gli imprenditori capitalisti.",
+     "side": "F0197",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+       "part": "sameTechnique"
+      }
+     ]
+    },
+    {
+     "id": "capitalistCase",
+     "kind": "premise",
+     "label_en": "In a capitalist economy preferences, resources and production functions are given. Lange does not state this.",
+     "label_it": "In un'economia capitalistica preferenze, risorse e funzioni di produzione sono date. Lange non lo afferma.",
+     "side": "F0197",
+     "status": [
+      "reconstructed by us"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+       "part": "capitalistCase"
+      }
+     ]
+    },
+    {
+     "id": "solubleSocialist",
+     "kind": "conclusion",
+     "label_en": "In a socialist economy the problem of choice is soluble, if the data are given in a capitalist one.",
+     "label_it": "In un'economia socialista il problema della scelta \u00e8 risolubile, se in una capitalistica si dispone dei dati.",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "noMarketPriceNoCalc",
+     "kind": "premise",
+     "label_en": "Without market prices there is no calculation.",
+     "label_it": "Senza prezzi di mercato non c'\u00e8 calcolo.",
+     "side": "F0195",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": true,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_both_sides",
+       "part": "noPricing"
+      }
+     ]
+    },
+    {
+     "id": "indexGiven",
+     "kind": "premise",
+     "label_en": "A socialist order has an index of alternatives.",
+     "label_it": "Un ordinamento socialista ha un indice delle alternative.",
+     "side": "F0197",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": true,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_both_sides",
+       "part": "indexGiven"
+      }
+     ]
+    },
+    {
+     "id": "indexEnough",
+     "kind": "premise",
+     "label_en": "Where the index is given there is calculation, if preferences and resources are given too.",
+     "label_it": "Dove l'indice \u00e8 dato c'\u00e8 calcolo, se sono date anche le preferenze e le risorse.",
+     "side": "F0197",
+     "status": [
+      "reconstructed by us"
+     ],
+     "disputed": true,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_both_sides",
+       "part": "indexEnough"
+      }
+     ]
+    },
+    {
+     "id": "orderSocialist",
+     "kind": "premise",
+     "label_en": "The order in question is socialist.",
+     "label_it": "L'ordinamento di cui si parla \u00e8 socialista.",
+     "side": "",
+     "status": [
+      "definition"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_both_sides",
+       "part": "socialist"
+      }
+     ]
+    },
+    {
+     "id": "clashIndex",
+     "kind": "clash",
+     "label_en": "Whether calculation needs market prices or an index of alternatives",
+     "label_it": "Se il calcolo abbia bisogno di prezzi di mercato o di un indice delle alternative",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC3_both_sides",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "everyOrder",
+     "kind": "premise",
+     "label_en": "In every order, the static one included, no calculation means no economy. Mises excludes this reading.",
+     "label_it": "In ogni ordinamento, anche statico, senza calcolo non c'\u00e8 economia. Mises esclude questa lettura.",
+     "side": "",
+     "status": [
+      "reconstructed by us"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_static_state",
+       "part": "everyOrder"
+      }
+     ]
+    },
+    {
+     "id": "staticCase",
+     "kind": "premise",
+     "label_en": "A static socialist order, rational without calculating, is conceivable, though impossible in real life.",
+     "label_it": "Un ordinamento socialista statico, razionale senza calcolare, \u00e8 concepibile, bench\u00e9 impossibile nella realt\u00e0.",
+     "side": "F0195",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_static_state",
+       "part": "staticCase"
+      }
+     ]
+    },
+    {
+     "id": "clashStatic",
+     "kind": "clash",
+     "label_en": "Mises's sentence on calculation, read without the limit he sets, and the static state",
+     "label_it": "La frase di Mises sul calcolo, letta senza il limite che egli le pone, e lo stato statico",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC1_static_state",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "dispersed",
+     "kind": "premise",
+     "label_en": "For every mind there is a relevant fact that cannot be given to it.",
+     "label_it": "Per ogni mente c'\u00e8 un fatto rilevante che non le pu\u00f2 essere dato.",
+     "side": "Hayek",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": true,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC2_no_single_mind",
+       "part": "dispersed"
+      },
+      {
+       "theorem": "Calculation.Debate.KC2_no_board_with_holding",
+       "part": "dispersed"
+      }
+     ]
+    },
+    {
+     "id": "onlyIfAll",
+     "kind": "premise",
+     "label_en": "A mind can work out the answer from the facts only if all the relevant facts can be given to it.",
+     "label_it": "Una mente pu\u00f2 ricavare la risposta dai fatti solo se le possono essere dati tutti i fatti rilevanti.",
+     "side": "Hayek",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC2_no_single_mind",
+       "part": "onlyIfAll"
+      }
+     ]
+    },
+    {
+     "id": "noSingleMind",
+     "kind": "conclusion",
+     "label_en": "No single mind can work out the best use of resources from the facts.",
+     "label_it": "Nessuna singola mente pu\u00f2 ricavare dai fatti l'uso migliore delle risorse.",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC2_no_single_mind",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "settingNeedsAll",
+     "kind": "premise",
+     "label_en": "Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this.",
+     "label_it": "Chi pu\u00f2 fissare i prezzi che pareggiano domanda e offerta pu\u00f2 ricevere ogni fatto rilevante. Hayek non lo afferma.",
+     "side": "",
+     "status": [
+      "reconstructed by us"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC2_no_board_with_holding",
+       "part": "settingNeedsAll"
+      }
+     ]
+    },
+    {
+     "id": "noBoard",
+     "kind": "conclusion",
+     "label_en": "With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply.",
+     "label_it": "Con una premessa nostra, non di Hayek, nessun ufficio pu\u00f2 arrivare a fissare i prezzi che equilibrano domanda e offerta.",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC2_no_board_with_holding",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "highSurplus",
+     "kind": "premise",
+     "label_en": "A valuation above the right one leaves a surplus of the factor.",
+     "label_it": "Una valutazione sopra quella giusta lascia un'eccedenza del fattore.",
+     "side": "F0198",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+       "part": "tooHigh"
+      }
+     ]
+    },
+    {
+     "id": "lowDeficit",
+     "kind": "premise",
+     "label_en": "A valuation below the right one leaves a deficit of the factor.",
+     "label_it": "Una valutazione sotto quella giusta lascia una carenza del fattore.",
+     "side": "F0198",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+       "part": "tooLow"
+      }
+     ]
+    },
+    {
+     "id": "noSign",
+     "kind": "premise",
+     "label_en": "The case considered: at the end of the period there is neither a surplus nor a deficit.",
+     "label_it": "Il caso considerato: alla fine del periodo non c'\u00e8 n\u00e9 eccedenza n\u00e9 carenza.",
+     "side": "",
+     "status": [
+      "fact with a source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+       "part": "neither"
+      }
+     ]
+    },
+    {
+     "id": "rightValue",
+     "kind": "conclusion",
+     "label_en": "When neither a surplus nor a deficit appears, the valuation is the right one.",
+     "label_it": "Quando non compare n\u00e9 eccedenza n\u00e9 carenza, la valutazione \u00e8 quella giusta.",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+       "part": "conclusion"
+      }
+     ]
+    },
+    {
+     "id": "highSurplusEach",
+     "kind": "premise",
+     "label_en": "At every trial, a valuation above the right one leaves a surplus.",
+     "label_it": "A ogni tentativo, una valutazione sopra quella giusta lascia un'eccedenza.",
+     "side": "F0198",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_trials_arrive",
+       "part": "tooHigh"
+      }
+     ]
+    },
+    {
+     "id": "lowDeficitEach",
+     "kind": "premise",
+     "label_en": "At every trial, a valuation below the right one leaves a deficit.",
+     "label_it": "A ogni tentativo, una valutazione sotto quella giusta lascia una carenza.",
+     "side": "F0198",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_trials_arrive",
+       "part": "tooLow"
+      }
+     ]
+    },
+    {
+     "id": "lowerAfter",
+     "kind": "premise",
+     "label_en": "After a surplus the valuation is lowered, and that the step is one unit is ours.",
+     "label_it": "Dopo un'eccedenza la valutazione \u00e8 abbassata, e che il passo sia di un'unit\u00e0 lo diciamo noi.",
+     "side": "F0198",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_trials_arrive",
+       "part": "lower"
+      }
+     ]
+    },
+    {
+     "id": "raiseAfter",
+     "kind": "premise",
+     "label_en": "After a deficit the valuation is raised, and that the step is one unit is ours.",
+     "label_it": "Dopo una carenza la valutazione \u00e8 alzata, e che il passo sia di un'unit\u00e0 lo diciamo noi.",
+     "side": "F0198",
+     "status": [
+      "stated by the source"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_trials_arrive",
+       "part": "raise"
+      }
+     ]
+    },
+    {
+     "id": "still",
+     "kind": "premise",
+     "label_en": "The right valuation stays the same during the trials. Neither Taylor nor Lange states this.",
+     "label_it": "La valutazione giusta resta la stessa durante i tentativi. N\u00e9 Taylor n\u00e9 Lange lo affermano.",
+     "side": "",
+     "status": [
+      "reconstructed by us"
+     ],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_trials_arrive",
+       "part": "still"
+      }
+     ]
+    },
+    {
+     "id": "someTrial",
+     "kind": "conclusion",
+     "label_en": "If the right valuation stays where it is, some trial reaches it.",
+     "label_it": "Se la valutazione giusta resta dov'\u00e8, qualche tentativo la raggiunge.",
+     "side": "",
+     "status": [],
+     "disputed": false,
+     "declared": false,
+     "at": [
+      {
+       "theorem": "Calculation.Debate.KC4_trials_arrive",
+       "part": "conclusion"
+      }
+     ]
+    }
+   ],
+   "theorems": [
+    {
+     "argument": "A0160",
+     "theorem": "Calculation.Debate.KC1_no_calculation",
+     "verdict": "VALID",
+     "clash": false,
+     "conclusion": "noCalculation",
+     "premises": [
+      {
+       "name": "socialism",
+       "node": "commonOwnership",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "ownership",
+       "node": "exchangeNeedsOwners",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "noMarket",
+       "node": "noMarketNoPricing",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "noPricing",
+       "node": "noPricingNoCalc",
+       "word": "NEEDED",
+       "model_by_hand": "KC1_without_pricing_link_countermodel"
+      },
+      {
+       "name": "noEconomy",
+       "node": "noCalcNoEconomy",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      }
+     ],
+     "sufficient": [
+      [
+       "noEconomy",
+       "noMarket",
+       "noPricing",
+       "ownership",
+       "socialism"
+      ]
+     ],
+     "modelled": [
+      [
+       "noEconomy",
+       "noMarket",
+       "noPricing",
+       "ownership"
+      ],
+      [
+       "noEconomy",
+       "noMarket",
+       "noPricing",
+       "socialism"
+      ],
+      [
+       "noEconomy",
+       "noPricing",
+       "ownership",
+       "socialism"
+      ],
+      [
+       "noEconomy",
+       "noMarket",
+       "ownership",
+       "socialism"
+      ],
+      [
+       "noMarket",
+       "noPricing",
+       "ownership",
+       "socialism"
+      ]
+     ],
+     "states": {
+      "all": 32,
+      "answered": 32,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0162",
+     "theorem": "Calculation.Debate.KC3_only_market_index",
+     "verdict": "VALID",
+     "clash": false,
+     "conclusion": "noCalculationWide",
+     "premises": [
+      {
+       "name": "needsIndex",
+       "node": "calcNeedsIndex",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "onlyMarket",
+       "node": "onlyMarketIndex",
+       "word": "NEEDED",
+       "model_by_hand": "KC3_wide_price_countermodel"
+      },
+      {
+       "name": "noMarketPrice",
+       "node": "noMarketPrice",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      }
+     ],
+     "sufficient": [
+      [
+       "needsIndex",
+       "noMarketPrice",
+       "onlyMarket"
+      ]
+     ],
+     "modelled": [
+      [
+       "noMarketPrice",
+       "onlyMarket"
+      ],
+      [
+       "needsIndex",
+       "noMarketPrice"
+      ],
+      [
+       "needsIndex",
+       "onlyMarket"
+      ]
+     ],
+     "states": {
+      "all": 8,
+      "answered": 8,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0162",
+     "theorem": "Calculation.Debate.KC3_soluble_as_in_capitalism",
+     "verdict": "VALID",
+     "clash": false,
+     "conclusion": "solubleSocialist",
+     "premises": [
+      {
+       "name": "threeData",
+       "node": "threeData",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "termsFromRest",
+       "node": "termsFromRest",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "sameData",
+       "node": "sameData",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "sameTechnique",
+       "node": "sameTechnique",
+       "word": "NEEDED",
+       "model_by_hand": "KC3_without_technique_countermodel"
+      },
+      {
+       "name": "capitalistCase",
+       "node": "capitalistCase",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      }
+     ],
+     "sufficient": [
+      [
+       "capitalistCase",
+       "sameData",
+       "sameTechnique",
+       "termsFromRest",
+       "threeData"
+      ]
+     ],
+     "modelled": [
+      [
+       "capitalistCase",
+       "sameData",
+       "sameTechnique",
+       "termsFromRest"
+      ],
+      [
+       "capitalistCase",
+       "sameData",
+       "sameTechnique",
+       "threeData"
+      ],
+      [
+       "capitalistCase",
+       "sameTechnique",
+       "termsFromRest",
+       "threeData"
+      ],
+      [
+       "capitalistCase",
+       "sameData",
+       "termsFromRest",
+       "threeData"
+      ],
+      [
+       "sameData",
+       "sameTechnique",
+       "termsFromRest",
+       "threeData"
+      ]
+     ],
+     "states": {
+      "all": 32,
+      "answered": 32,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0162",
+     "theorem": "Calculation.Debate.KC3_both_sides",
+     "verdict": "INCONSISTENT",
+     "clash": true,
+     "conclusion": "clashIndex",
+     "premises": [
+      {
+       "name": "noPricing",
+       "node": "noMarketPriceNoCalc",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "noMarketPrice",
+       "node": "noMarketPrice",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "indexGiven",
+       "node": "indexGiven",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "indexEnough",
+       "node": "indexEnough",
+       "word": "NEEDED",
+       "model_by_hand": "KC3_one_left_out_models"
+      },
+      {
+       "name": "socialist",
+       "node": "orderSocialist",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      }
+     ],
+     "sufficient": [
+      [
+       "indexEnough",
+       "indexGiven",
+       "noMarketPrice",
+       "noPricing",
+       "socialist"
+      ]
+     ],
+     "modelled": [
+      [
+       "indexEnough",
+       "indexGiven",
+       "noMarketPrice",
+       "socialist"
+      ],
+      [
+       "indexEnough",
+       "indexGiven",
+       "noPricing",
+       "socialist"
+      ],
+      [
+       "indexEnough",
+       "noMarketPrice",
+       "noPricing",
+       "socialist"
+      ],
+      [
+       "indexGiven",
+       "noMarketPrice",
+       "noPricing",
+       "socialist"
+      ],
+      [
+       "indexEnough",
+       "indexGiven",
+       "noMarketPrice",
+       "noPricing"
+      ]
+     ],
+     "states": {
+      "all": 32,
+      "answered": 32,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0160",
+     "theorem": "Calculation.Debate.KC1_static_state",
+     "verdict": "INCONSISTENT",
+     "clash": true,
+     "conclusion": "clashStatic",
+     "premises": [
+      {
+       "name": "everyOrder",
+       "node": "everyOrder",
+       "word": "NEEDED",
+       "model_by_hand": "KC1_static_state_models"
+      },
+      {
+       "name": "staticCase",
+       "node": "staticCase",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      }
+     ],
+     "sufficient": [
+      [
+       "everyOrder",
+       "staticCase"
+      ]
+     ],
+     "modelled": [
+      [
+       "staticCase"
+      ],
+      [
+       "everyOrder"
+      ]
+     ],
+     "states": {
+      "all": 4,
+      "answered": 4,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0161",
+     "theorem": "Calculation.Debate.KC2_no_single_mind",
+     "verdict": "VALID",
+     "clash": false,
+     "conclusion": "noSingleMind",
+     "premises": [
+      {
+       "name": "dispersed",
+       "node": "dispersed",
+       "word": "NEEDED",
+       "model_by_hand": "KC2_apart_from_mises_models"
+      },
+      {
+       "name": "onlyIfAll",
+       "node": "onlyIfAll",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      }
+     ],
+     "sufficient": [
+      [
+       "dispersed",
+       "onlyIfAll"
+      ]
+     ],
+     "modelled": [
+      [
+       "onlyIfAll"
+      ],
+      [
+       "dispersed"
+      ]
+     ],
+     "states": {
+      "all": 4,
+      "answered": 4,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0161",
+     "theorem": "Calculation.Debate.KC2_no_board_with_holding",
+     "verdict": "VALID",
+     "clash": false,
+     "conclusion": "noBoard",
+     "premises": [
+      {
+       "name": "dispersed",
+       "node": "dispersed",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "settingNeedsAll",
+       "node": "settingNeedsAll",
+       "word": "NEEDED",
+       "model_by_hand": "KC2_board_countermodel"
+      }
+     ],
+     "sufficient": [
+      [
+       "dispersed",
+       "settingNeedsAll"
+      ]
+     ],
+     "modelled": [
+      [
+       "settingNeedsAll"
+      ],
+      [
+       "dispersed"
+      ]
+     ],
+     "states": {
+      "all": 4,
+      "answered": 4,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0163",
+     "theorem": "Calculation.Debate.KC4_stop_at_the_right_value",
+     "verdict": "VALID",
+     "clash": false,
+     "conclusion": "rightValue",
+     "premises": [
+      {
+       "name": "tooHigh",
+       "node": "highSurplus",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      },
+      {
+       "name": "tooLow",
+       "node": "lowDeficit",
+       "word": "NEEDED",
+       "model_by_hand": "KC4_no_sign_countermodel"
+      },
+      {
+       "name": "neither",
+       "node": "noSign",
+       "word": "NEEDED",
+       "model_by_hand": ""
+      }
+     ],
+     "sufficient": [
+      [
+       "neither",
+       "tooHigh",
+       "tooLow"
+      ]
+     ],
+     "modelled": [
+      [
+       "neither",
+       "tooLow"
+      ],
+      [
+       "neither",
+       "tooHigh"
+      ],
+      [
+       "tooHigh",
+       "tooLow"
+      ]
+     ],
+     "states": {
+      "all": 8,
+      "answered": 8,
+      "not_studied": 0
+     }
+    },
+    {
+     "argument": "A0163",
+     "theorem": "Calculation.Debate.KC4_trials_arrive",
+     "verdict": "VALID",
+     "clash": false,
+     "conclusion": "someTrial",
+     "premises": [
+      {
+       "name": "tooHigh",
+       "node": "highSurplusEach",
+       "word": "OUT OF REACH",
+       "model_by_hand": ""
+      },
+      {
+       "name": "tooLow",
+       "node": "lowDeficitEach",
+       "word": "OUT OF REACH",
+       "model_by_hand": ""
+      },
+      {
+       "name": "lower",
+       "node": "lowerAfter",
+       "word": "OUT OF REACH",
+       "model_by_hand": ""
+      },
+      {
+       "name": "raise",
+       "node": "raiseAfter",
+       "word": "OUT OF REACH",
+       "model_by_hand": ""
+      },
+      {
+       "name": "still",
+       "node": "still",
+       "word": "OUT OF REACH",
+       "model_by_hand": "KC4_moving_target_countermodel"
+      }
+     ],
+     "sufficient": [
+      [
+       "lower",
+       "raise",
+       "still",
+       "tooHigh",
+       "tooLow"
+      ]
+     ],
+     "modelled": [
+      [
+       "lower",
+       "raise",
+       "tooHigh",
+       "tooLow"
+      ]
+     ],
+     "states": {
+      "all": 32,
+      "answered": 17,
+      "not_studied": 15
+     }
+    }
+   ],
+   "forms": [
+    {
+     "node": "noMarketPrice",
+     "theorem": "Calculation.Debate.KC3_only_market_index",
+     "part": "noMarketPrice",
+     "other_theorem": "Calculation.Debate.KC3_both_sides",
+     "other_part": "noMarketPrice",
+     "word": "SAME FORM",
+     "kind": "statement",
+     "detail": "Economy=Economy, Socialist=Socialist, MarketPrice=MarketPrice"
+    },
+    {
+     "node": "dispersed",
+     "theorem": "Calculation.Debate.KC2_no_single_mind",
+     "part": "dispersed",
+     "other_theorem": "Calculation.Debate.KC2_no_board_with_holding",
+     "other_part": "dispersed",
+     "word": "SAME FORM",
+     "kind": "statement",
+     "detail": "Mind=Mind, Fact=Fact, Relevant=Relevant, CanBeGiven=CanBeGiven"
+    }
+   ]
+  }
+ ]
+}

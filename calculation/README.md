@@ -23,6 +23,25 @@ and where they part. A verdict says what follows from which premises; it never s
 nothing here is a judgement on socialism or on markets. Mises writes of his own result that it "cannot, of course, be used as an argument either for or
 against socialism" (page 130). What happened after the debate is not used as an argument.
 
+## The map
+
+[MAP.md](MAP.md) draws the premises and conclusions below: where the texts part, one card per theorem, and what
+happens to each conclusion when one premise is set aside. A premise set aside is not assumed; it is not said to be
+false. The map gives no verdict on socialism, on markets or on the four authors. Its short labels, and the choice to
+count a premise that occurs in two theorems as one, are ours and are written in `map.tsv`: Lean has not checked them.
+
+Four things to know when reading it.
+
+- Point 1 is the disagreement between Mises and Lange. That a socialist order has no market prices for capital goods is not
+  disputed between them: the box names both and has a thin border.
+- Point 2 is not a disagreement between two authors, so it stands under a heading of its own. It sets a reading of ours, which Mises excludes, beside the static
+  state he allows, and shows why the limit he puts to his sentence matters.
+- The main argument of Mises (`KC1_no_calculation`) is in no point. Its premise speaks of a pricing mechanism, the one of
+  point 1 of market prices. Since the sense of the word price is what Lange disputes, we did not count the two as one.
+- Hayek's article (A0161) and the trials of Taylor and Lange (A0163) have cards and no point: no theorem here sets their
+  premises against those of another text. Lange wrote before that article and does not reply to it. That whoever fixes prices must be
+  able to have every relevant fact is a premise of ours, not of Hayek.
+
 ## How to read this page
 
 - `KC1` to `KC4`: the theorems of A0160, A0161, A0162 and A0163, in page order. F-numbers are sources. M, L and T with a number are pages of

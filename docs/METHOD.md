@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **15** (2026-12-23)
+Method guide version: **16** (2026-12-23)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -674,7 +674,10 @@ looks for tool names, file names, test labels and revision notes in the publishe
   side would accept as its own. Two rows share a box only when the analyst has read both comments and holds that they state the
   same premise. Lean then compares the form of the two statements (`tools/SameForm.lean`): a pair of different form gets two boxes,
   or the map says openly that the forms differ. The same form is no reason to join two premises: the meaning is still declared by
-  the analyst. A clash is drawn only from an INCONSISTENT theorem. A premise is "set aside", never "denied" or "off",
+  the analyst. A clash is drawn only from an INCONSISTENT theorem. The box names who holds the premise, which is not always who
+  wrote the text: a premise that two sides hold carries both tags in its comment, and a view that a text reports is given to its
+  holder, with the text it is read in. A clash inside one author, or with a reading of ours, is not shown as a disagreement
+  between two sides, and a map in which nobody is said to hold a premise draws no sides. A premise is "set aside", never "denied" or "off",
   and a state nobody asked about stays NOT STUDIED.
 - **Why.** A drawing is read faster than a page and trusted more. A line that no theorem supports, a colour for a side, or a
   shared box shown without saying who declared it, would be taken for something Lean proved.
@@ -727,7 +730,7 @@ looks for tool names, file names, test labels and revision notes in the publishe
   again, the sentences that stopped being true are corrected, and the date of reading is moved.
 - **Why.** A comparison ages on both sides. A reader who finds one stale line has no reason to trust the others.
 - **Example.** The map of a debate gets a link to its ADR in the row "Argument map", with the date and the
-  limit "two topics have a map so far".
+  limit "four topics have a map so far".
 - **Check.** Mechanical for the form: `tools/test_related.py` fails when an ADR has no link in the table, when the links,
   the projects in bold, the status or the date of a row and its twin differ, when a status is not one of the three words, or when a date is in the future. By hand, with the
   network: `tools/related.py --since-page` lists the projects to read again. That a sentence about another
@@ -783,3 +786,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 13 | 2026-12-23 | a reader could not see in one place where two sides part, nor what a conclusion loses without a premise | 4.12 | the theorems and the ablation report already hold the answer; a drawing must not look like a verdict or hide what was declared | pages already written need no map; one is added topic by topic |
 | 14 | 2026-12-23 | the comparison page listed as missing several things that had been built, and some projects had changed since they were read | 5.4 | what goes stale in silence needs a moment at which it is looked at, and a form that a program can check | it concerns no analysis page; the comparison page was rewritten by function |
 | 15 | 2026-12-23 | two premises counted as one were compared by eye only | 4.12 | Lean can compare the form of two statements, and a pair with a value in the place of a variable, or an opposite sign, looks alike to the eye; the meaning stays declared by us | a map already written needs its pages written again; they say that the form is not checked, until its repository adds `tools/same-form.tsv` |
+| 16 | 2026-12-23 | a map gave a premise held by both sides to one of them, called a reported view only "attributed", and showed a clash inside one author as two sides parting | 4.12 | a reader takes the name in the box for the holder, and the heading for a disagreement; a debate in which nobody is said to hold a premise has no sides to draw | a map already written needs its pages written again; its text changes where it has one of these cases |

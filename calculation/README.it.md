@@ -24,6 +24,27 @@ e dove le parti si dividono. Un verdetto dice che cosa segue da quali premesse; 
 nulla qui è un giudizio sul socialismo o sui mercati. Mises scrive del proprio risultato che "non può, naturalmente, essere usato come argomento né a favore né
 contro il socialismo" (pagina 130). Ciò che è accaduto dopo il dibattito non è usato come argomento.
 
+## La mappa
+
+[MAP.it.md](MAP.it.md) disegna le premesse e le conclusioni riportate sotto: dove i testi si separano, una scheda per ogni
+teorema, e che cosa accade a ogni conclusione quando una premessa è messa da parte. Una premessa messa da parte non è
+ammessa; non si dice che sia falsa. La mappa non dà alcun verdetto sul socialismo, sui mercati o sui quattro autori. Le
+etichette brevi, e la scelta di contare come una sola una premessa che compare in due teoremi, sono nostre e sono scritte in
+`map.tsv`: Lean non le ha verificate.
+
+Quattro cose da sapere per leggerla.
+
+- Il punto 1 è il disaccordo fra Mises e Lange. Che un ordinamento socialista non abbia prezzi di mercato per i beni capitali
+  non è in discussione fra loro: il riquadro li nomina entrambi e ha un bordo sottile.
+- Il punto 2 non è un disaccordo fra due autori, quindi sta sotto un titolo a parte. Mette una lettura nostra, che Mises esclude, accanto allo stato statico che
+  egli ammette, e mostra perché conta il limite che pone alla propria frase.
+- L'argomento principale di Mises (`KC1_no_calculation`) non compare in alcun punto. La sua premessa parla di un meccanismo dei
+  prezzi, quella del punto 1 di prezzi di mercato. Poiché Lange contesta proprio il senso della parola prezzo, non le abbiamo contate
+  come una sola.
+- L'articolo di Hayek (A0161) e i tentativi di Taylor e Lange (A0163) hanno schede e nessun punto: nessun teorema, qui, mette le
+  loro premesse a confronto con quelle di un altro testo. Lange scrisse prima di quell'articolo e non gli risponde. Che chi fissa
+  i prezzi debba poter avere ogni fatto rilevante è una premessa nostra, non di Hayek.
+
 ## Come leggere questa pagina
 
 - Da `KC1` a `KC4`: i teoremi di A0160, A0161, A0162 e A0163, nell'ordine della pagina. I numeri con la F sono fonti. M, L e T con un numero sono pagine di

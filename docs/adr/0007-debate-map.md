@@ -41,7 +41,16 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
    true, false, wrong and refuted appear only in the fixed sentence that says what a switch does not mean.
 8. **Who wrote the text is not always who holds the premise.** A court ruling reports the views of others. The holder is read
    from the tag in the Lean comment (`[Court's premise]`), a row `holder` of `map.tsv` gives the name shown in each language, and
-   a reconstructed premise that nobody is said to hold is shown as a reading of ours.
+   a reconstructed premise that nobody is said to hold is shown as a reading of ours. Two tags in one comment
+   (`[Lange's premise] [Mises's premise]`) say that both hold it: the box names both, and in a clash between them it is not
+   drawn as disputed. A premise that the record calls attributed is shown with its holder and the text it is read in
+   ("Mises 1920, as reported in Lange 1938"); a row `text` of `map.tsv` gives a text its short name.
+9. **A clash is not always a disagreement between two sides.** The sides part when no single holder holds all the premises of the
+   clash that have a holder. A clash inside one author, or between an author and a reading of ours, stands under a heading of its own.
+10. **A map may have no sides.** When no premise has a holder, the page says so: it lists the clashes, the switches and the cards,
+    and speaks of no side. One person can hold premises of both ends of a clash.
+11. **A source may be registered in the other repository**, the one that `elsewhere` in `repo.tsv` names. The page lists it with a
+    link to its page there. A source that the register says was not read is shown as named and not read, never as stating the premise.
 
 ## Limits
 

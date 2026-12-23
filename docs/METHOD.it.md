@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **15** (2026-12-23)
+Versione della guida al metodo: **16** (2026-12-23)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -733,7 +733,11 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
   che ciascuna parte accetterebbe come proprie. Due righe condividono un riquadro solo quando chi fa l'analisi ha letto i due
   commenti e ritiene che enuncino la stessa premessa. Poi Lean confronta la forma dei due enunciati (`tools/SameForm.lean`): una coppia di
   forma diversa ha due riquadri, oppure la mappa dice apertamente che le forme sono diverse. La stessa forma non è un motivo per
-  unire due premesse: il significato lo dichiara sempre chi fa l'analisi. Uno scontro è disegnato solo da un teorema INCONSISTENTE. Una premessa è
+  unire due premesse: il significato lo dichiara sempre chi fa l'analisi. Uno scontro è disegnato solo da un teorema INCONSISTENTE. Il riquadro nomina chi
+  sostiene la premessa, che non è sempre chi ha scritto il testo: una premessa sostenuta da due parti porta entrambi i nomi nel
+  commento, e una tesi riportata da un testo è attribuita a chi la sostiene, con il testo in cui si legge. Uno scontro dentro un solo
+  autore, o con una lettura nostra, non è mostrato come un disaccordo fra due parti, e una mappa in cui nessuna premessa è attribuita
+  a qualcuno non disegna parti. Una premessa è
   "messa da parte", mai "negata" o "spenta", e uno stato su cui nessuno ha posto la domanda resta NON STUDIATO.
 - **Perché.** Un disegno si legge più in fretta di una pagina e riceve più fiducia. Una linea che nessun teorema sostiene, un colore per
   una parte, o un riquadro condiviso senza dire chi lo ha dichiarato, passerebbero per cose dimostrate da Lean.
@@ -789,7 +793,7 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
   dopo l'ultima lettura, si correggono le frasi che non sono più vere e si aggiorna la data della lettura.
 - **Perché.** Un confronto invecchia da tutte e due le parti. Chi trova una riga superata non ha motivo di fidarsi delle altre.
 - **Esempio.** La mappa di un dibattito ha il collegamento alla sua ADR nella riga "Mappa degli argomenti", con la data e il
-  limite "finora hanno una mappa due temi".
+  limite "finora hanno una mappa quattro temi".
 - **Controllo.** Meccanico per la forma: `tools/test_related.py` fallisce quando un'ADR non ha un collegamento nella tabella, quando i collegamenti, i progetti in grassetto, lo stato o la data
   di una riga e della sua gemella non coincidono, quando lo stato non è una delle tre parole o quando una data è nel futuro. A mano, con la
   rete: `tools/related.py --since-page` elenca i progetti da rileggere. Che una frase su un altro progetto sia
@@ -846,3 +850,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 13 | 2026-12-23 | chi legge non poteva vedere in un solo posto dove due parti si separano, né che cosa perde una conclusione senza una premessa | 4.12 | i teoremi e il rapporto di ablazione contengono già la risposta; un disegno non deve sembrare un verdetto né nascondere ciò che è stato dichiarato | le pagine già scritte non hanno bisogno di una mappa; se ne aggiunge una tema per tema |
 | 14 | 2026-12-23 | la pagina di confronto dava per mancanti diverse cose già costruite, e alcuni progetti erano cambiati dopo la lettura | 5.4 | ciò che invecchia in silenzio ha bisogno di un momento in cui lo si guarda, e di una forma che un programma possa controllare | non riguarda le pagine di analisi; la pagina di confronto è stata riscritta per funzione |
 | 15 | 2026-12-23 | due premesse contate come una sola erano confrontate solo a occhio | 4.12 | Lean può confrontare la forma di due enunciati, e una coppia con un valore al posto di una variabile, o con il segno opposto, a occhio sembra uguale; il significato resta dichiarato da noi | di una mappa già scritta vanno riscritte le pagine; dicono che la forma non è verificata, finché il suo repository non aggiunge `tools/same-form.tsv` |
+| 16 | 2026-12-23 | una mappa dava a una sola parte una premessa sostenuta da entrambe, di una tesi riportata diceva solo che era attribuita, e mostrava uno scontro dentro un solo autore come due parti che si separano | 4.12 | chi legge prende il nome nel riquadro per chi sostiene la premessa, e il titolo per un disaccordo; un dibattito in cui nessuna premessa è attribuita a qualcuno non ha parti da disegnare | di una mappa già scritta vanno riscritte le pagine; il testo cambia dove c'è uno di questi casi |

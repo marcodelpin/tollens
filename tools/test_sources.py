@@ -150,6 +150,26 @@ class Reading(Base):
         self.assertRegex(line, r"^ferry: 14 premises of 2 theorems; not stated 4 ")
 
 
+class Named(Base):
+    def test_two_holders_of_one_premise(self):
+        register = {"F0001": "Mill 1859, On Liberty", "F0002": "Bentham 1789, An Introduction"}
+        both = ["Mill's premise", "Bentham's premise"]
+        self.assertEqual(sources.status(both, "", False, ["F0001", "F0002"], register), sources.STATED)
+        self.assertEqual(sources.status(both, "", False, ["F0001"], register), sources.ATTRIBUTED)
+
+    def test_a_source_of_the_other_repository_is_known(self):
+        self.change("ferry/snippets/A0001.lean", "as cited by F0002", "as cited by F0101")
+        self.fails("UNKNOWN SOURCE F0101")
+        os.makedirs(os.path.join(self.root, "other"))
+        keys = "\nid_floor\t0\nelsewhere\t{}\n"
+        self.write("repo.tsv", "name\tferry\nurl\thttps://github.com/x/ferry" + keys.format("other/ids.tsv"))
+        self.write("other/repo.tsv", "name\tother\nurl\thttps://github.com/x/other" + keys.format("-"))
+        self.write("other/ids.tsv", IDS.splitlines()[0] + "\nF0101\tsource\tclassics\tclassics/README.md\tA book\t\t\t\t\n")
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertNotIn("F0101", self.read("tools/sources.tsv"))
+        self.assertEqual(self.run_tool(), 0, self.out)
+
+
 class Page(Base):
     def test_rows_of_the_page_have_five_cells(self):
         text = sources.page_block(sources.premise_records(self.root, sources.Register(self.root), ["ferry"])[0], "en", "F0002")

@@ -259,6 +259,15 @@ class Planted(Base):
         for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
             self.assertIn(tool.TEXT[lang]["apart"], self.read(rel))
 
+    def test_a_fact_of_no_text_is_assumed_for_the_case(self):
+        text = self.read("tools/premises.tsv")
+        self.write("tools/premises.tsv", "".join(
+            re.sub(r"F\d{4}(,F\d{4})*", "", l.replace("Ambrosi's premise", "fact")) if "\trejected\t" in l else l
+            for l in text.splitlines(True)))
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn('rejected["ASSUMED FOR THE CASE, not a claim of ours<br/>', self.read(MADE[0]))
+        self.assertIn('rejected["AMMESSA PER IL CASO, non una nostra tesi<br/>', self.read(MADE[1]))
+
     def test_a_reconstruction_without_a_holder_is_ours(self):
         text = self.read("tools/premises.tsv")
         self.write("tools/premises.tsv", "".join(
@@ -544,6 +553,126 @@ class Sets(Base):
                 self.sets((names, "IDLE"))
                 self.assertEqual(self.run_tool(), 1)
                 self.assertIn("switch-report.tsv:2: Editorials.Demand.N4_nuclear_needed without " + ", ".join(names), self.out)
+
+
+class Holders(Base):
+    """who holds a premise, in whose text it is read, and which clashes set two sides apart"""
+
+    def tag(self, old, new, *theorems):
+        """write another tag for the premises of some theorems"""
+        lines = self.read("tools/premises.tsv").splitlines(True)
+        found = [i for i, l in enumerate(lines) if any(t in l for t in theorems) and old in l]
+        self.assertTrue(found, theorems)
+        for i in found:
+            lines[i] = lines[i].replace(old, new)
+        self.write("tools/premises.tsv", "".join(lines))
+
+    def page(self, rel=MADE[0]):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        return self.read(rel)
+
+    def test_a_premise_that_both_sides_hold_names_both_and_is_not_disputed(self):
+        self.tag("Ambrosi's premise", "Ambrosi's premise; Sola's premise", "N1_law_against_popular_will\tstands", "N1_readings_inconsistent\tstands")
+        text = self.page()
+        self.assertRegex(text, r'stands\["Ambrosi 2026, Sola 2026, [^\n]*:::plain')
+        self.assertNotRegex(text, r'stands\[[^\n]*:::disputed')
+        self.assertIn(tool.TEXT["en"]["thin"], text)
+        self.assertIn(tool.TEXT["it"]["thin"], self.read(MADE[1]))
+        self.assertIn("#F0176 #F0177", self.read(MADE[2]))
+        node = next(n for n in json.loads(self.read(MADE[3]))["topics"][0]["nodes"] if n["id"] == "stands")
+        self.assertEqual((node["sides"], node["disputed"]), (["F0176", "F0177"], False))
+
+    def test_one_holder_here_and_two_there_are_two_boxes(self):
+        self.tag("Ambrosi's premise", "Ambrosi's premise; Sola's premise", "N1_readings_inconsistent\tstands")
+        self.fails("TWO SIDES in one node, stands: F0176 and F0176, F0177")
+
+    def test_a_map_without_the_new_cases_keeps_its_words(self):
+        text = self.page()
+        for key in ("thin", "one_side", "no_sides", "legend_no_sides"):
+            self.assertNotIn(tool.TEXT["en"][key], text)
+        self.assertIn(tool.TEXT["en"]["card_head"], text)
+
+    def test_a_reported_premise_names_its_holder_and_the_text(self):
+        lines = self.read("tools/premises.tsv").splitlines(True)
+        for i, l in enumerate(lines):
+            if "\tstands\t" in l and ("N1_law_against" in l or "N1_readings" in l):
+                c = l.split("\t")
+                c[4], c[5], c[6], c[7] = "Minister's premise", "attributed by one source to another", "", "F0176"
+                lines[i] = "\t".join(c)
+        self.write("tools/premises.tsv", "".join(lines))
+        self.write(MAP, self.read(MAP) + "Minister\t-\tholder\tThe minister\tIl ministro\nSola\t-\tholder\tSola 2026\tSola 2026\n"
+                   "Ambrosi\t-\tholder\tAmbrosi 2026\tAmbrosi 2026\nF0176\t-\ttext\tAmbrosi's editorial\tL'editoriale di Ambrosi\n")
+        text = self.page()
+        self.assertIn('stands["The minister, as reported in Ambrosi\'s editorial<br/>', text)
+        self.assertIn('stands["Il ministro, come riportato in L\'editoriale di Ambrosi<br/>', self.read(MADE[1]))
+        self.assertNotRegex(text, r'stands\[[^\n]*ATTRIBUTED')
+
+    def test_the_name_of_a_text_that_no_premise_names(self):
+        self.write(MAP, self.read(MAP) + "F0999\t-\ttext\tA book\tUn libro\n")
+        self.fails("BAD TEXT F0999: no premise of the map names it")
+
+    def test_a_clash_inside_one_author_is_not_where_the_sides_part(self):
+        self.tag("Sola's premise", "Ambrosi's premise", "N1_readings_inconsistent\t", "N1_reply_not_against")
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            t, text = tool.TEXT[lang], self.page(rel)
+            part, other = text.split(t["one_side"].split("\n")[0])
+            self.assertIn(t["part"], part)
+            self.assertIn("subgraph point_2", part)
+            self.assertNotIn("subgraph point_1", part)
+            self.assertNotIn('id="point-1"', part)
+            self.assertIn("subgraph point_1", other)
+            self.assertIn('id="point-1"', other)
+            self.assertRegex(other, r'fear\[[^\n]*:::plain')
+            self.assertNotIn(t["card_head"], text)
+            self.assertIn(t["card_head_points"], text)
+
+    def test_a_clash_with_a_reading_of_ours_is_not_where_the_sides_part(self):
+        self.tag("Sola's premise", "moral premise", "N1_readings_inconsistent\t", "N1_reply_not_against")
+        part, other = self.page().split(tool.TEXT["en"]["one_side"].split("\n")[0])
+        self.assertNotIn("subgraph point_1", part)
+        self.assertIn("subgraph point_1", other)
+
+    def test_a_map_without_sides_says_so(self):
+        text = self.read("tools/premises.tsv")
+        text = re.sub(r"(?:Ambrosi|Sola)'s premise", "moral premise", text).replace("comparison premise", "premise")
+        self.write("tools/premises.tsv", text)
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            t, page = tool.TEXT[lang], self.page(rel)
+            for key in ("cannot_part", "no_sides", "legend_no_sides", "card_head_points"):
+                self.assertIn(t[key], page)
+            for key in ("part", "legend", "card_head", "limits_text"):
+                self.assertNotIn(t[key], page)
+            self.assertIn(t["lead_no_sides"].format("README.md" if lang == "en" else "README.it.md"), page)
+            self.assertNotRegex(page, r"From the premises of|Dalle premesse di|sides part|parti si separano|side is right|parte abbia ragione")
+            self.assertEqual(len(re.findall(r'id="point-\d"', page)), 3)
+
+    def test_a_source_named_and_not_read(self):
+        lines = self.read("tools/premises.tsv").splitlines(True)
+        for i, l in enumerate(lines):
+            if "\tstands\t" in l and ("N1_law_against" in l or "N1_readings" in l):
+                c = l.split("\t")
+                c[5], c[6], c[7] = "not stated", "", "F0176"
+                lines[i] = "\t".join(c)
+        self.write("tools/premises.tsv", "".join(lines))
+        self.assertIn('stands["Ambrosi 2026, SOURCE NAMED, NOT READ FOR THIS PAGE<br/>', self.page())
+        self.assertIn("FONTE INDICATA, NON LETTA PER QUESTA PAGINA", self.read(MADE[1]))
+        self.assertIn("#source-not-read", self.read(MADE[2]))
+
+    def test_a_source_of_the_other_repository_is_named_with_its_link(self):
+        self.change("repo.tsv", "elsewhere\t-", "elsewhere\tother/ids.tsv")
+        os.makedirs(os.path.join(self.root, "other"))
+        head = self.read("ids.tsv").splitlines()[0]
+        self.write("other/repo.tsv", "name\ttollens\nurl\thttps://github.com/marcodelpin/tollens\nid_floor\t0\nelsewhere\t-\nexample_source\t-\n")
+        self.write("other/ids.tsv", head + "\nF0101\tsource\tclassics\tclassics/README.md\thttps://example.org/entry\t\t\t\t\n")
+        lines = self.read("tools/premises.tsv").splitlines(True)
+        i = next(i for i, l in enumerate(lines) if "\tdates\t" in l and "N2_delay_too_long" in l)
+        c = lines[i].split("\t")
+        c[7] = "F0101"
+        lines[i] = "\t".join(c)
+        self.write("tools/premises.tsv", "".join(lines))
+        self.write(MAP, self.read(MAP) + "F0101\t-\ttext\tThe entry\tLa voce\n")
+        self.assertIn("**F0101** The entry, https://example.org/entry ([tollens](https://github.com/marcodelpin/tollens/blob/main/classics/README.md))",
+                      self.page())
 
 
 class NoMap(Base):

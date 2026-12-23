@@ -1,0 +1,126 @@
+===
+title: "The map: calculation"
+subTitle: "A view. Argdown checks nothing here; each argument names the Lean theorem that does."
+===
+
+// #reconstructed: not written in the text. #added: in none of the texts, added to compare them.
+// declared: true marks what a person declared and Lean did not check (one box in several theorems).
+// Of a box in several theorems Lean checked the form alone, not the meaning: tools/same-form.tsv.
+
+[commonOwnership]: In a socialist order the means of production are not privately owned. #F0195 #definition
+[exchangeNeedsOwners]: Production-goods can be exchanged only where the means of production are privately owned. #F0195 #stated
+[noMarketNoPricing]: Where there is no free market, for us that of production-goods, there is no pricing mechanism. #F0195 #stated
+[noPricingNoCalc]: Without a pricing mechanism there is no economic calculation. #F0195 #stated
+[noCalcNoEconomy]: Where the data change, without economic calculation there is no rational economy. #F0195 #stated
+[noCalculation]: No socialist order can calculate or, where the data change, have a rational economy.
+[calcNeedsIndex]: Calculation needs an index of the terms on which alternatives are offered. #F0197 #stated
+[onlyMarketIndex]: An index of the alternatives exists only where there are market prices. Lange rejects this. #F0195 #reported
+[noMarketPrice]: A socialist order has no market prices for capital goods. #F0197 #F0195 #stated {declared: true}
+[noCalculationWide]: Mises's conclusion, with price in the wide sense: no socialist order can calculate.
+[threeData]: Given preferences, the terms of the alternatives and resources, the problem of choice is soluble. #F0197 #stated
+[termsFromRest]: Given preferences, resources and production functions, the terms of the alternatives are given: in part ours. #F0197 #stated
+[sameData]: Preferences and resources are given in a socialist economy at least as much as in a capitalist one. #F0197 #stated
+[sameTechnique]: Socialist administrators know the production functions as much, or as little, as capitalist entrepreneurs. #F0197 #stated
+[capitalistCase]: In a capitalist economy preferences, resources and production functions are given. Lange does not state this. #F0197 #reconstructed
+[solubleSocialist]: In a socialist economy the problem of choice is soluble, if the data are given in a capitalist one.
+[noMarketPriceNoCalc]: Without market prices there is no calculation. #F0195 #stated
+[indexGiven]: A socialist order has an index of alternatives. #F0197 #stated
+[indexEnough]: Where the index is given there is calculation, if preferences and resources are given too. #F0197 #reconstructed
+[orderSocialist]: The order in question is socialist. #definition
+[everyOrder]: In every order, the static one included, no calculation means no economy. Mises excludes this reading. #F0195 #reconstructed
+[staticCase]: A static socialist order, rational without calculating, is conceivable, though impossible in real life. #F0195 #stated
+[dispersed]: For every mind there is a relevant fact that cannot be given to it. #Hayek #stated {declared: true}
+[onlyIfAll]: A mind can work out the answer from the facts only if all the relevant facts can be given to it. #Hayek #stated
+[noSingleMind]: No single mind can work out the best use of resources from the facts.
+[settingNeedsAll]: Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this. #F0196 #F0197 #reconstructed
+[noBoard]: With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply.
+[highSurplus]: A valuation above the right one leaves a surplus of the factor. #F0198 #stated
+[lowDeficit]: A valuation below the right one leaves a deficit of the factor. #F0198 #stated
+[noSign]: The case considered: at the end of the period there is neither a surplus nor a deficit. #F0198 #fact
+[rightValue]: When neither a surplus nor a deficit appears, the valuation is the right one.
+[highSurplusEach]: At every trial, a valuation above the right one leaves a surplus. #F0198 #stated
+[lowDeficitEach]: At every trial, a valuation below the right one leaves a deficit. #F0198 #stated
+[lowerAfter]: After a surplus the valuation is lowered, and that the step is one unit is ours. #F0198 #stated
+[raiseAfter]: After a deficit the valuation is raised, and that the step is one unit is ours. #F0198 #stated
+[still]: The right valuation stays the same during the trials. Neither Taylor nor Lange states this. #F0198 #F0197 #reconstructed
+[someTrial]: If the right valuation stays where it is, some trial reaches it.
+
+<KC1_no_calculation>: No socialist order can calculate or, where the data change, have a rational economy. {row: "A0160", verdict: "VALID", lean: "Calculation.Debate.KC1_no_calculation"}
+
+(1) [commonOwnership]
+(2) [exchangeNeedsOwners]
+(3) [noMarketNoPricing]
+(4) [noPricingNoCalc]
+(5) [noCalcNoEconomy]
+----
+(6) [noCalculation]
+
+<KC3_only_market_index>: Mises's conclusion, with price in the wide sense: no socialist order can calculate. {row: "A0162", verdict: "VALID", lean: "Calculation.Debate.KC3_only_market_index"}
+
+(1) [calcNeedsIndex]
+(2) [onlyMarketIndex]
+(3) [noMarketPrice]
+----
+(4) [noCalculationWide]
+
+<KC3_soluble_as_in_capitalism>: In a socialist economy the problem of choice is soluble, if the data are given in a capitalist one. {row: "A0162", verdict: "VALID", lean: "Calculation.Debate.KC3_soluble_as_in_capitalism"}
+
+(1) [threeData]
+(2) [termsFromRest]
+(3) [sameData]
+(4) [sameTechnique]
+(5) [capitalistCase]
+----
+(6) [solubleSocialist]
+
+<KC3_both_sides>: Cannot all hold: Whether calculation needs market prices or an index of alternatives {row: "A0162", verdict: "INCONSISTENT", lean: "Calculation.Debate.KC3_both_sides"}
+
+(1) [noMarketPriceNoCalc]
+(2) [noMarketPrice]
+(3) [indexGiven]
+(4) [indexEnough]
+(5) [orderSocialist]
+----
+(6) [clashIndex]: The 5 statements above cannot all hold.
+
+<KC1_static_state>: Cannot all hold: Mises's sentence on calculation, read without the limit he sets, and the static state {row: "A0160", verdict: "INCONSISTENT", lean: "Calculation.Debate.KC1_static_state"}
+
+(1) [everyOrder]
+(2) [staticCase]
+----
+(3) [clashStatic]: The 2 statements above cannot all hold.
+
+[everyOrder]
+  >< [staticCase]
+
+<KC2_no_single_mind>: No single mind can work out the best use of resources from the facts. {row: "A0161", verdict: "VALID", lean: "Calculation.Debate.KC2_no_single_mind"}
+
+(1) [dispersed]
+(2) [onlyIfAll]
+----
+(3) [noSingleMind]
+
+<KC2_no_board_with_holding>: With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply. {row: "A0161", verdict: "VALID", lean: "Calculation.Debate.KC2_no_board_with_holding"}
+
+(1) [dispersed]
+(2) [settingNeedsAll]
+----
+(3) [noBoard]
+
+<KC4_stop_at_the_right_value>: When neither a surplus nor a deficit appears, the valuation is the right one. {row: "A0163", verdict: "VALID", lean: "Calculation.Debate.KC4_stop_at_the_right_value"}
+
+(1) [highSurplus]
+(2) [lowDeficit]
+(3) [noSign]
+----
+(4) [rightValue]
+
+<KC4_trials_arrive>: If the right valuation stays where it is, some trial reaches it. {row: "A0163", verdict: "VALID", lean: "Calculation.Debate.KC4_trials_arrive", notStudied: ["tooHigh", "tooLow", "lower", "raise"]}
+
+(1) [highSurplusEach]
+(2) [lowDeficitEach]
+(3) [lowerAfter]
+(4) [raiseAfter]
+(5) [still]
+----
+(6) [someTrial]

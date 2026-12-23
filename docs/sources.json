@@ -4116,7 +4116,7 @@
    "topic": "calculation",
    "theorem": "Calculation.Debate.KC3_both_sides",
    "premise": "noMarketPrice",
-   "tag": "Lange's premise",
+   "tag": "Lange's premise; Mises's premise",
    "status": "stated by the source",
    "reconstructed": "",
    "sources": [
@@ -4215,7 +4215,7 @@
    "topic": "calculation",
    "theorem": "Calculation.Debate.KC3_only_market_index",
    "premise": "noMarketPrice",
-   "tag": "Lange's premise",
+   "tag": "Lange's premise; Mises's premise",
    "status": "stated by the source",
    "reconstructed": "",
    "sources": [

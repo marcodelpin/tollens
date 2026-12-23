@@ -46,7 +46,18 @@ argomenti sembra dimostrato uguale.
    mettere da parte una premessa.
 8. **Chi ha scritto il testo non è sempre chi sostiene la premessa.** Una sentenza riferisce le tesi di altri. Chi la sostiene si
    legge nell'etichetta del commento Lean (`[Court's premise]`), una riga `holder` di `map.tsv` dà il nome mostrato in ciascuna
-   lingua, e una premessa ricostruita che non risulta sostenuta da nessuno è mostrata come una lettura nostra.
+   lingua, e una premessa ricostruita che non risulta sostenuta da nessuno è mostrata come una lettura nostra. Due etichette in un
+   commento (`[Lange's premise] [Mises's premise]`) dicono che la sostengono entrambi: il riquadro li nomina tutti e due, e in uno
+   scontro fra loro non è disegnato come conteso. Una premessa che il registro dà come attribuita è mostrata con chi la sostiene e con
+   il testo in cui si legge ("Mises 1920, come riportato in Lange 1938"); una riga `text` di `map.tsv` dà a un testo il suo nome breve.
+9. **Uno scontro non è sempre un disaccordo fra due parti.** Le parti si separano quando nessuno, da solo, sostiene tutte le premesse
+   dello scontro che sono attribuite a qualcuno. Uno scontro dentro un solo autore, o fra un autore e una lettura nostra, sta sotto un
+   titolo a parte.
+10. **Una mappa può non avere parti.** Quando nessuna premessa è attribuita a qualcuno, la pagina lo dice: elenca gli scontri, le
+    premesse messe da parte e le schede, e non parla di parti. Una stessa persona può sostenere premesse ai due capi di uno scontro.
+11. **Una fonte può essere registrata nell'altro repository**, quello che `elsewhere` in `repo.tsv` nomina. La pagina la elenca con un
+    link alla sua pagina di là. Una fonte che il registro dà come non letta è mostrata come indicata e non letta, mai come se
+    affermasse la premessa.
 
 ## Limiti
 

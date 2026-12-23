@@ -22,7 +22,7 @@ inductive Order where
 -- KC3_only_market_index (VALID). One line per hypothesis, what it means:
 --   needsIndex [Lange's premise]: calculation needs an index of the terms on which alternatives are offered (Lange 1938, pages 60-61, F0197: "It is only in the latter sense that" prices "are indispensable for the allocation of resources")
 --   onlyMarket [Mises's premise, as Lange reports it]: such an index exists only where there are market prices (Lange 1938, pages 61-62, F0197); Lange rejects it. Mises's own words: "as soon as one gives up the conception of a freely established monetary price for goods of a higher order, rational production becomes completely impossible" (Mises 1920, page 104, F0195); he grants a valuation without a market, but in no common unit (pages 107-108)
---   noMarketPrice [Lange's premise]: a socialist order has no prices of capital goods "in the sense of exchange ratios on a market" (page 61, F0197); Mises holds it too (page 112, F0195)
+--   noMarketPrice [Lange's premise] [Mises's premise]: a socialist order has no prices of capital goods "in the sense of exchange ratios on a market" (page 61, F0197); Mises holds it too (page 112, F0195)
 /-- A0162 (VALID) Mises's conclusion with price in the wide sense: it needs the premise that only a market
     gives an index of alternatives. -/
 theorem KC3_only_market_index {Economy : Type} (Socialist MarketPrice Index Calculates : Economy -> Prop)
@@ -116,7 +116,7 @@ theorem KC3_only_market_index_model :
 
 -- KC3_both_sides (INCONSISTENT). One line per hypothesis, what it means:
 --   noPricing [Mises's premise]: without market prices there is no calculation (Mises 1920, page 111, F0195)
---   noMarketPrice [Lange's premise]: as in KC3_only_market_index (Lange 1938, page 61, F0197); Mises holds it too (page 112, F0195)
+--   noMarketPrice [Lange's premise] [Mises's premise]: as in KC3_only_market_index (Lange 1938, page 61, F0197); Mises holds it too (page 112, F0195)
 --   indexGiven [Lange's premise]: a socialist order has an index of alternatives (page 61, F0197: "they are also given in a socialist economy")
 --   indexEnough [Lange's premise]: where the index is given there is calculation; RECONSTRUCTED from "Those three data being given, the problem of choice is soluble" (page 60, F0197), the other two data taken as given
 --   socialist [definition]: the order in question is socialist

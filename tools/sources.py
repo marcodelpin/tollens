@@ -31,7 +31,8 @@ Status, by the first rule that applies:
     tag "definition"                                        definition
     every source named was not read, says ids.tsv           not stated
     "as cited by", "as X reports", "quoted by", or the
-      holder in the tag is the author of no source named    attributed by one source to another
+      holder in the tag, or one of two, is the author of
+      no source named                                       attributed by one source to another
     a fact, no source named, or "no source given"           fact without a source
     a fact                                                  fact with a source
     any other tag, with a source                            stated by the source
@@ -40,7 +41,9 @@ RECONSTRUCTED anywhere else in the words marks the premise "in part"; "as in OTH
 mark from the premise of the same name. The passage is what stands beside the id in its brackets; the other
 places a comment names stay in the comment. ADR 0005 gives the reasons.
 
-Problems, one line each with file:line: UNKNOWN SOURCE (an id that ids.tsv does not have), NO RECORD, CHANGED,
+A comment may name a source of the repository that `elsewhere` in repo.tsv names; its record is kept there.
+
+Problems, one line each with file:line: UNKNOWN SOURCE (an id that no register has), NO RECORD, CHANGED,
 DUPLICATE, NO PREMISE (a record of nothing), NO SUCH PREMISE (a comment that names none), NO THEOREM, NOT IN THE
 REPOSITORY, EXTERNAL ID, BAD LINE, STALE. With no covered topic and no record the tool says so and exits 0.
 """
@@ -51,6 +54,7 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ids  # noqa: E402
 import topics as config  # noqa: E402
 
 PREMISES, SOURCES, EXPORT = "tools/premises.tsv", "tools/sources.tsv", "docs/sources.json"
@@ -205,10 +209,10 @@ def status(tags, words, whole, sources, register):
         return DEFINITION
     if sources and all(UNREAD.search(register.get(f, "")) for f in sources):
         return NOT_STATED
-    holder = next((h.group(1) for t in tags for h in [HOLDER.search(t)] if h), None)
-    word = HOLDER_WORD.get(holder, holder)
+    holders = [HOLDER_WORD.get(h.group(1), h.group(1)) for t in tags for h in HOLDER.finditer(t)]
     if sources and (SECOND_HAND.search(" ".join(tags) + " " + words) or
-                    word and not any(re.search(r"\b%s\b" % re.escape(word), register.get(f, "").split(",")[0]) for f in sources)):
+                    any(not any(re.search(r"\b%s\b" % re.escape(word), register.get(f, "").split(",")[0]) for f in sources)
+                        for word in holders)):
         return ATTRIBUTED
     if any(re.match(r"fact\b|EMPIRICAL", t) for t in tags):
         return FACT if sources and "no source given" not in words else BARE_FACT
@@ -242,9 +246,9 @@ def premise_records(root, register, covered):
         for name in names + [n for n in said if n not in names and not re.fullmatch(r"[\w']+", n)]:
             line, tags, words = said.get(name, (None, [], ""))
             plain = unquoted(words)
-            ids = list(dict.fromkeys(ID.findall(" ".join(tags) + " " + plain)))
-            for f in ids:
-                if f not in register:
+            named = list(dict.fromkeys(ID.findall(" ".join(tags) + " " + plain)))
+            for f in named:
+                if f not in register and f not in register.elsewhere:
                     problems.append(f"{rel}:{line}: UNKNOWN SOURCE {f} in the comment of {name}")
             whole = bool(re.search(r"(?:^|; )(?:RECONSTRUCTED\b|a reconstruction\b)", plain))
             chain, seen = plain, {theorem}
@@ -259,9 +263,9 @@ def premise_records(root, register, covered):
             at = passages(" ".join(tags) + ": " + unquoted(words))
             records.append(dict(zip(PREMISE_HEADER, [
                 aid, topic, theorem, name, "; ".join(tags),
-                status(tags, plain, whole, ids, register) if line else NOT_STATED,
+                status(tags, plain, whole, named, {**register.elsewhere, **register}) if line else NOT_STATED,
                 "whole" if whole else "in part" if "RECONSTRUCTED" in plain else "",
-                ",".join(ids), " | ".join(f"{f}: {'; '.join(p)}" for f, p in at.items() if p), words])))
+                ",".join(named), " | ".join(f"{f}: {'; '.join(p)}" for f, p in at.items() if p), words])))
             where[(aid, theorem, name)] = f"{rel}:{line}" if line else rel
     return records, where, problems
 
@@ -298,6 +302,10 @@ class Register(dict):
             if r and r["kind"] == "source":
                 self[r["id"]] = r["title"]
                 self.paths.add(r["path"])
+        # the sources of the repository that repo.tsv names: a comment may cite them, and their record is kept there
+        name = config.repo(root)["elsewhere"] if os.path.exists(os.path.join(root, "repo.tsv")) else None
+        there = name and os.path.exists(os.path.join(root, name))
+        self.elsewhere = {r["id"]: r["title"] for r in ids.read_elsewhere(root)[1] if r["kind"] == "source"} if there else {}
 
 
 def generated_fields(fid, title, entry):
@@ -481,7 +489,7 @@ def main(argv, covered=None):
     register = Register(root)
     premises, where, problems = premise_records(root, register, covered)
     if question:
-        if fid and fid not in register:
+        if fid and fid not in register and fid not in register.elsewhere:
             print(f"{fid} is not a source of ids.tsv")
             return 2
         rest, ours = resting_on(premises, fid) if fid else (without_source(premises), [])
