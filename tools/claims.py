@@ -26,8 +26,9 @@ Commands:
         nor in the library is an unknown name and fails. The snippet header must match the row:
         `Check:` names the snippet's own path; every verdict cell holds a verdict keyword (VALID,
         INVALID, INCONSISTENT, CONSISTENT, CONDITIONAL, or the Italian form), the Italian cell the
-        same keywords as the English one; the header `Verdict:` equals the abortion verdict cell
-        (a verdict-only column), and names the same keywords as the cell in the other tables.
+        same keywords as the English one; the header `Verdict:` equals the verdict cell where
+        topics.tsv calls the table `positions` (a verdict-only column), and names the same
+        keywords as the cell in the other tables.
         Exit 1 on any problem.
 
     python3 tools/claims.py coverage
@@ -37,9 +38,9 @@ Commands:
     python3 tools/claims.py copies-prepare <workdir>
         For every snippet, write <workdir>/<id>.lean = the snippet unchanged, followed by
         `set_option pp.all true` and one `#check @N` (theorems) or `#print N` (definitions,
-        structures, inductives) per declaration it makes; write <workdir>/Library.lean = `import
-        Proofs` followed by the same commands for all declarations. Line numbers of the snippet are
-        unchanged (the commands are appended).
+        structures, inductives) per declaration it makes; write <workdir>/Library.lean = the
+        import of the library that topics.tsv names (`import Proofs`) followed by the same commands
+        for all declarations. Line numbers of the snippet are unchanged (the commands are appended).
 
     python3 tools/claims.py copies-compare <workdir>
         Read <workdir>/<id>.out (the output of `lean --json <workdir>/<id>.lean`) and
@@ -79,30 +80,41 @@ Why elaborated statements and not the source text: the snippets inline the Core 
 use and are reformatted; what must be equal is what Lean understood, and pp.all prints exactly that.
 Proof terms of theorems are not compared: a proof may legitimately differ (the theorem is re-proved
 by `lean` itself in the snippet), the claim is about the statement.
+
+The topics, their pages and the library come from topics.tsv (tools/topics.py) of the repository the
+tool is run from. Where that repository has the engine only as a Lake dependency, the shared
+definitions under .lake/packages/tollens/Proofs/Core belong to its library too.
 """
 import json
 import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOPICS = ["abortion", "classics", "economics", "social-choice", "vagueness", "end-of-life", "free-will", "rulings", "animal-ethics", "editorials", "is-ought", "personal-identity", "knowledge", "calculation"]
-TABLE_PAGES = {
-    "abortion": ["abortion/POSITIONS.md", "abortion/POSITIONS.it.md"],
-    "classics": ["classics/README.md", "classics/README.it.md"],
-    "economics": ["economics/README.md", "economics/README.it.md"],
-    "social-choice": ["social-choice/README.md", "social-choice/README.it.md"],
-    "vagueness": ["vagueness/README.md", "vagueness/README.it.md"],
-    "end-of-life": ["end-of-life/README.md", "end-of-life/README.it.md"],
-    "free-will": ["free-will/README.md", "free-will/README.it.md"],
-    "rulings": ["rulings/README.md", "rulings/README.it.md"],
-    "animal-ethics": ["animal-ethics/README.md", "animal-ethics/README.it.md"],
-    "editorials": ["editorials/README.md", "editorials/README.it.md"],
-    "is-ought": ["is-ought/README.md", "is-ought/README.it.md"],
-    "personal-identity": ["personal-identity/README.md", "personal-identity/README.it.md"],
-    "knowledge": ["knowledge/README.md", "knowledge/README.it.md"],
-    "calculation": ["calculation/README.md", "calculation/README.it.md"],
-}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import topics as config  # noqa: E402  (topics.tsv: the topics, their pages, the library)
+
+# where a repository that has the engine as a Lake dependency finds the shared definitions
+ENGINE_CORE = os.path.join(".lake", "packages", "tollens", "Proofs", config.CORE)
+
+
+def configure(root):
+    """Read the topics of the repository at root; every command works on it."""
+    global ROOT, TOPICS, TABLE_PAGES, POSITIONS, LIBRARY
+    rows = config.load(root)
+    ROOT = root
+    TOPICS = [r["topic"] for r in rows]
+    TABLE_PAGES = {r["topic"]: [r["page_en"], r["page_it"]] for r in rows}
+    # topics whose table has a Theorems column and a verdict-only column
+    POSITIONS = {r["topic"] for r in rows if r["table"] == "positions"}
+    LIBRARY = rows[0]["lean"].split("/")[0]
+    _OTHER.clear()
+
+
+_OTHER = {}  # id -> names declared in its snippet (see other_full)
+try:
+    configure(config.find_root())
+except config.ConfigError as e:
+    sys.exit(f"claims.py: {e}")
 ROW_RE = re.compile(r"^\|\s*(A\d{4})\s*(?:\((?:was|era)\s+([A-Z]+\d+)\))?\s*\|")
 DECL_RE = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|private|protected)\s+)*"
@@ -199,19 +211,18 @@ def declarations(text):
 
 
 def library_names():
-    """Short (last component) and full names declared under Proofs/."""
+    """Short (last component) and full names declared in the library of the repository, and in the
+    shared definitions of the engine where it is a dependency."""
     short, full = set(), set()
-    for dirpath, _, files in os.walk(os.path.join(ROOT, "Proofs")):
-        for f in files:
-            if f.endswith(".lean"):
-                rel = os.path.relpath(os.path.join(dirpath, f), ROOT)
-                for _, name in declarations(read(rel)):
-                    full.add(name)
-                    short.add(name.split(".")[-1])
+    for top in (LIBRARY, ENGINE_CORE):
+        for dirpath, _, files in os.walk(os.path.join(ROOT, top)):
+            for f in files:
+                if f.endswith(".lean"):
+                    rel = os.path.relpath(os.path.join(dirpath, f), ROOT)
+                    for _, name in declarations(read(rel)):
+                        full.add(name)
+                        short.add(name.split(".")[-1])
     return short, full
-
-
-_OTHER = {}
 
 
 def other_full(aid, args):
@@ -313,8 +324,8 @@ def resolves(name, fulls):
     """True if name (a short or qualified name, or a code such as DR8 standing for `DR8_...`) names
     one of the fully qualified declarations fulls: the last component matches, and the qualifier,
     if any, is the run of namespaces directly above it, so that the name is a contiguous suffix of
-    the declared one (`Arguments.C3` and `Abortion.Arguments.C3` for
-    `Abortion.Arguments.C3_viability_vs_intrinsic_status`; `Abortion.C3`, which skips a namespace,
+    the declared one (`Arguments.C3` and `Topic.Arguments.C3` for
+    `Topic.Arguments.C3_viability_vs_intrinsic_status`; `Topic.C3`, which skips a namespace,
     and `TypoNamespace.C3` name nothing)."""
     parts = name.split(".")
     qual, last = parts[:-1], parts[-1]
@@ -429,7 +440,7 @@ def snippet_header(text):
 def header_problems(page, ln, aid, snip, text, cell, exact):
     """Problems of the snippet header against the row that cites it. The `Check:` path must be the
     snippet's own path. Where the verdict column holds only the verdict (a table with a Theorems
-    column: the abortion positions) the header `Verdict:` must equal the cell; where the cell also
+    column: `positions` in topics.tsv) the header `Verdict:` must equal the cell; where the cell also
     carries the theorem names and the explanation (the other tables) the header is a summary and
     must name the same verdict keywords as the cell."""
     out = []
@@ -479,12 +490,12 @@ def cmd_rows():
                     continue
                 if kind == "header":
                     id_table, theorems_col, verdict_col = table_header(item)
-                    if topic != "abortion":
+                    if topic not in POSITIONS:
                         theorems_col = None
                     if id_table and verdict_col is None:
                         problems.append(f"{page}:{ln}: argument table with no verdict column "
                                         f"(Verdict / Our verdict / Verdetto): {' | '.join(item)[:80]}")
-                    if id_table and topic == "abortion" and theorems_col is None:
+                    if id_table and topic in POSITIONS and theorems_col is None:
                         problems.append(f"{page}:{ln}: positions table with no Theorems column: "
                                         f"{' | '.join(item)[:80]}")
                     continue
@@ -656,7 +667,7 @@ def cmd_coverage():
         for kind, ln, item in markdown_tables(read(pages[0]).splitlines()):
             if kind == "header":
                 _, theorems_col, verdict_col = table_header(item)
-                if topic != "abortion":
+                if topic not in POSITIONS:
                     theorems_col = None
                 continue
             if kind != "row":
@@ -706,7 +717,7 @@ def probe(kind, name):
 
 def cmd_copies_prepare(work):
     os.makedirs(work, exist_ok=True)
-    lib_lines = ["import Proofs", "set_option pp.all true"]
+    lib_lines = ["import " + LIBRARY, "set_option pp.all true"]
     seen = set()
     for aid, p in snippet_files():
         text = read(p)

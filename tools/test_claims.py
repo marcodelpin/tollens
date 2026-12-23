@@ -7,6 +7,7 @@ JSON-to-text conversion, statement normalisation and the control comparison."""
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,12 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import claims  # noqa: E402
+
+
+TOPICS_HEADER = ("topic\tlean\tpage_en\tpage_it\theading\tnoun\ttable\tlaws\tpairs\tcalibration\t"
+                 "quotes\tsources\n")
+POSITIONS = "stances\tProofs/Stances\tstances/POSITIONS.md\tstances/POSITIONS.it.md\t-\titems\tpositions\t-\tno\tsection\tno\tno\n"
+STANDARD = "plain\tProofs/Plain\tplain/README.md\tplain/README.it.md\t-\titems\tstandard\t-\tno\tsection\tno\tno\n"
 
 
 def msg(line, sev, data, col=0):
@@ -151,9 +158,9 @@ class Controls(unittest.TestCase):
 
 
 class StrictRows(unittest.TestCase):
-    """`rows` on a miniature tree: one abortion table, one snippet, one library file. Each case
+    """`rows` on a miniature tree: one positions table, one snippet, one library file. Each case
     breaks one row in a way that must make `rows` fail (and so ALL VERIFIED impossible)."""
-    HEADER = "/-\n  A0001 (was L1) - A position\n  Verdict: VALID\n\n  Check: `lean abortion/snippets/A0001.lean`\n-/\n"
+    HEADER = "/-\n  A0001 (was L1) - A position\n  Verdict: VALID\n\n  Check: `lean stances/snippets/A0001.lean`\n-/\n"
     SNIPPET = HEADER + "theorem X1_holds (kills : True) : True := kills\n"
     LIBRARY = "theorem X1_holds : True := trivial\ntheorem ME1_feticide : True := trivial\n"
     HEAD = ["| # | Position | Verdict | Theorems | Price or condition |", "|---|---|---|---|---|"]
@@ -161,24 +168,23 @@ class StrictRows(unittest.TestCase):
 
     def run_rows(self, rows, snippet=None, rows_it=None, head=None):
         with tempfile.TemporaryDirectory() as d:
-            os.makedirs(os.path.join(d, "abortion", "snippets"))
+            os.makedirs(os.path.join(d, "stances", "snippets"))
             os.makedirs(os.path.join(d, "Proofs"))
             files = {
+                "topics.tsv": TOPICS_HEADER + POSITIONS,
                 "ids.tsv": "id\tkind\tthemes\tpath\ttitle\talias\n"
-                           "A0001\targument\tabortion\tabortion/snippets/A0001.lean\tA position\tL1\n",
-                "abortion/snippets/A0001.lean": snippet or self.SNIPPET,
+                           "A0001\targument\tstances\tstances/snippets/A0001.lean\tA position\tL1\n",
+                "stances/snippets/A0001.lean": snippet or self.SNIPPET,
                 "Proofs/Lib.lean": self.LIBRARY,
             }
-            for page, body in (("abortion/POSITIONS.md", rows),
-                               ("abortion/POSITIONS.it.md", rows if rows_it is None else rows_it)):
+            for page, body in (("stances/POSITIONS.md", rows),
+                               ("stances/POSITIONS.it.md", rows if rows_it is None else rows_it)):
                 files[page] = "\n".join(["# Positions", ""] + (head or self.HEAD) + body) + "\n"
             for rel, text in files.items():
                 with open(os.path.join(d, rel), "w", encoding="utf-8") as f:
                     f.write(text)
-            saved = (claims.ROOT, claims.TABLE_PAGES)
-            claims.ROOT = d
-            claims.TABLE_PAGES = {"abortion": ["abortion/POSITIONS.md", "abortion/POSITIONS.it.md"]}
-            claims._OTHER.clear()
+            saved = claims.ROOT
+            claims.configure(d)
             try:
                 import io
                 from contextlib import redirect_stdout
@@ -186,8 +192,7 @@ class StrictRows(unittest.TestCase):
                 with redirect_stdout(buf):
                     rc = claims.cmd_rows()
             finally:
-                claims.ROOT, claims.TABLE_PAGES = saved
-                claims._OTHER.clear()
+                claims.configure(saved)
             return rc, buf.getvalue()
 
     def test_good_row_passes(self):
@@ -230,14 +235,14 @@ class StrictRows(unittest.TestCase):
         self.assertIn("no verdict keyword", out)
 
     def test_header_check_path_not_own_path_fails(self):
-        # the removed alias file name (abortion/snippets/L1.lean)
+        # the removed alias file name (stances/snippets/L1.lean)
         snippet = self.SNIPPET.replace("snippets/A0001.lean", "snippets/L1.lean")
         rc, out = self.run_rows([self.GOOD], snippet)
         self.assertEqual(rc, 1, out)
         self.assertIn("not the snippet's own path", out)
 
     def test_header_without_check_line_fails(self):
-        snippet = self.SNIPPET.replace("  Check: `lean abortion/snippets/A0001.lean`\n", "")
+        snippet = self.SNIPPET.replace("  Check: `lean stances/snippets/A0001.lean`\n", "")
         rc, out = self.run_rows([self.GOOD], snippet)
         self.assertEqual(rc, 1, out)
         self.assertIn("no `Check:", out)
@@ -370,7 +375,7 @@ class StrictRows(unittest.TestCase):
 
 
 class SummaryVerdicts(unittest.TestCase):
-    """Where the verdict cell also carries theorem names (every table but the abortion positions)
+    """Where the verdict cell also carries theorem names (every `standard` table)
     the header `Verdict:` is a summary: it must name the same verdict keywords as the cell."""
 
     def test_keyword_sets(self):
@@ -618,6 +623,82 @@ class ReadmeAgreesWithTools(unittest.TestCase):
                 self.assertIn(phrase, live_text(rel), rel)
         for rel in ("docs/adr/0002-verifier-scope.md", "docs/adr/0002-verifier-scope.it.md"):
             self.assertIn("7. **", live_text(rel), rel)
+
+
+class SplitRepository(unittest.TestCase):
+    """A repository that holds its own topics and library (`Debates`) and has the engine only as a
+    Lake dependency; the tool of the engine runs from its root."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = self.tmp.name
+        self.put("topics.tsv", TOPICS_HEADER + STANDARD.replace("Proofs/", "Debates/"))
+        self.put("repo.tsv", "name\tx\nurl\thttps://example.org/x\nid_floor\t5000\n"
+                             "elsewhere\t.lake/packages/tollens/ids.tsv\n")
+        self.put("ids.tsv", "id\tkind\tthemes\tpath\ttitle\talias\n"
+                            "A5000\targument\tplain\tplain/snippets/A5000.lean\tAn argument\t\n")
+        self.put(".lake/packages/tollens/ids.tsv", "id\tkind\tthemes\tpath\ttitle\talias\tdepth\treview\t"
+                 "status_note\nA0074\targument\tz\tz/snippets/A0074.lean\tt\t\t4\tlean\t\n")
+        self.put(".lake/packages/tollens/repo.tsv", "name\ty\nurl\thttps://example.org/y\nid_floor\t0\n"
+                                                    "elsewhere\t-\n")
+        self.put(".lake/packages/tollens/Proofs/Core/Basic.lean", "theorem core_fact : True := trivial\n")
+        self.put(".lake/packages/tollens/Proofs/Other/B.lean", "theorem other_topic : True := trivial\n")
+        self.put("Debates/Plain/A.lean", "theorem own_fact : True := trivial\n")
+        self.put("plain/snippets/A5000.lean", "/-\n  Verdict: VALID\n\n  Check: `lean plain/snippets/A5000.lean`\n"
+                                              "-/\ntheorem t : True := trivial\n")
+        self.table("a claim")
+
+    def put(self, rel, text):
+        path = os.path.join(self.root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def table(self, claim, more=""):
+        for page in ("plain/README.md", "plain/README.it.md"):
+            self.put(page, "# T\n\n| id | claim | verdict |\n|---|---|---|\n"
+                           f"| A5000 | {claim} | VALID (`t`) |\n{more}")
+
+    def run_tool(self, *args):
+        env = {k: v for k, v in os.environ.items() if k != "TOLLENS_ROOT"}
+        r = subprocess.run([sys.executable, os.path.join(HERE, "claims.py"), *args], cwd=self.root,
+                           text=True, capture_output=True, env=env)
+        self.assertNotIn("Traceback", r.stderr)
+        return r.returncode, r.stdout + r.stderr
+
+    def test_reads_the_repository_it_is_run_from(self):
+        self.assertEqual(self.run_tool("rows"), (0, "rows: 1 arguments, 0 problem(s)\n"))
+
+    def test_names_of_the_library_and_of_the_core_are_known(self):
+        for name in ("own_fact", "core_fact"):
+            self.table(f"see `{name}`")
+            rc, out = self.run_tool("rows")
+            self.assertEqual(rc, 1, out)
+            self.assertIn(f"A5000 cites {name}, which its snippet", out)
+        # another topic of the engine is no part of this repository's library
+        self.table("see `other_topic`")
+        self.assertEqual(self.run_tool("rows")[0], 0)
+
+    def test_copy_check_imports_the_library_of_the_repository(self):
+        work = os.path.join(self.root, "work")
+        self.assertEqual(self.run_tool("copies-prepare", work)[0], 0)
+        with open(os.path.join(work, "Library.lean"), encoding="utf-8") as f:
+            self.assertEqual(f.read().splitlines()[0], "import Debates")
+
+    def test_an_id_of_the_other_repository_in_prose_only(self):
+        self.table("the reply to A0074")
+        self.assertEqual(self.run_tool("rows")[0], 0)
+        self.table("a claim", "| A0074 | a claim | VALID |\n")
+        rc, out = self.run_tool("rows")
+        self.assertEqual(rc, 1)
+        self.assertIn("A0074 is published but is not an argument of ids.tsv", out)
+
+    def test_an_unreadable_configuration_fails(self):
+        self.put("topics.tsv", "topic\n")
+        rc, out = self.run_tool("rows")
+        self.assertEqual(rc, 1)
+        self.assertIn("topics.tsv:1", out)
 
 
 if __name__ == "__main__":

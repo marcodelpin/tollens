@@ -9,6 +9,13 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 IDS = os.path.join(HERE, "ids.py")
 HEADER = "id\tkind\tthemes\tpath\ttitle\talias\tdepth\treview\tstatus_note\n"
+REPO = "name\tone\nurl\t%s\nid_floor\t%d\nelsewhere\t%s\n"
+LIST = "ids-elsewhere.tsv"
+LIST_TEXT = ("id\tkind\tpath\ttitle\trepo\tstate\n"
+             "A0003\targument\tz/snippets/A0003.lean\tthird\thttps://example.org/two\tpublished\n"
+             "A0004\targument\t-\t-\thttps://example.org/two\treserved\n"
+             "F0007\tsource\tz/README.md\tanother book\thttps://example.org/two\tpublished\n")
+ENGINE = ".lake/packages/tollens"
 
 
 def write(path, text=""):
@@ -32,7 +39,13 @@ class Repo:
             "A0002\targument\tt,u/sub\tt/snippets/A0002.lean\tsecond\tK2\t1\thuman\tno source",
             "F0001\tsource\tt\tt/README.md\ta book\t\t\t\t",
         ]
+        write(os.path.join(self.root, "repo.tsv"), REPO % ("https://example.org/one", 0, "-"))
         self.save()
+
+    def second(self, floor, register, text):
+        """Name `register`, with this text, as the register of the other repository."""
+        write(os.path.join(self.root, "repo.tsv"), REPO % ("https://example.org/one", floor, register))
+        write(os.path.join(self.root, register), text)
 
     def save(self):
         write(os.path.join(self.root, "ids.tsv"), HEADER + "\n".join(self.rows) + "\n")
@@ -179,6 +192,101 @@ class NextTest(unittest.TestCase):
         finally:
             other.tmp.cleanup()
         self.assertEqual((a, b), ("A0003", "A0003"))
+
+
+class ElsewhereTest(unittest.TestCase):
+    """Two registers: the repository's own, and the one of the ids that live in another repository."""
+
+    def setUp(self):
+        self.r = Repo()
+        self.addCleanup(self.r.tmp.cleanup)
+
+    def engine(self, rows):
+        """A consumer: the other register is the ids.tsv of the engine, a Lake dependency."""
+        self.r.second(5000, ENGINE + "/ids.tsv", HEADER + rows)
+        write(os.path.join(self.r.root, ENGINE, "repo.tsv"), REPO % ("https://example.org/engine", 0, "-"))
+
+    def test_check_accepts_disjoint_registers(self):
+        self.r.second(0, LIST, LIST_TEXT)
+        p = self.r.run("check")
+        self.assertEqual((p.returncode, p.stdout), (0, "ids.tsv OK: 2 argument, 1 source\n"))
+
+    def test_check_fails_on_an_id_in_both_registers(self):
+        self.r.second(0, LIST, LIST_TEXT.replace("A0004", "A0002"))
+        p = self.r.run("check")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("A0002 is in both registers, ids.tsv (line 3) and ids-elsewhere.tsv", p.stdout)
+
+    def test_check_fails_on_an_id_in_both_registers_of_a_consumer(self):
+        self.engine("F0001\tsource\tz\tz/README.md\ta book\t\t\t\t\n")
+        p = self.r.run("check")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("F0001 is in both registers", p.stdout)
+
+    def test_check_fails_on_a_malformed_other_register(self):
+        for old, new, words in (("\treserved", "\tplanned", "state 'planned'"),
+                                ("A0004\targument\t-\t-", "A0004\targument\t-\ta title", "reserved"),
+                                ("A0003\targument\tz/snippets/A0003.lean", "A0003\targument\t-", "published"),
+                                ("F0007\tsource", "F0007\targument", "kind"),
+                                ("A0004", "A4", "malformed id"),
+                                ("A0004", "A0003", "twice"),
+                                ("\treserved", "", "5 fields"),
+                                ("id\tkind", "code\tkind", "header")):
+            self.assertIn(old, LIST_TEXT)
+            self.r.second(0, LIST, LIST_TEXT.replace(old, new))
+            p = self.r.run("check")
+            self.assertEqual(p.returncode, 1, new)
+            self.assertIn(words, p.stdout)
+
+    def test_a_missing_other_register_fails_every_command(self):
+        self.r.second(0, LIST, LIST_TEXT)
+        os.remove(os.path.join(self.r.root, LIST))
+        for args in (("check",), ("next", "A"), ("resolve", "A0003")):
+            p = self.r.run(*args)
+            self.assertEqual(p.returncode, 1, args)
+            self.assertIn(LIST, p.stdout + p.stderr)
+            self.assertNotIn("Traceback", p.stderr)
+
+    def test_resolve_own_register_first_then_the_other(self):
+        self.r.second(0, LIST, LIST_TEXT)
+        self.assertTrue(self.r.run("resolve", "A0001").stdout.startswith("A0001\targument\tt\t"))
+        p = self.r.run("resolve", "A0003")
+        self.assertEqual((p.returncode, p.stdout), (0, "A0003\targument\tz/snippets/A0003.lean\tthird\t"
+                                                       "https://example.org/two\tpublished\n"))
+        self.assertIn("reserved", self.r.run("resolve", "A0004").stdout)
+        self.assertEqual(self.r.run("resolve", "A0005").returncode, 1)
+
+    def test_resolve_from_a_consumer_by_id_and_old_code(self):
+        self.engine("A0009\targument\tz\tz/snippets/A0009.lean\tninth\tK9\t4\tlean\t\n")
+        want = "A0009\targument\tz/snippets/A0009.lean\tninth\thttps://example.org/engine\tpublished\n"
+        for code in ("A0009", "K9"):
+            self.assertEqual(self.r.run("resolve", code).stdout, want)
+
+    def test_next_skips_the_ids_of_the_other_register(self):
+        self.r.second(0, LIST, LIST_TEXT)
+        got = [self.r.run("next", k).stdout.strip() for k in "AAF"]
+        self.assertEqual(got, ["A0005", "A0006", "F0008"])
+
+    def test_next_starts_at_the_floor(self):
+        self.engine("A0009\targument\tz\tz/snippets/A0009.lean\tninth\tK9\t4\tlean\t\n")
+        got = [self.r.run("next", k).stdout.strip() for k in "AAF"]
+        self.assertEqual(got, ["A5000", "A5001", "F5000"])
+
+    def test_next_never_reaches_the_block_of_the_other_repository(self):
+        self.r.second(0, LIST, LIST_TEXT.replace("A0004", "A5003"))
+        self.assertEqual(self.r.run("next", "A").stdout.strip(), "A0004")
+        self.r.second(0, LIST, LIST_TEXT.replace("A0004", "A4998"))
+        self.assertEqual(self.r.run("next", "A").stdout.strip(), "A4999")
+        p = self.r.run("next", "A")
+        self.assertEqual((p.returncode, p.stdout), (1, ""))
+        self.assertIn("no free id", p.stderr)
+
+    def test_the_root_is_the_current_directory(self):
+        write(os.path.join(self.r.root, "topics.tsv"), "")
+        env = {k: v for k, v in os.environ.items() if k not in ("TOLLENS_IDS_ROOT", "TOLLENS_ROOT")}
+        p = subprocess.run([sys.executable, IDS, "check"], cwd=self.r.root, capture_output=True,
+                           text=True, env=env)
+        self.assertEqual(p.stdout, "ids.tsv OK: 2 argument, 1 source\n")
 
 
 MASK_FCNTL = ("import runpy, sys; sys.modules['fcntl'] = None; sys.argv = sys.argv[1:]; "

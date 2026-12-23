@@ -27,16 +27,17 @@ established from the files, it counts as not met and `status_note` says why. The
      are not checked.
   3  The row (in the English table of its topic) names an objection, reply, answer or response
      together with something Lean checks (a backticked name, a code such as BC1, another row id);
-     or another row of the same table names this row in such a sentence; or (economics) the row
-     pairs a thesis with its published answer (`E7 / C7`), both formalized; or the snippet
-     declares a theorem whose doc comment says, in its first sentence, that the theorem is an
+     or another row of the same table names this row in such a sentence; or (`pairs` is `yes` in
+     topics.tsv) the row pairs a thesis with its published answer (`E7 / C7`), both formalized; or
+     the snippet declares a theorem whose doc comment says, in its first sentence, that it is an
      objection, reply, answer or response (the theorem is named in the note).
-  4  Classics: the `agree` column starts with "yes", does not say "outcome only", and the published
-     verdict is formal (the cell says "machine-checked", or does not say "informal" or "NEW formal
-     work"), and the prose of the page above the table does not call the comparison of that row
+  4  Where topics.tsv says `agree` (field `calibration`): the `agree` column starts with "yes",
+     does not say "outcome only", and the published verdict is formal (the cell says
+     "machine-checked", or does not say "informal" or "NEW formal work"), and the prose of the page
+     above the table does not call the comparison of that row
      informal: the clause that names the row most narrowly (fewest ids, a range A0043-A0046 counts
      each id) must not say "informal" or that no machine-checked formalization was found; a clause
-     naming no id continues the clause before it in the same paragraph. Other topics: a
+     naming no id continues the clause before it in the same paragraph. Where it says `section`: a
      bullet of a "## Calibration" section of the topic page names the row, says it agrees, and
      does not call the source informal.
   review  `lean` unless tools/reviews.tsv has an evidence row for the id (columns id, review,
@@ -52,7 +53,8 @@ Commands (standard library only):
     python3 tools/depth.py line <topic> [en|it]   print the status line of a topic
 
 The status line sits right under the title of <topic>/README.md and <topic>/README.it.md and is
-generated from ids.tsv, so it cannot drift from the registry.
+generated from ids.tsv, so it cannot drift from the registry. The topics, their table pages and the two
+per-topic rules above come from topics.tsv (tools/topics.py) of the repository the tool is run from.
 """
 import os
 import re
@@ -60,25 +62,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import claims  # noqa: E402  (text-only helpers: declarations, theorem hypotheses)
+import topics as config  # noqa: E402  (topics.tsv)
 
-ROOT =os.environ.get("TOLLENS_IDS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOPICS = ["abortion", "classics", "economics", "social-choice", "vagueness", "end-of-life", "free-will", "rulings", "animal-ethics", "editorials", "is-ought", "personal-identity", "knowledge", "calculation"]
-TABLE_PAGE = {
-    "abortion": "abortion/POSITIONS.md",
-    "classics": "classics/README.md",
-    "economics": "economics/README.md",
-    "social-choice": "social-choice/README.md",
-    "vagueness": "vagueness/README.md",
-    "end-of-life": "end-of-life/README.md",
-    "free-will": "free-will/README.md",
-    "rulings": "rulings/README.md",
-    "animal-ethics": "animal-ethics/README.md",
-    "editorials": "editorials/README.md",
-    "is-ought": "is-ought/README.md",
-    "personal-identity": "personal-identity/README.md",
-    "knowledge": "knowledge/README.md",
-    "calculation": "calculation/README.md",
-}
+ROOT = os.environ.get("TOLLENS_IDS_ROOT") or config.find_root()
+try:
+    CONFIG = {r["topic"]: r for r in config.load(ROOT)}  # the rows of topics.tsv, in their order
+except config.ConfigError as e:
+    sys.exit(f"depth.py: {e}")
 DEPTHS = ("1", "2", "3", "4")
 REVIEWS = ("lean", "human", "peer")
 ROW_RE = re.compile(r"^\|\s*(A\d{4})\b")
@@ -124,7 +114,7 @@ def cells(line):
 def table(topic):
     """(header cells, {id: row line}) of the English table of a topic."""
     header, rows = None, {}
-    for line in read(TABLE_PAGE[topic]).splitlines():
+    for line in read(CONFIG[topic]["page_en"]).splitlines():
         m = ROW_RE.match(line)
         if m:
             rows[m.group(1)] = line
@@ -204,7 +194,7 @@ def top_level_split(text, seps):
 def prose_clauses(topic):
     """(ids, clause) for every clause of the paragraphs above the first table of the English page;
     a clause naming no id carries the ids of the clause before it in the same paragraph."""
-    text = read(TABLE_PAGE[topic]).split("\n|", 1)[0]
+    text = read(CONFIG[topic]["page_en"]).split("\n|", 1)[0]
     out = []
     for para in re.split(r"\n\s*\n", text):
         para = " ".join(para.split())
@@ -297,7 +287,7 @@ def objections(aid, topic, rows):
     """(met, note) for criterion 3."""
     line = rows.get(aid, "")
     body = "|".join(cells(line)[1:])
-    if topic == "economics" and PAIR_RE.search(body):
+    if CONFIG[topic]["pairs"] == "yes" and PAIR_RE.search(body):
         return True, "thesis and published answer paired (" + PAIR_RE.search(body).group(0) + ")"
     if OBJ_RE.search(body) and FORMAL_RE.search(body):
         return True, "row names " + OBJ_RE.search(body).group(0).lower() + " with a formal reference"
@@ -321,7 +311,7 @@ def calibration_bullets(topic):
 
 def calibrated(aid, topic, header, rows):
     """(met, note) for criterion 4."""
-    if topic == "classics":
+    if CONFIG[topic]["calibration"] == "agree":
         c = cells(rows.get(aid, ""))
         k = header.index("agree") if "agree" in header else None
         agree = c[k] if k is not None and k < len(c) else ""
@@ -360,7 +350,10 @@ def derive():
     args = arguments()
     revs = reviews()
     out = {}
-    tables = {t: table(t) for t in TOPICS}
+    for aid, topic in sorted(args.items()):
+        if topic not in CONFIG:
+            raise config.ConfigError(f"ids.tsv: {aid} lies in {topic}/, which is no declared topic")
+    tables = {t: table(t) for t in CONFIG}
     for aid, topic in sorted(args.items()):
         header, rows = tables[topic]
         crit = [premises(aid, topic), objections(aid, topic, rows), calibrated(aid, topic, header, rows)]
@@ -479,7 +472,7 @@ def with_status(text, line, lang):
 
 def cmd_lines(write):
     bad = 0
-    for topic in TOPICS:
+    for topic in CONFIG:
         for lang in ("en", "it"):
             p = page(topic, lang)
             text = read(p)
@@ -497,17 +490,21 @@ def cmd_lines(write):
                           f"`python3 tools/depth.py line {topic} {lang}`")
                     bad += 1
     if not write:
-        print(f"status lines: {2 * len(TOPICS)} pages, {bad} problem(s)")
+        print(f"status lines: {2 * len(CONFIG)} pages, {bad} problem(s)")
     return 1 if bad else 0
 
 
 def main(argv):
     a = argv[1:]
     if a[:1] == ["derive"] and a[1:] in ([], ["--write"]):
-        return cmd_derive(a[1:] == ["--write"])
+        try:
+            return cmd_derive(a[1:] == ["--write"])
+        except config.ConfigError as e:
+            print(f"DEPTH FAIL: {e}")
+            return 1
     if a[:1] == ["lines"] and a[1:] in ([], ["--write"]):
         return cmd_lines(a[1:] == ["--write"])
-    if a[:1] == ["line"] and len(a) in (2, 3) and a[1] in TOPICS and (len(a) == 2 or a[2] in ("en", "it")):
+    if a[:1] == ["line"] and len(a) in (2, 3) and a[1] in CONFIG and (len(a) == 2 or a[2] in ("en", "it")):
         print(status_line(a[1], a[2] if len(a) == 3 else "en"))
         return 0
     print(__doc__.strip() if a[:1] in (["-h"], ["--help"]) else

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Tests for tools/depth.py (standard library only): python3 -m unittest tools/test_depth.py -v
 
-A minimal repository with two topics: `classics` (agree column) and `vagueness` (calibration and
-premise-source sections), checking each depth criterion, the cumulative scale and the status line."""
+A minimal repository with its own topics.tsv: `classics` (agree column), `vagueness` (calibration and
+premise-source sections) and two empty topics, checking each depth criterion, the cumulative scale and the status line."""
 import os
 import re
 import subprocess
@@ -13,9 +13,14 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEPTH = os.path.join(HERE, "depth.py")
 HEADER = "id\tkind\tthemes\tpath\ttitle\talias\n"
-# the topics depth.py knows (read from its source, not imported: the import fixes its ROOT)
-with open(DEPTH, encoding="utf-8") as _f:
-    TOPICS = re.findall(r'"([^"]+)"', re.search(r"^TOPICS = \[(.*)\]$", _f.read(), re.M).group(1))
+TOPICS_HEADER = ("topic\tlean\tpage_en\tpage_it\theading\tnoun\ttable\tlaws\tpairs\tcalibration\t"
+                 "quotes\tsources\n")
+
+
+def topic_row(topic, page="README", table="standard", pairs="no", calibration="section"):
+    return "\t".join([topic, "Lib/" + topic, f"{topic}/{page}.md", f"{topic}/{page}.it.md", "-", "items",
+                      table, "-", pairs, calibration, "no", "no"]) + "\n"
+
 
 
 def write(root, rel, text=""):
@@ -71,13 +76,15 @@ class Repo:
             "- **SEP** (informal): A0004 again. Agrees.",
             "",
         ]))
-        for t in [x for x in TOPICS if x not in ("classics", "vagueness")]:
-            page = "abortion/POSITIONS.md" if t == "abortion" else f"{t}/README.md"
-            write(r, page, "# T\n")
-        for t in TOPICS:
+        # a topic whose table is on a page of its own, and one that pairs a thesis with its answer
+        write(r, "stances/POSITIONS.md", "# T\n")
+        write(r, "paired/README.md", "# T\n\ntext\n")
+        write(r, "stances/README.md", "# T\n\ntext\n")
+        for t in ("classics", "vagueness", "stances", "paired"):
             write(r, f"{t}/README.it.md", "# T\n\ntesto\n")
-            if not os.path.exists(os.path.join(r, t, "README.md")):
-                write(r, f"{t}/README.md", "# T\n\ntext\n")
+        write(r, "topics.tsv", TOPICS_HEADER + topic_row("classics", calibration="agree")
+              + topic_row("vagueness") + topic_row("stances", page="POSITIONS", table="positions")
+              + topic_row("paired", pairs="yes"))
         rows = [
             "A0001\targument\tclassics\tclassics/snippets/A0001.lean\ta\tK1",
             "A0002\targument\tclassics\tclassics/snippets/A0002.lean\tb\tK2",
@@ -292,6 +299,40 @@ class DepthTest(unittest.TestCase):
         self.assertEqual(reg["A0005"][6], "3")  # tagged premises and the objection theorem
         self.assertEqual(reg["A0006"][6], "2")
         self.assertIn("3 not met", reg["A0006"][8])
+
+    def test_a_pair_counts_only_where_the_topic_declares_pairs(self):
+        row = "| id | a | b |\n|---|---|---|\n| %s | E7 / C7 | VALID |\n"
+        for aid, topic in (("A0005", "paired"), ("A0006", "stances")):
+            page = topic + ("/POSITIONS.md" if topic == "stances" else "/README.md")
+            write(self.r.root, page, "# T\n\n" + row % aid)
+            self.add(aid, topic, "", TAGGED)
+        self.r.run("derive", "--write")
+        reg = self.r.registry()
+        self.assertEqual((reg["A0005"][6], reg["A0006"][6]), ("3", "2"))
+
+    def test_agree_column_counts_only_where_the_topic_declares_it(self):
+        with open(os.path.join(self.r.root, "topics.tsv"), encoding="utf-8") as f:
+            text = f.read()
+        write(self.r.root, "topics.tsv", text.replace("\tagree\t", "\tsection\t"))
+        self.r.run("derive", "--write")
+        self.assertIn("4 not met: no calibration", self.r.registry()["A0001"][8])
+
+    def test_topics_and_their_order_come_from_the_file(self):
+        self.r.run("derive", "--write")
+        self.assertIn("status lines: 8 pages, 8 problem(s)", self.r.run("lines").stdout)
+        self.assertEqual(self.r.run("line", "unknown").returncode, 2)
+        os.remove(os.path.join(self.r.root, "topics.tsv"))
+        p = self.r.run("lines")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("topics.tsv", p.stdout + p.stderr)
+        self.assertNotIn("Traceback", p.stderr)
+
+    def test_an_argument_of_no_declared_topic_fails(self):
+        self.add("A0005", "other", "", TAGGED)
+        p = self.r.run("derive")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("A0005 lies in other/, which is no declared topic", p.stdout + p.stderr)
+        self.assertNotIn("Traceback", p.stderr)
 
     def test_review_needs_an_evidence_row(self):
         self.r.run("derive", "--write")
