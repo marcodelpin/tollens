@@ -281,7 +281,17 @@ class Configured(Base):
         self.assertEqual(code, 1, out)
         self.assertIn("NO PREMISE", out)
 
+    def test_records_left_without_a_covered_topic_fail(self):
+        code, out = self.run_configured("no")
+        self.assertEqual(code, 1, out)
+        self.assertIn("and no topic of topics.tsv is under this check", out)
+
     def test_no_covered_topic_says_so_and_passes(self):
+        path = os.path.join(self.root, "tools/premises.tsv")
+        with open(path, encoding="utf-8") as f:
+            head = f.readline()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(head)
         before = self.read("tools/premises.tsv")
         for args in ((), ("--write",), ("without",)):
             self.assertEqual(self.run_configured("no", *args),

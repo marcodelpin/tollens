@@ -42,7 +42,7 @@ places a comment names stay in the comment. ADR 0005 gives the reasons.
 
 Problems, one line each with file:line: UNKNOWN SOURCE (an id that ids.tsv does not have), NO RECORD, CHANGED,
 DUPLICATE, NO PREMISE (a record of nothing), NO SUCH PREMISE (a comment that names none), NO THEOREM, NOT IN THE
-REPOSITORY, EXTERNAL ID, BAD LINE, STALE. With no covered topic the tool says so and exits 0.
+REPOSITORY, EXTERNAL ID, BAD LINE, STALE. With no covered topic and no record the tool says so and exits 0.
 """
 import json
 import os
@@ -472,6 +472,10 @@ def main(argv, covered=None):
         print(f"sources: {e}")
         return 1
     if not covered:
+        kept = len(table(root, PREMISES)) if os.path.exists(os.path.join(root, PREMISES)) else 0
+        if kept:
+            print(f"sources: {PREMISES} has {kept} record(s) and no topic of topics.tsv is under this check")
+            return 1
         print("sources: no topic of topics.tsv is under this check, nothing to do")
         return 0
     register = Register(root)

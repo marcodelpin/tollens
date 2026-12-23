@@ -141,6 +141,8 @@ class List(unittest.TestCase):
         self.assertEqual([l for l, w in said if l[2] not in w], [])
 
     def test_every_step_is_listed_and_differs_from_its_row(self):
+        if topics.repo(ROOT)["name"] not in ("tollens", "tollens-debates"):
+            self.skipTest("the steps are rows of these two repositories")
         lines = {(l[0], l[2], l[3]) for l in (x.split("\t") for x in read("tools/ablation.tsv").splitlines()[1:])}
         table, elsewhere = verdicts(), ids_elsewhere()
         for step in STEPS:

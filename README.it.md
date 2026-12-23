@@ -221,6 +221,9 @@ arriva come una sola dipendenza Lake: Lake scarica questo intero repository, str
 2. `topics.tsv` ha una riga per tema: la cartella, la cartella della libreria, le due pagine, i controlli
    richiesti. `repo.tsv` ha il nome, l'indirizzo e il primo numero degli id. Campi: `tools/topics.py`.
 3. `ids.tsv` e le tabelle di `tools/` (`controls.tsv`, `ablation.tsv`) descrivono le righe, come qui.
+   `repo.tsv` richiede anche `elsewhere` (`-` se non c'è un altro registro). La maggior parte dei commenti ai teoremi
+   deve aprirsi con l'id e il verdetto, come in `A0001 (VALID)`. `tools/ablation-report.tsv` è scritto, dopo `lake build`, da
+   `ABLATION_OUT=. lake env lean $(python3 .lake/packages/tollens/tools/lean_entry.py Ablation)`.
 4. `verify.sh` è un solo comando: `exec bash .lake/packages/tollens/verify.sh "$@"`. Si eseguono `lake update`,
    `lake build`, `bash verify.sh`.
 

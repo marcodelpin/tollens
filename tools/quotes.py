@@ -768,6 +768,13 @@ def main(argv=None):
         print(f"quotes: {e}")
         return 1
     if not topics:
+        ledger = os.path.join(root, LEDGER)
+        if os.path.exists(ledger):
+            with open(ledger, encoding="utf-8") as f:
+                kept = sum(1 for line in f if line.strip()) - 1
+            if kept > 0:
+                print(f"quotes: {LEDGER} has {kept} record(s) and no topic of topics.tsv is under this check")
+                return 1
         print("quotes: no topic of topics.tsv is under this check, nothing to do")
         return 0
     if not args.fetch:

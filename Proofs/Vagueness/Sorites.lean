@@ -600,7 +600,7 @@ namespace Vagueness.Gradualism
     days: the newborn (day 270) has the right to life; one day earlier never makes the
     difference; the embryo at day 1 has no right to life. Same form as A0110. A position that
     keeps the newborn and the embryo verdicts must reject the day-by-day tolerance: this is
-    where abortion/POSITIONS.md C5 (birth), C6 (viability) and M4 (a threshold fixes the
+    where abortion/POSITIONS.md of tollens-debates C5 (birth), C6 (viability) and M4 (a threshold fixes the
     boundary) place a line, the epistemicist or precisification move of A0112 and A0113. -/
 theorem V9_continuum_sorites (RightToLife : Nat -> Prop)
     -- [moral premise] the newborn, at day 270 of development, has the right to life

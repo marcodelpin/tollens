@@ -1123,6 +1123,8 @@ run_cmd liftTermElabM do
   -- a repository holds the theorems of its own topics, so it may lack some of those named above
   let env <- getEnv
   let (here, absent) := expected.partition (fun (n, _) => env.contains n)
+  for (n, _) in absent do
+    if env.isNamespace n.getPrefix then bad := bad.push s!"{n} is gone, and its namespace is still in the library"
   for (n, refuted, want) in here do
     let (got, _) <- ablate n refuted 3 60000
     for (p, w) in want do

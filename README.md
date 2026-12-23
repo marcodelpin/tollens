@@ -199,6 +199,9 @@ Lake dependency: Lake checks out this whole repository, tools included, in `.lak
 2. `topics.tsv` has one line per topic: its folder, its library folder, its two pages, the checks it asks
    for. `repo.tsv` has the name, the address and the first id number. Fields: `tools/topics.py`.
 3. `ids.tsv` and the tables of `tools/` (`controls.tsv`, `ablation.tsv`) describe your rows, as they do here.
+   `repo.tsv` also needs `elsewhere` (`-` if there is no other register). Most theorem comments must open with the id
+   and the verdict, as in `A0001 (VALID)`. `tools/ablation-report.tsv` is written, after `lake build`, by
+   `ABLATION_OUT=. lake env lean $(python3 .lake/packages/tollens/tools/lean_entry.py Ablation)`.
 4. `verify.sh` is one command: `exec bash .lake/packages/tollens/verify.sh "$@"`. Run `lake update`, `lake build`,
    `bash verify.sh`.
 

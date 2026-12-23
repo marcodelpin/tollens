@@ -70,7 +70,7 @@ Un argomento che cita una di quelle fonti potrebbe rimandare alla sua voce nell'
 vedrebbe quali premesse poggiano su quale documento. Se una premessa sia vera resterebbe fuori dalla
 dimostrazione. Tollens non prende posizione sulla religione, e questa idea impegna soltanto noi.
 
-Una parte della prima riga ora esiste. [`sources.json`](sources.json) registra, per otto temi, da quale documento e da
+Una parte della prima riga ora esiste. [`sources.json`](sources.json) registra, per cinque temi qui e tre in tollens-debates, da quale documento e da
 quale passo viene ogni premessa ([pagina](SOURCES.it.md)). L'idea viene da due progetti; non abbiamo copiato né codice né
 dati:
 

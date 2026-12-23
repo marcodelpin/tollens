@@ -69,7 +69,7 @@ chronology, and theological weight". An argument that cites such a source could 
 entry there, if it has one, and a reader could see which premises rest on which document. Whether a premise is true would
 remain outside the proof. Tollens takes no position on religion, and this idea speaks only for us.
 
-One part of the first row now exists. [`sources.json`](sources.json) records, for eight topics, which document and which
+One part of the first row now exists. [`sources.json`](sources.json) records, for five topics here and three in tollens-debates, which document and which
 passage each premise comes from ([page](SOURCES.md)). Two projects gave us the idea; we copied no code and no data:
 
 - **Open Ontologies** showed that such statements are worth keeping as data that a program can question.
