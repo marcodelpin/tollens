@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **18** (2026-12-23)
+Method guide version: **19** (2026-12-23)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -686,7 +686,9 @@ looks for tool names, file names, test labels and revision notes in the publishe
   is, when its comment says so (`(McMahan's example`): it is neither a claim of that author nor an assumption of ours. A conclusion
   names every holder and, by rule, what else it rests on; its sentence does not repeat what the box says already. A premise is
   "set aside", never "denied" or "off", and a state nobody asked about stays NOT STUDIED. A map with no checked clash says that
-  nothing in it is a clash, which does not show that the texts agree.
+  nothing in it is a clash, which does not show that the texts agree. A map too long to read on one page is divided by question
+  (`map-parts.tsv` beside `map.tsv`): each part has a title that is a question, in words that no side would refuse and that suggest
+  no answer, and every theorem has its card in one part.
 - **Why.** A drawing is read faster than a page and trusted more. A line that no theorem supports, a colour for a side, or a
   shared box shown without saying who declared it, would be taken for something Lean proved.
 - **Example.** The premise `horizon` of `N2_delay_too_long` and `hA` of `N5_horizon_inconsistent` have two names and one box; `horizon`
@@ -694,7 +696,7 @@ looks for tool names, file names, test labels and revision notes in the publishe
 - **Check.** Mechanical for the form: `verify.sh` fails on a premise without a row, a box with two sides, a clash that is no INCONSISTENT
   theorem, an answer without a proof or a model, a pair of different form that the map does not admit (when the topic's repository has
   `tools/same-form.tsv`), and a page that differs from its data. Read by a person: whether the sentences
-  are neutral, and whether two premises in one box are the same ([ADR 0007](adr/0007-debate-map.md)).
+  are neutral, whether the title of a part presupposes an answer, and whether two premises in one box are the same ([ADR 0007](adr/0007-debate-map.md)).
 
 ## 5. Review
 
@@ -797,3 +799,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 16 | 2026-12-23 | a map gave a premise held by both sides to one of them, called a reported view only "attributed", and showed a clash inside one author as two sides parting | 4.12 | a reader takes the name in the box for the holder, and the heading for a disagreement; a debate in which nobody is said to hold a premise has no sides to draw | a map already written needs its pages written again; its text changes where it has one of these cases |
 | 17 | 2026-12-23 | a map said that a point was not a disagreement where it had only given no holder to a premise, named one author for a conclusion that also used a premise of ours and an example of another author, and had no way to say whose example a condition belongs to | 4.12 | what the map does not attribute is a limit of the map, not a fact about the authors; a reader takes the names over a conclusion for all those it rests on | a map already written needs its pages written again; its text changes where a clash has a premise with no holder, where a conclusion rests on more than its holders, or where a comment names an example |
 | 18 | 2026-12-23 | a case set for a theorem with no text named was tagged as a fact and read as a claim of ours; a map with no checked clash had a section on where the sides part; a row counted as sourced while its own record said that a fact has no source | 2.2, 4.12 | what only sets the case is claimed by nobody; an empty section suggests a disagreement that nothing on the page supports; one repository cannot say two things about one premise | a map already written needs its pages written again; a row with such a fact goes to depth 1 until the source is found or the condition is declared |
+| 19 | 2026-12-23 | the map of a topic with 40 theorems was one page of over 1700 lines, which nobody reads through | 4.12 | a reader comes with one question, and a page about that question can be read alone; a title that presupposes an answer would take a side before the first premise | a map already written may stay on one page: without the file of the parts nothing changes |

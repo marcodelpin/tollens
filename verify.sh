@@ -55,7 +55,8 @@
 # Maps (`python3 tools/map.py`): for a topic whose column `map` of topics.tsv names its map.tsv, every
 # premise and conclusion of the listed theorems has a row, a clash is a theorem that Lean proved
 # INCONSISTENT, every answered switch state has a proof or a model behind it, and MAP.md, its Italian
-# twin, map.argdown and docs/map.json are the ones the data give (docs/adr/0007-debate-map.md).
+# twin, map.argdown and docs/map.json are the ones the data give (docs/adr/0007-debate-map.md). When a file map-parts.tsv
+# stands beside map.tsv, every theorem of the map has its card in one part, and the pages MAP-<part>.md are checked too.
 # Same form (`tools/SameForm.lean`): when tools/same-form.tsv exists, Lean reads every two premises that a map
 # counts as one and says whether one becomes the other by renaming variables; the file must be what it says.
 # It runs with the copy check, and SKIP_COPY_CHECK=1 skips it too. The meaning is not checked.

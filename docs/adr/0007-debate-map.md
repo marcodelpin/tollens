@@ -4,7 +4,7 @@
 
 - Status: accepted
 - Date: 2026-12-23
-- Scope: `tools/map.py`, `tools/SameForm.lean`, `tools/same-form.tsv`, the column `map` of `topics.tsv`, `<topic>/map.tsv`, `<topic>/MAP.md`, `<topic>/map.argdown`, `docs/map.json`
+- Scope: `tools/map.py`, `tools/SameForm.lean`, `tools/same-form.tsv`, the column `map` of `topics.tsv`, `<topic>/map.tsv`, `<topic>/map-parts.tsv`, `<topic>/MAP.md`, `<topic>/MAP-<part>.md`, `<topic>/map.argdown`, `docs/map.json`
 - Refines: [ADR 0004](0004-premise-ablation.md), [ADR 0005](0005-sources-as-data.md)
 
 ## Context
@@ -69,8 +69,23 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
     statement, and that whether they describe the case well is not decided there.
 16. **The title of a source follows the language of the page** where `tools/sources.tsv` has its Italian line (column `title_it`, optional). Its
     words must be in the registry or on an Italian page of the repository. Without it the title stays as in the registry.
+17. **A long map may be divided by question.** The map of a topic with 40 theorems was one page of 1753 lines. A file beside `map.tsv`,
+    `map-parts.tsv`, gives each part an id, a title in the two languages and its theorems; a repository without it keeps the same bytes.
+    - The title is a question. The tool refuses one without a question mark, or with a word of verdict; that it presupposes no answer
+      and uses the words of no side is read by a person.
+    - Every theorem has its card in exactly one part. A second part can name it in a row of its own (`also`), and then links to the card.
+      The check fails on a theorem in no part, or in two without that row.
+    - `MAP.md` becomes an index: what the map is, the questions with their links and counts, the legend, the total. The page of a part
+      repeats the lead, the legend and the fixed sentences, because a reader may arrive there first.
+    - A premise that stands in theorems of two parts has its box on both pages, and its row in the table of switches gives every
+      theorem where it stands. So a clash is shown in one part and linked from the other. A point keeps the number of the whole map.
+    - In a list of links a conclusion is never printed bare: far from its card it would read as a claim of the page.
+    - A page says that nothing on it is a clash of itself alone, not of the debate.
+    - `docs/map.json` and `map.argdown` stay whole. The first also lists the parts.
 
 ## Limits
+
+- The division into parts is ours. Another one could put side by side two theorems that this one keeps apart; no result depends on it.
 
 - The form is compared sign by sign: `H < 8` and `8 > H` count as different, and no definition is unfolded. A premise that is one
   variable alone (`rejected : Rejected2011`) has the form of any other such premise: there the check says nothing, and the page says so.
@@ -91,6 +106,6 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
 
 ## Consequences
 
-A topic gets a map with a `map.tsv` and its path in the column `map`; its column `sources` must be `yes`. The column is optional: a repository without
+A topic gets a map with a `map.tsv` and its path in the column `map`; a `map-parts.tsv` beside it is optional; its column `sources` must be `yes`. The column is optional: a repository without
 it works as before. After a change of a theorem, a comment or a label, `python3 tools/map.py --write` makes the files again,
 and the difference is read before the commit.

@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **18** (2026-12-23)
+Versione della guida al metodo: **19** (2026-12-23)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -745,7 +745,9 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
   (`(McMahan's example`): non è una tesi di quell'autore, né una nostra ipotesi. Una conclusione nomina tutti coloro che ne
   sostengono le premesse e, per regola, su che cos'altro poggia; la sua frase non ripete ciò che il riquadro dice già. Una premessa è
   "messa da parte", mai "negata" o "spenta", e uno stato su cui nessuno ha posto la domanda resta NON STUDIATO. Una mappa senza
-  scontri verificati dice che nulla di ciò che contiene è uno scontro, e questo non dimostra che i testi siano d'accordo.
+  scontri verificati dice che nulla di ciò che contiene è uno scontro, e questo non dimostra che i testi siano d'accordo. Una mappa
+  troppo lunga per una sola pagina è divisa per domanda (`map-parts.tsv` accanto a `map.tsv`): ogni sezione ha per titolo una domanda, con
+  parole che nessuna parte rifiuterebbe e che non suggeriscono una risposta, e ogni teorema ha la sua scheda in una sola sezione.
 - **Perché.** Un disegno si legge più in fretta di una pagina e riceve più fiducia. Una linea che nessun teorema sostiene, un colore per
   una parte, o un riquadro condiviso senza dire chi lo ha dichiarato, passerebbero per cose dimostrate da Lean.
 - **Esempio.** La premessa `horizon` di `N2_delay_too_long` e `hA` di `N5_horizon_inconsistent` hanno due nomi e un solo riquadro;
@@ -753,7 +755,7 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 - **Controllo.** Meccanico per la forma: `verify.sh` fallisce su una premessa senza riga, su un riquadro con due parti, su uno scontro che non
   è un teorema INCONSISTENTE, su una risposta senza dimostrazione né modello, su una coppia di forma diversa che la mappa non
   ammette (quando il repository del tema ha `tools/same-form.tsv`) e su una pagina diversa dai suoi dati. Letto da una
-  persona: se le frasi sono neutrali, e se due premesse in un riquadro sono la stessa ([ADR 0007](adr/0007-debate-map.it.md)).
+  persona: se le frasi sono neutrali, se il titolo di una sezione presuppone una risposta, e se due premesse in un riquadro sono la stessa ([ADR 0007](adr/0007-debate-map.it.md)).
 
 ## 5. Rivedere
 
@@ -860,3 +862,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 16 | 2026-12-23 | una mappa dava a una sola parte una premessa sostenuta da entrambe, di una tesi riportata diceva solo che era attribuita, e mostrava uno scontro dentro un solo autore come due parti che si separano | 4.12 | chi legge prende il nome nel riquadro per chi sostiene la premessa, e il titolo per un disaccordo; un dibattito in cui nessuna premessa è attribuita a qualcuno non ha parti da disegnare | di una mappa già scritta vanno riscritte le pagine; il testo cambia dove c'è uno di questi casi |
 | 17 | 2026-12-23 | una mappa diceva che un punto non era un disaccordo quando soltanto non aveva attribuito a nessuno una premessa, nominava un solo autore per una conclusione che usava anche una premessa nostra e un esempio di un altro autore, e non poteva dire di chi è l'esempio a cui appartiene una condizione | 4.12 | ciò che la mappa non attribuisce è un limite della mappa, non un fatto sugli autori; chi legge prende i nomi sopra una conclusione per tutti quelli su cui poggia | di una mappa già scritta vanno riscritte le pagine; il testo cambia dove uno scontro ha una premessa non attribuita a nessuno, dove una conclusione poggia su altro oltre alle premesse di chi è nominato, o dove un commento nomina un esempio |
 | 18 | 2026-12-23 | un caso posto per un teorema, senza alcun testo nominato, era etichettato come un fatto e si leggeva come una tesi nostra; una mappa senza scontri verificati aveva una sezione su dove le parti si separano; una riga contava come provvista di fonti mentre la sua stessa scheda diceva che un fatto non ne ha | 2.2, 4.12 | ciò che pone soltanto il caso non è una tesi di nessuno; una sezione vuota suggerisce un disaccordo che nulla nella pagina sostiene; un repository non può dire due cose della stessa premessa | di una mappa già scritta vanno riscritte le pagine; una riga con un fatto così passa a profondità 1 finché non si trova la fonte o non si dichiara la condizione |
+| 19 | 2026-12-23 | la mappa di un tema con 40 teoremi era una sola pagina di oltre 1700 righe, che nessuno legge per intero | 4.12 | chi legge arriva con una domanda, e una pagina dedicata a quella si legge da sola; un titolo che presuppone una risposta prenderebbe posizione prima della prima premessa | una mappa già scritta può restare su una pagina: senza il file delle sezioni non cambia nulla |

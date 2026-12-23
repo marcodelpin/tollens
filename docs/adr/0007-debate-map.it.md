@@ -4,7 +4,7 @@
 
 - Stato: accettata
 - Data: 2026-12-23
-- Ambito: `tools/map.py`, `tools/SameForm.lean`, `tools/same-form.tsv`, la colonna `map` di `topics.tsv`, `<topic>/map.tsv`, `<topic>/MAP.it.md`, `<topic>/map.argdown`, `docs/map.json`
+- Ambito: `tools/map.py`, `tools/SameForm.lean`, `tools/same-form.tsv`, la colonna `map` di `topics.tsv`, `<topic>/map.tsv`, `<topic>/map-parts.tsv`, `<topic>/MAP.it.md`, `<topic>/MAP-<part>.it.md`, `<topic>/map.argdown`, `docs/map.json`
 - Precisa: [ADR 0004](0004-premise-ablation.it.md), [ADR 0005](0005-sources-as-data.it.md)
 
 ## Contesto
@@ -76,8 +76,25 @@ argomenti sembra dimostrato uguale.
     dimostrato a partire dalle definizioni del suo enunciato, e che se queste descrivano bene il caso non si decide lì.
 16. **Il titolo di una fonte segue la lingua della pagina** quando `tools/sources.tsv` ne ha la riga italiana (colonna `title_it`,
     facoltativa). Le sue parole devono trovarsi nel registro o in una pagina italiana del repository. Senza di essa il titolo resta quello del registro.
+17. **Una mappa lunga si può dividere per domanda.** La mappa di un tema con 40 teoremi era una sola pagina di 1753 righe. Un file accanto a
+    `map.tsv`, `map-parts.tsv`, dà a ogni sezione un codice, un titolo nelle due lingue e i suoi teoremi; un repository che non lo ha
+    conserva gli stessi byte.
+    - Il titolo è una domanda. Lo strumento ne rifiuta uno senza punto interrogativo, o con una parola da verdetto; che non presupponga
+      una risposta e non usi le parole di una parte lo giudica una persona.
+    - Ogni teorema ha la sua scheda in una sola sezione. Una seconda sezione può nominarlo in una riga apposita (`also`), e allora rimanda
+      alla scheda. Il controllo fallisce su un teorema che non sta in alcuna sezione, o che sta in due senza quella riga.
+    - `MAP.it.md` diventa un indice: che cos'è la mappa, le domande con i collegamenti e i numeri, la legenda, il totale. La pagina di una
+      sezione ripete l'apertura, la legenda e le frasi fisse, perché chi legge può arrivare lì per prima cosa.
+    - Una premessa che sta in teoremi di due sezioni ha il suo riquadro su entrambe le pagine, e la sua riga nella tabella delle premesse
+      messe da parte dà ogni teorema in cui compare. Così uno scontro è mostrato in una sezione e collegato dall'altra. Un punto conserva il
+      numero che ha nella mappa intera.
+    - In un elenco di collegamenti una conclusione non è mai scritta da sola: lontano dalla sua scheda si leggerebbe come una tesi della pagina.
+    - Una pagina dice soltanto di sé stessa, non del dibattito, che nulla di ciò che contiene è uno scontro.
+    - `docs/map.json` e `map.argdown` restano interi. Il primo elenca anche le sezioni.
 
 ## Limiti
+
+- La divisione in sezioni è nostra. Un'altra potrebbe mettere fianco a fianco due teoremi che questa tiene separati; nessun risultato ne dipende.
 
 - La forma è confrontata segno per segno: `H < 8` e `8 > H` contano come diverse, e nessuna definizione è aperta. Una premessa che è una
   sola variabile (`rejected : Rejected2011`) ha la forma di ogni altra premessa di quel tipo: lì la verifica non dice nulla, e la pagina lo dice.
@@ -99,6 +116,6 @@ argomenti sembra dimostrato uguale.
 
 ## Conseguenze
 
-Un tema ha una mappa quando ha un `map.tsv` e il suo percorso nella colonna `map`; la sua colonna `sources` deve essere `yes`. La colonna è
+Un tema ha una mappa quando ha un `map.tsv` e il suo percorso nella colonna `map`; un `map-parts.tsv` accanto è facoltativo; la sua colonna `sources` deve essere `yes`. La colonna è
 facoltativa: un repository che non la ha funziona come prima. Dopo una modifica a un teorema, a un commento o a una
 frase, `python3 tools/map.py --write` rifà i file, e la differenza si legge prima del commit.

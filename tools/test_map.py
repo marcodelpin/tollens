@@ -20,6 +20,7 @@ import map as tool  # noqa: E402
 import topics as config  # noqa: E402
 
 MAP, REPORT, LIST = "editorials/map.tsv", "tools/ablation-report.tsv", "tools/ablation.tsv"
+PARTS = "editorials/map-parts.tsv"
 MADE = ["editorials/MAP.md", "editorials/MAP.it.md", "editorials/map.argdown", "docs/map.json"]
 VERDICT_WORDS = re.compile(r"\b(?:true|false|wrong|refuted|ver[oaie]|fals[oaie]|sbagliat[oaie]|confutat[oaie])\b", re.I)
 
@@ -952,6 +953,186 @@ class Texts(Base):
         debate.order = debate.order[:tool.MAX_POINT]
         self.assertEqual(tool.Page(debate, "en").card_list(), [])
         self.assertNotIn("card-", "".join(tool.Page(debate, "en").card(debate.order[0])))
+
+
+class Parts(Base):
+    """a map divided by question: an index and one page per part"""
+    REFERENDUM = ["Referendum.N1_law_against_popular_will", "Referendum.N1_reply_not_against", "Referendum.N1_readings_inconsistent"]
+    WAIT = ["Delay.N2_delay_too_long", "Delay.N2_delay_acceptable", "Disagreement.N5_horizon_inconsistent"]
+    SUPPLY = ["Sufficiency.N3_no_nuclear_needed", "Demand.N4_nuclear_needed", "Disagreement.N5_sufficiency_inconsistent",
+              "Disagreement.N5_disputed_premises_decide"]
+    TITLES = {"vote": ("Does the law go against the vote?", "La legge va contro il voto?"),
+              "wait": ("How long a wait is acceptable?", "Quanta attesa si pu\u00f2 accettare?"),
+              "supply": ("Is nuclear power needed?", "Serve l'energia nucleare?")}
+    PAGES = [f"editorials/MAP-{part}{twin}.md" for part in ("vote", "wait", "supply") for twin in ("", ".it")]
+
+    def divide(self, extra="", **held):
+        held = held or {"vote": self.REFERENDUM, "wait": self.WAIT, "supply": self.SUPPLY}
+        out = ["part\ttheorem\ttitle_en\ttitle_it"]
+        for part, names in held.items():
+            out.append("\t".join([part, "-", *self.TITLES[part]]))
+            out += [f"{part}\tEditorials.{n}\t=\t=" for n in names]
+        self.write(PARTS, "\n".join(out) + "\n" + extra)
+
+    def test_a_map_without_the_file_is_as_before(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertEqual([f for f in os.listdir(os.path.join(self.root, "editorials")) if f.startswith("MAP") and "-" in f], [])
+        self.assertNotIn("parts", json.loads(self.read(MADE[3]))["topics"][0])
+
+    def test_an_index_and_a_page_for_each_part_and_whole_exports(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        whole = {rel: self.read(rel) for rel in MADE}
+        self.divide()
+        self.assertEqual(self.run_tool(), 1)
+        for rel in self.PAGES:
+            self.assertIn(f"{rel}: STALE", self.out)
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertEqual(self.run_tool(), 0, self.out)
+        self.assertIn("3 parts", self.out)
+        self.assertEqual(self.read(MADE[2]), whole[MADE[2]])
+        now, before = json.loads(self.read(MADE[3])), json.loads(whole[MADE[3]])
+        self.assertEqual([p["id"] for p in now["topics"][0].pop("parts")], ["vote", "wait", "supply"])
+        self.assertEqual(now, before)
+
+    def test_the_cards_of_the_parts_are_those_of_the_whole_map(self):
+        cards = lambda rel: re.findall(r"^### (.+)$", self.read(rel), re.M)  # noqa: E731
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        whole = cards(MADE[0])
+        self.divide()
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        for twin in (0, 1):
+            self.assertEqual(sorted(c for rel in self.PAGES[twin::2] for c in cards(rel)), sorted(whole))
+            self.assertNotIn("```mermaid", self.read(MADE[twin]))
+
+    def test_the_index_has_the_questions_the_counts_and_the_total(self):
+        self.divide()
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        for rel, lang, suffix in ((MADE[0], "en", ""), (MADE[1], "it", ".it")):
+            page, t = self.read(rel), tool.TEXT[lang]
+            for part, titles in self.TITLES.items():
+                self.assertIn(f"[{titles[lang == 'it']}](MAP-{part}{suffix}.md)", page)
+            rows = [[int(x) for x in re.findall(r"\| (\d+)(?= )", l)[1:]] for l in page.splitlines() if re.match(r"\| \d+ \| \[", l)]
+            self.assertEqual([r[0] for r in rows], [3, 3, 4])
+            self.assertEqual([r[1] for r in rows], [1, 1, 1])
+            total = [10, 128, 122, 6]
+            self.assertEqual([sum(r[i] for r in rows) for i in (0, 2, 3, 4)], total)
+            self.assertIn(t["total"].format(*total), page)
+            self.assertIn(t["aside"], page)
+            self.assertIn(t["legend"].split("\n")[0], page)
+
+    def test_every_page_can_be_read_alone_and_every_link_arrives(self):
+        self.divide()
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        pages = MADE[:2] + self.PAGES
+        for rel in pages:
+            text = self.read(rel)
+            it = rel.endswith(".it.md")
+            t = tool.TEXT["it" if it else "en"]
+            self.assertIn(t["aside"], text)
+            twin = os.path.basename(rel.replace(".it.md", ".md") if it else rel.replace(".md", ".it.md"))
+            self.assertIn(f"]({twin})", text.splitlines()[0])
+            if rel in self.PAGES:
+                for key in ("legend", "table", "cards", "limits"):
+                    self.assertIn(t[key].split("\n")[0], text, rel)
+                self.assertIn("(MAP.it.md)" if it else "(MAP.md)", text)
+            for file, anchor in re.findall(r"\]\((MAP[\w.-]*\.md)?(#[\w.-]+)?\)", text):
+                if file:
+                    self.assertEqual(file.endswith(".it.md"), it != (file == twin), rel)
+                    self.assertTrue(os.path.exists(os.path.join(self.root, "editorials", file)), file)
+                if anchor:
+                    aim = self.read("editorials/" + file) if file else text
+                    self.assertEqual(aim.count(f'<a id="{anchor[1:]}"></a>'), 1, (rel, file, anchor))
+
+    def test_a_clash_with_premises_of_two_parts_is_shown_in_one_and_linked_from_the_other(self):
+        self.divide(vote=self.REFERENDUM + self.SUPPLY[2:], wait=self.WAIT, supply=self.SUPPLY[:2])
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        vote, supply = self.read(self.PAGES[0]), self.read(self.PAGES[4])
+        self.assertEqual(vote.count('<a id="point-2"></a>'), 1)
+        self.assertNotIn('<a id="point-2"></a>', supply)
+        self.assertIn("[point 2](MAP-vote.md#point-2)", supply)
+        self.assertIn(tool.TEXT["en"]["elsewhere"].split("\n")[0], supply)
+        self.assertIn("(MAP-vote.md#card-Editorials.Disagreement.N5_sufficiency_inconsistent)", supply)
+        self.assertNotIn(tool.TEXT["en"]["elsewhere"].split("\n")[0], self.read(self.PAGES[2]))
+        # the switch table of the other part still gives the state of the clash
+        self.assertIn("CAN HOLD TOGETHER", supply.split(tool.TEXT["en"]["cards"])[0])
+
+    def test_a_list_of_links_never_states_a_conclusion_bare(self):
+        """out of its card, "The delay is not acceptable." reads as a claim of the page"""
+        self.divide(vote=self.REFERENDUM + self.SUPPLY[2:], wait=self.WAIT, supply=self.SUPPLY[:2])
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        for rel, lang in [(rel, "it" if rel.endswith(".it.md") else "en") for rel in MADE[:2] + self.PAGES]:
+            t = tool.TEXT[lang]
+            links = re.findall(r"^- \[A[^]]+\]\([^)]+\): (.*)$", self.read(rel), re.M)
+            self.assertTrue(links or rel in self.PAGES)
+            for said in links:
+                self.assertTrue(said.startswith((t[tool.CLASH], t["concludes"].format(""), t["concludes_bare"].format(""))), said)
+
+    def test_a_page_with_points_says_that_they_keep_their_number(self):
+        self.divide()
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn(tool.TEXT["en"]["numbers"], self.read(self.PAGES[2]))
+        self.assertIn(tool.TEXT["it"]["numbers"], self.read(self.PAGES[3]))
+
+    def test_a_part_with_no_clash_says_so_of_itself_alone(self):
+        self.divide(vote=self.REFERENDUM + self.WAIT + self.SUPPLY[2:], supply=self.SUPPLY[:2])
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("Nothing on this page is a clash", self.read(self.PAGES[4]))
+        self.assertNotIn("Lean checked no theorem here", self.read(self.PAGES[4]))
+
+    def test_a_theorem_in_no_part(self):
+        self.divide(vote=self.REFERENDUM, wait=self.WAIT, supply=self.SUPPLY[1:])
+        self.fails("editorials/map-parts.tsv: NO PART for Editorials.Sufficiency.N3_no_nuclear_needed")
+
+    def test_a_theorem_in_two_parts_needs_a_row_that_says_so(self):
+        name = "Editorials.Sufficiency.N3_no_nuclear_needed"
+        self.divide(f"wait\t{name}\t=\t=\n")
+        self.fails(f"TWO PARTS for {name}", "`also`")
+        self.divide(f"wait\t{name}\talso\talso\n")
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        wait = self.read(self.PAGES[2])
+        self.assertIn(f"(MAP-supply.md#card-{name})", wait)
+        self.assertNotIn(f'<a id="card-{name}"></a>', wait)
+        self.divide(f"supply\t{name}\talso\talso\n")
+        self.fails("DUPLICATE")
+
+    def test_mistakes_of_the_file(self):
+        self.divide()
+        good = self.read(PARTS)
+        head, vote = good.splitlines()[0], "vote\t-\tDoes the law go against the vote?\tLa legge va contro il voto?"
+        for old, new, *words in (
+                (head, "part\ttheorem", "BAD LINE, the header is not"),
+                ("Editorials.Delay.N2_delay_too_long", "Editorials.Delay.N2_none", "NO SUCH THEOREM Editorials.Delay.N2_none", "NO PART for"),
+                (vote, vote.replace("vote?", "vote.", 1), "BAD TITLE", "question"),
+                (vote, vote.replace("Does the law", "Is it wrong that the law"), "BAD TITLE", "verdict"),
+                (vote, vote.replace("voto?", "voto"), "BAD TITLE", "question"),
+                (vote, vote.replace("Does", "D\u00f2es"), "BAD TITLE", "ASCII"),
+                (vote, vote.replace("vote\t", "Vote it\t", 1), "BAD PART Vote it"),
+                (vote + "\n", "", "NO TITLE for the part vote"),
+                (vote + "\n", vote + "\n" + vote + "\n", "DUPLICATE title of vote"),
+                (vote + "\n", vote + "\nempty\t-\tIs it empty?\t\u00c8 vuota?\n", "NO THEOREM in the part empty")):
+            with self.subTest(words):
+                self.write(PARTS, good)
+                self.change(PARTS, old, new)
+                self.fails(*words)
+
+    def test_a_page_of_a_part_that_is_gone_is_stale(self):
+        self.divide()
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        os.remove(os.path.join(self.root, PARTS))
+        self.assertEqual(self.run_tool("--write"), 1)
+        self.assertIn("editorials/MAP-wait.it.md: STALE, no part has this page: remove it", self.out)
+        for rel in self.PAGES:
+            os.remove(os.path.join(self.root, rel))
+        self.assertEqual(self.run_tool(), 0, self.out)
+
+    def test_no_word_of_verdict_on_the_pages_of_the_parts(self):
+        self.divide()
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        for rel in MADE[:2] + self.PAGES:
+            text = self.read(rel).replace(tool.TEXT["it" if rel.endswith(".it.md") else "en"]["aside"], "")
+            for r in self.debate().records.values():
+                text = text.replace(r["comment"], "") if r["comment"] else text
+            self.assertEqual(VERDICT_WORDS.findall(text), [], rel)
 
 
 class TwoRowsOneTheorem(Base):

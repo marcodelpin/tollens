@@ -85,9 +85,28 @@ one statement becomes the other when its variables are renamed one to one, and t
 DIFFERENT FORM is refused, unless the map says so openly: `= different form` in both label columns of the row that
 differs, instead of `=`. The page then shows it. Without the file the page says that the form is not checked.
 
+A long map in parts. `map-parts.tsv` beside map.tsv divides the map by question; without it there is one page, as before.
+UTF-8, tab-separated, this header, one row with the title of each part and one row per theorem:
+
+    part      id of the part: small letters, digits or `-`; its pages are MAP-<id>.md and MAP-<id>.it.md
+    theorem   `-` on the row with the title, else the full name of a theorem of the map
+    title_en  on the row with the title: a question in plain words that suggests no answer, ASCII, with its question mark.
+              `=` on the row of a theorem; `also` in both columns names a theorem in a second part, which links to its card
+    title_it  the same in Italian
+
+    part      theorem                                title_en                         title_it
+    wait      -                                      How long a wait is acceptable?   Quanta attesa ...
+    wait      Editorials.Delay.N2_delay_too_long     =                                =
+
+Every theorem has one row with `=`: none, or two, stops the check. The parts follow the order of this file, the cards of a part
+that of map.tsv, and a point keeps its number of the whole map on every page. MAP.md is then an index: what the map is, the questions with
+their counts, the legend, the total. The page of a part can be read alone. A premise that stands in theorems of two parts has its box in
+both, and each page links to the theorems of the other; so a clash is shown in one part and linked from the other. The exports stay whole.
+
 Several premises at once. Two premises that are IDLE one at a time may each do the work of the other. When
 tools/Ablation.lean has written `tools/switch-report.tsv`, its answers count too; else such a state is NOT STUDIED.
 """
+import copy
 import json
 import os
 import re
@@ -100,6 +119,9 @@ import sources  # noqa: E402
 import topics as config  # noqa: E402
 
 HEADER = ["node", "theorem", "part", "label_en", "label_it"]
+PARTS, PARTS_HEADER = "map-parts.tsv", ["part", "theorem", "title_en", "title_it"]
+PART_ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+PART_PAGE = re.compile(r"MAP-.*\.md")
 EXPORT = "docs/map.json"
 FORMS = "tools/same-form.tsv"
 FORMS_HEADER = ["topic", "node", "theorem", "part", "other_theorem", "other_part", "word", "kind", "detail"]
@@ -241,6 +263,29 @@ TEXT = {
                        "- Anything about a state marked NOT STUDIED.\n"
                        "- Any link between two theorems beyond the boxes declared as one.",
         "total": "In all: {0} theorems, {1} switch states, {2} answered, {3} NOT STUDIED.",
+        "index_lead": "The map is divided into {0} parts, one page for each. The title of a part is a question, and its page does not answer it.\n"
+                      "The division is ours, made for reading ([`map-parts.tsv`](map-parts.tsv)): Lean does not check it. A point keeps the same number on\n"
+                      "every page.",
+        "questions": "## The questions", "index_head": "| part | question | theorems | points | switch states | answered | NOT STUDIED |",
+        "points_mean": "A point is a set of premises that, as Lean proved, cannot all hold. A switch state is one way to assume or set aside the premises of\n"
+                       "a theorem. The counts say how much was tested; they are not a score.",
+        "contents": "## The theorems of each part",
+        "part_of": "This page is part {0} of {1} of [the map]({2}) of [this debate]({3}), and can be read alone. It is a view of what Lean checked, not\n"
+                   "a verdict: its title is a question, and the page does not answer it. A person wrote the short sentences and said which premises\n"
+                   "count as one, in [`map.tsv`](map.tsv), and put the theorems in parts, in [`map-parts.tsv`](map-parts.tsv).",
+        "part_sided": "No side is marked as right, and a colour never stands for a side.",
+        "part_no_sides": "It draws no sides: no text is said to hold a set of premises.",
+        "part_no_clash": "Nothing on this page is a clash: no theorem of this part says that some premises cannot all hold. That is not a proof that the\n"
+                         "texts agree.",
+        "no_sides_part": "No premise of this page is given to someone who holds it, so the page draws no sides. Each line below is a set of premises that,\n"
+                         "as Lean proved, cannot all hold; its card shows them. One person can hold premises of several lines, and premises of both\n"
+                         "ends of one line.",
+        "elsewhere": "## In the other parts\n\n"
+                     "These theorems have their card in another part. Each uses a premise or reaches a conclusion of this page, or bears on its\n"
+                     "question too.",
+        "shares": "shared with this page: {0}", "bears": "it bears on this question too", "concludes": "from its premises follows: {0}", "concludes_bare": "proved from the definitions in its statement: {0}",
+        "numbers": "Each point has the number it has in the whole map.", "in_part": "part {0}", "whole": "The whole map",
+        "total_part": "In this part: {0} theorems, {1} switch states, {2} answered, {3} NOT STUDIED.",
         FOLLOWS: "FOLLOWS", OPEN: "LEFT OPEN", CLASH: "CANNOT ALL HOLD", TOGETHER: "CAN HOLD TOGETHER", NOT_STUDIED: "NOT STUDIED",
         "open_means": "LEFT OPEN means that, with what is still assumed, the conclusion can hold or fail.",
         ADDED: "ADDED BY US TO COMPARE", "in part": "in part RECONSTRUCTED",
@@ -375,6 +420,30 @@ TEXT = {
                        "- Nulla su uno stato segnato NON STUDIATO.\n"
                        "- Nessun legame fra due teoremi oltre ai riquadri dichiarati uguali.",
         "total": "In tutto: {0} teoremi, {1} stati, {2} con una risposta, {3} NON STUDIATI.",
+        "index_lead": "La mappa \u00e8 divisa in {0} sezioni, una pagina per ciascuna. Il titolo di una sezione \u00e8 una domanda, e la sua pagina non d\u00e0 la\n"
+                      "risposta. La divisione \u00e8 nostra, fatta per la lettura ([`map-parts.tsv`](map-parts.tsv)): Lean non la verifica. Un punto ha lo\n"
+                      "stesso numero su ogni pagina.",
+        "questions": "## Le domande", "index_head": "| sezione | domanda | teoremi | punti | stati | con una risposta | NON STUDIATI |",
+        "points_mean": "Un punto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono valere tutte. Uno stato \u00e8 un modo di ammettere o\n"
+                       "mettere da parte le premesse di un teorema. I numeri dicono quanto \u00e8 stato provato; non sono un punteggio.",
+        "contents": "## I teoremi di ogni sezione",
+        "part_of": "Questa pagina \u00e8 la sezione {0} di {1} della [mappa]({2}) di [questo dibattito]({3}), e si pu\u00f2 leggere da sola. \u00c8 una vista di\n"
+                   "ci\u00f2 che Lean ha verificato, non un verdetto: il titolo \u00e8 una domanda, e la pagina non d\u00e0 la risposta. Una persona ha scritto\n"
+                   "le frasi brevi e ha detto quali premesse contano come una sola, in [`map.tsv`](map.tsv), e ha diviso i teoremi in sezioni, in\n"
+                   "[`map-parts.tsv`](map-parts.tsv).",
+        "part_sided": "Nessuna parte \u00e8 segnata come quella che ha ragione, e un colore non indica mai una parte.",
+        "part_no_sides": "Non disegna parti: di nessun testo si dice che sostiene un insieme di premesse.",
+        "part_no_clash": "Nulla su questa pagina \u00e8 uno scontro: nessun teorema di questa sezione dice che certe premesse non possono valere tutte. Questo\n"
+                         "non dimostra che i testi siano d'accordo.",
+        "no_sides_part": "Nessuna premessa di questa pagina \u00e8 attribuita a qualcuno che la sostiene, quindi la pagina non disegna parti. Ogni riga\n"
+                         "qui sotto \u00e8 un insieme di premesse che, come Lean ha dimostrato, non possono valere tutte; la sua scheda le mostra. Una\n"
+                         "stessa persona pu\u00f2 sostenere premesse di pi\u00f9 righe, e premesse ai due capi di una stessa riga.",
+        "elsewhere": "## Nelle altre sezioni della mappa\n\n"
+                     "Questi teoremi hanno la scheda in un'altra sezione. Ciascuno usa una premessa o arriva a una conclusione di questa pagina,\n"
+                     "oppure riguarda anche la sua domanda.",
+        "shares": "in comune con questa pagina: {0}", "bears": "riguarda anche questa domanda", "concludes": "dalle sue premesse segue: {0}", "concludes_bare": "dimostrato dalle definizioni del suo enunciato: {0}",
+        "numbers": "Ogni punto ha il numero che ha nella mappa intera.", "in_part": "sezione {0}", "whole": "Tutta la mappa",
+        "total_part": "In questa sezione: {0} teoremi, {1} stati, {2} con una risposta, {3} NON STUDIATI.",
         FOLLOWS: "SEGUE", OPEN: "RESTA APERTA", CLASH: "NON POSSONO VALERE TUTTE", TOGETHER: "POSSONO VALERE INSIEME", NOT_STUDIED: "NON STUDIATO",
         "open_means": "RESTA APERTA vuol dire che, con ci\u00f2 che \u00e8 ancora ammesso, la conclusione pu\u00f2 valere oppure no.",
         ADDED: "AGGIUNTA DA NOI PER CONFRONTARE", "in part": "in parte RICOSTRUITA",
@@ -543,6 +612,16 @@ class Node:
         return list(dict.fromkeys(p for _, p in self.at if p))
 
 
+class Part:
+    """one question of a long map: its theorems, and those of other parts that it names too"""
+
+    def __init__(self, pid):
+        self.id, self.title, self.theorems, self.also = pid, None, [], []
+
+    def file(self, lang):
+        return f"MAP-{self.id}{'.it' if lang == 'it' else ''}.md"
+
+
 class Debate:
     """The map of one topic: nodes, clashes, theorems; `problems` says why it cannot be drawn."""
 
@@ -568,8 +647,11 @@ class Debate:
             self.fail(f"topics.tsv: {self.topic} has a map and its column `sources` is not `yes`")
         self.names = {}  # holder: {"en": name, "it": name}
         self.texts = {}  # source id: the same, the short name of a text
+        self.whole, self.piece = self, None  # a view of one part has its Part here, and the whole map in `whole`
+        self.divided, self.home = [], {}  # the parts, and {theorem: the part that has its card}
         self.read_rows()
         self.check_cover()
+        self.read_parts()
         self.forms = None  # {(member, member): line of tools/same-form.tsv}; None: no such file, nothing checked
         if not self.problems:
             self.describe()
@@ -672,9 +754,75 @@ class Debate:
         self.expected = sum(len(t.words) + 1 for t in self.report.values())
         self.examined = len(self.part)
 
+    def read_parts(self):
+        """the parts of a long map, from the file beside map.tsv; no file, one page"""
+        rel = f"{os.path.dirname(self.rel)}/{PARTS}"
+        if not os.path.exists(os.path.join(self.root, rel)):
+            return
+        lines = sources.read(self.root, rel).splitlines()
+        if not lines or lines[0].split("\t") != PARTS_HEADER:
+            return self.fail(f"{rel}:1: BAD LINE, the header is not " + " ".join(PARTS_HEADER))
+        names, parts = {t.name: t for t in self.report.values()}, {}
+        for n, line in enumerate(lines[1:], 2):
+            at, cells = f"{rel}:{n}", line.split("\t")
+            if len(cells) != len(PARTS_HEADER) or not all(c.strip() for c in cells):
+                self.fail(f"{at}: BAD LINE, {len(PARTS_HEADER)} non-empty fields expected")
+                continue
+            pid, name, en, it = cells
+            if pid not in parts and not PART_ID.fullmatch(pid):
+                self.fail(f"{at}: BAD PART {pid}: small letters, digits and `-`")
+            part = parts.setdefault(pid, Part(pid))
+            if name == "-":
+                if part.title:
+                    self.fail(f"{at}: DUPLICATE title of {pid}")
+                self.check_title(at, pid, en, it)
+                part.title = {"en": en, "it": it}
+                continue
+            t = names.get(name)
+            if t is None:
+                self.fail(f"{at}: NO SUCH THEOREM {name} in the map of {self.topic}")
+            elif (en, it) not in (("=", "="), ("also", "also")):
+                self.fail(f"{at}: BAD LINE, the row of a theorem has `=` in both title columns, or `also` in both")
+            elif t in part.theorems + part.also:
+                self.fail(f"{at}: DUPLICATE row for {name} in the part {pid}")
+            elif en == "also":
+                part.also.append(t)
+            elif t in self.home:
+                self.fail(f"{at}: TWO PARTS for {name}, {self.home[t].id} and {pid}: its card stands in one, write `also` in both title columns of the other row")
+            else:
+                part.theorems.append(t)
+                self.home[t] = part
+        for t in names.values():
+            if t not in self.home:
+                self.fail(f"{rel}: NO PART for {t.name}")
+        for part in parts.values():
+            if not part.title:
+                self.fail(f"{rel}: NO TITLE for the part {part.id}")
+            if not part.theorems:
+                self.fail(f"{rel}: NO THEOREM in the part {part.id}")
+        self.divided = list(parts.values())
+
+    def check_title(self, at, pid, en, it):
+        for column, title in (("title_en", en), ("title_it", it)):
+            why = "a title is a question, with its question mark" if not title.endswith("?") else \
+                f"{len(title)} characters, at most {MAX_LABEL}" if len(title) > MAX_LABEL else \
+                f"the sign {BAD_SIGN.search(title).group()} breaks a table" if BAD_SIGN.search(title) else \
+                f"the word `{BAD_WORD.search(title).group()}` reads as a verdict" if BAD_WORD.search(title) else \
+                "not ASCII" if column == "title_en" and not title.isascii() else None
+            if why:
+                self.fail(f"{at}: BAD TITLE, {column} of {pid}: {why}")
+
+    def view(self, part):
+        """the same map with the theorems and the clashes of one part; boxes, numbers of points and links are those of the whole"""
+        out = copy.copy(self)
+        out.piece = part
+        out.order = [t for t in self.order if self.home[t] is part]
+        out.clashes = [t for t in self.clashes if self.home[t] is part]
+        return out
+
     def pairs(self, node):
         """every two members of a node, `(theorem, part)`, the theorem that comes first in the file first"""
-        members = sorted(((t, p or "conclusion") for t, p in node.at), key=lambda m: self.order.index(m[0]))
+        members = sorted(((t, p or "conclusion") for t, p in node.at), key=lambda m: self.whole.order.index(m[0]))
         return list(combinations(members, 2))
 
     def check_forms(self):
@@ -806,8 +954,27 @@ class Debate:
     def node(self, t, part="conclusion"):
         return self.nodes[self.part[(t, part)]]
 
+    @property
+    def shown(self):
+        """the boxes of the page: all of them, or those of the theorems of its part"""
+        return [n for n in self.nodes.values() if self.piece is None or any(t in self.order for t, _ in n.at)]
+
+    @property
+    def reached(self):
+        """the clashes that the page speaks of: its own, and those of another part that use a premise of it"""
+        if self.piece is None:
+            return self.clashes
+        near = {t for n in self.shown for t in self.points_of(n)}
+        return [t for t in self.whole.clashes if t in self.clashes or t in near]
+
+    @property
+    def outside(self):
+        """[(theorem of another part, the boxes it shares with this page)], with those that the part names with `also`"""
+        found = [(t, [n for n in self.shown if any(x is t for x, _ in n.at)]) for t in self.whole.order if t not in self.order]
+        return [(t, common) for t, common in found if common or t in self.piece.also]
+
     def point(self, t):
-        return self.clashes.index(t) + 1
+        return self.whole.clashes.index(t) + 1
 
     def points_of(self, node):
         return [t for t, _ in node.at if t.is_clash and node.kind == "premise"]
@@ -860,19 +1027,19 @@ class Debate:
     @property
     def sided(self):
         """whether any premise has a holder; else the page names no sides"""
-        return any(self.held(n) for n in self.nodes.values())
+        return any(self.held(n) for n in self.shown)
 
     @property
     def shared(self):
         """whether a point has a premise that all its sides hold, or no two sides: the legend then says how they look"""
         return self.sided and any(not self.parts(c) or any(set(self.node(c, p).sides) >= set(self.holders(c)) for p in c.words)
-                                  for c in self.clashes)
+                                  for c in self.reached)
 
     def drawn(self, clash):
         """[(theorem, premises of it that belong to the clash)] for the conclusions a member with a side leads to"""
         members = {self.part[(clash, p)] for p in clash.words}
         out = []
-        for t in self.order:
+        for t in self.whole.order:
             if t.verdict != "INCONSISTENT":
                 here = [p for p in t.words if self.part[(t, p)] in members]
                 if any(self.held(self.node(t, p)) for p in here):
@@ -1038,7 +1205,7 @@ class Page:
                 group += [f"    {self.d.part[(t, p)]} -.->|\"{self.t['without'].format(t.rows)}\"| {goal}" for p in here if p not in used]
             groups.append(size)
             lines += group + ["  end"]
-        if len(clashes) == 1 and len(self.d.clashes) > 1 and groups[0] > MAX_POINT:
+        if len(clashes) == 1 and len(self.d.whole.clashes) > 1 and groups[0] > MAX_POINT:
             self.problems.append(f"{self.d.rel}: TOO LARGE: point {self.d.point(clashes[0])} has {groups[0]} boxes, at most {MAX_POINT}")
         if sum(groups) > MAX_NODES:
             self.problems.append(f"{self.d.rel}: TOO LARGE: a diagram has {sum(groups)} boxes, at most {MAX_NODES}")
@@ -1047,11 +1214,11 @@ class Page:
     def sides_part(self):
         clashes, t = self.d.clashes, self.t
         if not clashes:
-            return [t["legend_no_clash"] + self.last_lines(), "", *self.texts()]
+            return [self.legend(), "", *self.texts()]
         if not self.d.sided:
             out = [t["cannot_part"], ""]
-            out += [t["no_sides"], "", *(self.proof(c) for c in clashes)]
-            return out + ["", t["legend_no_sides"] + self.last_lines(), "", *self.texts()]
+            out += [t["no_sides_part" if self.d.piece else "no_sides"], "", *(self.proof(c) for c in clashes)]
+            return out + ["", self.legend(), "", *self.texts()]
         out = [t["part"], ""] if any(self.d.parts(c) for c in clashes) else []
         # one diagram for each point: side by side, three points are four times as wide as a page of GitHub
         rest = [c for c in clashes if not self.d.parts(c)]
@@ -1062,16 +1229,27 @@ class Page:
             for c in group:
                 out += self.diagram([c])[0] + [""]
             out += [self.proof(c) for c in group]
-        named = set(clashes) | {x for c in clashes for x, _ in self.d.drawn(c)}
+        named = {x for c in self.d.whole.clashes for x in [c, *(x for x, _ in self.d.drawn(c))]}
         if any(x not in named for x in self.d.order):
             out += ["", t["apart"]]
-        return out + ["", t["legend"] + ("\n" + t["thin_no_holder" if any(self.d.no_holder(c) for c in rest) else "thin"] if self.d.shared else "") + self.last_lines(), "", *self.texts()]
+        return out + ["", self.legend(), "", *self.texts()]
+
+    def legend(self):
+        """how to read the boxes, with the lines that this page needs"""
+        t = self.t
+        if not self.d.reached:
+            return t["legend_no_clash"] + self.last_lines()
+        if not self.d.sided:
+            return t["legend_no_sides"] + self.last_lines()
+        rest = [c for c in self.d.reached if not self.d.parts(c)]
+        thin = "\n" + t["thin_no_holder" if any(self.d.no_holder(c) for c in rest) else "thin"] if self.d.shared else ""
+        return t["legend"] + thin + self.last_lines()
 
     def last_lines(self):
         """the lines of the legend that only some pages need: a condition of the case, a fact without a source, the ids"""
-        said = [self.status(n) for n in self.d.nodes.values() if n.kind == "premise"]
+        said = [self.status(n) for n in self.d.shown if n.kind == "premise"]
         lines = [self.t[k + "_means"] for k in ("for_case", "as_fact") if any(self.t[k] in x for x in said)]
-        return "".join("\n" + x for x in lines + [self.t["ids"]] * any(self.d.cited(n) for n in self.d.nodes.values()))
+        return "".join("\n" + x for x in lines + [self.t["ids"]] * any(self.d.cited(n) for n in self.d.shown))
 
     def proof(self, c):
         """the line of one clash: its title, its theorem, how many premises"""
@@ -1081,24 +1259,26 @@ class Page:
 
     def texts(self):
         """the sources of the topic that a record names, then those of another topic or repository, with their link"""
-        named = {f for n in self.d.nodes.values() for f in (*self.d.cited(n), *n.sides, n.example)}
+        named = {f for n in self.d.shown for f in (*self.d.cited(n), *n.sides, n.example)}
         said = [f"**{f}** {self.title(f, title)}" for f, title in self.d.titles.items() if f in named]
         for f, (title, link, where) in sorted(self.d.others.items()):
+            if self.d.piece and f not in named:
+                continue
             name = self.d.texts[f][self.lang] + ", " if f in self.d.texts else ""
             said.append(f"**{f}** {name}{self.title(f, title)} ([{where}]({link}))")
         return [self.t["texts"] + "; ".join(said) + ".", ""] if said else []
 
     def declared(self):
         t, rows, conclusions = self.t, [], []
-        for node in self.d.nodes.values():
+        for node in self.d.shown:
             if len(node.at) < 2:
                 continue
             if node.kind == "conclusion":
                 forms = "".join(f"; `{a.short}`, `{b.short}`: {self.form(((a, p), (b, q)))}" for (a, p), (b, q) in self.d.shown_pairs(node)) \
                     if self.d.forms is not None else ""
-                conclusions.append(f"{self.label(node)} (" + ", ".join(f"`{x.short}`" for x, _ in node.at) + forms + ")")
+                conclusions.append(f"{self.label(node)} (" + ", ".join(f"`{x.short}`{self.beside(x)}" for x, _ in node.at) + forms + ")")
                 continue
-            said = {(x, p): f"`{x.short}`, `{p}`: {self.cell(r['comment']) or t['no_comment']}" for (x, p), r in zip(node.at, node.records)}
+            said = {(x, p): f"`{x.short}`{self.beside(x)}, `{p}`: {self.cell(r['comment']) or t['no_comment']}" for (x, p), r in zip(node.at, node.records)}
             for a, b in self.d.shown_pairs(node):
                 rows.append(f"| {self.label(node)} | {said[a]} | {said[b]} |" + (f" {self.form((a, b))} |" if self.d.forms is not None else ""))
         checked = self.d.forms is not None
@@ -1128,11 +1308,19 @@ class Page:
 
     def point_link(self, clash):
         k = self.d.point(clash)
-        return f"[{self.t['point'].format(k).lower()}](#point-{k})"
+        return f"[{self.t['point'].format(k).lower()}]({self.page(clash)}#point-{k})"
+
+    def page(self, x):
+        """the file that has the card of a theorem, or nothing when it is this page"""
+        return "" if self.d.piece is None or x in self.d.order else self.d.home[x].file(self.lang)
+
+    def beside(self, x):
+        """` (part 2)`, with its link, after the name of a theorem of another part"""
+        return f" ([{self.t['in_part'].format(self.d.divided.index(self.d.home[x]) + 1)}]({self.page(x)}#card-{x.name}))" if self.page(x) else ""
 
     def all_switches(self):
         t, grouped = self.t, {}
-        for node in self.d.nodes.values():
+        for node in self.d.shown:
             if node.kind != "premise":
                 continue
             goals, points, why = [], [], []
@@ -1141,12 +1329,12 @@ class Page:
                 if x.is_clash:
                     points.append(t["others"].format(self.point_link(x), word))
                 else:
-                    goals.append(f"{self.label(self.d.node(x))} **{word}**")
+                    goals.append(f"{self.label(self.d.node(x))} **{word}**{self.beside(x)}")
                 why.append(f"`{x.short}`: {self.behind(x, p)}")
-            cells = (" ".join(goals) or t["none_uses"], *(["; ".join(points) or t["no_point"]] if self.d.clashes else []), "<br/>".join(dict.fromkeys(why)))
+            cells = (" ".join(goals) or t["none_uses"], *(["; ".join(points) or t["no_point"]] if self.d.reached else []), "<br/>".join(dict.fromkeys(why)))
             grouped.setdefault(cells, []).append(node)
         out = [t["table"], "", t["aside"], "", t["table_text"] + " " + t["open_means"], ""]
-        out += [t["table_head"], "|---|---|---|---|"] if self.d.clashes else [t["table_head_no_clash"], "|---|---|---|"]
+        out += [t["table_head"], "|---|---|---|---|"] if self.d.reached else [t["table_head_no_clash"], "|---|---|---|"]
         for cells, nodes in grouped.items():
             names = "<br/>".join(f"{self.label(n)} (`{'`, `'.join(n.names)}`)" for n in nodes)
             out.append(f"| {t['one'].format(names) if len(nodes) > 1 else names} | " + " | ".join(cells) + " |")
@@ -1156,12 +1344,17 @@ class Page:
         """links to the cards, for a map with more than MAX_POINT of them"""
         if len(self.d.order) <= MAX_POINT:
             return []
-        said = [(x, self.label(self.d.node(x))) for x in self.d.order]
-        return [f"- [{x.rows} `{x.short}`](#card-{x.name}): " + (f"{self.t[CLASH]}: {label}" if x.is_clash else label) for x, label in said] + [""]
+        return [self.card_link(x) for x in self.d.order] + [""]
+
+    def card_link(self, x, page=""):
+        label = self.label(self.d.node(x))
+        if self.d.divided and not x.is_clash:  # far from its card a conclusion would read as a claim of ours
+            label = self.t["concludes" if x.words else "concludes_bare"].format(label)
+        return f"- [{x.rows} `{x.short}`]({page}#card-{x.name}): " + (f"{self.t[CLASH]}: {label}" if x.is_clash else label)
 
     def heading(self, x):
         """the heading of a card, with the place that the list links to"""
-        return ([f'<a id="card-{x.name}"></a>', ""] if len(self.d.order) > MAX_POINT else []) + [f"### {x.rows} `{x.short}`", ""]
+        return ([f'<a id="card-{x.name}"></a>', ""] if self.d.piece or len(self.d.order) > MAX_POINT else []) + [f"### {x.rows} `{x.short}`", ""]
 
     def card(self, x):
         t, goal = self.t, self.d.node(x)
@@ -1184,9 +1377,9 @@ class Page:
         out = [*self.heading(x), said, "",
                f"<details><summary>{t['open']}</summary>", "", *lines, "", t["aside"], ""]
         # the last column says where else a premise is part of a clash
-        head = "card_head_no_clash" if not self.d.clashes else "card_head" if self.d.sided and all(self.d.parts(c) for c in self.d.clashes) \
+        head = "card_head_no_clash" if not self.d.reached else "card_head" if self.d.sided and all(self.d.parts(c) for c in self.d.reached) \
             else "card_head_points"
-        end = " |" if self.d.clashes else ""
+        end = " |" if self.d.reached else ""
         out += [t[head], "|---|---|---" + ("|---|" if end else "|")]
         for p in x.words:
             node = self.d.node(x, p)
@@ -1211,20 +1404,78 @@ class Page:
     def links(self, x):
         return [LIVE + raw(self.d.repo, rel) for rel in (f"{x.topic}/snippets/{x.id}.lean", f"{x.topic}/controls/{x.id}_control.lean")]
 
-    def text(self):
-        t = self.t
+    def name(self):
+        """(file name of the topic page, its title)"""
         page = self.d.pages[self.lang]
         m = re.search(r"^# (.+)$", sources.read(self.d.root, page), re.M)
-        out = [t["twin"], "", t["title"].format(m.group(1) if m else self.d.topic), "", t["lead_no_clash" if not self.d.clashes else "lead" if self.d.sided else "lead_no_sides"].format(os.path.basename(page)), "",
-               t["aside"], ""]
-        out += self.sides_part() + self.all_switches() + self.declared()
+        return os.path.basename(page), m.group(1) if m else self.d.topic
+
+    def lead(self):
+        return self.t["lead_no_clash" if not self.d.clashes else "lead" if self.d.sided else "lead_no_sides"].format(self.name()[0])
+
+    def limits(self):
+        t = self.t
+        return t["limits_no_clash"] if not self.d.reached else t["limits_text"] if self.d.sided else "\n".join([t["limits_no_sides"], *t["limits_text"].split("\n")[1:]])
+
+    def sums(self):
+        """(theorems, states, answered, NOT STUDIED) of the page"""
+        counts = [x.states() for x in self.d.order]
+        return (len(counts), *(sum(c[i] for c in counts) for i in range(3)))
+
+    def body(self):
+        """the points, the switches and the cards: a whole map, or one part of it"""
+        t = self.t
+        out = self.sides_part() + (self.elsewhere() if self.d.piece else []) + self.all_switches() + self.declared()
         out += [t["cards"], "", t["cards_text"].format(t[NOT_STUDIED]), "", t["browser"], "", *self.card_list()]
         for x in self.d.order:
             out += self.card(x)
-        counts = [x.states() for x in self.d.order]
-        limits = t["limits_no_clash"] if not self.d.clashes else t["limits_text"] if self.d.sided else "\n".join([t["limits_no_sides"], *t["limits_text"].split("\n")[1:]])
-        out += [t["limits"], "", limits, "", t["total"].format(len(counts), *(sum(c[i] for c in counts) for i in range(3)))]
-        return "\n".join(out) + "\n"
+        return out + [t["limits"], "", self.limits(), ""]
+
+    def text(self):
+        t = self.t
+        out = [t["twin"], "", t["title"].format(self.name()[1]), "", self.lead(), "", t["aside"], ""]
+        return "\n".join(out + self.body() + [t["total"].format(*self.sums())]) + "\n"
+
+    # --- a map in parts ---
+
+    def elsewhere(self):
+        """the theorems of other parts that use a box of this page, or that this part names too"""
+        out = []
+        for x, common in self.d.outside:
+            why = self.t["shares"].format(" ".join(self.label(n) for n in common)) if common else self.t["bears"]
+            where = self.d.home[x]
+            place = f"{self.t['in_part'].format(self.d.divided.index(where) + 1)}, {where.title[self.lang]}"
+            out.append(self.card_link(x, self.page(x)) + (f" ({self.point_link(x)})" if x.is_clash else "") + f" - {place} - {why}")
+        return [self.t["elsewhere"], "", *out, ""] if out else []
+
+    def part_text(self):
+        """the page of one part, with what a reader needs who opens it first"""
+        t, parts, here = self.t, self.d.divided, self.d.piece
+        k, index = parts.index(here), f"MAP{'.it' if self.lang == 'it' else ''}.md"
+        lead = [t["part_of"].format(k + 1, len(parts), index, self.name()[0]), t["part_sided" if self.d.sided else "part_no_sides"]]
+        lead += [t["numbers"] if self.d.clashes else t["part_no_clash"]]
+        out = [t["twin"].replace("MAP", f"MAP-{here.id}"), "", f"# {here.title[self.lang]}", "", *lead, "", t["aside"], ""]
+        out += self.body() + [t["total_part"].format(*self.sums()), ""]
+        around = [self.part_link(p) for p in parts[max(k - 1, 0):k]] + [f"[{t['whole']}]({index})"] + [self.part_link(p) for p in parts[k + 1:k + 2]]
+        return "\n".join(out + [" - ".join(around)]) + "\n"
+
+    def part_link(self, part):
+        return f"[{self.t['in_part'].format(self.d.divided.index(part) + 1).capitalize()}: {part.title[self.lang]}]({part.file(self.lang)})"
+
+    def index(self):
+        """MAP.md of a divided map: what it is, the questions with their counts, the legend, the total"""
+        t, parts = self.t, self.d.divided
+        out = [t["twin"], "", t["title"].format(self.name()[1]), "", self.lead(), "", t["aside"], "", t["index_lead"].format(len(parts)), "",
+               t["questions"], "", t["index_head"], "|---|---|---|---|---|---|---|"]
+        for k, part in enumerate(parts, 1):
+            view = Page(self.d.view(part), self.lang)
+            count, *states = view.sums()
+            cells = [k, f"[{part.title[self.lang]}]({part.file(self.lang)})", count, len(view.d.clashes), *states]
+            out.append("| " + " | ".join(map(str, cells)) + " |")
+        out += ["", *([t["points_mean"], ""] if self.d.clashes else []), t["total"].format(*self.sums()), "", self.legend(), "", *self.texts(), t["contents"], ""]
+        for part in parts:
+            out += [self.part_link(part) + ":", "", *(self.card_link(x, part.file(self.lang)) for x in self.d.order if self.d.home[x] is part), ""]
+        return "\n".join(out + [t["limits"], "", self.limits()]) + "\n"
 
 
 def unread(node):
@@ -1299,6 +1550,9 @@ def export(debates):
                          "sufficient": [sorted(s) for s in t.sufficient()], "modelled": [sorted(s) for s in t.modelled()],
                          "states": {"all": total, "answered": answered, "not_studied": rest}})
         out["topics"].append({"topic": d.topic, "nodes": nodes, "theorems": rows})
+        if d.divided:
+            out["topics"][-1]["parts"] = [{"id": p.id, "title_en": p.title["en"], "title_it": p.title["it"], "theorems": [t.name for t in d.order if d.home[t] is p],
+                                           "also": [t.name for t in p.also]} for p in d.divided]
         if d.forms is not None:
             out["topics"][-1]["forms"] = [{k: r[k] for k in FORMS_HEADER[1:]} for r in d.forms.values()]
     return json.dumps(out, indent=1, ensure_ascii=True) + "\n"
@@ -1309,8 +1563,12 @@ def export(debates):
 def build(debate):
     """({file: text}, problems)"""
     pages = [Page(debate, lang) for lang in ("en", "it")]
-    made = {f"{debate.topic}/MAP.md": pages[0].text(), f"{debate.topic}/MAP.it.md": pages[1].text(),
-            f"{debate.topic}/map.argdown": argdown(debate)}
+    made = {f"{debate.topic}/MAP{end}": page.index() if debate.divided else page.text() for page, end in zip(pages, (".md", ".it.md"))}
+    made[f"{debate.topic}/map.argdown"] = argdown(debate)
+    for part in debate.divided:
+        for lang in ("en", "it"):
+            pages.append(Page(debate.view(part), lang))
+            made[f"{debate.topic}/{part.file(lang)}"] = pages[-1].part_text()
     return made, list(dict.fromkeys(p for page in pages for p in page.problems))
 
 
@@ -1336,7 +1594,7 @@ def main(argv):
         print("usage: python3 tools/map.py [--write | states] [ROOT]")
         return 2
     root = root[0]
-    made, problems, debates = {}, [], []
+    made, problems, debates, left = {}, [], [], []
     try:
         if states:
             print_states(root)
@@ -1344,13 +1602,15 @@ def main(argv):
         rows = config.load(root)
         for row in rows:
             old = [f for f in ("MAP.md", "MAP.it.md", "map.argdown") if os.path.exists(os.path.join(root, row["topic"], f))]
+            pages = [f for f in sorted(os.listdir(os.path.join(root, row["topic"]))) if PART_PAGE.fullmatch(f)]
             if row["map"] == "-":
-                problems += [f"{row['topic']}/{f}: STALE, topics.tsv gives {row['topic']} no map" for f in old]
+                problems += [f"{row['topic']}/{f}: STALE, topics.tsv gives {row['topic']} no map" for f in old + pages]
                 continue
             debate = Debate(root, row, config.repo(root))
             files, more = build(debate) if not debate.problems else ({}, [])
             problems += debate.problems + more
             made.update(files)
+            left += [f"{row['topic']}/{f}: STALE, no part has this page: remove it" for f in pages if files and f"{row['topic']}/{f}" not in files]
             debates.append(debate)
     except (config.ConfigError, OSError) as e:
         print(f"map: {e}")
@@ -1367,7 +1627,8 @@ def main(argv):
         made[EXPORT] = export(debates)
     elif not debates and os.path.exists(os.path.join(root, EXPORT)):
         problems.append(f"{EXPORT}: STALE, no topic of topics.tsv has a map")
-    if write and not problems:
+    written = write and not problems
+    if written:
         for rel, text in made.items():
             os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
             with open(os.path.join(root, rel), "w", encoding="utf-8", newline="\n") as fh:
@@ -1376,6 +1637,7 @@ def main(argv):
         for rel, text in made.items():
             if not os.path.exists(os.path.join(root, rel)) or sources.read(root, rel) != text:
                 problems.append(f"{rel}: STALE, run python3 tools/map.py --write")
+    problems += left
     for p in problems:
         print(p)
     for d in debates:
@@ -1390,8 +1652,9 @@ def main(argv):
             pairs = sum(len(d.pairs(n)) for n in d.nodes.values())
             line += f"; {pairs} pairs counted as one, " + (f"{words.count(SAME)} of the same form, {words.count(DIFFERENT)} of a different form"
                                                            if d.forms is not None else "form not checked")
+            line += f"; {len(d.divided)} parts" if d.divided else ""
         print(line)
-    print(f"map: {len(problems)} problem(s)" + (", nothing written" if write and problems else ""))
+    print(f"map: {len(problems)} problem(s)" + (", nothing written" if write and not written else ""))
     return 1 if problems else 0
 
 
