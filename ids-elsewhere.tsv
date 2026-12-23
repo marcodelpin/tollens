@@ -1,0 +1,92 @@
+id	kind	path	title	url	state
+A0001	argument	abortion/snippets/A0001.lean	Root capacity; killing an innocent only to save a life; after rape: wrong but excused	https://github.com/marcodelpin/tollens-debates	published
+A0002	argument	abortion/snippets/A0002.lean	Absolute ban, no exception even for the mother's life	https://github.com/marcodelpin/tollens-debates	published
+A0003	argument	abortion/snippets/A0003.lean	Absolute ban plus a rape exception as a permission	https://github.com/marcodelpin/tollens-debates	published
+A0004	argument	abortion/snippets/A0004.lean	Root capacity plus IVF that discards embryos	https://github.com/marcodelpin/tollens-debates	published
+A0005	argument	abortion/snippets/A0005.lean	Arguments: "life begins at conception" (literal), "unique DNA", "union of gametes", "if your mother had aborted you"	https://github.com/marcodelpin/tollens-debates	published
+A0006	argument	abortion/snippets/A0006.lean	"Not a human being", "cluster of cells", "part of her body", "potential life", "parasite"	https://github.com/marcodelpin/tollens-debates	published
+A0007	argument	abortion/snippets/A0007.lean	Lacks a property NOW (consciousness, heartbeat, viability)	https://github.com/marcodelpin/tollens-debates	published
+A0008	argument	abortion/snippets/A0008.lean	Developed rationality or self-awareness (Warren, Tooley)	https://github.com/marcodelpin/tollens-debates	published
+A0009	argument	abortion/snippets/A0009.lean	Has HAD consciousness (McMahan, Boonin)	https://github.com/marcodelpin/tollens-debates	published
+A0010	argument	abortion/snippets/A0010.lean	Birth as the line	https://github.com/marcodelpin/tollens-debates	published
+A0011	argument	abortion/snippets/A0011.lean	Viability as the line	https://github.com/marcodelpin/tollens-debates	published
+A0012	argument	abortion/snippets/A0012.lean	Gradualism	https://github.com/marcodelpin/tollens-debates	published
+A0013	argument	abortion/snippets/A0013.lean	Bodily autonomy (Thomson), rape case	https://github.com/marcodelpin/tollens-debates	published
+A0014	argument	abortion/snippets/A0014.lean	Bodily autonomy, consensual sex with contraception	https://github.com/marcodelpin/tollens-debates	published
+A0015	argument	abortion/snippets/A0015.lean	A right "for any reason" plus a ban on sex-selective abortion	https://github.com/marcodelpin/tollens-debates	published
+A0016	argument	abortion/snippets/A0016.lean	Wrong, but should not be criminalised (harm reduction)	https://github.com/marcodelpin/tollens-debates	published
+A0017	argument	abortion/snippets/A0017.lean	"Legal, so moral"; "it happens anyway, so moral"	https://github.com/marcodelpin/tollens-debates	published
+A0018	argument	abortion/snippets/A0018.lean	Relativism: right and wrong = what the local law says	https://github.com/marcodelpin/tollens-debates	published
+A0019	argument	abortion/snippets/A0019.lean	Impairment argument (Hendricks 2019): grants the fetus is not a person	https://github.com/marcodelpin/tollens-debates	published
+A0020	argument	abortion/snippets/A0020.lean	Double effect (death never intended as a means)	https://github.com/marcodelpin/tollens-debates	published
+A0021	argument	abortion/snippets/A0021.lean	"Never kill a human being" (consistent life ethic) plus death penalty	https://github.com/marcodelpin/tollens-debates	published
+A0022	argument	abortion/snippets/A0022.lean	"It's my choice" as an argument; "fetus as patient"	https://github.com/marcodelpin/tollens-debates	published
+A0023	argument	abortion/snippets/A0023.lean	Actual Future Principle (Harman 1999)	https://github.com/marcodelpin/tollens-debates	published
+A0024	argument	abortion/snippets/A0024.lean	Contractarianism (rights only for parties to agreement)	https://github.com/marcodelpin/tollens-debates	published
+A0025	argument	abortion/snippets/A0025.lean	Sex equality (bans burden only women)	https://github.com/marcodelpin/tollens-debates	published
+A0026	argument	abortion/snippets/A0026.lean	"Conscience decides" as a general principle	https://github.com/marcodelpin/tollens-debates	published
+A0027	argument	abortion/snippets/A0027.lean	Withdrawal of support after rape (Thomson, TR1) and self-defence against an innocent threat (McDonough, DR7); Little's role-based duty (1999) is not formalized	https://github.com/marcodelpin/tollens-debates	published
+A0087	argument	economics/snippets/A0087.lean	E7 against C7: the debt ratio after a spending cut	https://github.com/marcodelpin/tollens-debates	published
+A0088	argument	economics/snippets/A0088.lean	E13 against C13: Tinbergen, two targets and the instruments	https://github.com/marcodelpin/tollens-debates	published
+A0089	argument	economics/snippets/A0089.lean	E5 against C5: the channels of adjustment under a fixed exchange rate	https://github.com/marcodelpin/tollens-debates	published
+A0090	argument	economics/snippets/A0090.lean	E11 against C11: the Marshall-Lerner condition	https://github.com/marcodelpin/tollens-debates	published
+A0091	argument	economics/snippets/A0091.lean	E9 against C9: exchange-rate pass-through	https://github.com/marcodelpin/tollens-debates	published
+A0092	argument	economics/snippets/A0092.lean	E2 against C2: a private foreign-debt crisis	https://github.com/marcodelpin/tollens-debates	published
+A0093	argument	economics/snippets/A0093.lean	E1 against C1: optimum currency area and endogeneity	https://github.com/marcodelpin/tollens-debates	published
+A0094	argument	economics/snippets/A0094.lean	E6 against C6: who adjusts	https://github.com/marcodelpin/tollens-debates	published
+A0095	argument	economics/snippets/A0095.lean	E8 against C8: what "sustainable" means	https://github.com/marcodelpin/tollens-debates	published
+A0096	argument	economics/snippets/A0096.lean	E10 against C10: real wages after a devaluation	https://github.com/marcodelpin/tollens-debates	published
+A0097	argument	economics/snippets/A0097.lean	E16 against C20: Italy and the EU budget	https://github.com/marcodelpin/tollens-debates	published
+A0098	argument	economics/snippets/A0098.lean	E17 against C16: the single market in a recession	https://github.com/marcodelpin/tollens-debates	published
+A0099	argument	economics/snippets/A0099.lean	E18 against C19: the euro's international role	https://github.com/marcodelpin/tollens-debates	published
+A0119	argument	end-of-life/snippets/A0119.lean	voluntary active euthanasia under the premises of the abortion domain	https://github.com/marcodelpin/tollens-debates	published
+A0120	argument	end-of-life/snippets/A0120.lean	withdrawing life-sustaining treatment at the patient's request	https://github.com/marcodelpin/tollens-debates	published
+A0121	argument	end-of-life/snippets/A0121.lean	palliative sedation with a foreseen hastening of death (double effect)	https://github.com/marcodelpin/tollens-debates	published
+A0122	argument	end-of-life/snippets/A0122.lean	assisted suicide	https://github.com/marcodelpin/tollens-debates	published
+A0123	argument	end-of-life/snippets/A0123.lean	one premise set across the abortion and the end-of-life domains	https://github.com/marcodelpin/tollens-debates	published
+A0124	argument	rulings/snippets/A0124.lean	Cappato ruling: the step from law 219/2017 to a lawful decision to accept death	https://github.com/marcodelpin/tollens-debates	published
+A0125	argument	rulings/snippets/A0125.lean	Cappato ruling: the absolute ban on aid unconstitutional in the four conditions, the equal-treatment premise	https://github.com/marcodelpin/tollens-debates	published
+A0126	argument	rulings/snippets/A0126.lean	Cappato ruling: the position of the Avvocatura generale dello Stato	https://github.com/marcodelpin/tollens-debates	published
+A0127	argument	rulings/snippets/A0127.lean	Cappato ruling: the court's premises against indisponibility of life, minimal conflicting set	https://github.com/marcodelpin/tollens-debates	published
+A0128	argument	rulings/snippets/A0128.lean	Cappato ruling: strong indisponibility against law 219/2017	https://github.com/marcodelpin/tollens-debates	published
+A0129	argument	rulings/snippets/A0129.lean	Cappato ruling: the scope of the exemption from punishment, for facts after publication	https://github.com/marcodelpin/tollens-debates	published
+A0136	argument	animal-ethics/snippets/A0136.lean	the argument from marginal cases: equal P, equal status	https://github.com/marcodelpin/tollens-debates	published
+A0137	argument	animal-ethics/snippets/A0137.lean	the kind-based (species-norm) view: status by the norm of the kind	https://github.com/marcodelpin/tollens-debates	published
+A0138	argument	animal-ethics/snippets/A0138.lean	the objection of arbitrariness: status moves with the species norm	https://github.com/marcodelpin/tollens-debates	published
+A0139	argument	animal-ethics/snippets/A0139.lean	the relational view: status by a relation, not by P alone	https://github.com/marcodelpin/tollens-debates	published
+A0140	argument	animal-ethics/snippets/A0140.lean	the potentiality reply and its limit: permanent impairment	https://github.com/marcodelpin/tollens-debates	published
+A0141	argument	animal-ethics/snippets/A0141.lean	a reply reconstructed from Singer: equal P, equal status	https://github.com/marcodelpin/tollens-debates	published
+A0142	argument	animal-ethics/snippets/A0142.lean	the same threshold criterion in the abortion domain (M1)	https://github.com/marcodelpin/tollens-debates	published
+A0143	argument	editorials/snippets/A0143.lean	The 2011 referendum and the 2026 law: democracy argument and reply	https://github.com/marcodelpin/tollens-debates	published
+A0144	argument	editorials/snippets/A0144.lean	The delay to the first reactor: same dates, two horizons	https://github.com/marcodelpin/tollens-debates	published
+A0145	argument	editorials/snippets/A0145.lean	Renewables with storage are enough	https://github.com/marcodelpin/tollens-debates	published
+A0146	argument	editorials/snippets/A0146.lean	Demand grows, solar alone is not enough	https://github.com/marcodelpin/tollens-debates	published
+A0147	argument	editorials/snippets/A0147.lean	Where the two editorials disagree	https://github.com/marcodelpin/tollens-debates	published
+F0001	source	abortion/POSITIONS.md	Warren 1973	https://github.com/marcodelpin/tollens-debates	published
+F0002	source	abortion/POSITIONS.md	Tooley 1972, "Abortion and Infanticide", Philosophy & Public Affairs 2(1): 37-65 (the article, not the 1983 book of the same title)	https://github.com/marcodelpin/tollens-debates	published
+F0003	source	abortion/POSITIONS.md	McMahan	https://github.com/marcodelpin/tollens-debates	published
+F0004	source	abortion/POSITIONS.md	Boonin	https://github.com/marcodelpin/tollens-debates	published
+F0005	source	abortion/POSITIONS.md	International Covenant on Civil and Political Rights (ICCPR), art. 6(1)	https://github.com/marcodelpin/tollens-debates	published
+F0006	source	abortion/POSITIONS.md	Thomson 1971, the violinist	https://github.com/marcodelpin/tollens-debates	published
+F0007	source	abortion/POSITIONS.md	Hendricks 2019	https://github.com/marcodelpin/tollens-debates	published
+F0008	source	abortion/POSITIONS.md	Harman 1999	https://github.com/marcodelpin/tollens-debates	published
+F0009	source	abortion/POSITIONS.md	Little 1999	https://github.com/marcodelpin/tollens-debates	published
+F0010	source	abortion/POSITIONS.md	McDonough	https://github.com/marcodelpin/tollens-debates	published
+F0153	source	end-of-life/README.md	Rachels 1975, "Active and Passive Euthanasia", New England Journal of Medicine 292, 78-80 (not re-read for this page)	https://github.com/marcodelpin/tollens-debates	published
+F0154	source	end-of-life/README.md	Marquis 1989, "Why Abortion Is Immoral", The Journal of Philosophy 86, 183-202 (not re-read for this page)	https://github.com/marcodelpin/tollens-debates	published
+F0155	source	end-of-life/README.md	Stanford Encyclopedia of Philosophy, "Voluntary Euthanasia", https://plato.stanford.edu/entries/euthanasia-voluntary/ (not re-read for this page)	https://github.com/marcodelpin/tollens-debates	published
+F0156	source	rulings/README.md	Corte costituzionale, sentenza n. 242/2019, Gazzetta Ufficiale 1a Serie Speciale n. 48 of 27-11-2019 (official text, read)	https://github.com/marcodelpin/tollens-debates	published
+F0157	source	rulings/README.md	Corte costituzionale, ordinanza n. 207/2018, Gazzetta Ufficiale 1a Serie Speciale n. 46 of 21-11-2018 (official text, read)	https://github.com/marcodelpin/tollens-debates	published
+F0158	source	rulings/README.md	Codice penale, art. 580, text in force on Normattiva (read)	https://github.com/marcodelpin/tollens-debates	published
+F0159	source	rulings/README.md	Law 22 December 2017 n. 219, arts. 1 and 2, text in force on Normattiva (read)	https://github.com/marcodelpin/tollens-debates	published
+F0167	source	animal-ethics/README.md	Stanford Encyclopedia of Philosophy, "The Moral Status of Animals" (Gruen)	https://github.com/marcodelpin/tollens-debates	published
+F0168	source	animal-ethics/README.md	Stanford Encyclopedia of Philosophy, "The Grounds of Moral Status" (Jaworska and Tannenbaum)	https://github.com/marcodelpin/tollens-debates	published
+F0169	source	animal-ethics/README.md	Singer 1975, Animal Liberation (not read)	https://github.com/marcodelpin/tollens-debates	published
+F0170	source	animal-ethics/README.md	Singer 1993, Practical Ethics, 2nd edition (as reported in the SEP entry "The Grounds of Moral Status"; not read)	https://github.com/marcodelpin/tollens-debates	published
+F0171	source	animal-ethics/README.md	Narveson 1977, "Animal Rights", Canadian Journal of Philosophy 7 (not read)	https://github.com/marcodelpin/tollens-debates	published
+F0172	source	animal-ethics/README.md	Cohen 1986, "The Case for the Use of Animals in Biomedical Research", New England Journal of Medicine 315 (as reported in the SEP entry "The Grounds of Moral Status"; not read)	https://github.com/marcodelpin/tollens-debates	published
+F0173	source	animal-ethics/README.md	Kittay 2005, "At the Margins of Moral Personhood", Ethics 116 (as reported in the SEP entry "The Grounds of Moral Status"; not read)	https://github.com/marcodelpin/tollens-debates	published
+F0174	source	animal-ethics/README.md	Scanlon 1998, What We Owe to Each Other (as reported in the SEP entry "The Grounds of Moral Status"; not read)	https://github.com/marcodelpin/tollens-debates	published
+F0175	source	animal-ethics/README.md	Singer 1974, All Animals Are Equal, Philosophic Exchange (read in a reprint; also quoted in the SEP entry "The Moral Status of Animals")	https://github.com/marcodelpin/tollens-debates	published
+F0176	source	editorials/README.md	Ambrosi 2026, C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare, Il Fatto Quotidiano, 25 September 2026	https://github.com/marcodelpin/tollens-debates	published
+F0177	source	editorials/README.md	Sola 2026, Il nuovo nucleare? Un si' grande quanto l'Italia, L'Opinione delle Liberta', 25 September 2026	https://github.com/marcodelpin/tollens-debates	published

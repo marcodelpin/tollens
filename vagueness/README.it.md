@@ -73,7 +73,7 @@ cosa il nucleo di Lean non può esprimere" più sotto).
 - **V-spazi (A0117)**: Dzhafarov e Dzhafarov 2010 (Theoria 76), come riformulati in Dzhafarov 2019
   (Definizione 1.2, Teoremi 1.3 e 1.5).
 - **Sviluppo (A0118)**: le premesse delle righe A0010-A0012 di `abortion/POSITIONS.md` e di
-  `Proofs/Abortion/Phase2Gradualism.lean`; il giorno 270 per il neonato e il giorno 1 per l'embrione
+  `Debates/Abortion/Phase2Gradualism.lean`; il giorno 270 per il neonato e il giorno 1 per l'embrione
   sono illustrativi.
 
 Tranne Dzhafarov 2019 e le due voci della SEP, le opere citate sopra NON sono state lette per questa
@@ -139,7 +139,7 @@ posizione di `abortion/POSITIONS.md` che tiene i due verdetti estremi rinuncia a
 giorno per giorno, in uno dei modi elencati sopra:
 
 - **A0010** (la nascita come linea), **A0011** (la vitalità come linea) e il teorema **M4**
-  (`Proofs/Abortion/Phase2Criteria.lean`: una soglia su una proprietà graduale è fissata dal numero
+  (`Debates/Abortion/Phase2Criteria.lean`: una soglia su una proprietà graduale è fissata dal numero
   scelto) tracciano una linea netta: la mossa dell'epistemicismo (A0112) o di una singola precisazione
   (A0113). I loro verdetti là (G2, Abortion.C3) vengono da un'altra premessa, lo status intrinseco, non
   dalla tolleranza.

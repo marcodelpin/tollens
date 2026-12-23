@@ -1,14 +1,4 @@
 id	author	title	date	kind	address	read	external	opened
-F0001	Warren		1973					
-F0002	Tooley	Abortion and Infanticide	1972					
-F0003								
-F0004								
-F0005								
-F0006	Thomson		1971					
-F0007	Hendricks		2019					
-F0008	Harman		1999					
-F0009	Little		1999					
-F0010								
 F0011					https://page.mi.fu-berlin.de/cbenzmueller/papers/C40.pdf		doi:10.3233/978-1-61499-419-0-93	2026-12-23
 F0012					https://www.ijcai.org/Proceedings/16/Papers/137.pdf			
 F0013	Sobel		1987					
@@ -151,13 +141,6 @@ F0149	Unger		1979			no
 F0150	Wheeler		1979			no		
 F0151	Dzhafarov		2019				arxiv:1610.00213	2026-12-23
 F0152	Dzhafarov and Dzhafarov		2010					
-F0153	Rachels	Active and Passive Euthanasia	1975			no	doi:10.1056/NEJM197501092920206	2026-12-23
-F0154	Marquis	Why Abortion Is Immoral	1989			no	doi:10.2307/2026961	2026-12-23
-F0155					https://plato.stanford.edu/entries/euthanasia-voluntary/	no		
-F0156	Corte costituzionale		22 novembre 2019	sentenza	https://www.gazzettaufficiale.it/eli/gu/2019/11/27/48/s1/pdf			
-F0157	Corte costituzionale		16 novembre 2018	ordinanza				
-F0158		Codice penale, art. 580			https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398~art580			
-F0159			22 December 2017	Law	https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2017-12-22;219		eli:https://www.normattiva.it/eli/id/2018/01/16/18G00006/CONSOLIDATED	2026-12-23
 F0160	van Inwagen	An Essay on Free Will	1983			no		
 F0161	McKay and Johnson	A reconsideration of an argument against compatibilism	1996			no		
 F0162	Finch and Warfield	The Mind argument and libertarianism	1998			no	doi:10.1093/mind/107.427.515	2026-12-23
@@ -165,17 +148,6 @@ F0163	Lewis	Are we free to break the laws?	1981			no	doi:10.1111/j.1755-2567.198
 F0164	Moore	Ethics	1912			no		
 F0165	Ayer	Freedom and necessity	1954			no		
 F0166	Lehrer	Cans without ifs	1968			no	doi:10.1093/analys/29.1.29	2026-12-23
-F0167	Lori Gruen	The Moral Status of Animals	12 August 2024		https://plato.stanford.edu/entries/moral-animal/			
-F0168	Agnieszka Jaworska and Julie Tannenbaum	The Grounds of Moral Status	3 March 2021		https://plato.stanford.edu/entries/grounds-moral-status/			
-F0169	Peter Singer	Animal Liberation	1975			no		
-F0170	Peter Singer	Practical Ethics, 2nd edition	1993			no		
-F0171	Jan Narveson	Animal Rights	1977			no		
-F0172	Carl Cohen	The Case for the Use of Animals in Biomedical Research	1986			no	doi:10.1056/NEJM198610023151405	2026-12-23
-F0173	Eva Feder Kittay	At the Margins of Moral Personhood	2005			no	doi:10.1086/454366	2026-12-23
-F0174	T. M. Scanlon	What We Owe to Each Other	1998			no		
-F0175	Peter Singer	All Animals Are Equal	1974					
-F0176	Elisabetta Ambrosi	C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare	25 September 2026		https://www.ilfattoquotidiano.it/2026/09/25/nucleare-italia-governo-ddl-notizie/8517745/			
-F0177	Cristofaro Sola	Il nuovo nucleare? Un si' grande quanto l'Italia	25 September 2026		https://opinione.it/editoriali/2026/09/25/cristofaro-sola-nucleare-legge-delega-pichetto-smr-senato/			
 F0178	Hume	A Treatise of Human Nature	1740		https://davidhume.org/texts/t/3/1/1			
 F0179	Reid	Essays on the Active Powers of Man	1788		https://archive.org/details/essaysontheactiv00reiduoft			
 F0180	Restall and Russell	Barriers to Implication	2010		https://consequently.org/papers/barriers.pdf		doi:10.1007/978-0-230-29688-6_21	2026-12-23

@@ -808,8 +808,8 @@ Note sull'ambito:
   condizione sull'atto stesso è assunta come soddisfatta in ogni caso. Chi abbia quale dovere (la
   responsabilità speciale del conducente, Thomson 1985, p. 1397) non è codificato, né lo è il caso
   "cinque su ogni binario" di Kamm. I file sull'aborto usano le stesse distinzioni: uccidere contro
-  lasciar morire (`Proofs/Abortion/Phase2Thomson.lean`, KL1-KL3) e doppio effetto sulla craniotomia
-  (`Proofs/Abortion/Phase2Additional.lean`, DE1).
+  lasciar morire (`Debates/Abortion/Phase2Thomson.lean`, KL1-KL3) e doppio effetto sulla craniotomia
+  (`Debates/Abortion/Phase2Additional.lean`, DE1).
 - Codifica di A0076-A0077: i sistemi sono un tipo, `runs`, `formal`, `semantics`, `mind` predicati, e ogni
   tesi della forma "X è (non è) sufficiente per Y" è il `Sufficient` del Core. La premessa di Searle
   secondo cui i programmi sono "entirely defined by their formal structure" è codificata come "tutto ciò

@@ -804,8 +804,8 @@ Notes on scope:
   side effect is permitted when the act ends in fewer deaths (proportionality); its condition on
   the act itself is assumed met in every case. Who has which duty (the driver's special
   responsibility, Thomson 1985, p. 1397) is not encoded, nor is Kamm's "five on each track" case.
-  The abortion files use the same distinctions: killing versus letting die (`Proofs/Abortion/Phase2Thomson.lean`,
-  KL1-KL3) and double effect on craniotomy (`Proofs/Abortion/Phase2Additional.lean`, DE1).
+  The abortion files use the same distinctions: killing versus letting die (`Debates/Abortion/Phase2Thomson.lean`,
+  KL1-KL3) and double effect on craniotomy (`Debates/Abortion/Phase2Additional.lean`, DE1).
 - A0076-A0077 encoding: systems are a type, `runs`, `formal`, `semantics`, `mind` predicates, and each
   claim of the form "X is (not) sufficient for Y" is the Core `Sufficient`. Searle's premise that
   programs are "entirely defined by their formal structure" is encoded as "whatever has the formal

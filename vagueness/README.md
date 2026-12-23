@@ -69,7 +69,7 @@ true", because Lean 4 core has no real numbers (see "What core Lean cannot expre
 - **V-spaces (A0117)**: Dzhafarov and Dzhafarov 2010 (Theoria 76), as restated in Dzhafarov 2019
   (Definition 1.2, Theorems 1.3 and 1.5).
 - **Development (A0118)**: the premises of `abortion/POSITIONS.md` rows A0010-A0012 and of
-  `Proofs/Abortion/Phase2Gradualism.lean`; day 270 for the newborn and day 1 for the embryo are
+  `Debates/Abortion/Phase2Gradualism.lean`; day 270 for the newborn and day 1 for the embryo are
   illustrative.
 
 Except Dzhafarov 2019 and the two SEP entries, the works named above were NOT read for this page:
@@ -130,7 +130,7 @@ one day less never removes protection, embryo at day 1 unprotected: INCONSISTENT
 of the ways listed above:
 
 - **A0010** (birth as the line), **A0011** (viability as the line) and theorem **M4**
-  (`Proofs/Abortion/Phase2Criteria.lean`: a threshold on a graded property is fixed by the chosen
+  (`Debates/Abortion/Phase2Criteria.lean`: a threshold on a graded property is fixed by the chosen
   number) draw a sharp line: the move of epistemicism (A0112) or of a single precisification (A0113).
   Their verdicts there (G2, Abortion.C3) come from a different premise, intrinsic status, not from
   tolerance.
