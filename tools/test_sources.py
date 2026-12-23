@@ -332,5 +332,43 @@ class Repository(unittest.TestCase):
             self.assertEqual(sources.main([]), 0, out.getvalue())
 
 
+
+class ConditionOfTheCase(Base):
+    OLD, NEW = "-- fell2 [moral premise] tolls bind", "-- fell2 [condition of the case] the case considered: tolls bind; no text named"
+
+    def edit(self, new):
+        self.write("ferry/snippets/A0001.lean", SNIPPET.replace(self.OLD, new))
+
+    def test_it_has_a_status_and_a_column_of_its_own(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertNotIn(sources.CASE, self.read("docs/SOURCES.md") + self.read("docs/sources.json"))
+        self.edit(self.NEW)
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertIn("fell2\tcondition of the case\tcondition of the case\t", self.read("tools/premises.tsv"))
+        self.assertIn("| condition of the case | total |", self.read("docs/SOURCES.md"))
+        self.assertIn("| condizione del caso | totale |", self.read("docs/SOURCES.it.md"))
+        self.assertIn("condition of the case 1", self.out)
+        self.assertEqual(self.run_tool(), 0, self.out)
+
+    def test_it_names_no_text(self):
+        self.edit("-- fell2 [condition of the case] tolls bind (F0001)")
+        self.assertEqual(self.run_tool("--write"), 1)
+        self.assertIn("NAMES A TEXT", self.out)
+
+
+class ItalianTitle(Base):
+    def test_the_column_is_kept_and_its_words_must_be_in_the_repository(self):
+        self.assertEqual(self.run_tool("--write"), 0, self.out)
+        self.assertNotIn("title_it", self.read("tools/sources.tsv"))
+        rows = self.read("tools/sources.tsv").splitlines()
+        self.write("ferry/README.it.md", "# T\n\n- F0001: Rossi, I pedaggi\n")
+        for title, code in (("Rossi 1901, I pedaggi", 0), ("Rossi 1901, I ponti", 1)):
+            with self.subTest(title):
+                self.write("tools/sources.tsv", "\n".join([rows[0] + "\ttitle_it"] + [r + "\t" + (title if r.startswith("F0001") else "") for r in rows[1:]]) + "\n")
+                self.assertEqual(self.run_tool("--write"), code, self.out)
+                self.assertIn("\t" + title, self.read("tools/sources.tsv"))
+        self.assertIn("NOT IN THE REPOSITORY: title_it of F0001", self.out)
+
+
 if __name__ == "__main__":
     unittest.main()

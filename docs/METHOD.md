@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **17** (2026-12-23)
+Method guide version: **18** (2026-12-23)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -147,7 +147,9 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
 - **Rule.** Each premise is tagged `[fact]`, `[moral premise]`, `[definition]` or `[taste]` in
   the Lean comment above it (a topic may add labels of its own, as the README says). `[taste]`
   marks a preference: nothing settles it, and rule 4.7 keeps it out of the verdicts. A premise
-  that no unit states, added to make the argument follow, is marked RECONSTRUCTED.
+  that no unit states, added to make the argument follow, is marked RECONSTRUCTED. A premise that only sets the case a theorem
+  is about ("there is a devaluation"), and that no text is named for, is tagged `[condition of the case]`: it is a claim of
+  nobody. A comment with this tag that names a text is refused.
 - **Why.** A reader who rejects a conclusion has to know whether the premise in question is a
   claim about the world, a value, a choice of words or a preference; an added premise must not
   pass for the author's.
@@ -155,7 +157,9 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
   gives a figure)`. `-- [taste] the old layout looks better (unit 17)`.
 - **Check.** Mechanical for published rows: `tools/depth.py` reads the tag lines of each theorem
   of a row registered in `ids.tsv`; it requires a source only on `[fact]` and `[EMPIRICAL ...]`
-  tag lines, so a `[taste]` line needs none. Written before the rows are registered.
+  tag lines, so a `[taste]` line needs none. A premise that `tools/premises.tsv` records as a fact without a source keeps the
+  row at depth 1, unless its tag declares a condition of the case ([ADR 0008](adr/0008-depth-of-recorded-facts.md)). Written
+  before the rows are registered.
 
 ### 2.3 Record the status of every premise (G)
 
@@ -680,8 +684,9 @@ looks for tool names, file names, test labels and revision notes in the publishe
   between two sides, and a map in which nobody is said to hold a premise draws no sides. When a premise of a clash has no holder, the
   page says that the map does not name two sides, never that nobody disagrees. A condition of an example names whose example it
   is, when its comment says so (`(McMahan's example`): it is neither a claim of that author nor an assumption of ours. A conclusion
-  names every holder and, by rule, what else it rests on. A premise is "set aside", never "denied" or "off",
-  and a state nobody asked about stays NOT STUDIED.
+  names every holder and, by rule, what else it rests on; its sentence does not repeat what the box says already. A premise is
+  "set aside", never "denied" or "off", and a state nobody asked about stays NOT STUDIED. A map with no checked clash says that
+  nothing in it is a clash, which does not show that the texts agree.
 - **Why.** A drawing is read faster than a page and trusted more. A line that no theorem supports, a colour for a side, or a
   shared box shown without saying who declared it, would be taken for something Lean proved.
 - **Example.** The premise `horizon` of `N2_delay_too_long` and `hA` of `N5_horizon_inconsistent` have two names and one box; `horizon`
@@ -791,3 +796,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 15 | 2026-12-23 | two premises counted as one were compared by eye only | 4.12 | Lean can compare the form of two statements, and a pair with a value in the place of a variable, or an opposite sign, looks alike to the eye; the meaning stays declared by us | a map already written needs its pages written again; they say that the form is not checked, until its repository adds `tools/same-form.tsv` |
 | 16 | 2026-12-23 | a map gave a premise held by both sides to one of them, called a reported view only "attributed", and showed a clash inside one author as two sides parting | 4.12 | a reader takes the name in the box for the holder, and the heading for a disagreement; a debate in which nobody is said to hold a premise has no sides to draw | a map already written needs its pages written again; its text changes where it has one of these cases |
 | 17 | 2026-12-23 | a map said that a point was not a disagreement where it had only given no holder to a premise, named one author for a conclusion that also used a premise of ours and an example of another author, and had no way to say whose example a condition belongs to | 4.12 | what the map does not attribute is a limit of the map, not a fact about the authors; a reader takes the names over a conclusion for all those it rests on | a map already written needs its pages written again; its text changes where a clash has a premise with no holder, where a conclusion rests on more than its holders, or where a comment names an example |
+| 18 | 2026-12-23 | a case set for a theorem with no text named was tagged as a fact and read as a claim of ours; a map with no checked clash had a section on where the sides part; a row counted as sourced while its own record said that a fact has no source | 2.2, 4.12 | what only sets the case is claimed by nobody; an empty section suggests a disagreement that nothing on the page supports; one repository cannot say two things about one premise | a map already written needs its pages written again; a row with such a fact goes to depth 1 until the source is found or the condition is declared |

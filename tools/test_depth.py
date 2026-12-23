@@ -348,6 +348,56 @@ class DepthTest(unittest.TestCase):
         self.assertEqual(self.r.run("derive").returncode, 0)
 
 
+class RecordedFacts(unittest.TestCase):
+    """Criterion 2 reads tools/premises.tsv too: a fact recorded without a source fails it, however the row met it."""
+    HEAD = "id\ttopic\ttheorem\tpremise\ttag\tstatus\treconstructed\tsources\tpassage\tcomment\n"
+
+    def setUp(self):
+        self.r = Repo()
+
+    def tearDown(self):
+        self.r.tmp.cleanup()
+
+    def depths(self, *rows):
+        write(self.r.root, "tools/premises.tsv", self.HEAD + "".join("\t".join(r) + "\n" for r in rows))
+        p = self.r.run("derive", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.out = p.stdout
+        return {k: (v[6], v[8]) for k, v in self.r.registry().items() if k.startswith("A")}
+
+    @staticmethod
+    def row(aid, premise, tag, status, sources=""):
+        return (aid, "vagueness", "V.v", premise, tag, status, "", sources, "", "words")
+
+    def test_a_fact_without_a_source_fails_a_row_sourced_on_its_page(self):
+        depth, note = self.depths(self.row("A0004", "h", "fact", "fact without a source"))["A0004"]
+        self.assertEqual(depth, "1")
+        self.assertIn("2 not met: 1 premise(s) recorded as a fact without a source (h)", note)
+
+    def test_a_fact_without_a_source_fails_a_row_sourced_by_its_tags(self):
+        got = self.depths(self.row("A0001", "h", "fact", "fact without a source", "F0001"), self.row("A0001", "h", "fact", "fact without a source"))
+        self.assertEqual(got["A0001"][0], "1")
+        self.assertIn("1 premise(s) recorded as a fact without a source (h)", got["A0001"][1])
+        self.assertEqual(got["A0004"][0], "2")
+
+    def test_a_declared_condition_of_the_case_does_not(self):
+        for tag, status in (("fact, stipulated", "fact without a source"), ("condition of the case", "condition of the case")):
+            with self.subTest(tag):
+                self.assertEqual(self.depths(self.row("A0004", "h", tag, status))["A0004"][0], "2")
+
+    def test_the_other_two_groups_are_counted_and_change_nothing(self):
+        got = self.depths(self.row("A0004", "h", "interpretive premise", "reconstructed by us"), self.row("A0001", "h", "Hume's premise", "not stated"),
+                          self.row("A0001", "g", "definition", "reconstructed by us"), self.row("A0001", "k", "moral premise", "not stated"))
+        self.assertEqual((got["A0001"][0], got["A0004"][0]), ("4", "2"))
+        self.assertIn("counted, not a criterion: 1 row(s) with a premise reconstructed by us under another tag than definition or moral premise (A0004)", self.out)
+        self.assertIn("counted, not a criterion: 1 row(s) with a premise whose source is not stated under another tag than definition or moral premise (A0001)", self.out)
+
+    def test_the_tag_counts_as_a_kind(self):
+        write(self.r.root, "classics/snippets/A0002.lean", "theorem u\n    -- h [condition of the case] the case considered; no text named\n    (h : True) : True := h\n")
+        self.assertIn("4 not met", self.depths()["A0002"][1])
+        self.assertNotIn("2 not met", self.depths()["A0002"][1])
+
+
 class ReadmeSourceClaim(unittest.TestCase):
     """The root README states what ids.tsv records: while a row's status note reports a premise
     without a tag line or a fact without a source, the README does not say that every empirical

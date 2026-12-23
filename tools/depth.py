@@ -25,6 +25,11 @@ established from the files, it counts as not met and `status_note` says why. The
      binders; once one of its hypotheses is tagged (or a comment names it), a hypothesis of that
      theorem without a tag line of its own does not meet it. Hypotheses declared by `variable`
      are not checked.
+     Where tools/premises.tsv has a record of the premises of the row, it is read too, whichever way the row met
+     the criterion: a premise recorded as "fact without a source" fails it, unless its tag declares a condition of
+     the case (`[fact, stipulated]`, `[condition of the case]`). Two more groups are counted by `derive` and change
+     nothing: premises reconstructed by us, and premises whose source is not stated, under another tag than
+     definition or moral premise.
   3  The row (in the English table of its topic) names an objection, reply, answer or response
      together with something Lean checks (a backticked name, a code such as BC1, another row id);
      or another row of the same table names this row in such a sentence; or (`pairs` is `yes` in
@@ -62,6 +67,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import claims  # noqa: E402  (text-only helpers: declarations, theorem hypotheses)
+import sources  # noqa: E402  (the words of a status in tools/premises.tsv)
 import topics as config  # noqa: E402  (topics.tsv)
 
 ROOT = os.environ.get("TOLLENS_IDS_ROOT") or config.find_root()
@@ -72,7 +78,7 @@ except config.ConfigError as e:
 DEPTHS = ("1", "2", "3", "4")
 REVIEWS = ("lean", "human", "peer")
 ROW_RE = re.compile(r"^\|\s*(A\d{4})\b")
-TAG_RE = re.compile(r"\[(definition|moral premise|legal premise|fact(?:, [a-z ]+)?|EMPIRICAL[^\]]*|[A-Z][a-z]+'s premise)\]")
+TAG_RE = re.compile(r"\[(definition|moral premise|legal premise|fact(?:, [a-z ]+)?|EMPIRICAL[^\]]*|condition of the case|[A-Z][a-z]+'s premise)\]")
 SOURCE_RE = re.compile(r"https?://|doi:|\b(1[5-9]\d\d|20\d\d)\b")
 SOURCE_ID_RE = re.compile(r"\bF\d{4}\b")
 OBJ_RE = re.compile(r"\b(objections?|repl(?:y|ies|ied)|answer(?:s|ed)?|respons(?:e|es)|rebuttals?)\b", re.I)
@@ -217,8 +223,39 @@ def informal_on_page(aid, topic):
     return next((c for n, c in named if n == least and INFORMAL_RE.search(c)), None)
 
 
+_RECORDS = {}
+
+
+def records(aid):
+    """The records of tools/premises.tsv for the premises of a row, none where its topic is not covered."""
+    if ROOT not in _RECORDS:
+        held = _RECORDS[ROOT] = {}
+        for _, r in sources.table(ROOT, sources.PREMISES) if os.path.exists(os.path.join(ROOT, sources.PREMISES)) else []:
+            if r:
+                held.setdefault(r["id"], []).append(r)
+    return _RECORDS[ROOT].get(aid, [])
+
+
+def of_the_case(record):
+    return record["tag"] == sources.CASE or "stipulated" in record["tag"]
+
+
+def other_groups():
+    """[(words, ids)]: what criterion 2 does not ask and `derive` counts"""
+    out = []
+    for status, words in ((sources.RECONSTRUCTED, "reconstructed by us"), (sources.NOT_STATED, "whose source is not stated")):
+        found = [aid for aid in sorted(arguments()) if any(
+            r["status"] == status and not re.match(r"definition\b|moral premise\b", r["tag"]) and not r["premise"].startswith("(unnamed")
+            for r in records(aid))]
+        out.append((words, found))
+    return out
+
+
 def premises(aid, topic):
     """(met, note) for criterion 2."""
+    bare = list(dict.fromkeys(r["premise"] for r in records(aid) if r["status"] == sources.BARE_FACT and not of_the_case(r)))
+    if bare:
+        return False, f"{len(bare)} premise(s) recorded as a fact without a source ({', '.join(bare[:4])}{', ...' if len(bare) > 4 else ''})"
     page = named_in(aid, section_bullets(topic, lambda h: "premises" in h and "source" in h))
     if page:
         return True, "premises sourced on the topic page (premises and their sources)"
@@ -390,6 +427,9 @@ def cmd_derive(write):
             diffs.append(f"{r[0]}: ids.tsv has depth={r[6] or '-'} review={r[7] or '-'}, derived depth={new[6]} review={new[7]}"
                          + ("" if r[8] == new[8] else " (note differs)"))
         lines.append("\t".join(new))
+    for words, found in other_groups():
+        print(f"counted, not a criterion: {len(found)} row(s) with a premise {words} under another tag than definition or moral premise"
+              + (f" ({', '.join(found)})" if found else ""))
     if header != new_header:
         diffs.insert(0, "ids.tsv header has no depth/review/status_note columns")
     if write:

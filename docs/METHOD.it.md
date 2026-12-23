@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **17** (2026-12-23)
+Versione della guida al metodo: **18** (2026-12-23)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -162,7 +162,9 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   `[taste]` nel commento Lean che la precede (un argomento può aggiungere etichette proprie, come
   dice il README). `[taste]` marca una preferenza, una questione di gusto: nulla la risolve, e la
   regola 4.7 la tiene fuori dai verdetti. Una premessa che nessuna unità enuncia, aggiunta perché
-  l'argomento segua, è marcata RICOSTRUITA (RECONSTRUCTED nei commenti Lean).
+  l'argomento segua, è marcata RICOSTRUITA (RECONSTRUCTED nei commenti Lean). Una premessa che pone soltanto il caso di cui
+  parla un teorema ("c'è una svalutazione"), e per cui nessun testo è nominato, porta l'etichetta `[condition of the case]`: non è
+  una tesi di nessuno. Un commento con questa etichetta che nomina un testo è rifiutato.
 - **Perché.** Un lettore che respinge una conclusione deve sapere se la premessa in questione è
   un'affermazione sul mondo, un valore, una scelta di parole o una preferenza; una premessa aggiunta
   non deve passare per una premessa dell'autore.
@@ -170,8 +172,9 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   gives a figure)`. `-- [taste] the old layout looks better (unit 17)`.
 - **Controllo.** Meccanico per le righe pubblicate: `tools/depth.py` legge le righe di etichetta di
   ogni teorema di una riga registrata in `ids.tsv`; richiede una fonte solo sulle righe di
-  etichetta `[fact]` ed `[EMPIRICAL ...]`, quindi una riga `[taste]` non ne richiede. Scritto prima
-  che le righe siano registrate.
+  etichetta `[fact]` ed `[EMPIRICAL ...]`, quindi una riga `[taste]` non ne richiede. Una premessa che
+  `tools/premises.tsv` registra come fatto senza fonte lascia la riga a profondità 1, salvo che la sua etichetta dichiari una
+  condizione del caso ([ADR 0008](adr/0008-depth-of-recorded-facts.it.md)). Scritto prima che le righe siano registrate.
 
 ### 2.3 Registrare lo stato di ogni premessa (G)
 
@@ -740,8 +743,9 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
   a qualcuno non disegna parti. Quando una premessa di uno scontro non è attribuita a nessuno, la pagina dice che la mappa non nomina
   due parti, mai che nessuno è in disaccordo. Una condizione di un esempio dice di chi è l'esempio, quando il commento lo indica
   (`(McMahan's example`): non è una tesi di quell'autore, né una nostra ipotesi. Una conclusione nomina tutti coloro che ne
-  sostengono le premesse e, per regola, su che cos'altro poggia. Una premessa è
-  "messa da parte", mai "negata" o "spenta", e uno stato su cui nessuno ha posto la domanda resta NON STUDIATO.
+  sostengono le premesse e, per regola, su che cos'altro poggia; la sua frase non ripete ciò che il riquadro dice già. Una premessa è
+  "messa da parte", mai "negata" o "spenta", e uno stato su cui nessuno ha posto la domanda resta NON STUDIATO. Una mappa senza
+  scontri verificati dice che nulla di ciò che contiene è uno scontro, e questo non dimostra che i testi siano d'accordo.
 - **Perché.** Un disegno si legge più in fretta di una pagina e riceve più fiducia. Una linea che nessun teorema sostiene, un colore per
   una parte, o un riquadro condiviso senza dire chi lo ha dichiarato, passerebbero per cose dimostrate da Lean.
 - **Esempio.** La premessa `horizon` di `N2_delay_too_long` e `hA` di `N5_horizon_inconsistent` hanno due nomi e un solo riquadro;
@@ -855,3 +859,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 15 | 2026-12-23 | due premesse contate come una sola erano confrontate solo a occhio | 4.12 | Lean può confrontare la forma di due enunciati, e una coppia con un valore al posto di una variabile, o con il segno opposto, a occhio sembra uguale; il significato resta dichiarato da noi | di una mappa già scritta vanno riscritte le pagine; dicono che la forma non è verificata, finché il suo repository non aggiunge `tools/same-form.tsv` |
 | 16 | 2026-12-23 | una mappa dava a una sola parte una premessa sostenuta da entrambe, di una tesi riportata diceva solo che era attribuita, e mostrava uno scontro dentro un solo autore come due parti che si separano | 4.12 | chi legge prende il nome nel riquadro per chi sostiene la premessa, e il titolo per un disaccordo; un dibattito in cui nessuna premessa è attribuita a qualcuno non ha parti da disegnare | di una mappa già scritta vanno riscritte le pagine; il testo cambia dove c'è uno di questi casi |
 | 17 | 2026-12-23 | una mappa diceva che un punto non era un disaccordo quando soltanto non aveva attribuito a nessuno una premessa, nominava un solo autore per una conclusione che usava anche una premessa nostra e un esempio di un altro autore, e non poteva dire di chi è l'esempio a cui appartiene una condizione | 4.12 | ciò che la mappa non attribuisce è un limite della mappa, non un fatto sugli autori; chi legge prende i nomi sopra una conclusione per tutti quelli su cui poggia | di una mappa già scritta vanno riscritte le pagine; il testo cambia dove uno scontro ha una premessa non attribuita a nessuno, dove una conclusione poggia su altro oltre alle premesse di chi è nominato, o dove un commento nomina un esempio |
+| 18 | 2026-12-23 | un caso posto per un teorema, senza alcun testo nominato, era etichettato come un fatto e si leggeva come una tesi nostra; una mappa senza scontri verificati aveva una sezione su dove le parti si separano; una riga contava come provvista di fonti mentre la sua stessa scheda diceva che un fatto non ne ha | 2.2, 4.12 | ciò che pone soltanto il caso non è una tesi di nessuno; una sezione vuota suggerisce un disaccordo che nulla nella pagina sostiene; un repository non può dire due cose della stessa premessa | di una mappa già scritta vanno riscritte le pagine; una riga con un fatto così passa a profondità 1 finché non si trova la fonte o non si dichiara la condizione |

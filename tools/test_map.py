@@ -783,6 +783,77 @@ class Contributors(Base):
         self.fails("TWO EXAMPLES in one node, rejected: Doe and Roe")
 
 
+class Wording(Base):
+    """a card without premises, a map without a clash, a condition of the case, the title in the language of the page"""
+
+    def without(self, *words):
+        """the repository without the theorems whose name holds one of `words`"""
+        for rel in (REPORT, LIST, MAP, "tools/premises.tsv"):
+            self.write(rel, "".join(l for l in self.read(rel).splitlines(True) if not any(w in l for w in words)))
+        self.label_again()
+
+    def label_again(self):
+        text, first = self.read(MAP), {}
+        lines = [l.split("\t") for l in text.splitlines()]
+        for c in lines:  # a node keeps its label when the row that had it is gone
+            if c[3] == "=" and c[0] not in first:
+                c[3], c[4] = f"The premise {c[0]}.", f"La premessa {c[0]}."
+            first.setdefault(c[0], c)
+        self.write(MAP, "".join("\t".join(c) + "\n" for c in lines))
+
+    def test_a_map_without_a_clash_has_no_section_on_the_sides(self):
+        self.without("inconsistent")
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            t, page = tool.TEXT[lang], self.page(rel)
+            self.assertIn(t["lead_no_clash"].format("README.md" if lang == "en" else "README.it.md"), page)
+            for key in ("legend_no_clash", "table_head_no_clash", "card_head_no_clash", "limits_no_clash"):
+                self.assertIn(t[key], page)
+            for key in ("part", "cannot_part", "legend", "table_head", "card_head", "card_head_points", "limits_text"):
+                self.assertNotIn(t[key], page)
+            self.assertNotRegex(page, r"sides? part|parti si separano|side is right|parte abbia ragione|\| clash \||\| scontro \|")
+            self.assertIn("**F0176**", page)
+            rows = [l for l in page.splitlines() if l.startswith("|")]
+            self.assertTrue(rows)
+            self.assertEqual({len(re.findall(r"(?<!\\)\|", l)) for l in rows if not l.startswith("|---")} - {4, 5}, set())
+        self.assertIn("nothing in it is a clash", tool.TEXT["en"]["lead_no_clash"].replace("\n", " "))
+
+    def test_a_map_with_a_clash_keeps_its_words(self):
+        page = self.page()
+        self.assertIn(tool.TEXT["en"]["part"], page)
+        for key in ("lead_no_clash", "legend_no_clash", "bare", "links_bare"):
+            self.assertNotIn(tool.TEXT["en"][key].split("}")[-1], page)
+
+    def test_a_theorem_without_premises_has_words_of_its_own(self):
+        name = "Editorials.Referendum.N1_reply_not_against"
+        self.write(REPORT, "".join(l for l in self.read(REPORT).splitlines(True) if name not in l)
+                   + f"A0143\teditorials\tVALID\t{name}\t-\tNO PREMISES\t-\n")
+        self.write("tools/premises.tsv", "".join(l for l in self.read("tools/premises.tsv").splitlines(True) if name not in l))
+        self.write(MAP, "".join(l for l in self.read(MAP).splitlines(True) if name not in l or "\tconclusion\t" in l))
+        self.label_again()
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            t = tool.TEXT[lang]
+            page = self.page(rel)
+            card = page.split("`N1_reply_not_against`\n")[1].split("</details>")[0]
+            self.assertIn(t["bare"].split("{1}")[1], card)
+            self.assertIn(t["links_bare"].split("{1}")[1], card)
+            for key in ("aside", "card_head", "card_head_points"):
+                self.assertNotIn(t[key], card)
+            self.assertNotRegex(card, r"premises of the card|premesse della scheda|Of the 1 ways|Dei 1 modi|premise removed|premessa tolta")
+
+    def test_a_condition_of_the_case_is_not_a_claim_of_ours(self):
+        self.tag("\tfact\tfact without a source\t\tF0176\t", "\tcondition of the case\tcondition of the case\t\t\t", "N1_law_against", "N1_readings")
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            t, page = tool.TEXT[lang], self.page(rel)
+            self.assertIn(f'rejected["{t["for_case"]}<br/>', page)
+            self.assertIn(t["with_case"][0], page)
+        self.assertIn("#condition-of-the-case", self.read(MADE[2]))
+
+    def test_the_title_of_a_source_in_the_language_of_the_page(self):
+        self.write("tools/sources.tsv", "id\ttitle_it\nF0176\tAmbrosi 2026, C'\u00e8 un doppio furto\nF0177\t\n")
+        self.assertIn("**F0176** Ambrosi 2026, C'\u00e8 un doppio furto; **F0177** Sola 2026, Il nuovo", self.page(MADE[1]))
+        self.assertIn("**F0176** Ambrosi 2026, C'e' un doppio furto", self.page())
+
+
 class NoMap(Base):
     def test_a_repository_without_the_column_has_no_map(self):
         rows = [l.rsplit("\t", 1)[0] for l in self.read("topics.tsv").splitlines()]

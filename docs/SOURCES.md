@@ -20,6 +20,7 @@ need, and Reichenbach states the limit (A0157) as a condition.
 | attributed by one source to another | the text we read reports it as the claim of someone else |
 | stated by the source | the author named is the author of the text we read |
 | fact with a source | a fact, or a detail of an example, found in the source named |
+| condition of the case | it sets the case the theorem is about, and no text is named for it (in the table only where it is used) |
 | definition | the meaning of a word of the argument |
 
 Some of the premises that are "not stated" have no name in Lean: they are conditions inside a conclusion ("for every

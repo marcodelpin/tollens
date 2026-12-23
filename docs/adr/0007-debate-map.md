@@ -56,9 +56,17 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
 12. **A conclusion names all that it rests on.** The box gives the holders of its premises, then, by rule, the rest: a premise of ours,
     an example, the texts of others, what is assumed for the case, a premise with no source stated. A definition with no source is
     not counted, nor a premise read in a text of one of those holders. A conclusion with no holder keeps the plain word "Conclusion".
+    The sentence of the box, written by a person, does not say it a second time.
 13. **A condition of an example belongs to the example.** The comment names the author (`(McMahan's example, as reported in F0168)`,
     under the tag `[fact, stipulated]`), and the box says whose example it is and where it is reported. The author does not become a
     holder: a condition set for an example is not a claim. A condition that names nobody stays "assumed for the case".
+14. **A case with no text named has a tag of its own**, `[condition of the case]`. It is shown as "assumed for the case, not a claim
+    of ours", and a comment with this tag that names a text is refused.
+15. **A map with no checked clash has no section on where the sides part.** Its lead says that nothing in it is a clash, and that this
+    does not show that the texts agree. The card of a theorem without named premises says that it is proved from the definitions in its
+    statement, and that whether they describe the case well is not decided there.
+16. **The title of a source follows the language of the page** where `tools/sources.tsv` has its Italian line (column `title_it`, optional). Its
+    words must be in the registry or on an Italian page of the repository. Without it the title stays as in the registry.
 
 ## Limits
 

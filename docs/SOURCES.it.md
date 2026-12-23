@@ -20,6 +20,7 @@ l'inferenza avrebbe bisogno, e Reichenbach enuncia il limite (A0157) come una co
 | attribuita da una fonte a un'altra | il testo che abbiamo letto la riferisce come tesi di qualcun altro |
 | affermata dalla fonte | l'autore nominato è l'autore del testo che abbiamo letto |
 | fatto con una fonte | un fatto, o un particolare di un esempio, che si trova nella fonte nominata |
+| condizione del caso | pone il caso di cui parla il teorema, e nessun testo è nominato (nella tabella solo dove è usata) |
 | definizione | il significato di una parola dell'argomento |
 
 Alcune delle premesse con stato "non dichiarato" non hanno un nome in Lean: sono condizioni interne a una conclusione

@@ -97,9 +97,9 @@ Each row sets one premise aside, in every theorem where it stands, and leaves th
 | Where the index is given there is calculation, if preferences and resources are given too. (`indexEnough`) | no conclusion uses it: each still **FOLLOWS** from its own premises | [point 1](#point-1): the others CAN HOLD TOGETHER | `KC3_both_sides`: NEEDED: model found by the search; model written by hand: `KC3_one_left_out_models` |
 | In every order, the static one included, no calculation means no economy. Mises excludes this reading. (`everyOrder`) | no conclusion uses it: each still **FOLLOWS** from its own premises | [point 2](#point-2): the others CAN HOLD TOGETHER | `KC1_static_state`: NEEDED: model found by the search; model written by hand: `KC1_static_state_models` |
 | A static socialist order, rational without calculating, is conceivable, though impossible in real life. (`staticCase`) | no conclusion uses it: each still **FOLLOWS** from its own premises | [point 2](#point-2): the others CAN HOLD TOGETHER | `KC1_static_state`: NEEDED: model found by the search |
-| For every mind there is a relevant fact that cannot be given to it. (`dispersed`) | No single mind can work out the best use of resources from the facts. **LEFT OPEN** With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply. **LEFT OPEN** | none | `KC2_no_single_mind`: NEEDED: model found by the search; model written by hand: `KC2_apart_from_mises_models`<br/>`KC2_no_board_with_holding`: NEEDED: model found by the search |
+| For every mind there is a relevant fact that cannot be given to it. (`dispersed`) | No single mind can work out the best use of resources from the facts. **LEFT OPEN** No board can come to fix the prices that balance demand and supply. **LEFT OPEN** | none | `KC2_no_single_mind`: NEEDED: model found by the search; model written by hand: `KC2_apart_from_mises_models`<br/>`KC2_no_board_with_holding`: NEEDED: model found by the search |
 | A mind can work out the answer from the facts only if all the relevant facts can be given to it. (`onlyIfAll`) | No single mind can work out the best use of resources from the facts. **LEFT OPEN** | none | `KC2_no_single_mind`: NEEDED: model found by the search |
-| Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this. (`settingNeedsAll`) | With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply. **LEFT OPEN** | none | `KC2_no_board_with_holding`: NEEDED: model found by the search; model written by hand: `KC2_board_countermodel` |
+| Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this. (`settingNeedsAll`) | No board can come to fix the prices that balance demand and supply. **LEFT OPEN** | none | `KC2_no_board_with_holding`: NEEDED: model found by the search; model written by hand: `KC2_board_countermodel` |
 | one at a time:<br/>A valuation above the right one leaves a surplus of the factor. (`tooHigh`)<br/>The case considered: at the end of the period there is neither a surplus nor a deficit. (`neither`) | When neither a surplus nor a deficit appears, the valuation is the right one. **LEFT OPEN** | none | `KC4_stop_at_the_right_value`: NEEDED: model found by the search |
 | A valuation below the right one leaves a deficit of the factor. (`tooLow`) | When neither a surplus nor a deficit appears, the valuation is the right one. **LEFT OPEN** | none | `KC4_stop_at_the_right_value`: NEEDED: model found by the search; model written by hand: `KC4_no_sign_countermodel` |
 | one at a time:<br/>At every trial, a valuation above the right one leaves a surplus. (`tooHigh`)<br/>At every trial, a valuation below the right one leaves a deficit. (`tooLow`)<br/>After a surplus the valuation is lowered, and that the step is one unit is ours. (`lower`)<br/>After a deficit the valuation is raised, and that the step is one unit is ours. (`raise`) | If the right valuation stays where it is, some trial reaches it. **NOT STUDIED** | none | `KC4_trials_arrive`: the search gave no answer (OUT OF REACH) |
@@ -366,7 +366,7 @@ Of the 4 ways to assume or set aside these premises, 4 are answered and 0 are NO
 
 ### A0161 `KC2_no_board_with_holding`
 
-Conclusion: With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply. Lean's word for the step is VALID: it follows from the premises of the card. That does not say that it holds.
+Conclusion: No board can come to fix the prices that balance demand and supply. Lean's word for the step is VALID: it follows from the premises of the card. That does not say that it holds.
 
 <details><summary>show the card</summary>
 
@@ -374,7 +374,7 @@ Conclusion: With a premise of ours, not of Hayek, no board can come to fix the p
 flowchart LR
   dispersed["Hayek 1945, STATED IN THE TEXT<br/>For every mind there is a relevant fact that cannot be given to it.<br/>(dispersed)"]:::plain
   settingNeedsAll["A READING OF OURS, RECONSTRUCTED<br/>Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this.<br/>(settingNeedsAll)"]:::plain
-  noBoard(["From premises held by: Hayek 1945. With: a premise of ours.<br/>With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply."]):::plain
+  noBoard(["From premises held by: Hayek 1945. With: a premise of ours.<br/>No board can come to fix the prices that balance demand and supply."]):::plain
   dispersed -->|"NEEDED"| noBoard
   settingNeedsAll -->|"NEEDED"| noBoard
   classDef plain fill:#ffffff,stroke:#222222,color:#111111

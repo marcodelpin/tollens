@@ -33,7 +33,7 @@ subTitle: "A view. Argdown checks nothing here; each argument names the Lean the
 [onlyIfAll]: A mind can work out the answer from the facts only if all the relevant facts can be given to it. #Hayek #stated
 [noSingleMind]: No single mind can work out the best use of resources from the facts.
 [settingNeedsAll]: Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this. #F0196 #F0197 #reconstructed
-[noBoard]: With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply.
+[noBoard]: No board can come to fix the prices that balance demand and supply.
 [highSurplus]: A valuation above the right one leaves a surplus of the factor. #F0198 #stated
 [lowDeficit]: A valuation below the right one leaves a deficit of the factor. #F0198 #stated
 [noSign]: The case considered: at the end of the period there is neither a surplus nor a deficit. #F0198 #fact
@@ -100,7 +100,7 @@ subTitle: "A view. Argdown checks nothing here; each argument names the Lean the
 ----
 (3) [noSingleMind]
 
-<KC2_no_board_with_holding>: With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply. {row: "A0161", verdict: "VALID", lean: "Calculation.Debate.KC2_no_board_with_holding"}
+<KC2_no_board_with_holding>: No board can come to fix the prices that balance demand and supply. {row: "A0161", verdict: "VALID", lean: "Calculation.Debate.KC2_no_board_with_holding"}
 
 (1) [dispersed]
 (2) [settingNeedsAll]

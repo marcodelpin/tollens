@@ -63,10 +63,17 @@ argomenti sembra dimostrato uguale.
 12. **Una conclusione nomina tutto ciò su cui poggia.** Il riquadro dà chi ne sostiene le premesse e poi, per regola, il resto: una
     premessa nostra, un esempio, i testi di altri, ciò che è ammesso per il caso, una premessa senza fonte dichiarata. Non si contano una
     definizione senza fonte, né una premessa letta in un testo di chi è già nominato. Una conclusione le cui premesse non sono attribuite
-    a nessuno conserva la sola parola "Conclusione".
+    a nessuno conserva la sola parola "Conclusione". La frase del riquadro, scritta da una persona, non lo ripete.
 13. **Una condizione di un esempio appartiene all'esempio.** Il commento nomina l'autore (`(McMahan's example, as reported in F0168)`,
     sotto l'etichetta `[fact, stipulated]`), e il riquadro dice di chi è l'esempio e dove è riportato. L'autore non risulta per questo
     sostenere la premessa: una condizione posta per un esempio non è una tesi. Una condizione che non nomina nessuno resta "ammessa per il caso".
+14. **Un caso senza alcun testo nominato ha un'etichetta sua**, `[condition of the case]`. È mostrato come "ammessa per il caso, non una
+    nostra tesi", e un commento con questa etichetta che nomina un testo è rifiutato.
+15. **Una mappa senza scontri verificati non ha una sezione su dove le parti si separano.** L'apertura dice che nulla di ciò che contiene è
+    uno scontro, e che questo non dimostra che i testi siano d'accordo. La scheda di un teorema senza premesse con un nome dice che è
+    dimostrato a partire dalle definizioni del suo enunciato, e che se queste descrivano bene il caso non si decide lì.
+16. **Il titolo di una fonte segue la lingua della pagina** quando `tools/sources.tsv` ne ha la riga italiana (colonna `title_it`,
+    facoltativa). Le sue parole devono trovarsi nel registro o in una pagina italiana del repository. Senza di essa il titolo resta quello del registro.
 
 ## Limiti
 

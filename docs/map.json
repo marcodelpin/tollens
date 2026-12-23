@@ -512,8 +512,8 @@
     {
      "id": "noBoard",
      "kind": "conclusion",
-     "label_en": "With a premise of ours, not of Hayek, no board can come to fix the prices that balance demand and supply.",
-     "label_it": "Con una premessa nostra, non di Hayek, nessun ufficio pu\u00f2 arrivare a fissare i prezzi che equilibrano domanda e offerta.",
+     "label_en": "No board can come to fix the prices that balance demand and supply.",
+     "label_it": "Nessun ufficio pu\u00f2 arrivare a fissare i prezzi che equilibrano domanda e offerta.",
      "side": "",
      "status": [],
      "disputed": false,

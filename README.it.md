@@ -307,7 +307,9 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   `[fact]` del suo snippet non sono verificate una per una; oppure ogni riga di etichetta `[fact]`
   del suo snippet riporta una fonte (un URL, il prefisso `doi:`, un anno in qualunque
   punto della riga, anche uno che fa parte del fatto stesso, o un id di fonte registrato in
-  `ids.tsv`: è verificata solo la forma). Per una riga sotto la profondità 2, la nota
+  `ids.tsv`: è verificata solo la forma). In entrambi i modi la riga resta a profondità 1 quando `tools/premises.tsv`
+  registra una sua premessa come fatto senza fonte, salvo che l'etichetta dichiari una condizione del caso
+  ([ADR 0008](docs/adr/0008-depth-of-recorded-facts.it.md)). Per una riga sotto la profondità 2, la nota
   di stato in `ids.tsv` nomina una premessa senza riga di etichetta o un fatto senza fonte. Un
   verdetto che dipende da una premessa empirica vale quanto quella premessa.
 - Il nucleo di Lean 4 non ha i numeri reali: le premesse quantitative usano numeri interi su una scala
