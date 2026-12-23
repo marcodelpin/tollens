@@ -1,0 +1,15 @@
+topic	lean	page_en	page_it	heading	noun	table	laws	pairs	calibration	quotes	sources
+abortion	Proofs/Abortion	abortion/POSITIONS.md	abortion/POSITIONS.it.md	-	positions	positions	abortion/LAWS.md	no	section	no	no
+classics	Proofs/Classics	classics/README.md	classics/README.it.md	Classic arguments	classic arguments	standard	-	no	agree	no	no
+economics	Proofs/Economics	economics/README.md	economics/README.it.md	Economics and politics	economics items	standard	-	yes	section	no	no
+social-choice	Proofs/SocialChoice	social-choice/README.md	social-choice/README.it.md	Social choice	social choice items	standard	-	no	section	no	no
+vagueness	Proofs/Vagueness	vagueness/README.md	vagueness/README.it.md	Vagueness	vagueness items	standard	-	no	section	no	no
+end-of-life	Proofs/EndOfLife	end-of-life/README.md	end-of-life/README.it.md	End of life	end-of-life items	standard	-	no	section	no	no
+free-will	Proofs/FreeWill	free-will/README.md	free-will/README.it.md	Free will	free will items	standard	-	no	section	no	yes
+rulings	Proofs/Rulings	rulings/README.md	rulings/README.it.md	Court rulings	ruling items	standard	-	no	section	no	yes
+animal-ethics	Proofs/AnimalEthics	animal-ethics/README.md	animal-ethics/README.it.md	Animal ethics	animal ethics items	standard	-	no	section	no	yes
+editorials	Proofs/Editorials	editorials/README.md	editorials/README.it.md	Editorials	editorial items	standard	-	no	section	no	yes
+is-ought	Proofs/IsOught	is-ought/README.md	is-ought/README.it.md	Is and ought	is and ought items	standard	-	no	section	yes	yes
+personal-identity	Proofs/PersonalIdentity	personal-identity/README.md	personal-identity/README.it.md	Personal identity	personal identity items	standard	-	no	section	yes	yes
+knowledge	Proofs/Knowledge	knowledge/README.md	knowledge/README.it.md	What we can know	what we can know items	standard	-	no	section	yes	yes
+calculation	Proofs/Calculation	calculation/README.md	calculation/README.it.md	The calculation debate	calculation debate items	standard	-	no	section	yes	yes
