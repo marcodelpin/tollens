@@ -5,6 +5,8 @@
 I concetti che più argomentazioni usano sono definiti UNA SOLA VOLTA, in `Proofs/Core/`, con i loro
 lemmi di base; i file delle argomentazioni li importano invece di ridefinirli (`Proofs/Core.lean` li
 importa tutti).
+I file su aborto ed economia nominati sotto (`Debates/...`) sono nel repository [tollens-debates](https://github.com/marcodelpin/tollens-debates),
+che importa lo stesso Core.
 
 - `Proofs/Core/Verdicts.lean` - il vocabolario dei verdetti come forme di enunciato: `Entails` (VALID),
   `Countermodel` (INVALID), `Inconsistent`, `Model` (CONSISTENT); un solo controesempio confuta la
@@ -45,8 +47,8 @@ importa tutti).
   della Tertia via (A0034); un solo pensatore per tutti i pensieri nell'obiezione di Lichtenberg (A0054);
   una sola madre di tutti gli uomini nella replica di Russell a Copleston (A0071).
 - `Proofs/Core/Equivocation.lean` - una parola, due predicati: non valido senza una premessa ponte,
-  valido con essa. Usato da `Abortion/Abortion.lean` (A6), `Abortion/NotYetHuman.lean` (N5), dal primo paralogismo di Kant (A0055),
-  `Abortion/Phase2UniversalRights.lean` (U1) e `Abortion/Phase2Equality.lean` (EQ3).
+  valido con essa. Usato da `Debates/Abortion/Abortion.lean` (A6), `Debates/Abortion/NotYetHuman.lean` (N5), dal primo paralogismo di Kant (A0055),
+  `Debates/Abortion/Phase2UniversalRights.lean` (U1) e `Debates/Abortion/Phase2Equality.lean` (EQ3).
 - `Proofs/Core/Diagonal.lean` - l'argomento diagonale: nessuna funzione dai concetti su un tipo al
   tipo stesso tiene distinti concetti diversi, e nessuna famiglia indicizzata da un tipo contiene tutti
   i suoi concetti. Usato dalla Legge fondamentale V di Frege e dal paradosso di Russell (A0062) e dalla
@@ -65,7 +67,7 @@ definizioni di Core che usano.
 I file che non importano Core non definiscono nessuno di questi concetti: i file sull'aborto
 enunciano le loro premesse morali con un `Permissible` primitivo (la lettura sugli atti di
 `Deontic.lean`, scritta in linea) e definiscono `Homicide` una sola volta, in
-`Abortion/Definitions.lean` (`Abortion/NotYetHuman.lean` usa quella definizione); Condorcet (A0030) è un
+`Debates/Abortion/Definitions.lean` (`Debates/Abortion/NotYetHuman.lean` usa quella definizione); Condorcet (A0030) è un
 calcolo; Pascal (A0050-A0052) confronta valori attesi con un massimo infinito, un atto strettamente
 maggiore di tutti piuttosto che uno massimale; la logica intuizionista di A0064-A0065 è un calcolo a sé;
 il file di economia lavora sugli interi. Il file di Kant (A0036-A0038) mantiene il proprio vocabolario

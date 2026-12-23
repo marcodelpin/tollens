@@ -174,7 +174,7 @@ risponde alle due obiezioni di Hume come egli le riassume.
 
 ## Righe esistenti che poggiano su premesse simili
 
-Controllate negli snippet; lì non si cambia nulla.
+Controllate negli snippet; lì non si cambia nulla. A0008, A0091 e A0140 sono nel repository [tollens-debates](https://github.com/marcodelpin/tollens-debates).
 
 - *Dai casi osservati a quelli non osservati.* A0091 (economia), `e9_with_invariance`: la trasmissione dalla svalutazione ai prezzi misurata negli
   anni 1975-2009 è portata a una futura uscita dall'euro dalla premessa `invariance`, e senza di essa la riga è INVALIDA: la stessa forma di A0156. A0008 (aborto),
@@ -246,7 +246,7 @@ Controllate negli snippet; lì non si cambia nulla.
 ## Come verificare
 
 ```
-bash verify.sh                          # tutte le tabelle, quella di questa pagina per ultima
+bash verify.sh                          # tutte le tabelle, fra cui quella di questa pagina
 lean knowledge/snippets/A0156.lean      # una riga
 lake build                              # l'intera libreria, Proofs/Knowledge/Classics.lean compreso
 ```

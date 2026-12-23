@@ -189,7 +189,8 @@ which we have of our personal identity".
 ## Existing rows that rest on a view of identity over time
 
 In these rows of other domains a premise speaks of one individual at two times. Checked in the snippets;
-nothing is changed there, and none of them uses a memory criterion.
+nothing is changed there, and none of them uses a memory criterion. The rows are in the repository
+[tollens-debates](https://github.com/marcodelpin/tollens-debates).
 
 - Abortion: A0006, `N4_not_yet_human_as_biology`: "the individual is the same throughout (the sameness premise)", an
   organism early and late in its life; A0005, `E6b_the_life_of_this_organism_begins_at_conception`: one organism, "this organism", that
@@ -269,7 +270,7 @@ person. By A0155 a conclusion about the one does not pass to the other without a
 ## How to verify
 
 ```
-bash verify.sh                                  # all tables, the personal identity table last
+bash verify.sh                                  # all tables, the personal identity table among them
 lean personal-identity/snippets/A0153.lean      # one row
 lake build                                      # the whole library, Proofs/PersonalIdentity/Locke.lean included
 ```

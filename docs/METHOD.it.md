@@ -389,7 +389,7 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
 - **Esempio.** Hayek scrive che gli aggiustamenti del sistema dei prezzi "probabilmente non sono mai 'perfetti'
   nel senso in cui l'economista li concepisce nella sua analisi dell'equilibrio". Interrotta a "perfetti",
   sembra dire che non lo sono secondo alcun criterio.
-- **Controllo.** Meccanico sui temi elencati in `tools/quotes.py`: `verify.sh` fallisce su una
+- **Controllo.** Meccanico sui temi segnati `quotes` in `topics.tsv`: `verify.sh` fallisce su una
   citazione senza riga in `tools/quotes.tsv`; `tools/quotes.py --fetch` scarica le fonti, trova le
   parole e stampa ciò che nella frase le precede e le segue. Il registro contiene impronte (hash), mai
   il testo di una fonte. Un taglio, una negazione o una condizione prima della citazione, e una fonte che
@@ -420,7 +420,7 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   non poggiano su alcuno.
 - **Esempio.** `onlyMarket [Mises's premise, as Lange reports it]: ... (Lange 1938, pages 61-62, F0197)` è
   registrata come attribuita da una fonte a un'altra, non come affermata da Mises.
-- **Controllo.** Meccanico sui temi elencati in `tools/sources.py`: `verify.sh` fallisce su un id di fonte
+- **Controllo.** Meccanico sui temi segnati `sources` in `topics.tsv`: `verify.sh` fallisce su un id di fonte
   sconosciuto, su una premessa senza scheda e su un commento diverso dalla sua scheda. Limiti: ripete il commento, e
   non vede se il commento legge bene la fonte ([ADR 0005](adr/0005-sources-as-data.it.md)).
 

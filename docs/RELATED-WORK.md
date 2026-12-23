@@ -8,7 +8,8 @@ build ontologies, study philosophy or write software.
 
 Date of the reading: 22 December 2026. For each project we read the README and the files behind our
 sentences; for the two works on Goedel, the abstract and the author's summary. We ran none of them.
-If a line is wrong or out of date, please open an issue.
+If a line is wrong or out of date, please open an issue. "Our" rows are those of this repository and of
+[tollens-debates](https://github.com/marcodelpin/tollens-debates), which holds the contested public debates.
 
 ## Open Ontologies
 
@@ -100,7 +101,7 @@ passage each premise comes from ([page](SOURCES.md)). Two projects gave us the i
 | [formal](https://github.com/yamafaktory/formal) | Checks properties of program code stated in Lean | Same warning: a proof concerns the formal version | MIT |
 | [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Runs Lean inside the browser | Another way for readers to check a row without installing Lean | Apache-2.0 or MulanPSL-2.0 |
 | **Law and social choice** | | | |
-| [lean-us-law](https://github.com/lexifina/lean-us-law) | Encodes United States federal law and lists faults, marking which are proved | Our [abortion laws page](../abortion/LAWS.md) compares laws with proclaimed principles | CC0-1.0 |
+| [lean-us-law](https://github.com/lexifina/lean-us-law) | Encodes United States federal law and lists faults, marking which are proved | Our [abortion laws page](https://github.com/marcodelpin/tollens-debates/blob/HEAD/abortion/LAWS.md), in tollens-debates, compares laws with proclaimed principles | CC0-1.0 |
 | [EconCSLib](https://github.com/gametheoryinlean/EconCSLib) | A library for game theory and social choice | Proves Arrow's theorem for any finite number of voters; our row A0100 has two | Apache-2.0 |
 | **Goedel's ontological argument** | | | |
 | [C. Benzmueller, Lean 4 port](https://arxiv.org/abs/2609.26806) | Carries the Isabelle/HOL study of Goedel's and Scott's variants to Lean 4 | Covers more than our rows A0028 and A0029, written independently | paper CC BY 4.0 |

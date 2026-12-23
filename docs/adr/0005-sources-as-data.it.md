@@ -42,13 +42,13 @@ documento, né quali non ne hanno.
 - Il passo è ciò che sta accanto all'id, fra le sue parentesi. Gli altri luoghi nominati in un commento restano
   nel suo testo.
 - "Address" è il primo indirizzo dato per una fonte; un'opera in più volumi ne ha altri nella sua pagina.
-- Il registro contiene 199 fonti, molte note solo per l'indirizzo: lì autore, titolo e data sono vuoti.
+- Il registro conteneva 199 fonti a questa data, prima della divisione di [ADR 0006](0006-two-repositories.it.md), molte note solo per l'indirizzo: lì autore, titolo e data sono vuoti.
 - L'autore in "premessa di X" è cercato nelle parole di `ids.tsv` prima della prima virgola.
 - Il controllo vede la forma di un identificativo esterno, non se indica quel documento.
-- Sono coperti otto temi. I commenti degli altri non seguono una forma unica, oppure non hanno id di fonti.
+- A questa data erano coperti otto temi. I commenti degli altri non seguono una forma unica, oppure non hanno id di fonti.
 
 ## Conseguenze
 
 Un commento modificato richiede `python3 tools/sources.py --write`, e la differenza si legge prima del commit. Una
-fonte nuova richiede la sua riga in `ids.tsv`; `--write` ne aggiunge la scheda. Un tema si copre aggiungendolo a
-`COVERED`.
+fonte nuova richiede la sua riga in `ids.tsv`; `--write` ne aggiunge la scheda. Un tema si copre scrivendo
+`yes` nella sua colonna `sources` di `topics.tsv`.

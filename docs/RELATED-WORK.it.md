@@ -8,7 +8,8 @@ per chi costruisce ontologie, studia filosofia o scrive software.
 
 Data della lettura: 22 dicembre 2026. Di ogni progetto abbiamo letto il README e i file su cui
 poggiano le nostre frasi; dei due lavori su Goedel, il riassunto e la sintesi dell'autore. Non ne
-abbiamo eseguito nessuno. Se una riga è sbagliata o superata, aprite una issue.
+abbiamo eseguito nessuno. Se una riga è sbagliata o superata, aprite una issue. Le righe "nostre" sono quelle di
+questo repository e di [tollens-debates](https://github.com/marcodelpin/tollens-debates), che contiene i dibattiti pubblici controversi.
 
 ## Open Ontologies
 
@@ -104,7 +105,7 @@ dichiarazione di licenza.
 | [formal](https://github.com/yamafaktory/formal) | Verifica proprietà di programmi enunciate in Lean | Stessa avvertenza: la dimostrazione riguarda la versione formale | MIT |
 | [Lean Init IDE](https://github.com/Qedium/lean-init-ide) | Esegue Lean dentro il browser | Un altro modo per verificare una riga senza installare Lean | Apache-2.0 o MulanPSL-2.0 |
 | **Diritto e scelta sociale** | | | |
-| [lean-us-law](https://github.com/lexifina/lean-us-law) | Codifica il diritto federale degli Stati Uniti ed elenca i difetti, segnalando quali sono dimostrati | La nostra [pagina sulle leggi sull'aborto](../abortion/LAWS.it.md) confronta le leggi con i principi proclamati | CC0-1.0 |
+| [lean-us-law](https://github.com/lexifina/lean-us-law) | Codifica il diritto federale degli Stati Uniti ed elenca i difetti, segnalando quali sono dimostrati | La nostra [pagina sulle leggi sull'aborto](https://github.com/marcodelpin/tollens-debates/blob/HEAD/abortion/LAWS.it.md), in tollens-debates, confronta le leggi con i principi proclamati | CC0-1.0 |
 | [EconCSLib](https://github.com/gametheoryinlean/EconCSLib) | Una libreria di teoria dei giochi e scelta sociale | Dimostra il teorema di Arrow per qualunque numero finito di votanti; la nostra riga A0100 ne ha due | Apache-2.0 |
 | **L'argomento ontologico di Goedel** | | | |
 | [C. Benzmueller, versione in Lean 4](https://arxiv.org/abs/2609.26806) | Porta in Lean 4 lo studio in Isabelle/HOL delle varianti di Goedel e di Scott | Copre più delle nostre righe A0028 e A0029, scritte in modo indipendente | articolo CC BY 4.0 |

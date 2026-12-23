@@ -10,11 +10,21 @@ segue. Il nome viene dal modus tollens, la regola "se P allora Q; non Q; dunque 
 conclusione viene respinta, almeno una delle premesse che la implicano deve cadere, e una
 dimostrazione formale mostra esattamente quali sono quelle premesse.
 
+Questo repository contiene il motore (il nucleo Lean in `Proofs/Core/`, i controlli in `tools/` e
+`verify.sh`), la [guida al metodo](docs/METHOD.it.md) e otto temi con 98 argomentazioni verificate, dai
+classici della filosofia al dibattito sul calcolo socialista. I dibattiti pubblici controversi sono in un
+secondo repository, [tollens-debates](https://github.com/marcodelpin/tollens-debates): aborto, economia, etica animale, sentenze, fine vita ed
+editoriali opposti, 63 argomentazioni, verificate da questo stesso motore. Il tag
+[`single-repository`](https://github.com/marcodelpin/tollens/tree/single-repository) segna l'ultimo
+commit con tutte e 161 in un solo posto; [`MOVED.it.md`](MOVED.it.md) dà il nuovo indirizzo di ogni
+cartella. Per verificare le proprie argomentazioni con il motore, vedere
+[Una raccolta propria](#una-raccolta-propria).
+
 > **Stato e livello di validazione.** Scritto con l'assistenza dell'IA. Che cosa è verificato da
-> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (161
-> snippet autonomi compilano, 161 controlli negativi vengono respinti per la ragione prevista). Che
+> una macchina: ogni teorema compila senza alcun `sorry`, e `verify.sh` ricontrolla ogni riga (98
+> snippet autonomi compilano, 98 controlli negativi vengono respinti per la ragione prevista). Che
 > cosa NON è verificato da una macchina: se una premessa è vera, se una formalizzazione è una lettura
-> fedele della sua fonte, se un riferimento normativo o una citazione è esatto (su quattro temi le
+> fedele della sua fonte, se una citazione è esatta (su quattro temi le
 > parole di 256 citazioni sono state trovate nelle fonti; vedi Limiti). Il lavoro non è
 > stato sottoposto a revisione paritaria. Uso previsto: materiale di consultazione e di ricerca,
 > aperto alla revisione; per segnalare un errore indicare il file, l'id della riga e la premessa.
@@ -39,7 +49,8 @@ e rivedere) è nella guida al metodo, [`docs/METHOD.it.md`](docs/METHOD.it.md), 
   oppure quando ogni premessa `[fact]` ha una fonte sulla sua riga di etichetta (vedere Limiti), e
   la nota di stato di una riga sotto la profondità 2 (`ids.tsv`) nomina una premessa ancora senza
   etichetta o senza fonte; le letture interpretative di un testo sono nominate nel teorema che ne ha
-  bisogno; le disposizioni normative riportano un grado di verifica in `abortion/LAWS.md` (lette
+  bisogno; le disposizioni normative riportano un grado di verifica nella pagina degli
+  ordinamenti giuridici di [tollens-debates](https://github.com/marcodelpin/tollens-debates) (lette
   alla fonte primaria oppure no).
 - **Un giudizio di valore è una premessa come tutte le altre.** I principi morali o politici non
   vengono fatti passare di contrabbando come fatti né vengono esclusi: compaiono come ipotesi con un
@@ -65,8 +76,8 @@ e rivedere) è nella guida al metodo, [`docs/METHOD.it.md`](docs/METHOD.it.md), 
 | CONDITIONAL | le premesse nominate implicano il falso; non viene fornito alcun modello della posizione intera | una dimostrazione del falso a partire dalle premesse nominate |
 
 Un verdetto CONSISTENT non dice nulla sulla verità delle affermazioni; un verdetto INCONSISTENT mostra
-che un'affermazione deve cadere, non quale. La tabella degli ordinamenti giuridici usa livelli più
-fini, definiti in `abortion/LAWS.md`. Il vocabolario è definito una sola volta, come forme di
+che un'affermazione deve cadere, non quale. La tabella degli ordinamenti giuridici di
+tollens-debates usa livelli più fini, definiti lì. Il vocabolario è definito una sola volta, come forme di
 enunciato, in `Proofs/Core/Verdicts.lean`.
 
 ### Profondità e revisione
@@ -96,13 +107,6 @@ pagina dice "ampiezza: non ancora misurata".
   di Condorcet, Anselmo e Gaunilone, e altri), dove Lean deve riprodurre il risultato noto, più nuovo
   lavoro formale su argomentazioni per le quali non è stata trovata alcuna versione verificata a
   macchina.
-- **Aborto** - `abortion/README.md` (posizioni in `abortion/POSITIONS.md`, A0001-A0027 (era L1-L9 e C1-C18); ordinamenti
-  giuridici in `abortion/LAWS.md`, 31 righe). Prima i termini e i fatti, poi le argomentazioni sulla
-  questione se l'uccisione sia giustificata, e la coerenza degli ordinamenti giuridici con i principi che
-  essi stessi proclamano.
-- **Economia e politica** - `economics/README.md` (A0087-A0099, `Debates/Economics/`). L'UE e l'euro: tesi
-  di un critico e risposte pubblicate, appaiate; premesse empiriche etichettate e corredate di fonte,
-  mai dimostrate (`economics/COMPARISON.md`).
 - **Scelta sociale** - `social-choice/README.md` (A0100-A0109, `Proofs/SocialChoice/`). Il teorema di
   impossibilità di Arrow per 2 votanti e 3 alternative, calibrato sulla dimostrazione Isabelle/HOL
   pubblicata (Nipkow), con una regola concreta per ogni premessa tranne l'asimmetria che mostra le
@@ -112,12 +116,8 @@ pagina dice "ampiezza: non ancora misurata".
   l'insieme classico di premesse (inconsistente) e le risposte principali (epistemicismo,
   supervalutazionismo, gradi di verità, contestualismo, nichilismo) come insiemi alternativi di
   premesse, calibrati su una trattazione formale pubblicata e collegati alle righe sul gradualismo
-  del dominio dell'aborto.
-- **Fine vita** - `end-of-life/README.md` (A0119-A0123, `Debates/EndOfLife/`). Le premesse del dominio dell'aborto applicate invariate a eutanasia, sospensione dei trattamenti, sedazione palliativa e suicidio assistito, con gli insiemi di premesse coerenti nei due domini e quelli minimi che non lo sono.
+  del dominio dell'aborto (in tollens-debates).
 - **Libero arbitrio** - `free-will/README.md` (A0130-A0135, `Proofs/FreeWill/`). L'argomento della conseguenza di van Inwagen (regole Alpha e Beta), il contromodello pubblicato a Beta (McKay e Johnson) come modello Lean, la riparazione con Beta 2 e due repliche compatibiliste (il miracolo locale di Lewis; l'analisi condizionale con l'obiezione di Lehrer).
-- **Sentenze** - `rulings/README.it.md` (A0124-A0129, `Debates/Rulings/`). Corte costituzionale, ordinanza 207/2018 e sentenza 242/2019 (aiuto al suicidio, caso Cappato): l'argomento della Corte dalla legge n. 219/2017 all'illegittimità parziale dell'art. 580 c.p., le posizioni contrarie riportate dalla sentenza, e un insieme minimo in contrasto con "la vita è un bene indisponibile".
-- **Etica animale** - `animal-ethics/README.md` (A0136-A0142, `Debates/AnimalEthics/`). L'argomento dei casi marginali, le risposte per specie, relazionale e della potenzialità con le loro obiezioni, la replica di Singer, e lo stesso criterio a soglia applicato nel dominio aborto (M1, M5 importati).
-- **Editoriali** - `editorials/README.md` (A0143-A0147, `Debates/Editorials/`). Due editoriali di giornale opposti sul ritorno del nucleare in Italia, ciascuno ricostruito come premesse e conclusione con le premesse implicite rese esplicite, e l'insieme minimo di premesse (un fatto, due valori) su cui sono in disaccordo.
 - **Essere e dover essere** - `is-ought/README.md` (A0149-A0151, `Proofs/IsOught/`). Il paragrafo di Hume su "è" e "deve" (Treatise 3.1.1): il passaggio dai soli fatti e quello con la premessa ponte dichiarata, la replica di Reid sui primi principi della morale, e il teorema di barriera di Restall e Russell con gli enunciati misti che non copre.
 - **Identità personale** - `personal-identity/README.md` (A0153-A0155, `Proofs/PersonalIdentity/`). Il criterio di Locke, la stessa persona per la stessa coscienza (Essay II.xxvii), con il valoroso ufficiale di Reid; l'emendamento di Grice con i ricordi sovrapposti e ciò che non dice più; la stessa persona e lo stesso uomo in Locke. Il circolo di Butler è dato in parole.
 - **Che cosa possiamo sapere** - `knowledge/README.md` (A0156-A0159, `Proofs/Knowledge/`). Hume sull'induzione: il passo dai casi osservati a quelli non osservati con e senza l'uniformità, il suo argomento per cui nulla prova l'uniformità, e la risposta di Reichenbach; il circolo cartesiano: l'obiezione di Arnauld e la risposta di Descartes sulla percezione presente e ricordata, con ciò che ogni sua lettura lascia da pagare.
@@ -127,15 +127,15 @@ pagina dice "ampiezza: non ancora misurata".
 
 ## Ambito e direzione
 
-I domini qui sopra sono una serie di esempi svolti, scelti per mettere alla prova il metodo su
-argomentazioni di tipo diverso: la filosofia, con verdetti formali pubblicati rispetto ai quali
-calibrarsi, un dibattito morale e giuridico applicato, la politica economica con premesse
-empiriche, il ragionamento di una pronuncia giudiziaria (Sentenze) e due editoriali di giornale
-opposti con le loro premesse implicite scritte per esteso (Editoriali). Sono un punto di partenza,
-non il confine del progetto, che crescerà nel tempo. Direzioni allo studio:
+I domini qui sopra sono esempi svolti, scelti per mettere alla prova il metodo su argomentazioni di tipo
+diverso: la filosofia, con verdetti formali pubblicati rispetto ai quali calibrarsi, teoremi di
+impossibilità e paradossi, e un dibattito storico fra economisti con le repliche delle due parti. I
+dibattiti pubblici controversi, dove il metodo incontra premesse empiriche, testi di legge, una pronuncia
+giudiziaria ed editoriali di giornale, sono in [tollens-debates](https://github.com/marcodelpin/tollens-debates). Nessuno dei due elenchi è il
+confine del progetto, che crescerà nel tempo. Direzioni allo studio:
 
-- **Altre sentenze e altri articoli** - altre pronunce e altri commenti, nella forma che i due domini
-  qui sopra già usano.
+- **Altre sentenze e altri articoli** - altre pronunce e altri commenti, nella forma che i temi di
+  tollens-debates già usano.
 - **Discussioni in generale** - qualunque scambio in cui le persone danno ragioni a sostegno di una
   conclusione, così che un disaccordo possa essere ricondotto alla premessa in cui le parti si
   separano.
@@ -152,10 +152,8 @@ che Tollens non fa: [`docs/RELATED-WORK.it.md`](docs/RELATED-WORK.it.md).
 ## Come verificare
 
 Tutto può essere ricontrollato senza fidarsi di questo testo. Per ogni riga il repository contiene,
-nella directory `<topic>` del suo dominio (`abortion/`, `classics/`, `economics/`,
-`social-choice/`, `vagueness/`, `end-of-life/`, `free-will/`, `rulings/`, `animal-ethics/`,
-`editorials/`, `is-ought/`, `personal-identity/`, `knowledge/`,
-`calculation/`):
+nella directory `<topic>` del suo dominio (`classics/`, `social-choice/`, `vagueness/`,
+`free-will/`, `is-ought/`, `personal-identity/`, `knowledge/`, `calculation/`; l'elenco è `topics.tsv`):
 
 - `<topic>/snippets/<id>.lean` - un file Lean autonomo (solo il nucleo, nessun import) con le
   dichiarazioni che la riga cita, copiate senza modifiche da `Proofs/` (con incorporate le
@@ -170,16 +168,15 @@ nella directory `<topic>` del suo dominio (`abortion/`, `classics/`, `economics/
 git clone https://github.com/marcodelpin/tollens.git && cd tollens
 lake build                          # the whole library (needed by the copy check of verify.sh)
 bash verify.sh                      # every row: snippets, controls, axioms, copies
-lake env lean tools/Ablation.lean   # is each premise needed, can they stand together (docs/PREMISES.it.md)
+lake env lean $(python3 tools/lean_entry.py Ablation)   # is each premise needed, can they stand together (docs/PREMISES.it.md)
 python3 tools/sources.py on F0197    # which premises rest on this document (docs/SOURCES.it.md)
-lean abortion/snippets/A0001.lean   # one row
+lean classics/snippets/A0045.lean   # one row
 ```
 
 `verify.sh` stampa una riga per ogni riga della tabella, per esempio
-`A0001 snippet=OK control=REJECTED axioms=propext`, chiude ciascuna delle sue quattordici tabelle (posizioni,
-argomentazioni classiche, economia, scelta sociale, vaghezza, fine vita, libero arbitrio, sentenze,
-etica animale, editoriali, essere e dover essere, identità personale, che cosa possiamo sapere, il
-dibattito sul calcolo) con un totale, ed esce con 0 solo se ogni verifica passa.
+`A0045 snippet=OK control=REJECTED axioms=Classical.choice,propext`, chiude ciascuna delle sue otto
+tabelle (argomentazioni classiche, scelta sociale, vaghezza, libero arbitrio, essere e dover essere,
+identità personale, che cosa possiamo sapere, il dibattito sul calcolo) con un totale, ed esce con 0 solo se ogni verifica passa.
 `snippet=OK`: il file autonomo compila senza errori e senza alcun `sorry`, e ogni `#print axioms` al
 suo interno ha prodotto un resoconto. `control=REJECTED`: i gemelli compilano senza alcun `sorry`, e
 ogni blocco di controllo fallisce la compilazione per un fallimento di dimostrazione (obiettivi non
@@ -197,11 +194,37 @@ libreria standard, per gli script in `tools/`); il suo controllo delle copie, ch
 snippet con le dichiarazioni di `Proofs/`, richiede anche `lake` e la libreria compilata prima con
 `lake build` (`SKIP_COPY_CHECK=1` lo salta, e l'esecuzione termina allora con `RESULT: PARTIAL`,
 uscita 3). Su Windows va eseguito da Git Bash o WSL; `tools/ids.py` usa `fcntl` dove esiste e
-`msvcrt` su Windows. `lake build` compila l'intera libreria; `lakefile.toml` dichiara ancora
-una dipendenza da Mathlib che nessun file importa, quindi il primo `lake build` la scarica (eseguire
-prima `lake exe cache get` per scaricare i file precompilati). La CI esegue `lake build` (fallendo su
+`msvcrt` su Windows. `lake build` compila l'intera libreria e non scarica
+nulla oltre alla toolchain: la libreria non ha dipendenze. La CI esegue `lake build` (fallendo su
 qualunque `sorry`), i due strumenti che leggono la libreria (`tools/AxiomAudit.lean`, `tools/Ablation.lean`) e `bash verify.sh` a ogni push. Gli avvisi `not explicitly referenced` stampati da
-`lake build` per otto ipotesi non usate sono voluti: mostrano premesse che non reggono alcun peso.
+`lake build` per ipotesi non usate sono voluti: mostrano premesse che non reggono alcun peso.
+
+## Una raccolta propria
+
+Chiunque può verificare le proprie argomentazioni con questo motore, in un repository proprio. Il motore
+arriva come una sola dipendenza Lake: Lake scarica questo intero repository, strumenti compresi, in
+`.lake/packages/tollens/`.
+
+1. `lakefile.toml` richiede il motore e dichiara la propria libreria (un nome qualsiasi tranne `Proofs`,
+   che è quello del motore):
+
+   ```toml
+   name = "my-arguments"
+   defaultTargets = ["MyArguments"]
+   [[require]]
+   name = "tollens"
+   git = "https://github.com/marcodelpin/tollens"
+   rev = "<a commit of tollens>"
+   [[lean_lib]]
+   name = "MyArguments"
+   ```
+2. `topics.tsv` ha una riga per tema: la cartella, la cartella della libreria, le due pagine, i controlli
+   richiesti. `repo.tsv` ha il nome, l'indirizzo e il primo numero degli id. Campi: `tools/topics.py`.
+3. `ids.tsv` e le tabelle di `tools/` (`controls.tsv`, `ablation.tsv`) descrivono le righe, come qui.
+4. `verify.sh` è un solo comando: `exec bash .lake/packages/tollens/verify.sh "$@"`. Si eseguono `lake update`,
+   `lake build`, `bash verify.sh`.
+
+[tollens-debates](https://github.com/marcodelpin/tollens-debates) è un esempio completo; le ragioni sono in [ADR 0006](docs/adr/0006-two-repositories.it.md).
 
 ## Id e come citare
 
@@ -212,7 +235,7 @@ una riga riceve un'altra etichetta o compare in un secondo dominio.
 | Lettera | Tipo | Esempio |
 |---|---|---|
 | A | argomento: una riga verificata (uno snippet, un controllo negativo, un verdetto) | A0045 |
-| F | fonte: un libro, un articolo, una sentenza, una legge, una formalizzazione citata da una riga (registrate finora per tutte le pagine tranne economia; le fonti di economia sono citate con titolo e link sulla riga della loro premessa, non ancora come id F) | F0014 |
+| F | fonte: un libro, un articolo, una sentenza, una legge, una formalizzazione citata da una riga (registrate per ogni pagina di tema di questo repository) | F0014 |
 | P | premessa (riservata, non ancora assegnata) | |
 | C | concetto (riservata, non ancora assegnata) | |
 
@@ -221,9 +244,13 @@ Il registro è `ids.tsv` nella radice del repository, una riga per elemento, sep
 elemento (per esempio `classics,classics/condorcet,social-choice` per il paradosso di Condorcet): la
 prima è la cartella della riga, le altre dicono dove altro appartiene. `path` è lo snippet di un
 argomento, o il documento che cita per primo una fonte. `alias` è il codice che una riga aveva prima
-degli id (L1-L9 e C1-C18 in aborto, K1-K59 nelle argomentazioni classiche, X1-X13 in economia,
-S1-S10 nella scelta sociale, V1-V9 nella vaghezza); ogni tabella lo mostra una volta per riga come
+degli id (K1-K59 nelle argomentazioni classiche, S1-S10 nella scelta sociale, V1-V9 nella vaghezza); ogni tabella lo mostra una volta per riga come
 "(era K12)".
+
+I due repository hanno una sola numerazione, e nessun id è cambiato quando le 63 righe si sono spostate. Gli
+id nuovi stanno sotto 5000 qui e da 5000 in su in [tollens-debates](https://github.com/marcodelpin/tollens-debates). `ids-elsewhere.tsv` elenca gli id che
+vivono là, così nessuno è usato due volte e `python3 tools/ids.py resolve A0001` risponde ancora, con il nuovo
+indirizzo.
 
 - Citare una riga con il suo id: "Tollens A0045". L'id è anche il nome dei suoi file,
   `<topic>/snippets/A0045.lean` e `<topic>/controls/A0045_control.lean`.
@@ -245,7 +272,7 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   ripartizione delle licenze nel suo messaggio, repository, versione); GitHub lo mostra come "Cite this repository". Ogni release
   ha un DOI su Zenodo: si cita il DOI della versione usata invece dell'indirizzo del repository.
   Versione 1.1: https://doi.org/10.5281/zenodo.25031240. Versione 1.0: https://doi.org/10.5281/zenodo.25011866. Tutte le versioni (porta all'ultima): https://doi.org/10.5281/zenodo.25011865.
-- L'elemento: il suo id, per esempio "Tollens 1.1.0, A0045". Un vecchio codice (K12, L8, ...) si
+- L'elemento: il suo id, per esempio "Tollens 1.1.0, A0045". Un vecchio codice (K12, S3, ...) si
   risolve ancora: si cerca nella colonna `alias` di `ids.tsv` oppure si esegue
   `python3 tools/ids.py resolve K12`.
 - Un file esatto: quando una citazione deve indicare un singolo file così com'era (uno snippet, un
@@ -292,7 +319,7 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
     gli errori in buona fede di un autore attento: id, citazioni dei teoremi, parole chiave del
     verdetto e presenza di un qualificatore dopo ciascuna nelle due lingue, percorsi nelle
     intestazioni degli snippet, classi dei controlli, prove della profondità, disposizioni e numeri
-    delle righe giuridiche. Ogni controllo legge il testo per schemi: coglie le sviste per cui è
+    delle righe giuridiche (oggi in tollens-debates). Ogni controllo legge il testo per schemi: coglie le sviste per cui è
     stato scritto, non ogni svista (i limiti noti sono elencati sotto), e non è una protezione
     contro modifiche costruite per superarlo.
   - **Nessuno verifica automaticamente** che il testo di una riga dica ciò che il suo teorema
@@ -323,10 +350,10 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   non che valga nel caso per cui è citata; due codici o due numeri scambiati dentro una stessa
   cella; una voce del registro spostata in un commento HTML.
 - La copertura delle premesse non è misurata. Il conteggio di copertura
-  (`python3 tools/claims.py coverage`) trova 386 ipotesi dei teoremi citati il cui nome non compare
+  (`python3 tools/claims.py coverage`) trova 223 ipotesi dei teoremi citati il cui nome non compare
   nelle pagine degli argomenti; una pagina può enunciare una premessa con altre parole, quindi il
-  conteggio non misura le premesse davvero omesse. Un campione di 15 di esse, preso su un conteggio
-  precedente e più piccolo, ne ha trovate 2 non dette con altre parole e 1 detta in parte; sul
+  conteggio non misura le premesse davvero omesse. Un campione di 15, preso su un conteggio
+  precedente che comprendeva le righe ora in tollens-debates, ne ha trovate 2 non dette con altre parole e 1 detta in parte; sul
   conteggio attuale nessun campione è stato misurato, e la quota sul totale delle ipotesi non è
   nota.
 

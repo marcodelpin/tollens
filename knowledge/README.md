@@ -176,7 +176,7 @@ reference does. Reichenbach's section answers Hume's two objections as he sums t
 
 ## Existing rows that rest on such premises
 
-Checked in the snippets; nothing is changed there.
+Checked in the snippets; nothing is changed there. A0008, A0091 and A0140 are in the repository [tollens-debates](https://github.com/marcodelpin/tollens-debates).
 
 - *From observed to unobserved cases.* A0091 (economics), `e9_with_invariance`: the pass-through measured in the record of 1975-2009 is carried to
   a future exit from the euro by the premise `invariance`, and the row is INVALID without it: the same form as A0156. A0008 (abortion),
@@ -250,7 +250,7 @@ In the quotations from the English of Haldane and Ross footnote numbers are left
 ## How to verify
 
 ```
-bash verify.sh                          # all tables, the knowledge table last
+bash verify.sh                          # all tables, the knowledge table among them
 lean knowledge/snippets/A0156.lean      # one row
 lake build                              # the whole library, Proofs/Knowledge/Classics.lean included
 ```

@@ -164,7 +164,7 @@ first question, A0163 about the second.
 
 ## Existing rows
 
-The rows on economics (`economics/`) are about the euro and share no premise with these.
+The rows on economics, in the repository [tollens-debates](https://github.com/marcodelpin/tollens-debates), are about the euro and share no premise with these.
 
 ## What core Lean cannot express faithfully
 
@@ -215,7 +215,7 @@ quotation. In the quotations spacing and line-end hyphens are normalized and err
 ## How to verify
 
 ```
-bash verify.sh                            # all tables, the calculation table last
+bash verify.sh                            # all tables, the calculation table among them
 lean calculation/snippets/A0160.lean      # one row
 lake build                                # the whole library, Proofs/Calculation/Debate.lean included
 ```

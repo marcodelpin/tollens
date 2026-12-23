@@ -27,6 +27,7 @@ identifiers:
     value: 10.5281/zenodo.25011866
     description: Tollens 1.0
 abstract: >-
-  Arguments from ethics, philosophy, law, economics, social choice and
-  vagueness, each formalized in Lean 4 with its premises written out: a
+  A Lean 4 engine for checking arguments, a method guide, and arguments from
+  philosophy, social choice, vagueness, free will, knowledge, personal identity
+  and the socialist calculation debate, each formalized in Lean 4 with its premises written out: a
   standalone snippet that Lean checks and a negative control that must fail.

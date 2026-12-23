@@ -37,12 +37,13 @@ line under "Sources" on the page. A program could not ask which premises rest on
 - The records say what the comments say. They cannot see a comment that misreads its source.
 - The passage is what stands beside the id in its brackets. Further places named in a comment stay in its text.
 - "Address" is the first address given for a source; a work in several volumes has others on its page.
-- The register holds 199 sources, many known by an address alone: author, title and date are empty there.
+- The register held 199 sources at this date, before the split of [ADR 0006](0006-two-repositories.md), many known by an address alone: author, title and date are empty there.
 - The author in "X's premise" is looked for in the words of `ids.tsv` before the first comma.
 - The check sees the form of an external identifier, not whether it names that document.
-- Eight topics are covered. The comments of the others follow no single form, or have no source ids.
+- Eight topics were covered at this date. The comments of the others follow no single form, or have no source ids.
 
 ## Consequences
 
 A changed comment needs `python3 tools/sources.py --write`, and the difference is read before the commit. A new
-source needs its line in `ids.tsv`; `--write` adds its record. A topic is covered by adding it to `COVERED`.
+source needs its line in `ids.tsv`; `--write` adds its record. A topic is covered by writing
+`yes` in its `sources` column of `topics.tsv`.

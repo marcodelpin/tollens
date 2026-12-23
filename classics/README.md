@@ -4,7 +4,7 @@
 
 Status of the analysis: depth 1: 59 rows (criteria met on their own, of 59 rows: every premise sourced 0, objections and replies 27, calibrated against a published result 24); review: machine-checked; human review: none yet; peer review: none; breadth: not yet measured.
 
-The abortion domain (`abortion/README.md`) is a case study. This second domain formalizes famous,
+The abortion debate, now in the repository [tollens-debates](https://github.com/marcodelpin/tollens-debates), is a case study. This domain formalizes famous,
 long-established arguments whose FORMAL verdict has already been published, and checks that Lean
 reproduces it: agreement is evidence that the method (embedding, verdict vocabulary, snippet plus
 negative control) is sound; a disagreement would point at a defect in the method or in the source.
@@ -149,7 +149,7 @@ and a self-application schema with a verificationist instance; a Lean 4 formaliz
 Tractatus classifies 6.53-6.54 as outside its scope. No divergence; the eight rows are new formal
 work.
 
-Re-check: `bash verify.sh` (second table, "Classic arguments"). Theorems:
+Re-check: `bash verify.sh` (first table, "Classic arguments"). Theorems:
 `Proofs/Classics/GoedelOntological.lean`, `Proofs/Classics/Condorcet.lean`,
 `Proofs/Classics/Anselm.lean`, `Proofs/Classics/Aquinas.lean`, `Proofs/Classics/Kant.lean`,
 `Proofs/Classics/Descartes.lean`, `Proofs/Classics/Spinoza.lean`, `Proofs/Classics/Evil.lean`,
@@ -757,8 +757,8 @@ Notes on scope:
   "chinese room", "turing test" 0); the GitHub code search (trolley in Lean files: 152, among them
   moritzbrantner/formal-logos TruthCore/Ethics/Trolley.lean and TrolleyRowe.lean with their
   Solution.lean, inventor1975/ZTL lean/Trolley.lean, imbue-bit/phiLean philib/Problems/Trolley.lean
-  and SituationistAI/philosophy ETH_03.lean; "double effect" in Lean files: 7, formal-logos and this
-  repository's own A0020, the rest unrelated; in Isabelle files and Coq files: 0; trolley in Isabelle
+  and SituationistAI/philosophy ETH_03.lean; "double effect" in Lean files: 7, formal-logos and our own
+  A0020 (now in tollens-debates), the rest unrelated; in Isabelle files and Coq files: 0; trolley in Isabelle
   files: 1, a thesis introduction; footbridge in Lean files: 10, the same trolley modules; "chinese
   room" in Lean files: 6, of which formal-logos TruthCore/Alternatives/ChineseRoom.lean and its
   Solution.lean are formalizations, SituationistAI MND_26.lean takes its results as axioms, the rest
@@ -804,7 +804,7 @@ Notes on scope:
   side effect is permitted when the act ends in fewer deaths (proportionality); its condition on
   the act itself is assumed met in every case. Who has which duty (the driver's special
   responsibility, Thomson 1985, p. 1397) is not encoded, nor is Kamm's "five on each track" case.
-  The abortion files use the same distinctions: killing versus letting die (`Debates/Abortion/Phase2Thomson.lean`,
+  The abortion files of tollens-debates use the same distinctions: killing versus letting die (`Debates/Abortion/Phase2Thomson.lean`,
   KL1-KL3) and double effect on craniotomy (`Debates/Abortion/Phase2Additional.lean`, DE1).
 - A0076-A0077 encoding: systems are a type, `runs`, `formal`, `semantics`, `mind` predicates, and each
   claim of the form "X is (not) sufficient for Y" is the Core `Sufficient`. Searle's premise that

@@ -4,7 +4,7 @@
 
 Stato dell'analisi: profondità 1: 59 righe (criteri soddisfatti singolarmente, su 59 righe: fonte per ogni premessa 0, obiezioni e repliche 27, taratura su un risultato pubblicato 24); revisione: verificata dalla macchina; revisione umana: nessuna per ora; revisione paritaria: nessuna; ampiezza: non ancora misurata.
 
-Il dominio dell'aborto (`abortion/README.md`) è un caso di studio. Questo secondo dominio formalizza
+Il dibattito sull'aborto, ora nel repository [tollens-debates](https://github.com/marcodelpin/tollens-debates), è un caso di studio. Questo dominio formalizza
 argomenti celebri e consolidati da tempo, il cui verdetto FORMALE è già stato pubblicato, e controlla che
 Lean lo riproduca: l'accordo è un indizio che il metodo (embedding, vocabolario dei verdetti, snippet più
 controllo negativo) è solido; un disaccordo indicherebbe un difetto nel metodo o nella fonte. Come
@@ -151,7 +151,7 @@ un profilo del criterio di correttezza suggerito da PI 258 e 265, e uno schema d
 un'istanza verificazionista; una formalizzazione in Lean 4 del Tractatus classifica 6.53-6.54 come fuori
 dal suo ambito. Nessuna divergenza; le otto righe sono lavoro formale nuovo.
 
-Ricontrollo: `bash verify.sh` (seconda tabella, "Classic arguments"). Teoremi:
+Ricontrollo: `bash verify.sh` (prima tabella, "Classic arguments"). Teoremi:
 `Proofs/Classics/GoedelOntological.lean`, `Proofs/Classics/Condorcet.lean`,
 `Proofs/Classics/Anselm.lean`, `Proofs/Classics/Aquinas.lean`, `Proofs/Classics/Kant.lean`,
 `Proofs/Classics/Descartes.lean`, `Proofs/Classics/Spinoza.lean`, `Proofs/Classics/Evil.lean`,
@@ -760,8 +760,8 @@ Note sull'ambito:
   test" 0); la ricerca di codice di GitHub (trolley in file Lean: 152, tra cui
   moritzbrantner/formal-logos TruthCore/Ethics/Trolley.lean e TrolleyRowe.lean con i loro Solution.lean,
   inventor1975/ZTL lean/Trolley.lean, imbue-bit/phiLean philib/Problems/Trolley.lean e
-  SituationistAI/philosophy ETH_03.lean; "double effect" in file Lean: 7, formal-logos e A0020 di questo
-  stesso repository, il resto non correlato; in file Isabelle e file Coq: 0; trolley in file Isabelle: 1,
+  SituationistAI/philosophy ETH_03.lean; "double effect" in file Lean: 7, formal-logos e il nostro
+  A0020 (ora in tollens-debates), il resto non correlato; in file Isabelle e file Coq: 0; trolley in file Isabelle: 1,
   l'introduzione di una tesi; footbridge in file Lean: 10, gli stessi moduli sul carrello; "chinese room"
   in file Lean: 6, di cui formal-logos TruthCore/Alternatives/ChineseRoom.lean e il suo Solution.lean sono
   formalizzazioni, SituationistAI MND_26.lean ne prende i risultati come assiomi, il resto sono menzioni;
@@ -807,7 +807,7 @@ Note sull'ambito:
   effetto collaterale è permessa quando l'atto si conclude con meno morti (proporzionalità); la sua
   condizione sull'atto stesso è assunta come soddisfatta in ogni caso. Chi abbia quale dovere (la
   responsabilità speciale del conducente, Thomson 1985, p. 1397) non è codificato, né lo è il caso
-  "cinque su ogni binario" di Kamm. I file sull'aborto usano le stesse distinzioni: uccidere contro
+  "cinque su ogni binario" di Kamm. I file sull'aborto di tollens-debates usano le stesse distinzioni: uccidere contro
   lasciar morire (`Debates/Abortion/Phase2Thomson.lean`, KL1-KL3) e doppio effetto sulla craniotomia
   (`Debates/Abortion/Phase2Additional.lean`, DE1).
 - Codifica di A0076-A0077: i sistemi sono un tipo, `runs`, `formal`, `semantics`, `mind` predicati, e ogni

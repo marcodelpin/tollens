@@ -74,7 +74,7 @@ cosa il nucleo di Lean non può esprimere" più sotto).
   (Definizione 1.2, Teoremi 1.3 e 1.5).
 - **Sviluppo (A0118)**: le premesse delle righe A0010-A0012 di `abortion/POSITIONS.md` e di
   `Debates/Abortion/Phase2Gradualism.lean`; il giorno 270 per il neonato e il giorno 1 per l'embrione
-  sono illustrativi.
+  sono illustrativi. Righe e file sono in tollens-debates (vedere sotto).
 
 Tranne Dzhafarov 2019 e le due voci della SEP, le opere citate sopra NON sono state lette per questa
 pagina: le loro posizioni sono riprese come le riporta la voce della SEP.
@@ -132,6 +132,8 @@ pagina: le loro posizioni sono riprese come le riporta la voce della SEP.
 
 ## Collegamento con il dominio dell'aborto
 
+Le righe A0010-A0012 e i file nominati qui sono in [tollens-debates](https://github.com/marcodelpin/tollens-debates); i percorsi sono relativi alla sua radice.
+
 L'argomento del continuo sullo sviluppo ha la struttura di tolleranza del sorite: un giorno di
 sviluppo in meno "non fa mai" la differenza. A0118 lo scrive come A0110 sui giorni: neonato protetto, un
 giorno in meno non toglie mai la protezione, embrione al giorno 1 non protetto: INCONSISTENT. Ogni
@@ -156,7 +158,7 @@ sull'aborto rifiuta, non quale posizione sia giusta.
 ## Come verificare
 
 ```
-bash verify.sh                        # tutte le tabelle, quella della vaghezza per ultima
+bash verify.sh                        # tutte le tabelle, fra cui quella della vaghezza
 lean vagueness/snippets/A0110.lean       # una riga
 lake build                            # l'intera libreria, compreso Proofs/Vagueness/Sorites.lean
 ```

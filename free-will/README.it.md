@@ -95,7 +95,7 @@ formulazione esatta di una regola nella sua fonte può differire. Non si usano c
 ## Come verificare
 
 ```
-bash verify.sh                          # tutte le tabelle, quella del libero arbitrio per ultima
+bash verify.sh                          # tutte le tabelle, fra cui quella del libero arbitrio
 lean free-will/snippets/A0131.lean      # una riga
 lake build                              # tutta la libreria, Proofs/FreeWill/Consequence.lean compreso
 ```

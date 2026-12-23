@@ -139,6 +139,7 @@ verdict is given, because the text was not read.
 In these existing rows a `[moral premise]` does the work of the bridge in A0149: it joins a factual
 premise, sometimes together with moral ones, to a verdict on an act or to a moral status. The conditions
 are abridged here. Checked in the snippets; nothing is changed there.
+The rows are in the repository [tollens-debates](https://github.com/marcodelpin/tollens-debates).
 
 - Abortion: A0001 (`qualifiedNorm`: from "kills an innocent" and "not necessary to save a life" to "not
   permissible").
@@ -219,7 +220,7 @@ statements above were written; nothing was copied from it.
 ## How to verify
 
 ```
-bash verify.sh                          # all tables, the is and ought table last
+bash verify.sh                          # all tables, the is and ought table among them
 lean is-ought/snippets/A0150.lean       # one row
 lake build                              # the whole library, Proofs/IsOught/Hume.lean included
 ```

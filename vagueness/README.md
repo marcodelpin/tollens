@@ -70,7 +70,7 @@ true", because Lean 4 core has no real numbers (see "What core Lean cannot expre
   (Definition 1.2, Theorems 1.3 and 1.5).
 - **Development (A0118)**: the premises of `abortion/POSITIONS.md` rows A0010-A0012 and of
   `Debates/Abortion/Phase2Gradualism.lean`; day 270 for the newborn and day 1 for the embryo are
-  illustrative.
+  illustrative. Both are in tollens-debates (see below).
 
 Except Dzhafarov 2019 and the two SEP entries, the works named above were NOT read for this page:
 their positions are taken as the SEP entry reports them.
@@ -123,6 +123,8 @@ their positions are taken as the SEP entry reports them.
 
 ## Link to the abortion domain
 
+The rows A0010-A0012 and the files named here are in [tollens-debates](https://github.com/marcodelpin/tollens-debates); paths are relative to its root.
+
 The continuum argument about development has the tolerance structure of the sorites: one day of
 development less "never" makes the difference. A0118 writes it as A0110 over days: newborn protected,
 one day less never removes protection, embryo at day 1 unprotected: INCONSISTENT. Each position in
@@ -147,7 +149,7 @@ sorites, not which position is right.
 ## How to verify
 
 ```
-bash verify.sh                        # all tables, the vagueness table last
+bash verify.sh                        # all tables, the vagueness table among them
 lean vagueness/snippets/A0110.lean       # one row
 lake build                            # the whole library, Proofs/Vagueness/Sorites.lean included
 ```

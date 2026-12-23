@@ -165,7 +165,7 @@ prima questione, A0163 la seconda.
 
 ## Righe esistenti
 
-Le righe di economia (`economics/`) riguardano l'euro e non hanno premesse in comune con queste.
+Le righe di economia, nel repository [tollens-debates](https://github.com/marcodelpin/tollens-debates), riguardano l'euro e non hanno premesse in comune con queste.
 
 ## Che cosa Lean core non può esprimere fedelmente
 
@@ -216,7 +216,7 @@ Lange. Nelle citazioni dell'originale inglese gli spazi e i trattini di fine rig
 ## Come verificare
 
 ```
-bash verify.sh                            # tutte le tabelle, quella sul calcolo per ultima
+bash verify.sh                            # tutte le tabelle, fra cui quella sul calcolo
 lean calculation/snippets/A0160.lean      # una riga
 lake build                                # l'intera libreria, compreso Proofs/Calculation/Debate.lean
 ```

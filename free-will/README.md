@@ -93,7 +93,7 @@ its source may differ. No quotation is used.
 ## How to verify
 
 ```
-bash verify.sh                          # all tables, the free will table last
+bash verify.sh                          # all tables, the free will table among them
 lean free-will/snippets/A0131.lean      # one row
 lake build                              # the whole library, Proofs/FreeWill/Consequence.lean included
 ```

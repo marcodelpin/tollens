@@ -143,6 +143,7 @@ di A0149 con un ponte morale se non lo sono. Non si dà alcun verdetto, perché 
 In queste righe già esistenti una `[moral premise]` fa il lavoro del ponte di A0149: unisce una premessa
 di fatto, a volte insieme a premesse morali, a un verdetto su un atto o a uno status morale. Le condizioni
 sono qui abbreviate. Controllate negli snippet; là non cambia nulla.
+Le righe sono nel repository [tollens-debates](https://github.com/marcodelpin/tollens-debates).
 
 - Aborto: A0001 (`qualifiedNorm`: da "uccide un innocente" e "non è necessario per salvare una vita" a "non è
   lecito").
@@ -224,7 +225,7 @@ scritto gli enunciati qui sopra; nulla ne è stato copiato.
 ## Come verificare
 
 ```
-bash verify.sh                          # tutte le tabelle, quella su essere e dover essere per ultima
+bash verify.sh                          # tutte le tabelle, fra cui quella su essere e dover essere
 lean is-ought/snippets/A0150.lean       # una riga
 lake build                              # l'intera libreria, Proofs/IsOught/Hume.lean compreso
 ```

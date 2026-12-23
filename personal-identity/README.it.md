@@ -193,7 +193,8 @@ un'obiezione affine: nella dottrina di Locke l'identità personale è confusa co
 ## Righe esistenti che poggiano su un'idea di identità nel tempo
 
 In queste righe di altri domini una premessa parla di uno stesso individuo in due momenti. Verificato negli snippet;
-nulla vi è cambiato, e nessuna di esse usa un criterio di memoria.
+nulla vi è cambiato, e nessuna di esse usa un criterio di memoria. Le righe sono nel repository
+[tollens-debates](https://github.com/marcodelpin/tollens-debates).
 
 - Aborto: A0006, `N4_not_yet_human_as_biology`: l'individuo è lo stesso per tutto il tempo (la "sameness premise"),
   un organismo all'inizio e più avanti nella sua vita; A0005, `E6b_the_life_of_this_organism_begins_at_conception`: un
@@ -275,7 +276,7 @@ stessa persona. Per A0155 una conclusione sull'uno non passa all'altra senza una
 ## Come verificare
 
 ```
-bash verify.sh                                  # tutte le tabelle, quella sull'identità personale per ultima
+bash verify.sh                                  # tutte le tabelle, fra cui quella sull'identità personale
 lean personal-identity/snippets/A0153.lean      # una riga
 lake build                                      # l'intera libreria, Proofs/PersonalIdentity/Locke.lean compreso
 ```

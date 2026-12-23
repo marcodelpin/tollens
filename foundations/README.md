@@ -4,6 +4,8 @@
 
 Concepts that several arguments use are defined ONCE, in `Proofs/Core/`, with their basic lemmas;
 the argument files import them instead of redefining them (`Proofs/Core.lean` imports them all).
+The files on abortion and economics named below (`Debates/...`) are in the repository [tollens-debates](https://github.com/marcodelpin/tollens-debates),
+which imports the same Core.
 
 - `Proofs/Core/Verdicts.lean` - the verdict vocabulary as statement shapes: `Entails` (VALID),
   `Countermodel` (INVALID), `Inconsistent`, `Model` (CONSISTENT); one countermodel refutes the form,
@@ -42,8 +44,8 @@ the argument files import them instead of redefining them (`Proofs/Core.lean` im
   The step of the Tertia via (A0034); one thinker for all thoughts in Lichtenberg's objection (A0054); one
   mother of all men in Russell's reply to Copleston (A0071).
 - `Proofs/Core/Equivocation.lean` - one word, two predicates: invalid without a bridge premise,
-  valid with it. Used by `Abortion/Abortion.lean` (A6), `Abortion/NotYetHuman.lean` (N5), Kant's first paralogism (A0055),
-  `Abortion/Phase2UniversalRights.lean` (U1) and `Abortion/Phase2Equality.lean` (EQ3).
+  valid with it. Used by `Debates/Abortion/Abortion.lean` (A6), `Debates/Abortion/NotYetHuman.lean` (N5), Kant's first paralogism (A0055),
+  `Debates/Abortion/Phase2UniversalRights.lean` (U1) and `Debates/Abortion/Phase2Equality.lean` (EQ3).
 - `Proofs/Core/Diagonal.lean` - the diagonal argument: no map from the concepts on a type to the
   type keeps different concepts apart, and no family indexed by a type holds all its concepts.
   Used by Frege's Basic Law V and Russell's paradox (A0062) and by the typed reading (A0063).
@@ -59,7 +61,7 @@ lemma. The snippets stay standalone: they inline the Core definitions they use.
 
 The files that do not import Core define none of these concepts: the abortion files state their
 moral premises with a primitive `Permissible` (the act reading of `Deontic.lean`, written inline) and
-define `Homicide` once, in `Abortion/Definitions.lean` (`Abortion/NotYetHuman.lean` uses that definition); Condorcet (A0030)
+define `Homicide` once, in `Debates/Abortion/Definitions.lean` (`Debates/Abortion/NotYetHuman.lean` uses that definition); Condorcet (A0030)
 is a computation; Pascal (A0050-A0052) compares expected values with an infinite top, a strict greatest
 act rather than a maximal one; the intuitionistic logic of A0064-A0065 is its own calculus; the economics
 file works on integers. Kant's file (A0036-A0038) keeps its own deontic vocabulary: `prohibited` is a

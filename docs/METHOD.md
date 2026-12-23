@@ -356,7 +356,7 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
 - **Example.** Hayek writes that the adjustments of the price system "are probably never 'perfect' in the
   sense in which the economist conceives of them in his equilibrium analysis". Stopped at "perfect", it
   seems to say that they fail by any standard.
-- **Check.** Mechanical on the topics listed in `tools/quotes.py`: `verify.sh` fails on a quotation
+- **Check.** Mechanical on the topics marked `quotes` in `topics.tsv`: `verify.sh` fails on a quotation
   with no line in `tools/quotes.tsv`; `tools/quotes.py --fetch` downloads the sources, finds the
   words and prints what stands before and after them in the sentence. The ledger holds hashes, never
   the text of a source. A cut, a denial or condition before the quotation, and a source that is not one
@@ -383,7 +383,7 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
 - **Why.** With the source in free prose nobody can ask which premises rest on a document, or which rest on none.
 - **Example.** `onlyMarket [Mises's premise, as Lange reports it]: ... (Lange 1938, pages 61-62, F0197)` is
   recorded as attributed by one source to another, not as stated by Mises.
-- **Check.** Mechanical on the topics listed in `tools/sources.py`: `verify.sh` fails on an unknown source id, on a
+- **Check.** Mechanical on the topics marked `sources` in `topics.tsv`: `verify.sh` fails on an unknown source id, on a
   premise without a record, and on a comment that differs from its record. Limits: it repeats the
   comment, and cannot see whether the comment reads the source well ([ADR 0005](adr/0005-sources-as-data.md)).
 

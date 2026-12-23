@@ -12,6 +12,17 @@ Instructions for an AI agent that works in this repository.
 - Lean decides form, never truth: the meaning of the verdict words and what the checks of this
   repository do and do not cover are in `README.md` ("Method", "Verdict types", "Limits").
 
+## Two repositories
+
+- This one is the engine (`Proofs/Core/`, `tools/`, `verify.sh`, the method guide) and eight topics. The
+  contested public debates are in [tollens-debates](https://github.com/marcodelpin/tollens-debates), which uses this one as a Lake dependency; the
+  old paths are in [`MOVED.md`](MOVED.md), the reasons in
+  [ADR 0006](docs/adr/0006-two-repositories.md).
+- No tool names a topic. A new topic is a row of `topics.tsv`; `python3 tools/topics.py check` finds a
+  folder without one.
+- New ids here are below 5000. An id of `ids-elsewhere.tsv` may be cited in prose, never used for a row.
+- A change of the engine is also tried on tollens-debates before it is published.
+
 ## Refining the method
 
 A refinement is one commit that, in both `docs/METHOD.md` and `docs/METHOD.it.md`:
