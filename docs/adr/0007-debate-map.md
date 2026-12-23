@@ -43,7 +43,8 @@ also mislead: it looks like a ruling on the question, and a box shared by two ar
 - That a model written by hand answers for a premise is read from the negative control. The tool checks that the control leaves out that
   premise alone, keeps the others word for word, and that the model is a theorem. It does not check that the model fits.
 - A name used by both sides inside one theorem is read as one thing. The page says this, and does not list the names.
-- A diagram has at most 24 boxes and 4 points; above that each point has its own, of at most 9 boxes.
+- Each point has its own diagram, from left to right, of at most 9 boxes (24 when there is a single point): the three
+  points of the first debate in one drawing were four times as wide as a page of GitHub.
 - On this date 188 theorems of this repository have a named premise: of their 2780 states 1692 are answered and 1088 are NOT
   STUDIED (`python3 tools/map.py states`).
 

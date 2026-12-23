@@ -46,7 +46,7 @@ import topics as config  # noqa: E402
 
 HEADER = ["node", "theorem", "part", "label_en", "label_it"]
 EXPORT = "docs/map.json"
-MAX_NODES, MAX_GROUPS, MAX_POINT, MAX_LABEL = 24, 4, 9, 120
+MAX_NODES, MAX_POINT, MAX_LABEL = 24, 9, 120
 NODE = re.compile(r"[A-Za-z]\w*", re.A)
 RESERVED = re.compile(r"end|default|style|class|classdef|click|graph|flowchart|subgraph|linkstyle|point_\d+|plain|disputed|added|clash", re.I)
 BAD_SIGN = re.compile(r"[\"|<>`\[\]{}#;]")
@@ -531,14 +531,20 @@ class Page:
         """the text a premise comes from: its holder, else the sources its comment names"""
         if node.side == ADDED:
             return ""
-        return node.side or ", ".join(dict.fromkeys(f for r in node.records for f in r["sources"].split(",") if f))
+        ids = [node.side] if node.side else dict.fromkeys(f for r in node.records for f in r["sources"].split(",") if f)
+        return ", ".join(self.source(f) for f in ids)
+
+    def source(self, fid):
+        """the name a reader knows a text by, `Ambrosi 2026`: the words of its title before the first comma"""
+        name = self.d.titles.get(fid, "").split(",")[0].strip()
+        return name if 0 < len(name) <= 40 and '"' not in name else fid
 
     def box(self, node):
         if node.kind == "clash":
             return f'{node.id}{{{{"{self.t[CLASH]}<br/>{node.at[0][0].short}"}}}}:::clash'
         if node.kind == "conclusion":
             sides = list(dict.fromkeys(s for t, _ in node.at for s in self.d.holders(t)))
-            head = self.t["from"].format(", ".join(sides)) if sides else self.t["conclusion"]
+            head = self.t["from"].format(", ".join(self.source(s) for s in sides)) if sides else self.t["conclusion"]
             return f'{node.id}(["{head}<br/>{self.label(node)}"]):::plain'
         head = ", ".join(x for x in (self.who(node), self.status(node)) if x)
         style = "added" if node.side == ADDED else "disputed" if self.d.disputed(node) else "plain"
@@ -546,12 +552,12 @@ class Page:
 
     def diagram(self, clashes):
         """the clashes, their members and the conclusions of the members, one group per point"""
-        lines, seen, groups = ["```mermaid", "flowchart TB"], set(), []
+        lines, seen, groups = ["```mermaid", "flowchart LR"], set(), []
         for c in clashes:
             title = self.t["point"].format(self.d.point(c))
             leads = self.d.drawn(c)
             ids = ", ".join(dict.fromkeys([t.id for t, _ in leads] + [c.id]))
-            group = [f'  subgraph point_{self.d.point(c)}["{title} - {self.label(self.d.node(c))} ({ids})"]', "    direction TB"]
+            group = [f'  subgraph point_{self.d.point(c)}["{title} - {self.label(self.d.node(c))} ({ids})"]', "    direction LR"]
             size = 0
             for node in [self.d.node(c, p) for p in c.words] + [self.d.node(c)] + [self.d.node(t) for t, _ in leads]:
                 if node.id not in seen:
@@ -580,14 +586,9 @@ class Page:
         out = [t["part"], ""]
         if not clashes:
             return out + [t["no_clash"], ""]
-        kept, self.problems = self.problems, []
-        one, groups = self.diagram(clashes)
-        self.problems = kept
-        if sum(groups) <= MAX_NODES and len(groups) <= MAX_GROUPS:
-            out += one + [""]
-        else:
-            for c in clashes:
-                out += self.diagram([c])[0] + [""]
+        # one diagram for each point: side by side, three points are four times as wide as a page of GitHub
+        for c in clashes:
+            out += self.diagram([c])[0] + [""]
         for c in clashes:
             name = t["point"].format(self.d.point(c))
             out.append(f'- <a id="point-{self.d.point(c)}"></a>' + t["proved"].format(
@@ -677,7 +678,7 @@ class Page:
         m = re.search(r"^# (.+)$", sources.read(self.d.root, page), re.M)
         out = [t["twin"], "", t["title"].format(m.group(1) if m else self.d.topic), "", t["lead"].format(os.path.basename(page)), "",
                t["aside"], ""]
-        out += self.sides_part() + self.declared() + self.all_switches()
+        out += self.sides_part() + self.all_switches() + self.declared()
         out += [t["cards"], "", t["cards_text"].format(t[NOT_STUDIED]), "", t["browser"], ""]
         for x in self.d.order:
             out += self.card(x)

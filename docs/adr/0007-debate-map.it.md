@@ -47,7 +47,8 @@ argomenti sembra dimostrato uguale.
 - Che un modello scritto a mano risponda per una premessa è letto dal controllo negativo. Lo strumento controlla che il controllo tolga
   solo quella premessa, lasci le altre parola per parola, e che il modello sia un teorema. Non controlla che il modello sia adatto.
 - Un nome usato dalle due parti dentro lo stesso teorema è letto come una cosa sola. La pagina lo dice, e non elenca i nomi.
-- Un diagramma ha al massimo 24 riquadri e 4 punti; oltre, ogni punto ha il suo, di al massimo 9 riquadri.
+- Ogni punto ha il suo diagramma, da sinistra a destra, di al massimo 9 riquadri (24 quando il punto è uno solo): i tre
+  punti del primo dibattito in un solo disegno erano larghi quattro volte una pagina di GitHub.
 - A questa data 188 teoremi di questo repository hanno una premessa con un nome: dei loro 2780 stati 1692 hanno una risposta e
   1088 sono NON STUDIATI (`python3 tools/map.py states`).
 

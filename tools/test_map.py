@@ -85,13 +85,13 @@ class Pages(Base):
             seen.add("".join(self.read(rel) for rel in MADE))
         self.assertEqual(len(seen), 1)
 
-    def first_diagram(self, rel="editorials/MAP.md"):
+    def diagrams(self, rel="editorials/MAP.md"):
         self.assertEqual(self.run_tool("--write"), 0, self.out)
-        return self.read(rel).split("```mermaid")[1].split("```")[0]
+        return "".join(d.split("```")[0] for d in self.read(rel).split("- <a id=")[0].split("```mermaid")[1:])
 
-    def test_the_first_diagram_has_the_boxes_and_the_lines_of_the_debate(self):
+    def test_the_diagrams_have_the_boxes_and_the_lines_of_the_debate(self):
         for rel in MADE[:2]:
-            d = self.first_diagram(rel)
+            d = self.diagrams(rel)
             self.assertEqual(len(re.findall(r":::(?:plain|disputed|added)$", d, re.M)), 18)
             self.assertEqual(len(re.findall(r"\]:::(?:plain|disputed|added)$", d, re.M)), 12)
             self.assertEqual(len(re.findall(r":::clash$", d, re.M)), 3)
@@ -100,14 +100,14 @@ class Pages(Base):
             self.assertEqual(sum(len(a.split(" & ")) for a in arrows), 9)
             self.assertEqual(re.findall(r"^    (\w+)\[.*:::disputed$", d, re.M),
                              ["stands", "fear", "noStand", "volume", "mixShort", "horizonA", "horizonS"])
-        d = self.first_diagram()
+        d = self.diagrams()
         self.assertIn('rejected & noVote & stands -->|"A0143, with 2 more premises"| lawAgainst', d)
         self.assertIn('mixShort -->|"A0146, with 3 more premises"| nuclearNeeded', d)
 
     def test_sides_have_no_colour(self):
-        d = self.first_diagram()
-        self.assertIn('stands["F0176, RECONSTRUCTED<br/>', d)
-        self.assertIn('fear["F0177, RECONSTRUCTED<br/>', d)
+        d = self.diagrams()
+        self.assertIn('stands["Ambrosi 2026, RECONSTRUCTED<br/>', d)
+        self.assertIn('fear["Sola 2026, RECONSTRUCTED<br/>', d)
         self.assertEqual({re.search(n + r"\[.*:::(\w+)", d).group(1) for n in ("stands", "fear", "volume", "mixShort")}, {"disputed"})
         self.assertRegex(d, r"sameHorizon\[\"ADDED BY US TO COMPARE<br/>.*:::added")
         fills = dict(re.findall(r"classDef (\w+) fill:(#\w+)", d))
@@ -329,9 +329,8 @@ class Planted(Base):
     def test_diagram_too_large(self):
         kept = tool.MAX_NODES, tool.MAX_POINT
         self.addCleanup(lambda: (setattr(tool, "MAX_NODES", kept[0]), setattr(tool, "MAX_POINT", kept[1])))
-        tool.MAX_NODES = 20
-        self.assertEqual(self.run_tool("--write"), 0, self.out)  # one diagram per point
-        self.assertEqual(self.read(MADE[0]).split("- <a id=")[0].count("```mermaid"), 3)
+        self.assertEqual(self.run_tool("--write"), 0, self.out)  # one diagram per point, from left to right
+        self.assertEqual(self.read(MADE[0]).split("- <a id=")[0].count("```mermaid\nflowchart LR\n"), 3)
         tool.MAX_POINT = 7
         self.fails("TOO LARGE: point 1 has 8 boxes, at most 7")
 
