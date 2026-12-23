@@ -45,8 +45,8 @@ proprie doveva copiare gli strumenti, perché i nomi dei temi erano scritti al l
 
 - Tre funzioni del motore non hanno qui un tema che le usi: la tabella delle posizioni, la pagina degli
   ordinamenti giuridici, le coppie di una tesi e della risposta pubblicata. Qui le provano solo i test unitari.
-- Il commit fissato cambia solo quando qualcuno esegue `lake update`. Una modifica del motore va provata a mano
-  su tollens-debates; nessun job di CI lo fa ancora.
+- Il commit fissato cambia solo quando qualcuno lo modifica. A ogni push la CI di questo repository compila e verifica
+  anche tollens-debates con il motore modificato, così una modifica che lo rompe si vede prima qui.
 - Una terza raccolta deve scegliere il proprio blocco di id: nulla impedisce uno scontro con un repository che
   il registro non nomina.
 

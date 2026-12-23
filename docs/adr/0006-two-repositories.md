@@ -42,8 +42,8 @@ the tools, because the names of the topics were written inside them.
 
 - Three features of the engine have no topic here that uses them: the positions table, the page of legal systems,
   the pairs of a thesis and its published answer. Here only unit tests exercise them.
-- The pin moves only when someone runs `lake update`. A change of the engine must be tried on
-  tollens-debates by hand; no CI job does it yet.
+- The pin moves only when someone changes it. On every push the CI of this repository also builds and verifies
+  tollens-debates with the changed engine, so a change that breaks it is seen here first.
 - A third collection must choose its own block of ids: nothing prevents a clash with a repository that
   the register does not name.
 

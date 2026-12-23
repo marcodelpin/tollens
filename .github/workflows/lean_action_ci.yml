@@ -38,6 +38,49 @@ jobs:
         shell: bash
         run: bash verify.sh
 
+  # tollens-debates checks its arguments with this engine, at the commit it names. Here it is built with
+  # the engine as it is after the change, so that a change that would break it is seen before it is made.
+  # git serves the address of the engine from this checkout; nothing in the other repository changes.
+  debates:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: engine
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: marcodelpin/tollens-debates
+          path: debates
+      - name: name the candidate engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C engine switch -q -C candidate
+          rev=$(git -C engine rev-parse HEAD)
+          git config --global url."file://$GITHUB_WORKSPACE/engine".insteadOf https://github.com/marcodelpin/tollens
+          sed -i -E "s/[0-9a-f]{40}/$rev/g" debates/lakefile.toml debates/lake-manifest.json
+          grep -qF "rev = \"$rev\"" debates/lakefile.toml
+          grep -qF "\"rev\": \"$rev\"" debates/lake-manifest.json
+          cp engine/lean-toolchain debates/lean-toolchain
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: debates
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+      - name: build and verify the debates with it
+        shell: bash
+        working-directory: debates
+        run: |
+          set -euo pipefail
+          lake build
+          test "$(git -C .lake/packages/tollens rev-parse HEAD)" = "$(git -C ../engine rev-parse HEAD)"
+          lake env lean "$(python3 .lake/packages/tollens/tools/lean_entry.py AxiomAudit)"
+          lake env lean "$(python3 .lake/packages/tollens/tools/lean_entry.py Ablation)"
+          bash verify.sh
+
   # API documentation: it runs only on
   # a manual dispatch, after the build job succeeded.
   docs:
