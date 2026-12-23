@@ -170,6 +170,7 @@ lake build                          # the whole library (needed by the copy chec
 bash verify.sh                      # every row: snippets, controls, axioms, copies
 lake env lean $(python3 tools/lean_entry.py Ablation)   # is each premise needed, can they stand together (docs/PREMISES.it.md)
 python3 tools/sources.py on F0197    # which premises rest on this document (docs/SOURCES.it.md)
+python3 tools/map.py states           # premises set aside: how many cases are answered, how many NOT STUDIED (docs/adr/0007-debate-map.it.md)
 lean classics/snippets/A0045.lean   # one row
 ```
 

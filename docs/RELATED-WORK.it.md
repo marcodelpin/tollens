@@ -134,7 +134,11 @@ trovato:
   tedesche con l'edizione critica; Common Ground e Ipsissima confrontano le citazioni con il testo
   della fonte. L'idea del nostro controllo viene da loro (`tools/quotes.py`, scritto da capo): copre quattro
   temi; negli altri le citazioni sono controllate leggendo.
-- **Mappe degli argomenti**: Argdown, Ipsissima, Argunauts.
+- **Mappe degli argomenti**: Argdown, Ipsissima, Argunauts. Un nostro strumento, [`tools/map.py`](../tools/map.py), disegna la mappa di
+  un dibattito dai teoremi verificati e la esporta nella sintassi di Argdown ([ADR 0007](adr/0007-debate-map.it.md)). L'idea della mappa
+  viene da Argdown. L'idea di mettere da parte una premessa per vedere che cosa segue ancora viene dagli interruttori della
+  [pagina guidata](https://markus-learning.github.io/eternal-recurrence/) di Eternal Recurrence. Non abbiamo copiato codice. I loro
+  interruttori rispondono nella pagina a ogni clic; i nostri sono tabelle, con le risposte già calcolate.
 - **Lean nel browser, sul dispositivo di chi legge**: Lean Init IDE, senza inviare il codice a un server. Una singola riga di Tollens
   si può incollare in https://live.lean-lang.org; per verificare l'intera libreria serve Lean.
 - **Una seconda formalizzazione**: Open Ontologies ha formalizzazioni parallele in Isabelle e Rocq. Tollens

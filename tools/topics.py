@@ -21,6 +21,8 @@ prints them:
     calibration  `agree`: depth criterion 4 reads the `agree` column; `section`: the page section
     quotes       `yes`: tools/quotes.py covers the topic
     sources      `yes`: tools/sources.py covers the topic
+    map          optional, the last one: `<topic>/map.tsv` when the topic has a map (tools/map.py), or `-`;
+                 a file without this column has no map
 
 `repo.tsv` has one `key<TAB>value` per line:
 
@@ -39,6 +41,7 @@ import sys
 
 FIELDS = ["topic", "lean", "page_en", "page_it", "heading", "noun", "table", "laws", "pairs",
           "calibration", "quotes", "sources"]
+OPTIONAL = "map"  # a repository written for an engine without it keeps working
 ALLOWED = {"table": {"positions", "standard"}, "pairs": {"yes", "no"},
            "calibration": {"agree", "section"}, "quotes": {"yes", "no"}, "sources": {"yes", "no"}}
 REPO_KEYS = ["name", "url", "id_floor", "elsewhere"]
@@ -72,14 +75,15 @@ def _lines(root, name):
 def load(root=None):
     """The rows of topics.tsv, one dict per topic, in order."""
     lines = _lines(root or find_root(), "topics.tsv")
-    if not lines or lines[0][1].split("\t") != FIELDS:
-        raise ConfigError("topics.tsv:1: the header is not " + " ".join(FIELDS))
+    fields = lines[0][1].split("\t") if lines else []
+    if fields not in (FIELDS, FIELDS + [OPTIONAL]):
+        raise ConfigError("topics.tsv:1: the header is not " + " ".join(FIELDS) + f" (and then `{OPTIONAL}`, or nothing)")
     rows, seen = [], set()
     for n, line in lines[1:]:
         cells = line.split("\t")
-        if len(cells) != len(FIELDS) or not all(c.strip() for c in cells):
-            raise ConfigError(f"topics.tsv:{n}: {len(FIELDS)} non-empty fields expected")
-        row = dict(zip(FIELDS, cells))
+        if len(cells) != len(fields) or not all(c.strip() for c in cells):
+            raise ConfigError(f"topics.tsv:{n}: {len(fields)} non-empty fields expected")
+        row = {OPTIONAL: "-", **dict(zip(fields, cells))}
         for field, allowed in ALLOWED.items():
             if row[field] not in allowed:
                 raise ConfigError(f"topics.tsv:{n}: {field} is `{row[field]}`, not one of "
@@ -142,6 +146,10 @@ def check(root):
         for sub in (t, t + "/snippets", t + "/controls", r["lean"]):
             if not os.path.isdir(os.path.join(root, sub)):
                 problems.append(f"{t}: no folder {sub}/")
+        if r["map"] not in ("-", t + "/map.tsv"):
+            problems.append(f"{t}: map is `{r['map']}`, not `-` or `{t}/map.tsv`")
+        elif r["map"] != "-" and not os.path.isfile(os.path.join(root, r["map"])):
+            problems.append(f"{t}: no file {r['map']}")
         pages = [r["page_en"], r["page_it"]] + ([r["laws"]] if r["laws"] != "-" else [])
         for page in pages:
             if not os.path.isfile(os.path.join(root, page)):
@@ -181,7 +189,7 @@ def main(argv):
         if argv == ["list"]:
             print("\n".join(names(root)))
             return 0
-        if len(argv) == 3 and argv[0] == "get" and argv[2] in FIELDS:
+        if len(argv) == 3 and argv[0] == "get" and argv[2] in FIELDS + [OPTIONAL]:
             for r in load(root):
                 if r["topic"] == argv[1]:
                     print(r[argv[2]])

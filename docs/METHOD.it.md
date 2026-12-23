@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **12** (2026-12-23)
+Versione della guida al metodo: **13** (2026-12-23)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -726,6 +726,21 @@ questo registro."
 Controllo. Scritto: la riga della fonte dice "per intero" oppure nomina ciò che manca e il suo effetto;
 chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note di revisione.
 
+### 4.12 La mappa di un dibattito è una vista; ciò che vi dichiariamo si vede che è dichiarato (G)
+
+- **Regola.** Un tema con più teoremi su una stessa questione può avere una mappa (`<topic>/map.tsv`, da cui `tools/map.py`
+  ricava `MAP.it.md`). Chi fa l'analisi scrive una frase breve per ogni premessa e per ogni conclusione, nelle due lingue, con parole
+  che ciascuna parte accetterebbe come proprie. Due righe condividono un riquadro solo quando chi fa l'analisi ha letto i due
+  commenti e ritiene che enuncino la stessa premessa. Uno scontro è disegnato solo da un teorema INCONSISTENTE. Una premessa è
+  "messa da parte", mai "negata" o "spenta", e uno stato su cui nessuno ha posto la domanda resta NON STUDIATO.
+- **Perché.** Un disegno si legge più in fretta di una pagina e riceve più fiducia. Una linea che nessun teorema sostiene, un colore per
+  una parte, o un riquadro condiviso senza dire chi lo ha dichiarato, passerebbero per cose dimostrate da Lean.
+- **Esempio.** La premessa `horizon` di `N2_delay_too_long` e `hA` di `N5_horizon_inconsistent` hanno due nomi e un solo riquadro;
+  `horizon` di `N2_delay_acceptable` ha lo stesso nome della prima, dice l'opposto e ha un riquadro suo.
+- **Controllo.** Meccanico per la forma: `verify.sh` fallisce su una premessa senza riga, su un riquadro con due parti, su uno scontro che non
+  è un teorema INCONSISTENTE, su una risposta senza dimostrazione né modello e su una pagina diversa dai suoi dati. Letto da una
+  persona: se le frasi sono neutrali, e se due premesse in un riquadro sono la stessa ([ADR 0007](adr/0007-debate-map.it.md)).
+
 ## 5. Rivedere
 
 ### 5.1 Chiedere a chi sostiene la posizione prima di una versione finale (G, variante T)
@@ -811,3 +826,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 10 | 2026-12-22 | una revisione del controllo delle citazioni ha trovato che un'etichetta poteva nascondere una citazione sbagliata, che una negazione prima della citazione non era vista e che una fonte diversa da quella indicata passava | 2.11 | ciò che un controllo mette da parte ha bisogno di un motivo quanto ciò che segnala | i quattro temi del controllo sono stati ripercorsi; una citazione è stata completata con la condizione che apre la sua frase |
 | 11 | 2026-12-22 | un controllo mostrava solo che una dimostrazione usa una premessa, e nulla chiedeva se le premesse di un VALIDO possono valere insieme | 3.3 | un modello piccolo, o una dimostrazione senza la premessa, risponde a entrambe le domande e Lean può verificarlo | ogni pagina: il rapporto copre tutte le righe; ciò che lascia UNKNOWN o OUT OF REACH resta aperto |
 | 12 | 2026-12-23 | nessuno poteva chiedere quali premesse poggiano su un documento senza leggere tutti i commenti | 2.12 | i commenti lo dicono già in una forma quasi regolare; un programma può leggerli e conservare la risposta come dati | sono coperti otto temi; gli altri sono contati, non controllati |
+| 13 | 2026-12-23 | chi legge non poteva vedere in un solo posto dove due parti si separano, né che cosa perde una conclusione senza una premessa | 4.12 | i teoremi e il rapporto di ablazione contengono già la risposta; un disegno non deve sembrare un verdetto né nascondere ciò che è stato dichiarato | le pagine già scritte non hanno bisogno di una mappa; se ne aggiunge una tema per tema |

@@ -147,6 +147,7 @@ if sys.argv[1:2] == ["lean-text"]:
     print(open(sys.argv[2]).read())
 if sys.argv[1:2] == ["control"]:
     print("OK")
+sys.exit(os.path.basename(sys.argv[0]) in os.environ.get("RED", "").split())
 """
 FAKE_TEST = """import os, unittest
 class T(unittest.TestCase):
@@ -198,7 +199,7 @@ class WholeRun(unittest.TestCase):
 
     def engine(self, folder):
         self.write(folder, "verify.sh", read(VERIFY))
-        for name in ("ids", "claims", "laws_check", "quotes", "sources", "depth"):
+        for name in ("ids", "claims", "laws_check", "quotes", "sources", "map", "depth"):
             self.write(folder, f"tools/{name}.py", FAKE_TOOL)
         self.write(folder, "tools/topics.py", read(os.path.join(HERE, "topics.py")))
         self.write(folder, "tools/test_ablation.py", FAKE_TEST % ("test_ablation", "test_ablation"))
@@ -285,6 +286,13 @@ class WholeRun(unittest.TestCase):
         rc, out = self.run_it(script, RED="test_mine")
         self.assertEqual(rc, 1, out)
         self.assertIn("UNIT-TEST FAIL: tools/test_mine.py (this repository)", out)
+
+    def test_the_map_step_runs_on_the_content_and_can_fail_the_run(self):
+        self.engine(self.root)
+        self.assertEqual(self.run_it()[0], 3)
+        self.assertIn(("map.py", self.root), self.called())
+        rc, out = self.run_it(RED="map.py")
+        self.assertEqual(rc, 1, out)
 
     def test_tollens_root_names_the_content(self):
         folder = os.path.join(self.top, "engine")

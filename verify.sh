@@ -52,6 +52,10 @@
 # Sources (`python3 tools/sources.py`): on the topics it covers, every premise of the theorems of
 # tools/ablation.tsv has a record in tools/premises.tsv that says what its comment says, every source id
 # exists, and docs/sources.json and the tables of docs/SOURCES.md are the ones the records give.
+# Maps (`python3 tools/map.py`): for a topic whose column `map` of topics.tsv names its map.tsv, every
+# premise and conclusion of the listed theorems has a row, a clash is a theorem that Lean proved
+# INCONSISTENT, every answered switch state has a proof or a model behind it, and MAP.md, its Italian
+# twin, map.argdown and docs/map.json are the ones the data give (docs/adr/0007-debate-map.md).
 # Unit tests (`python3 -m unittest tools/test_<name>.py`, every such file): the tests of the
 # checkers, each failing on the mistake it was written for; among them the voice test: no page and
 # no Lean comment tells a side which argument to use, and the withdrawn sentences stay withdrawn.
@@ -149,6 +153,10 @@ printf '%s\n' "$quotecheck"
 # --- sources: the comment of every premise of a covered topic says what its record says (no network) ---
 if ! sourcecheck=$("$PYTHON" "$TOOLS/sources.py" 2>&1); then all_ok=0; fi
 printf '%s\n' "$sourcecheck"
+
+# --- maps: the page of a debate is the one its theorems give; no topic with a map, nothing to do ---
+if ! mapcheck=$("$PYTHON" "$TOOLS/map.py" 2>&1); then all_ok=0; fi
+printf '%s\n' "$mapcheck"
 
 # --- unit tests of the checkers, voice included (no advice to a side, no withdrawn sentence) ---
 ntests=0

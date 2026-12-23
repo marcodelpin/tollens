@@ -1,0 +1,54 @@
+**English** | [Italiano](0007-debate-map.it.md)
+
+# ADR 0007 - The map of a debate: what it may say
+
+- Status: accepted
+- Date: 2026-12-23
+- Scope: `tools/map.py`, the column `map` of `topics.tsv`, `<topic>/map.tsv`, `<topic>/MAP.md`, `<topic>/map.argdown`, `docs/map.json`
+- Refines: [ADR 0004](0004-premise-ablation.md), [ADR 0005](0005-sources-as-data.md)
+
+## Context
+
+A debate is spread over many theorems. A reader who does not know Lean cannot see in one place which premises the
+two sides part on, nor what happens to a conclusion when a premise is given up. A drawing shows both, and can
+also mislead: it looks like a ruling on the question, and a box shared by two arguments looks proved to be the same.
+
+## Decision
+
+1. **The map is a view.** It is made by a program from what Lean already checked, and holds no result of its own.
+   The check fails when a committed file differs from the one the data give.
+2. **A person writes one file**, `<topic>/map.tsv`: a short sentence per box, in English and Italian, and which premises
+   count as one. Everything in it is declared. Every premise and every conclusion of the listed theorems has a row.
+3. **A clash is a theorem.** It is drawn only for a theorem listed INCONSISTENT with the word CONTRADICTORY, and joined to
+   all its premises. No line is drawn because two premises share a name or look opposed.
+4. **An arrow is a theorem too**, and carries the word of the ablation report for that premise, or says how many premises
+   are not drawn.
+5. **"The same premise" is said by us.** Lean does not check it today: not the form of the two statements, and not
+   their meaning. The page says so and puts the comments of the two Lean files side by side. A box cannot join premises of two
+   sides, two parts of one theorem, or a premise and a conclusion.
+6. **A switch has two positions, assumed and set aside.** There is no position "denied". The answers are FOLLOWS, LEFT OPEN,
+   CANNOT ALL HOLD, CAN HOLD TOGETHER and NOT STUDIED, and come from two lists per theorem:
+   - sets of premises proved sufficient: all of them, and all but one that is IDLE;
+   - sets that hold in a model where the conclusion does not: all but one that is NEEDED, or all but the one that a negative control
+     drops when the control names a model written by hand.
+
+   A set that contains a sufficient one follows; a set contained in a modelled one is left open; any other is NOT STUDIED.
+7. **A side has no colour.** Colour and border mark a clash, a premise that belongs to one, and a premise added by us. The words
+   true, false, wrong and refuted appear only in the fixed sentence that says what a switch does not mean.
+
+## Limits
+
+- Two atomic facts swapped in the same way in two theorems pass every check. Only the sentences and the comments show it.
+- Two premises that are IDLE one at a time are NOT STUDIED together: each may do the work of the other.
+- That a model written by hand answers for a premise is read from the negative control. The tool checks that the control leaves out that
+  premise alone, keeps the others word for word, and that the model is a theorem. It does not check that the model fits.
+- A name used by both sides inside one theorem is read as one thing. The page says this, and does not list the names.
+- A diagram has at most 24 boxes and 4 points; above that each point has its own, of at most 9 boxes.
+- On this date 188 theorems of this repository have a named premise: of their 2780 states 1692 are answered and 1088 are NOT
+  STUDIED (`python3 tools/map.py states`).
+
+## Consequences
+
+A topic gets a map with a `map.tsv` and its path in the column `map`; its column `sources` must be `yes`. The column is optional: a repository without
+it works as before. After a change of a theorem, a comment or a label, `python3 tools/map.py --write` makes the files again,
+and the difference is read before the commit.

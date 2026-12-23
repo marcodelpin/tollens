@@ -128,7 +128,11 @@ OpenAlex, GitHub and a general search engine; PhilPapers could not be read. We d
   with the critical edition; Common Ground and Ipsissima compare quotations with the source text. The idea of
   our own check comes from them (`tools/quotes.py`, written anew): it covers four topics; in the others
   quotations are checked by reading.
-- **Argument maps**: Argdown, Ipsissima, Argunauts.
+- **Argument maps**: Argdown, Ipsissima, Argunauts. A tool of ours, [`tools/map.py`](../tools/map.py), draws the map of a debate
+  from the checked theorems and exports it in Argdown's syntax ([ADR 0007](adr/0007-debate-map.md)). The idea of the map comes from
+  Argdown. The idea of setting a premise aside to see what still follows comes from the switches of Eternal Recurrence's
+  [guided page](https://markus-learning.github.io/eternal-recurrence/). We copied no code. Their switches answer on the page
+  as you click; ours are tables, answered in advance.
 - **Lean on the reader's own device, in the browser**: Lean Init IDE, without sending the code to a server. A single row of Tollens
   can be pasted into https://live.lean-lang.org; checking the whole library needs Lean.
 - **A second formalization**: Open Ontologies has parallel formalizations in Isabelle and Rocq. Tollens has

@@ -1,0 +1,8 @@
+id	kind	themes	path	title	alias	depth	review	status_note
+A0143	argument	editorials	editorials/snippets/A0143.lean	The 2011 referendum and the 2026 law: democracy argument and reply		3	lean	4 not met: no calibration against a published formal result
+A0144	argument	editorials	editorials/snippets/A0144.lean	The delay to the first reactor: same dates, two horizons		3	lean	4 not met: no calibration against a published formal result
+A0145	argument	editorials	editorials/snippets/A0145.lean	Renewables with storage are enough		3	lean	4 not met: no calibration against a published formal result
+A0146	argument	editorials	editorials/snippets/A0146.lean	Demand grows, solar alone is not enough		3	lean	4 not met: no calibration against a published formal result
+A0147	argument	editorials	editorials/snippets/A0147.lean	Where the two editorials disagree		2	lean	3 not met: no objection or reply formalized; 4 not met: no calibration against a published formal result
+F0176	source	editorials	editorials/README.md	Ambrosi 2026, C'e' un doppio furto nel via libera definitivo del governo al ritorno del nucleare, Il Fatto Quotidiano, 25 September 2026				
+F0177	source	editorials	editorials/README.md	Sola 2026, Il nuovo nucleare? Un si' grande quanto l'Italia, L'Opinione delle Liberta', 25 September 2026				

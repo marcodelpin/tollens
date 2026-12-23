@@ -1,0 +1,34 @@
+id	topic	theorem	premise	tag	status	reconstructed	sources	passage	comment
+A0143	editorials	Editorials.Referendum.N1_law_against_popular_will	rejected	fact	fact without a source		F0176		in the 2011 referendum the voters rejected nuclear power (F0176, 2026; no source given)
+A0143	editorials	Editorials.Referendum.N1_law_against_popular_will	noVote	fact	fact with a source		F0176		no popular vote on nuclear power since 2011: "l'ultima volta nel 2011" (F0176, 2026)
+A0143	editorials	Editorials.Referendum.N1_law_against_popular_will	law	fact	fact with a source		F0176,F0177		the 2026 law reintroduces nuclear power (F0176 and F0177, 2026, both report the final vote)
+A0143	editorials	Editorials.Referendum.N1_law_against_popular_will	stands	Ambrosi's premise	reconstructed by us	whole			RECONSTRUCTED (implicit): a rejection by referendum stays the popular will until a new popular vote
+A0143	editorials	Editorials.Referendum.N1_law_against_popular_will	against	definition	definition				a law that reintroduces what is still the popular will's rejection goes against the popular will
+A0143	editorials	Editorials.Referendum.N1_readings_inconsistent	rejected	fact	fact without a source		F0176		in the 2011 referendum the voters rejected nuclear power (F0176, 2026; no source given)
+A0143	editorials	Editorials.Referendum.N1_readings_inconsistent	noVote	fact	fact with a source		F0176		no popular vote on nuclear power since 2011 (F0176, 2026)
+A0143	editorials	Editorials.Referendum.N1_readings_inconsistent	stands	Ambrosi's premise	reconstructed by us	whole			RECONSTRUCTED (implicit): the rejection stands until a new vote
+A0143	editorials	Editorials.Referendum.N1_readings_inconsistent	fear	Sola's premise	reconstructed by us	whole	F0177		RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011
+A0143	editorials	Editorials.Referendum.N1_readings_inconsistent	noStand	Sola's premise	reconstructed by us	whole			RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will
+A0143	editorials	Editorials.Referendum.N1_reply_not_against	fear	Sola's premise	reconstructed by us	whole	F0177		RECONSTRUCTED: the 2011 result was driven by fear; F0177 (2026) says it of the past referendums collectively, applied here to 2011
+A0143	editorials	Editorials.Referendum.N1_reply_not_against	noStand	Sola's premise	reconstructed by us	whole			RECONSTRUCTED (implicit): a result driven by fear does not stay the popular will
+A0143	editorials	Editorials.Referendum.N1_reply_not_against	onlyIf	definition	definition				the law goes against the popular will only if the rejection still stands
+A0144	editorials	Editorials.Delay.N2_delay_acceptable	dates	fact	attributed by one source to another		F0177		first reactor in 2033, at most 2034: the schedule as reported by F0177 (2026)
+A0144	editorials	Editorials.Delay.N2_delay_acceptable	horizon	Sola's premise	reconstructed by us	whole			RECONSTRUCTED: an eight-year horizon is acceptable for the goal
+A0144	editorials	Editorials.Delay.N2_delay_too_long	dates	fact	attributed by one source to another		F0176		first reactor no earlier than 2034, eight years after the law: the minister's estimate quoted by F0176 (2026)
+A0144	editorials	Editorials.Delay.N2_delay_too_long	horizon	Ambrosi's premise	reconstructed by us	whole			RECONSTRUCTED: the acceptable horizon for the goal is under eight years
+A0145	editorials	Editorials.Sufficiency.N3_no_nuclear_needed	available	fact	fact without a source		F0176		renewables are available when needed thanks to storage and smart grids (F0176, 2026; no source given)
+A0145	editorials	Editorials.Sufficiency.N3_no_nuclear_needed	volume	Ambrosi's premise	reconstructed by us	whole			RECONSTRUCTED (implicit): non-nuclear low-carbon supply with storage covers demand
+A0146	editorials	Editorials.Demand.N4_nuclear_needed	demand	fact	attributed by one source to another		F0177		demand in 2035 is 391 TWh per year: Terna, "Adeguatezza Italia", as cited by F0177 (2026); not checked here
+A0146	editorials	Editorials.Demand.N4_nuclear_needed	solarShort	fact	fact with a source		F0177		solar alone does not cover demand (F0177, 2026; no figure given)
+A0146	editorials	Editorials.Demand.N4_nuclear_needed	solarInMix	definition	definition				solar is part of the non-nuclear mix
+A0146	editorials	Editorials.Demand.N4_nuclear_needed	mixShort	Sola's premise	reconstructed by us	whole	F0177		RECONSTRUCTED as a bound on annual totals: the whole non-nuclear mix does not cover demand (F0177, 2026; no figure given)
+A0146	editorials	Editorials.Demand.N4_nuclear_needed	(unnamed 5)		not stated				
+A0147	editorials	Editorials.Disagreement.N5_disputed_premises_decide	demand	fact	attributed by one source to another		F0177,F0176		demand in 2035 is 391 TWh: Terna as cited by F0177 (2026); not contested by F0176
+A0147	editorials	Editorials.Disagreement.N5_disputed_premises_decide	dates	fact	fact with a source		F0176,F0177		the first reactor in 2034, eight years after the law: inside the ranges of F0176 and F0177 (2026)
+A0147	editorials	Editorials.Disagreement.N5_horizon_inconsistent	hA	Ambrosi's premise	reconstructed by us	whole	F0176		RECONSTRUCTED: the acceptable horizon for emission cuts is under eight years (F0176, 2026)
+A0147	editorials	Editorials.Disagreement.N5_horizon_inconsistent	hS	Sola's premise	reconstructed by us	whole	F0177		RECONSTRUCTED: an eight-year horizon is acceptable for a supply without fossil fuels (F0177, 2026)
+A0147	editorials	Editorials.Disagreement.N5_horizon_inconsistent	sameHorizon	moral premise	reconstructed by us	whole			RECONSTRUCTED, a comparison premise: the two horizons are one and the same
+A0147	editorials	Editorials.Disagreement.N5_sufficiency_inconsistent	volume	Ambrosi's premise	reconstructed by us	whole	F0176		RECONSTRUCTED: non-nuclear supply covers demand, annual totals (F0176, 2026; no year or figure given)
+A0147	editorials	Editorials.Disagreement.N5_sufficiency_inconsistent	mixShort	Sola's premise	reconstructed by us	whole	F0177		RECONSTRUCTED: the non-nuclear mix does not cover demand (F0177, 2026; no figure given)
+A0147	editorials	Editorials.Disagreement.N5_sufficiency_inconsistent	sameDemand	definition	reconstructed by us	whole			RECONSTRUCTED, a comparison premise: the two pieces speak of the same year and the same demand
+A0147	editorials	Editorials.Disagreement.N5_sufficiency_inconsistent	sameSupply	definition	reconstructed by us	whole			RECONSTRUCTED, a comparison premise: and of the same non-nuclear supply

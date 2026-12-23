@@ -48,6 +48,20 @@ class TopicsTest(unittest.TestCase):
         self.assertEqual(self.run_tool("get", "t", "lean"), (0, "Lib/T\n"))
         self.assertEqual(self.run_tool("repo", "id_floor"), (0, "5000\n"))
 
+    def test_the_column_map_is_optional(self):
+        self.assertEqual(self.run_tool("get", "t", "map"), (0, "-\n"))
+        self.write("topics.tsv", HEADER.replace("\n", "\tmap\n") + ROW.replace("\n", "\tt/map.tsv\n"))
+        self.fails("t: no file t/map.tsv")
+        self.write("t/map.tsv", "")
+        self.assertEqual(self.run_tool("check"), (0, "topics: 1 topic(s), 0 problem(s)\n"))
+        self.assertEqual(self.run_tool("get", "t", "map"), (0, "t/map.tsv\n"))
+        self.write("topics.tsv", HEADER.replace("\n", "\tmap\n") + ROW.replace("\n", "\tother.tsv\n"))
+        self.fails("map is `other.tsv`")
+
+    def test_another_column_is_refused(self):
+        self.write("topics.tsv", HEADER.replace("\n", "\tmaps\n") + ROW.replace("\n", "\t-\n"))
+        self.fails("the header is not")
+
     def test_undeclared_folder(self):
         os.makedirs(os.path.join(self.root, "foo", "snippets"))
         self.fails("foo/ has snippets/ and no row in topics.tsv")

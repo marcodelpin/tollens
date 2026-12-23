@@ -1,0 +1,835 @@
+#!/usr/bin/env python3
+"""map.py - the map of a debate: a page made from what Lean already checked. It is a view, never a verdict.
+
+    python3 tools/map.py [ROOT]            the check (run by verify.sh); exit 1 on a problem
+    python3 tools/map.py --write [ROOT]    write the generated files again
+    python3 tools/map.py states [ROOT]     for every topic, how many switch states are answered
+
+A topic has a map when the column `map` of topics.tsv names its file, `<topic>/map.tsv` (`-` or no column:
+no map). The column `sources` of that topic must be `yes`: sides and status words come from tools/premises.tsv.
+
+`<topic>/map.tsv` is the only file a person writes. UTF-8, tab-separated, this header, one row per premise
+and one per conclusion of EVERY theorem that tools/ablation.tsv lists for the topic:
+
+    node      id of the box: a letter, then letters, digits or `_`. Two rows with one node id are the
+              declaration "these are the same premise" (declared by us, not checked by Lean).
+    theorem   full name, as in tools/ablation-report.tsv (`Editorials.Delay.N2_delay_too_long`)
+    part      the name of a premise, as in tools/ablation-report.tsv, or `conclusion`.
+              `(unnamed 5)` gets no row: it is part of what the conclusion says, not a switch.
+    label_en  a short plain sentence in English, ASCII, ending with a full stop. Written on the first row
+              of a node; `=` on every other row of that node. For a clash: a title, see below.
+    label_it  the same in Italian; `=` on the other rows.
+
+    node      theorem                                       part        label_en                     label_it
+    horizonA  Editorials.Delay.N2_delay_too_long            horizon     The acceptable wait is ...   L'attesa ...
+    C2a       Editorials.Delay.N2_delay_too_long            conclusion  The delay is not acceptable.  Il ritardo ...
+    horizonA  Editorials.Disagreement.N5_horizon_inconsistent  hA       =                            =
+    X2        Editorials.Disagreement.N5_horizon_inconsistent  conclusion  how long a wait is acceptable  quanto ...
+
+For an INCONSISTENT theorem the row `conclusion` is the clash: its label is the TITLE of that point of
+disagreement, with no full stop ("how long a wait is acceptable"); the tool writes "CANNOT ALL HOLD" and the
+number of statements by itself, so "These three statements cannot all hold." is refused there. Points and
+cards are printed in the order in which their theorems first appear in the file. A label holds at most 120
+characters, none of `" | < > ` [ ] { } # ;` and none of the words true, false, wrong, refuted (vero, falso,
+sbagliato, confutato, with their endings). The tool adds the source id, the status word (FACT, RECONSTRUCTED,
+...) and the Lean name: do not write them in the label.
+"""
+import json
+import os
+import re
+import sys
+from itertools import combinations
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sources  # noqa: E402
+import topics as config  # noqa: E402
+
+HEADER = ["node", "theorem", "part", "label_en", "label_it"]
+EXPORT = "docs/map.json"
+MAX_NODES, MAX_GROUPS, MAX_POINT, MAX_LABEL = 24, 4, 9, 120
+NODE = re.compile(r"[A-Za-z]\w*", re.A)
+RESERVED = re.compile(r"end|default|style|class|classdef|click|graph|flowchart|subgraph|linkstyle|point_\d+|plain|disputed|added|clash", re.I)
+BAD_SIGN = re.compile(r"[\"|<>`\[\]{}#;]")
+BAD_WORD = re.compile(r"\b(?:true|false|wrong|refuted|ver[oaie]|fals[oaie]|sbagliat[oaie]|confutat[oaie])\b", re.I)
+UNNAMED = "(unnamed"
+WORDS = ("NEEDED", "IDLE", "UNKNOWN", "OUT OF REACH")
+FOLLOWS, OPEN, CLASH, TOGETHER, NOT_STUDIED = "FOLLOWS", "LEFT OPEN", "CANNOT ALL HOLD", "CAN HOLD TOGETHER", "NOT STUDIED"
+ADDED = "added by us"
+LIVE = "https://live.lean-lang.org/#url="
+
+# Every sentence of the pages is here: a test looks for true, false, wrong and refuted outside `aside`.
+TEXT = {
+    "en": {
+        "twin": "**English** | [Italiano](MAP.it.md)", "title": "# The map: {0}",
+        "lead": "This page is a view of what Lean checked for [this debate]({0}). It is not a verdict on the question: no side is\n"
+                "marked as right, and a colour never stands for a side. It is made by `tools/map.py` from the checked theorems and from\n"
+                "[`map.tsv`](map.tsv), where a person wrote the short sentences and said which premises count as one.",
+        "aside": "Setting a premise aside does not say it is false, and a conclusion left open is not refuted. Which premises are true\n"
+                 "is not decided here.",
+        "part": "## Where the sides part", "point": "Point {0}", "texts": "The texts: ",
+        "no_clash": "Lean checked no clash among the premises of this debate, so the map draws none. That none was found is not a proof\n"
+                    "that the texts agree.",
+        "from": "From the premises of {0}:", "conclusion": "Conclusion:", "more": ["{0}", "{0}, with 1 more premise", "{0}, with {1} more premises"],
+        "without": "{0}, follows without it (IDLE)",
+        "proved": "{0}: Lean proved, in `{1}` ({2}), that the {3} statements joined to the six-sided box cannot all hold.",
+        "legend": "How to read it:\n\n"
+                  "- **Thick border**: a premise that one side holds and that belongs to a clash. **Dashed border**: a premise in none of\n"
+                  "  the texts, ADDED BY US TO COMPARE them. **Six-sided box**: a clash, proved by Lean.\n"
+                  "- **Rounded box**: a conclusion. An arrow says that it follows together with the other premises of that theorem. It does\n"
+                  "  not say that the conclusion holds.\n"
+                  "- **RECONSTRUCTED**: not written in the text, added by us to make the step explicit.\n"
+                  "- A name that both sides use inside one theorem is read as one thing on both sides. That too is declared by us; this page\n"
+                  "  does not list those names yet.",
+        "same": "## Counted as one premise (declared by us)",
+        "same_text": "A box that stands in more than one theorem is there because we declared that the premise is the same. Lean did not check\n"
+                     "this: neither that the statements have the same form, nor that they mean the same. The comments of the two Lean files\n"
+                     "stand side by side, so that a reader can judge.",
+        "same_head": "| premise | in one theorem | in another |", "same_none": "None: every box stands in one theorem.", "no_comment": "(no comment)",
+        "same_conclusion": "Conclusions counted as one, declared by us too: {0}.",
+        "table": "## One premise set aside",
+        "table_head": "| set aside | conclusions | clash | behind it |",
+        "table_text": "Each row sets one premise aside, in every theorem where it stands, and leaves the others assumed.",
+        "one": "one at a time:<br/>{0}", "none_uses": "no conclusion uses it: each still **FOLLOWS** from its own premises", "no_point": "none", "others": "{0}: the others {1}",
+        "cards": "## The theorems, one by one",
+        "cards_text": "Each card gives the premises of one theorem and what happens when one of them is set aside. NEEDED: Lean checked a model\n"
+                      "where the other premises hold and the conclusion does not. IDLE: Lean checked a proof without it. {0}: the\n"
+                      "search gave no answer, which says nothing about the premise. A model written by hand is a theorem that Lean checked;\n"
+                      "that it speaks of this premise is read from the negative control that names it, and Lean did not check that.",
+        "card_head": "| set aside | result | behind it | where the sides part |",
+        "rest": "Set aside together with any others, a premise answered {0} gives {0} again: fewer premises never give more.",
+        "several": "two or more among {0}", "several_no_model": "nobody asked about them together",
+        "inside": "{0} condition(s) stand inside the conclusion, without a name: part of what it says, so not a switch.",
+        "states": "Of the {0} ways to assume or set aside these premises, {1} are answered and {2} are NOT STUDIED.",
+        "links": "[Open the proof in the browser]({0}) - [open its negative control]({1}): the same statement without a premise, which must fail.",
+        "browser": "The browser editor runs the current stable Lean, not always the version of this repository. The reference check is\n"
+                   "`verify.sh`.",
+        "follows": "Conclusion: {0} Lean's word for the step is {1}: it follows from the premises of the card. That does not say that it holds.",
+        "cannot": "{0}: {1}. Lean's word is {2}: the {3} premises of the card {4}.", "open": "show the card", "found": "NEEDED: model found by the search", "idle": "IDLE: proof without it", "hand": "model written by hand: `{0}`",
+        "no_answer": "the search gave no answer ({0})",
+        "limits": "## What this map does not say",
+        "limits_text": "- Which premises to accept, and which side is right.\n"
+                       "- That a premise set aside is denied. Its opposite is another premise, with its own theorem.\n"
+                       "- Whether another reconstruction of the texts would place the disagreement elsewhere.\n"
+                       "- Anything about a state marked NOT STUDIED.\n"
+                       "- Any link between two theorems beyond the boxes declared as one.",
+        "total": "In all: {0} theorems, {1} switch states, {2} answered, {3} NOT STUDIED.",
+        FOLLOWS: "FOLLOWS", OPEN: "LEFT OPEN", CLASH: "CANNOT ALL HOLD", TOGETHER: "CAN HOLD TOGETHER", NOT_STUDIED: "NOT STUDIED",
+        "open_means": "LEFT OPEN means that, with what is still assumed, the conclusion can hold or fail.",
+        ADDED: "ADDED BY US TO COMPARE", "in part": "in part RECONSTRUCTED",
+        sources.RECONSTRUCTED: "RECONSTRUCTED", sources.FACT: "FACT", sources.BARE_FACT: "FACT, no source given",
+        sources.ATTRIBUTED: "ATTRIBUTED TO ANOTHER SOURCE", sources.STATED: "STATED IN THE TEXT", sources.DEFINITION: "DEFINITION",
+        sources.NOT_STATED: "SOURCE NOT STATED",
+    },
+    "it": {
+        "twin": "[English](MAP.md) | **Italiano**", "title": "# La mappa: {0}",
+        "lead": "Questa pagina \u00e8 una vista di ci\u00f2 che Lean ha verificato per [questo dibattito]({0}). Non \u00e8 un verdetto sulla questione:\n"
+                "nessuna parte \u00e8 segnata come quella che ha ragione, e un colore non indica mai una parte. La produce `tools/map.py` dai\n"
+                "teoremi verificati e da [`map.tsv`](map.tsv), dove una persona ha scritto le frasi brevi e ha detto quali premesse\n"
+                "contano come una sola.",
+        "aside": "Mettere da parte una premessa non dice che \u00e8 falsa, e una conclusione lasciata aperta non \u00e8 confutata. Quali premesse\n"
+                 "siano vere non si decide qui.",
+        "part": "## Dove le parti si separano", "point": "Punto {0}", "texts": "I testi: ",
+        "no_clash": "Lean non ha verificato alcuno scontro fra le premesse di questo dibattito, quindi la mappa non ne disegna. Non averne\n"
+                    "trovati non dimostra che i testi siano d'accordo.",
+        "from": "Dalle premesse di {0}:", "conclusion": "Conclusione:", "more": ["{0}", "{0}, con un'altra premessa", "{0}, con altre {1} premesse"],
+        "without": "{0}, segue anche senza (IDLE)",
+        "proved": "{0}: Lean ha dimostrato, in `{1}` ({2}), che le {3} affermazioni unite al riquadro a sei lati non possono valere tutte.",
+        "legend": "Come si legge:\n\n"
+                  "- **Bordo spesso**: una premessa sostenuta da una parte e che appartiene a uno scontro. **Bordo tratteggiato**: una\n"
+                  "  premessa che non sta in nessuno dei testi, AGGIUNTA DA NOI PER CONFRONTARLI. **Riquadro a sei lati**: uno scontro,\n"
+                  "  dimostrato da Lean.\n"
+                  "- **Riquadro arrotondato**: una conclusione. Una freccia dice che la conclusione segue insieme alle altre premesse di quel\n"
+                  "  teorema. Non dice che la conclusione vale.\n"
+                  "- **RICOSTRUITA**: non \u00e8 scritta nel testo, l'abbiamo aggiunta noi per rendere esplicito il passaggio.\n"
+                  "- Un nome che le due parti usano dentro lo stesso teorema \u00e8 letto come una cosa sola. Anche questo lo dichiariamo noi;\n"
+                  "  questa pagina non elenca ancora quei nomi.",
+        "same": "## Contate come una sola premessa (dichiarato da noi)",
+        "same_text": "Un riquadro che sta in pi\u00f9 di un teorema \u00e8 l\u00ec perch\u00e9 abbiamo dichiarato che la premessa \u00e8 la stessa. Lean non lo ha\n"
+                     "verificato: n\u00e9 che gli enunciati abbiano la stessa forma, n\u00e9 che significhino la stessa cosa. I commenti dei due file\n"
+                     "Lean, in inglese, stanno fianco a fianco, cos\u00ec che chi legge possa giudicare.",
+        "same_head": "| premessa | in un teorema | in un altro |", "same_none": "Nessuna: ogni riquadro sta in un solo teorema.",
+        "no_comment": "(nessun commento)", "same_conclusion": "Conclusioni contate come una sola, anche queste dichiarate da noi: {0}.",
+        "table": "## Una premessa messa da parte",
+        "table_head": "| messa da parte | conclusioni | scontro | che cosa c'\u00e8 dietro |",
+        "table_text": "Ogni riga mette da parte una premessa, in ogni teorema in cui compare, e lascia ammesse le altre.",
+        "one": "una alla volta:<br/>{0}",
+        "none_uses": "nessuna conclusione la usa: ognuna **SEGUE** ancora dalle sue premesse", "no_point": "nessuno", "others": "{0}: le altre {1}",
+        "cards": "## I teoremi, uno per uno",
+        "cards_text": "Ogni scheda d\u00e0 le premesse di un teorema e ci\u00f2 che accade quando una di esse \u00e8 messa da parte. NEEDED (serve): Lean ha\n"
+                      "verificato un modello in cui le altre premesse valgono e la conclusione no. IDLE (inattiva): Lean ha verificato una\n"
+                      "dimostrazione che ne fa a meno. {0}: la ricerca non ha dato risposta, e questo non dice nulla sulla premessa.\n"
+                      "Un modello scritto a mano \u00e8 un teorema verificato da Lean; che parli di quella premessa \u00e8 letto dal controllo negativo\n"
+                      "che lo nomina, e questo Lean non lo ha verificato.",
+        "card_head": "| messa da parte | risultato | che cosa c'\u00e8 dietro | dove le parti si separano |",
+        "rest": "Messa da parte insieme ad altre qualsiasi, una premessa con risposta {0} d\u00e0 ancora {0}: meno premesse non danno mai di pi\u00f9.",
+        "several": "due o pi\u00f9 fra {0}", "several_no_model": "nessuno ha posto la domanda per tutte insieme",
+        "inside": "Condizioni che stanno dentro la conclusione, senza nome: {0}. Sono parte di ci\u00f2 che dice, quindi non si possono mettere da parte.",
+        "states": "Dei {0} modi di ammettere o mettere da parte queste premesse, {1} hanno una risposta e {2} sono NON STUDIATI.",
+        "links": "[Apri la dimostrazione nel browser]({0}) - [apri il suo controllo negativo]({1}): lo stesso enunciato senza una premessa, che deve fallire.",
+        "browser": "L'editor nel browser usa la versione stabile corrente di Lean, non sempre quella di questo repository. Il controllo di\n"
+                   "riferimento \u00e8 `verify.sh`.",
+        "follows": "Conclusione: {0} La parola di Lean per il passaggio \u00e8 {1}: segue dalle premesse della scheda. Questo non dice che valga.",
+        "cannot": "{0}: {1}. La parola di Lean \u00e8 {2}: le {3} premesse della scheda {4}.", "open": "mostra la scheda", "found": "NEEDED: modello trovato dalla ricerca", "idle": "IDLE: dimostrazione che ne fa a meno",
+        "hand": "modello scritto a mano: `{0}`", "no_answer": "la ricerca non ha dato risposta ({0})",
+        "limits": "## Che cosa questa mappa non dice",
+        "limits_text": "- Quali premesse accettare, e quale parte abbia ragione.\n"
+                       "- Che una premessa messa da parte sia negata. Il suo opposto \u00e8 un'altra premessa, con un suo teorema.\n"
+                       "- Se un'altra ricostruzione dei testi metterebbe il disaccordo altrove.\n"
+                       "- Nulla su uno stato segnato NON STUDIATO.\n"
+                       "- Nessun legame fra due teoremi oltre ai riquadri dichiarati uguali.",
+        "total": "In tutto: {0} teoremi, {1} stati, {2} con una risposta, {3} NON STUDIATI.",
+        FOLLOWS: "SEGUE", OPEN: "RESTA APERTA", CLASH: "NON POSSONO VALERE TUTTE", TOGETHER: "POSSONO VALERE INSIEME", NOT_STUDIED: "NON STUDIATO",
+        "open_means": "RESTA APERTA vuol dire che, con ci\u00f2 che \u00e8 ancora ammesso, la conclusione pu\u00f2 valere oppure no.",
+        ADDED: "AGGIUNTA DA NOI PER CONFRONTARE", "in part": "in parte RICOSTRUITA",
+        sources.RECONSTRUCTED: "RICOSTRUITA", sources.FACT: "FATTO", sources.BARE_FACT: "FATTO, nessuna fonte indicata",
+        sources.ATTRIBUTED: "ATTRIBUITA A UN'ALTRA FONTE", sources.STATED: "AFFERMATA NEL TESTO", sources.DEFINITION: "DEFINIZIONE",
+        sources.NOT_STATED: "FONTE NON DICHIARATA",
+    }}
+
+
+# --- what Lean said -------------------------------------------------------------------------------------------
+
+class Theorem:
+    """One theorem of tools/ablation-report.tsv with the two lists that answer a switch state."""
+
+    def __init__(self, row):
+        self.id, self.topic, self.verdict, self.name = row["id"], row["topic"], row["verdict"], row["theorem"]
+        self.short = self.name.split(".")[-1]
+        self.together, self.words, self.details, self.inside = "", {}, {}, 0
+        self.hand = {}  # premise: the model a person wrote for the theorem without it
+
+    def add(self, row):
+        if row["premise"] == "(all together)":
+            self.together = row["word"]
+        elif row["premise"].startswith(UNNAMED):
+            self.inside += 1
+        elif row["premise"] != "-":
+            self.words[row["premise"]], self.details[row["premise"]] = row["word"], row["detail"]
+
+    @property
+    def is_clash(self):
+        return self.verdict == "INCONSISTENT" and self.together == "CONTRADICTORY"
+
+    def sufficient(self):
+        """sets of premises proved to give the conclusion: all of them, and all but an IDLE one"""
+        if self.verdict == "INCONSISTENT" and not self.is_clash:
+            return []
+        every = frozenset(self.words)
+        return [every] + [every - {p} for p, w in self.words.items() if w == "IDLE"]
+
+    def modelled(self):
+        """sets of premises that hold in a model where the conclusion does not"""
+        every = frozenset(self.words)
+        return [every - {p} for p, w in self.words.items() if w == "NEEDED" or p in self.hand]
+
+    def answer(self, aside):
+        """the result when the premises of `aside` are not assumed; more premises never give less"""
+        kept = frozenset(self.words) - set(aside)
+        if any(s <= kept for s in self.sufficient()):
+            return CLASH if self.verdict == "INCONSISTENT" else FOLLOWS
+        if any(kept <= m for m in self.modelled()):
+            return TOGETHER if self.verdict == "INCONSISTENT" else OPEN
+        return NOT_STUDIED
+
+    def states(self):
+        """(all, answered, NOT STUDIED), counted one by one"""
+        names = list(self.words)
+        found = [self.answer(c) for k in range(len(names) + 1) for c in combinations(names, k)]
+        return len(found), sum(w != NOT_STUDIED for w in found), found.count(NOT_STUDIED)
+
+
+def theorems(root, only=None):
+    """{full name with its row id: Theorem} in the order of the report"""
+    out = {}
+    for _, r in sources.table(root, "tools/ablation-report.tsv"):
+        if r and (only is None or r["topic"] in only):
+            out.setdefault((r["id"], r["theorem"]), Theorem(r)).add(r)
+    controls = "tools/controls.tsv"
+    for _, r in sources.table(root, controls) if os.path.exists(os.path.join(root, controls)) else []:
+        if r and r["claim"].startswith("model:"):
+            for t in out.values():
+                if t.id == r["id"] and t.short == r["declaration"].split("_control")[0]:
+                    p = dropped(root, t, r["declaration"], r["claim"][len("model:"):])
+                    if p:
+                        t.hand[p] = r["claim"][len("model:"):].split("@")[0]
+    return out
+
+
+def statement(text, name):
+    """the lines of a theorem up to `:=`, without its comments"""
+    m = re.search(r"^theorem %s(?![\w'.])" % re.escape(name), text, re.M)
+    code = re.sub(r"--.*", "", text[m.end():]) if m else ""
+    return re.split(r":=", code)[0]
+
+
+def binder(code, name):
+    """`(name : type)` with its spaces made one, or None"""
+    m = re.search(r"\(\s*%s\s*:" % re.escape(name), code)
+    if not m:
+        return None
+    depth = 0
+    for i in range(m.start(), len(code)):
+        depth += {"(": 1, ")": -1}.get(code[i], 0)
+        if depth == 0:
+            return " ".join(code[m.start():i + 1].split())
+    return None
+
+
+def dropped(root, t, control, model):
+    """The premise a control leaves out, when it leaves out exactly one, keeps the others word for word and its
+    model is a theorem; else None: the model then speaks of something else."""
+    model, _, other = model.partition("@")
+    texts = []
+    for rel in (f"{t.topic}/controls/{t.id}_control.lean", f"{t.topic}/snippets/{other or t.id}.lean"):
+        if os.path.exists(os.path.join(root, rel)):
+            texts.append(sources.read(root, rel))
+    whole = "\n".join(texts)
+    full, less = statement(whole, t.short), statement(whole, control)
+    if not less or not statement(whole, model):
+        return None
+    gone = [p for p in t.words if binder(less, p) is None]
+    kept = [p for p in t.words if p not in gone]
+    return gone[0] if len(gone) == 1 and all(binder(full, p) == binder(less, p) for p in kept) else None
+
+
+# --- what a person declared -----------------------------------------------------------------------------------
+
+class Node:
+    def __init__(self, nid, kind, en, it, line):
+        self.id, self.kind, self.label, self.line = nid, kind, {"en": en, "it": it}, line
+        self.at = []       # (theorem, premise name, or None for a conclusion)
+        self.records = []  # the records of tools/premises.tsv, one per premise
+        self.sides, self.status = [], []
+
+    @property
+    def side(self):
+        return self.sides[0] if self.sides else ""
+
+    @property
+    def names(self):
+        return list(dict.fromkeys(p for _, p in self.at if p))
+
+
+class Debate:
+    """The map of one topic: nodes, clashes, theorems; `problems` says why it cannot be drawn."""
+
+    def __init__(self, root, row, repo):
+        self.topic, self.rel, self.problems = row["topic"], row["map"], []
+        self.pages = {"en": row["page_en"], "it": row["page_it"]}
+        self.root, self.repo = root, repo
+        self.report = theorems(root, {self.topic})
+        self.nodes, self.order, self.part = {}, [], {}
+        self.records = {(r["id"], r["theorem"], r["premise"]): r
+                        for _, r in sources.table(root, sources.PREMISES) if r and r["topic"] == self.topic}
+        self.titles = {r["id"]: r["title"] for _, r in sources.table(root, "ids.tsv")
+                       if r and r["kind"] == "source" and r["path"].split("/")[0] == self.topic}
+        if row["sources"] != "yes":
+            self.fail(f"topics.tsv: {self.topic} has a map and its column `sources` is not `yes`")
+        self.read_rows()
+        self.check_cover()
+        if not self.problems:
+            self.describe()
+        if not self.problems:
+            self.clashes = [t for t in self.order if t.is_clash]
+            self.problems += audit(self)
+
+    def fail(self, text):
+        self.problems.append(text)
+
+    def read_rows(self):
+        lines = sources.read(self.root, self.rel).splitlines()
+        if not lines or lines[0].split("\t") != HEADER:
+            return self.fail(f"{self.rel}:1: BAD LINE, the header is not " + " ".join(HEADER))
+        names = {t.name: t for t in self.report.values()}
+        repeated = [t.name for t in self.report.values() if names[t.name] is not t]
+        for name in repeated:
+            self.fail(f"{self.rel}: {name} belongs to two rows of tools/ablation.tsv: a map cannot tell them apart")
+        for n, line in enumerate(lines[1:], 2):
+            at, cells = f"{self.rel}:{n}", line.split("\t")
+            if len(cells) != len(HEADER) or not all(c.strip() for c in cells):
+                self.fail(f"{at}: BAD LINE, {len(HEADER)} non-empty fields expected")
+                continue
+            nid, name, part, en, it = cells
+            t = names.get(name)
+            if t is None:
+                self.fail(f"{at}: NO SUCH THEOREM {name} in tools/ablation-report.tsv for {self.topic}")
+                continue
+            if part != "conclusion" and part not in t.words:
+                self.fail(f"{at}: NO SUCH PREMISE {part} in {name}")
+                continue
+            if (t, part) in self.part:
+                self.fail(f"{at}: DUPLICATE row for {part} of {name}")
+                continue
+            kind = "premise" if part != "conclusion" else "clash" if t.verdict == "INCONSISTENT" else "conclusion"
+            if nid not in self.nodes:
+                if not NODE.fullmatch(nid) or RESERVED.fullmatch(nid):
+                    self.fail(f"{at}: BAD NODE {nid}: letters, digits and `_`, and no word that Mermaid keeps for itself")
+                self.check_label(at, nid, kind, en, it)
+                self.nodes[nid] = Node(nid, kind, en, it, n)
+            elif (en, it) != ("=", "="):
+                self.fail(f"{at}: BAD LABEL, {nid} has its labels on line {self.nodes[nid].line}: write `=` here")
+            node = self.nodes[nid]
+            if node.kind != kind:
+                self.fail(f"{at}: MIXED NODE {nid} is a {node.kind} on line {node.line} and a {kind} here")
+            elif kind == "clash" and node.at:
+                self.fail(f"{at}: MIXED NODE {nid} is the clash of two theorems")
+            elif any(other is t for other, _ in node.at):
+                self.fail(f"{at}: MIXED NODE {nid} holds two parts of {name}")
+            node.at.append((t, None if part == "conclusion" else part))
+            self.part[(t, part)] = nid
+            if t not in self.order:
+                self.order.append(t)
+
+    def check_label(self, at, nid, kind, en, it):
+        for column, label in (("label_en", en), ("label_it", it)):
+            why = None
+            if label == "=":
+                why = "the first row of a node carries the label"
+            elif len(label) > MAX_LABEL:
+                why = f"{len(label)} characters, at most {MAX_LABEL}"
+            elif BAD_SIGN.search(label):
+                why = f"the sign {BAD_SIGN.search(label).group()} breaks a diagram or a table"
+            elif BAD_WORD.search(label):
+                why = f"the word `{BAD_WORD.search(label).group()}` reads as a verdict"
+            elif column == "label_en" and not label.isascii():
+                why = "not ASCII"
+            elif kind == "clash" and label.endswith("."):
+                why = "the label of a clash is the title of the point, with no full stop"
+            elif kind != "clash" and not label.endswith("."):
+                why = "a sentence ends with a full stop"
+            if why:
+                self.fail(f"{at}: BAD LABEL, {column} of {nid}: {why}")
+
+    def check_cover(self):
+        """every premise and every conclusion of the listed theorems has its row"""
+        listed = {(r["id"], r["theorem"], r["verdict"]) for _, r in sources.table(self.root, "tools/ablation.tsv")
+                  if r and r["topic"] == self.topic}
+        for key in sorted(listed ^ {(t.id, t.name, t.verdict) for t in self.report.values()}):
+            self.fail(f"tools/ablation.tsv and tools/ablation-report.tsv differ on {' '.join(key)}")
+        for t in self.report.values():
+            for part in [*t.words, "conclusion"]:
+                if (t, part) not in self.part:
+                    self.fail(f"{self.rel}: NO ROW for {part} of {t.name}")
+        self.expected = sum(len(t.words) + 1 for t in self.report.values())
+        self.examined = len(self.part)
+
+    def describe(self):
+        """the side and the status of every premise, from tools/premises.tsv"""
+        for node in self.nodes.values():
+            for t, p in node.at if node.kind == "premise" else []:
+                r = self.records.get((t.id, t.name, p))
+                if r is None:
+                    self.fail(f"{sources.PREMISES}: NO RECORD of {p} ({t.name}), which {self.rel} draws")
+                    continue
+                node.records.append(r)
+                node.status.append((r["status"], r["reconstructed"] == "in part"))
+                side = self.side(r)
+                if side and side not in node.sides:
+                    node.sides.append(side)
+            node.status = list(dict.fromkeys(node.status))
+            if len(node.sides) > 1:
+                self.fail(f"{self.rel}:{node.line}: TWO SIDES in one node, {node.id}: " + " and ".join(node.sides))
+
+    def side(self, record):
+        if "comparison premise" in record["comment"]:
+            return ADDED
+        m = sources.HOLDER.search(record["tag"])
+        if not m:
+            return ""
+        word = sources.HOLDER_WORD.get(m.group(1), m.group(1))
+        known = [f for f, title in self.titles.items() if re.search(r"\b%s\b" % re.escape(word), title.split(",")[0])]
+        return known[0] if len(known) == 1 else m.group(1)
+
+    # --- questions the pages ask ---
+
+    def node(self, t, part="conclusion"):
+        return self.nodes[self.part[(t, part)]]
+
+    def point(self, t):
+        return self.clashes.index(t) + 1
+
+    def points_of(self, node):
+        return [t for t, _ in node.at if t.is_clash and node.kind == "premise"]
+
+    def disputed(self, node):
+        return bool(self.points_of(node)) and node.side not in ("", ADDED)
+
+    def holders(self, t):
+        """the sides whose premises a theorem uses"""
+        return list(dict.fromkeys(s for p in t.words for s in [self.node(t, p).side] if s and s != ADDED))
+
+    def drawn(self, clash):
+        """[(theorem, premises of it that belong to the clash)] for the conclusions a member with a side leads to"""
+        members = {self.part[(clash, p)] for p in clash.words}
+        out = []
+        for t in self.order:
+            if t.verdict != "INCONSISTENT":
+                here = [p for p in t.words if self.part[(t, p)] in members]
+                if any(self.disputed(self.node(t, p)) for p in here):
+                    out.append((t, here))
+        return out
+
+
+def audit(debate):
+    """What the drawing rests on, looked up again in the report: a clash, an arrow or an answer without it is a problem."""
+    problems = []
+    rows = {}
+    for _, r in sources.table(debate.root, "tools/ablation-report.tsv"):
+        if r and r["topic"] == debate.topic:
+            rows[(r["theorem"], r["premise"])] = r
+    for t in debate.clashes + [t for t in debate.order if t.verdict == "INCONSISTENT" and t not in debate.clashes]:
+        r = rows.get((t.name, "(all together)"), {"verdict": "", "word": "no word"})
+        if (r["verdict"], r["word"]) != ("INCONSISTENT", "CONTRADICTORY"):
+            problems.append(f"{debate.rel}: NOT A CLASH: {t.name} is {r['verdict'] or 'unlisted'}, {r['word']}: "
+                            "only an INCONSISTENT theorem with the word CONTRADICTORY is drawn as one")
+    for t in debate.order:
+        every = frozenset(t.words)
+        for p, w in t.words.items():
+            r = rows.get((t.name, p))
+            if w not in WORDS or r is None or r["word"] != w:
+                problems.append(f"{debate.rel}: EDGE WITHOUT A WORD: {p} of {t.name} has {w!r}, "
+                                f"the report {r['word'] if r else 'no row'!r}")
+        for k in range(len(every) + 1):
+            for aside in combinations(t.words, k):
+                said = t.answer(aside)
+                proof = not aside or k == 1 and rows.get((t.name, aside[0]), {}).get("word") == "IDLE"
+                model = any(rows.get((t.name, p), {}).get("word") == "NEEDED" or p in t.hand for p in aside)
+                want = [CLASH, TOGETHER] if t.verdict == "INCONSISTENT" else [FOLLOWS, OPEN]
+                if proof and model:
+                    problems.append(f"{debate.rel}: CONTRADICTION: {t.name} without {', '.join(aside)} has a proof and a model")
+                elif said != (want[0] if proof else want[1] if model else NOT_STUDIED):
+                    problems.append(f"{debate.rel}: ANSWER WITHOUT A PROOF OR A MODEL: {t.name} without "
+                                    f"{', '.join(aside) or 'nothing'} says {said}")
+    return problems
+
+
+# --- the page -------------------------------------------------------------------------------------------------
+
+STYLES = ["  classDef plain fill:#ffffff,stroke:#222222,color:#111111",
+          "  classDef disputed fill:#ffffff,stroke:#222222,stroke-width:3px,color:#111111",
+          "  classDef added fill:#ececea,stroke:#4a4a4a,stroke-dasharray: 5 5,color:#4a4a4a",
+          "  classDef clash fill:#f6e2e2,stroke:#8a1c1c,stroke-width:2px,color:#8a1c1c"]
+
+
+class Page:
+    def __init__(self, debate, lang):
+        self.d, self.lang, self.t = debate, lang, TEXT[lang]
+        self.problems = []
+
+    def cell(self, text):
+        return text.replace("|", "\\|")
+
+    def label(self, node):
+        return node.label[self.lang]
+
+    def status(self, node):
+        if node.side == ADDED:
+            return self.t[ADDED]
+        return " / ".join(self.t[s] + (", " + self.t["in part"] if part else "") for s, part in node.status)
+
+    def who(self, node):
+        """the text a premise comes from: its holder, else the sources its comment names"""
+        if node.side == ADDED:
+            return ""
+        return node.side or ", ".join(dict.fromkeys(f for r in node.records for f in r["sources"].split(",") if f))
+
+    def box(self, node):
+        if node.kind == "clash":
+            return f'{node.id}{{{{"{self.t[CLASH]}<br/>{node.at[0][0].short}"}}}}:::clash'
+        if node.kind == "conclusion":
+            sides = list(dict.fromkeys(s for t, _ in node.at for s in self.d.holders(t)))
+            head = self.t["from"].format(", ".join(sides)) if sides else self.t["conclusion"]
+            return f'{node.id}(["{head}<br/>{self.label(node)}"]):::plain'
+        head = ", ".join(x for x in (self.who(node), self.status(node)) if x)
+        style = "added" if node.side == ADDED else "disputed" if self.d.disputed(node) else "plain"
+        return f'{node.id}["{head}<br/>{self.label(node)}<br/>({", ".join(node.names)})"]:::{style}'
+
+    def diagram(self, clashes):
+        """the clashes, their members and the conclusions of the members, one group per point"""
+        lines, seen, groups = ["```mermaid", "flowchart TB"], set(), []
+        for c in clashes:
+            title = self.t["point"].format(self.d.point(c))
+            leads = self.d.drawn(c)
+            ids = ", ".join(dict.fromkeys([t.id for t, _ in leads] + [c.id]))
+            group = [f'  subgraph point_{self.d.point(c)}["{title} - {self.label(self.d.node(c))} ({ids})"]', "    direction TB"]
+            size = 0
+            for node in [self.d.node(c, p) for p in c.words] + [self.d.node(c)] + [self.d.node(t) for t, _ in leads]:
+                if node.id not in seen:
+                    seen.add(node.id)
+                    size += 1
+                    group.append("    " + self.box(node))
+            group += [f"    {self.d.part[(c, p)]} --- {self.d.part[(c, 'conclusion')]}" for p in c.words]
+            for t, here in leads:
+                used = [p for p in here if t.words[p] != "IDLE"]
+                rest = len(t.words) - len(used)
+                goal = self.d.part[(t, "conclusion")]
+                if used:
+                    text = self.t["more"][min(rest, 2)].format(t.id, rest)
+                    group.append(f"    {' & '.join(self.d.part[(t, p)] for p in used)} -->|\"{text}\"| {goal}")
+                group += [f"    {self.d.part[(t, p)]} -.->|\"{self.t['without'].format(t.id)}\"| {goal}" for p in here if p not in used]
+            groups.append(size)
+            lines += group + ["  end"]
+        if len(clashes) == 1 and len(self.d.clashes) > 1 and groups[0] > MAX_POINT:
+            self.problems.append(f"{self.d.rel}: TOO LARGE: point {self.d.point(clashes[0])} has {groups[0]} boxes, at most {MAX_POINT}")
+        if sum(groups) > MAX_NODES:
+            self.problems.append(f"{self.d.rel}: TOO LARGE: a diagram has {sum(groups)} boxes, at most {MAX_NODES}")
+        return lines + STYLES + ["```"], groups
+
+    def sides_part(self):
+        clashes, t = self.d.clashes, self.t
+        out = [t["part"], ""]
+        if not clashes:
+            return out + [t["no_clash"], ""]
+        kept, self.problems = self.problems, []
+        one, groups = self.diagram(clashes)
+        self.problems = kept
+        if sum(groups) <= MAX_NODES and len(groups) <= MAX_GROUPS:
+            out += one + [""]
+        else:
+            for c in clashes:
+                out += self.diagram([c])[0] + [""]
+        for c in clashes:
+            name = t["point"].format(self.d.point(c))
+            out.append(f'- <a id="point-{self.d.point(c)}"></a>' + t["proved"].format(
+                f"**{name}, {self.label(self.d.node(c))}**", c.short, c.id, len(c.words)))
+        return out + ["", t["legend"], "", t["texts"] + "; ".join(f"**{f}** {title}" for f, title in self.d.titles.items()) + ".", ""]
+
+    def declared(self):
+        t, rows, conclusions = self.t, [], []
+        for node in self.d.nodes.values():
+            if len(node.at) < 2:
+                continue
+            if node.kind == "conclusion":
+                conclusions.append(f"{self.label(node)} (" + ", ".join(f"`{x.short}`" for x, _ in node.at) + ")")
+                continue
+            said = [f"`{x.short}`, `{p}`: {self.cell(r['comment']) or t['no_comment']}" for (x, p), r in zip(node.at, node.records)]
+            rows += [f"| {self.label(node)} | {said[0]} | {other} |" for other in said[1:]]
+        out = [t["same"], ""] + ([t["same_text"], "", t["same_head"], "|---|---|---|", *rows] if rows else [t["same_none"]]) + [""]
+        return out + ([t["same_conclusion"].format("; ".join(conclusions)), ""] if conclusions else [])
+
+    def behind(self, t, p):
+        """the proof or the model behind the answer for one premise"""
+        word = t.words[p]
+        out = [self.t["found"]] if word == "NEEDED" else [self.t["idle"]] if word == "IDLE" else []
+        if p in t.hand:
+            out.append(self.t["hand"].format(t.hand[p]))
+        return "; ".join(out) or self.t["no_answer"].format(word)
+
+    def point_link(self, clash):
+        k = self.d.point(clash)
+        return f"[{self.t['point'].format(k).lower()}](#point-{k})"
+
+    def all_switches(self):
+        t, grouped = self.t, {}
+        for node in self.d.nodes.values():
+            if node.kind != "premise":
+                continue
+            goals, points, why = [], [], []
+            for x, p in node.at:
+                word = t[x.answer([p])]
+                if x.is_clash:
+                    points.append(t["others"].format(self.point_link(x), word))
+                else:
+                    goals.append(f"{self.label(self.d.node(x))} **{word}**")
+                why.append(f"`{x.short}`: {self.behind(x, p)}")
+            cells = (" ".join(goals) or t["none_uses"], "; ".join(points) or t["no_point"], "<br/>".join(dict.fromkeys(why)))
+            grouped.setdefault(cells, []).append(node)
+        out = [t["table"], "", t["aside"], "", t["table_text"] + " " + t["open_means"], "", t["table_head"], "|---|---|---|---|"]
+        for cells, nodes in grouped.items():
+            names = "<br/>".join(f"{self.label(n)} (`{'`, `'.join(n.names)}`)" for n in nodes)
+            out.append(f"| {t['one'].format(names) if len(nodes) > 1 else names} | " + " | ".join(cells) + " |")
+        return out + [""]
+
+    def card(self, x):
+        t, goal = self.t, self.d.node(x)
+        arrow, plain = ("---", True) if x.is_clash else ("-->", False)
+        lines = ["```mermaid", "flowchart LR"]
+        lines += ["  " + self.box(self.d.node(x, p)) for p in x.words] + ["  " + self.box(goal)]
+        if len(x.words) + 1 > MAX_NODES:
+            self.problems.append(f"{self.d.rel}: TOO LARGE: {x.name} has {len(x.words) + 1} boxes, at most {MAX_NODES}")
+        for p, w in x.words.items():
+            word = w if w in ("NEEDED", "IDLE") else t["hand"].format(x.hand[p]).replace("`", "") if p in x.hand else t[NOT_STUDIED]
+            lines.append(f"  {self.d.part[(x, p)]} {'-.->' if w == 'IDLE' and not plain else arrow}|\"{word}\"| {goal.id}")
+        lines += STYLES + ["```"]
+        said = t["cannot"].format(self.point_link(x), self.label(goal), x.verdict, len(x.words), t[CLASH]) if x.is_clash \
+            else t["follows"].format(self.label(goal), x.verdict)
+        out = [f"### {x.id} `{x.short}`", "", said, "",
+               f"<details><summary>{t['open']}</summary>", "", *lines, "", t["aside"], "", t["card_head"], "|---|---|---|---|"]
+        for p in x.words:
+            node = self.d.node(x, p)
+            where = ", ".join(self.point_link(c) for c in self.d.points_of(node) if c is not x) or "-"
+            out.append(f"| {self.label(node)} (`{p}`) | {t[x.answer([p])]} | {self.behind(x, p)} | {where} |")
+        free = [p for p, w in x.words.items() if w != "NEEDED" and p not in x.hand]
+        if len(free) > 1:
+            names = ", ".join(f"`{p}`" for p in free)
+            out.append(f"| {t['several'].format(names)} | {t[NOT_STUDIED]} | {t['several_no_model']} | - |")
+        total, answered, rest = x.states()
+        out += [""] + ([t["rest"].format(t[TOGETHER if x.is_clash else OPEN])] if len(free) < len(x.words) else [])
+        out += [t["states"].format(total, answered, rest)] + ([t["inside"].format(x.inside)] if x.inside else [])
+        return out + ["", t["links"].format(*self.links(x)), "", "</details>", ""]
+
+    def links(self, x):
+        return [LIVE + raw(self.d.repo, rel) for rel in (f"{x.topic}/snippets/{x.id}.lean", f"{x.topic}/controls/{x.id}_control.lean")]
+
+    def text(self):
+        t = self.t
+        page = self.d.pages[self.lang]
+        m = re.search(r"^# (.+)$", sources.read(self.d.root, page), re.M)
+        out = [t["twin"], "", t["title"].format(m.group(1) if m else self.d.topic), "", t["lead"].format(os.path.basename(page)), "",
+               t["aside"], ""]
+        out += self.sides_part() + self.declared() + self.all_switches()
+        out += [t["cards"], "", t["cards_text"].format(t[NOT_STUDIED]), "", t["browser"], ""]
+        for x in self.d.order:
+            out += self.card(x)
+        counts = [x.states() for x in self.d.order]
+        out += [t["limits"], "", t["limits_text"], "", t["total"].format(len(counts), *(sum(c[i] for c in counts) for i in range(3)))]
+        return "\n".join(out) + "\n"
+
+
+def raw(repo, rel):
+    """the address of the plain file, from the address of the repository in repo.tsv"""
+    m = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+?)/?", repo["url"])
+    if not m:
+        raise config.ConfigError(f"repo.tsv: a map needs a url of the form https://github.com/owner/name, not {repo['url']}")
+    return f"https://raw.githubusercontent.com/{m.group(1)}/main/{rel}"
+
+
+# --- the exports ----------------------------------------------------------------------------------------------
+
+def argdown(debate):
+    """The same map for the Argdown tools. A view: Argdown checks none of it."""
+    out = ["===", f"title: \"The map: {debate.topic}\"",
+           "subTitle: \"A view. Argdown checks nothing here; each argument names the Lean theorem that does.\"", "===", "",
+           "// #reconstructed: not written in the text. #added: in none of the texts, added to compare them.",
+           "// declared: true marks what a person declared and Lean did not check (one box in several theorems).", ""]
+    tag = {sources.RECONSTRUCTED: "reconstructed", sources.FACT: "fact", sources.BARE_FACT: "fact #no-source", sources.STATED: "stated",
+           sources.ATTRIBUTED: "reported", sources.DEFINITION: "definition", sources.NOT_STATED: "source-not-stated"}
+    for node in debate.nodes.values():
+        if node.kind == "clash":
+            continue
+        tags = []
+        if node.kind == "premise":
+            who = [node.side] if node.side not in ("", ADDED) else [f for r in node.records for f in r["sources"].split(",") if f]
+            tags = ["#" + x for x in dict.fromkeys(who + (["added"] if node.side == ADDED else [tag[s] for s, _ in node.status]))]
+        data = " {declared: true}" if len(node.at) > 1 or node.side == ADDED else ""
+        out.append(" ".join([f"[{node.id}]: {node.label['en']}", *tags]) + data)
+    for x in debate.order:
+        data = [f'row: "{x.id}"', f'verdict: "{x.verdict}"', f'lean: "{x.name}"']
+        for key, names in (("idle", [p for p, w in x.words.items() if w == "IDLE"]),
+                           ("notStudied", [p for p in x.words if x.answer([p]) == NOT_STUDIED])):
+            data += [f"{key}: [" + ", ".join(f'"{p}"' for p in names) + "]"] if names else []
+        said = "Cannot all hold: " + debate.node(x).label["en"] if x.is_clash else debate.node(x).label["en"]
+        out += ["", f"<{x.short}>: {said} {{{', '.join(data)}}}", ""]
+        out += [f"({k}) [{debate.part[(x, p)]}]" for k, p in enumerate(x.words, 1)] + ["----"]
+        goal = debate.node(x).id
+        out.append(f"({len(x.words) + 1}) [{goal}]" + (f": The {len(x.words)} statements above cannot all hold." if x.is_clash else ""))
+        if x.is_clash and len(x.words) == 2:  # `><` joins two statements: a clash of more has no such form
+            a, b = (debate.part[(x, p)] for p in x.words)
+            out += ["", f"[{a}]", f"  >< [{b}]"]
+    return "\n".join(out) + "\n"
+
+
+def export(debates):
+    out = {"about": "What Lean checked for each debate, as boxes and switches. A premise set aside is not denied. A state follows "
+                    "from a set in `sufficient` that it contains, is left open by a set in `modelled` that contains it, and is else "
+                    "NOT STUDIED. `declared` marks what a person declared and Lean did not check.",
+           "generated_by": "tools/map.py", "topics": []}
+    for d in debates:
+        nodes = [{"id": n.id, "kind": n.kind, "label_en": n.label["en"], "label_it": n.label["it"], "side": n.side,
+                  "status": [s for s, _ in n.status], "disputed": d.disputed(n), "declared": len(n.at) > 1 or n.side == ADDED,
+                  "at": [{"theorem": t.name, "part": p or "conclusion"} for t, p in n.at]} for n in d.nodes.values()]
+        rows = []
+        for t in d.order:
+            total, answered, rest = t.states()
+            rows.append({"argument": t.id, "theorem": t.name, "verdict": t.verdict, "clash": t.is_clash, "conclusion": d.part[(t, "conclusion")],
+                         "premises": [{"name": p, "node": d.part[(t, p)], "word": w, "model_by_hand": t.hand.get(p, "")} for p, w in t.words.items()],
+                         "sufficient": [sorted(s) for s in t.sufficient()], "modelled": [sorted(s) for s in t.modelled()],
+                         "states": {"all": total, "answered": answered, "not_studied": rest}})
+        out["topics"].append({"topic": d.topic, "nodes": nodes, "theorems": rows})
+    return json.dumps(out, indent=1, ensure_ascii=True) + "\n"
+
+
+# --- the check ------------------------------------------------------------------------------------------------
+
+def build(debate):
+    """({file: text}, problems)"""
+    pages = [Page(debate, lang) for lang in ("en", "it")]
+    made = {f"{debate.topic}/MAP.md": pages[0].text(), f"{debate.topic}/MAP.it.md": pages[1].text(),
+            f"{debate.topic}/map.argdown": argdown(debate)}
+    return made, list(dict.fromkeys(p for page in pages for p in page.problems))
+
+
+def print_states(root):
+    grand = [0] * 5
+    by_topic = {}
+    for t in theorems(root).values():
+        by_topic.setdefault(t.topic, []).append(t)
+    for topic, items in by_topic.items():
+        items = [t for t in items if t.words]
+        counts = [t.states() for t in items]
+        row = [len(items), *(sum(c[i] for c in counts) for i in range(3)), sum(c[2] == 0 for c in counts)]
+        grand = [a + b for a, b in zip(grand, row)]
+        print("{0}: {1} theorems with a named premise, {2} states, {3} answered, {4} NOT STUDIED; every state answered for {5}".format(topic, *row))
+    print("all: {0} theorems with a named premise, {1} states, {2} answered, {3} NOT STUDIED; every state answered for {4}".format(*grand))
+
+
+def main(argv):
+    write, args = "--write" in argv, [a for a in argv if a != "--write"]
+    states = bool(args) and args[0] == "states"
+    root = (args[1:] if states else args) or [config.find_root()]
+    if len(root) != 1 or root[0].startswith("-"):
+        print("usage: python3 tools/map.py [--write | states] [ROOT]")
+        return 2
+    root = root[0]
+    made, problems, debates = {}, [], []
+    try:
+        if states:
+            print_states(root)
+            return 0
+        rows = config.load(root)
+        for row in rows:
+            old = [f for f in ("MAP.md", "MAP.it.md", "map.argdown") if os.path.exists(os.path.join(root, row["topic"], f))]
+            if row["map"] == "-":
+                problems += [f"{row['topic']}/{f}: STALE, topics.tsv gives {row['topic']} no map" for f in old]
+                continue
+            debate = Debate(root, row, config.repo(root))
+            files, more = build(debate) if not debate.problems else ({}, [])
+            problems += debate.problems + more
+            made.update(files)
+            debates.append(debate)
+    except (config.ConfigError, OSError) as e:
+        print(f"map: {e}")
+        return 1
+    if not debates and not problems and not os.path.exists(os.path.join(root, EXPORT)):
+        print("map: no topic of topics.tsv has a map, nothing to do")
+        return 0
+    if debates and not problems:
+        made[EXPORT] = export(debates)
+    elif not debates and os.path.exists(os.path.join(root, EXPORT)):
+        problems.append(f"{EXPORT}: STALE, no topic of topics.tsv has a map")
+    if write and not problems:
+        for rel, text in made.items():
+            os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+            with open(os.path.join(root, rel), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+    elif not write:
+        for rel, text in made.items():
+            if not os.path.exists(os.path.join(root, rel)) or sources.read(root, rel) != text:
+                problems.append(f"{rel}: STALE, run python3 tools/map.py --write")
+    for p in problems:
+        print(p)
+    for d in debates:
+        line = f"{d.topic}: {d.examined} rows of map.tsv used of {d.expected} expected"
+        if not d.problems:
+            counts = [t.states() for t in d.order]
+            kinds = [n.kind for n in d.nodes.values()]
+            line += f"; {len(d.order)} theorems, {kinds.count('premise')} premises, {kinds.count('conclusion')} conclusions, " \
+                    f"{kinds.count('clash')} clashes; {sum(c[0] for c in counts)} switch states, " \
+                    f"{sum(c[1] for c in counts)} answered, {sum(c[2] for c in counts)} NOT STUDIED"
+        print(line)
+    print(f"map: {len(problems)} problem(s)" + (", nothing written" if write and problems else ""))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

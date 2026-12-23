@@ -1,0 +1,44 @@
+id	topic	verdict	theorem	premise	word	detail
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	(all together)	TOGETHER	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	rejected	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	noVote	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	law	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	stands	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_law_against_popular_will	against	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	rejected	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	noVote	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	stands	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	fear	NEEDED	no type variable
+A0143	editorials	INCONSISTENT	Editorials.Referendum.N1_readings_inconsistent	noStand	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	(all together)	TOGETHER	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	fear	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	noStand	NEEDED	no type variable
+A0143	editorials	VALID	Editorials.Referendum.N1_reply_not_against	onlyIf	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_acceptable	(all together)	TOGETHER	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_acceptable	dates	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_acceptable	horizon	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_too_long	(all together)	TOGETHER	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_too_long	dates	NEEDED	no type variable
+A0144	editorials	VALID	Editorials.Delay.N2_delay_too_long	horizon	NEEDED	no type variable
+A0145	editorials	VALID	Editorials.Sufficiency.N3_no_nuclear_needed	(all together)	TOGETHER	no type variable
+A0145	editorials	VALID	Editorials.Sufficiency.N3_no_nuclear_needed	available	IDLE	the published proof does not use it
+A0145	editorials	VALID	Editorials.Sufficiency.N3_no_nuclear_needed	volume	OUT OF REACH	all the numbers of Nat
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	(all together)	TOGETHER	no type variable
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	demand	IDLE	proved without it
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	solarShort	IDLE	the published proof does not use it
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	solarInMix	IDLE	the published proof does not use it
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	mixShort	NEEDED	no type variable
+A0146	editorials	VALID	Editorials.Demand.N4_nuclear_needed	(unnamed 5)	NEEDED	no type variable
+A0147	editorials	VALID	Editorials.Disagreement.N5_disputed_premises_decide	(all together)	TOGETHER	no type variable
+A0147	editorials	VALID	Editorials.Disagreement.N5_disputed_premises_decide	demand	IDLE	proved without it
+A0147	editorials	VALID	Editorials.Disagreement.N5_disputed_premises_decide	dates	OUT OF REACH	all the numbers of Nat
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	hA	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	hS	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_horizon_inconsistent	sameHorizon	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	(all together)	CONTRADICTORY	the theorem says so
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	volume	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	mixShort	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	sameDemand	NEEDED	no type variable
+A0147	editorials	INCONSISTENT	Editorials.Disagreement.N5_sufficiency_inconsistent	sameSupply	NEEDED	no type variable

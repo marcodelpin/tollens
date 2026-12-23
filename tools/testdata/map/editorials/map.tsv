@@ -1,0 +1,43 @@
+node	theorem	part	label_en	label_it
+rejected	Editorials.Referendum.N1_law_against_popular_will	rejected	In the 2011 referendum the voters rejected nuclear power.	Nel referendum del 2011 gli elettori hanno respinto il nucleare.
+noVote	Editorials.Referendum.N1_law_against_popular_will	noVote	There has been no popular vote on nuclear power since 2011.	Dal 2011 non c'è stato nessun voto popolare sul nucleare.
+law	Editorials.Referendum.N1_law_against_popular_will	law	The 2026 law reintroduces nuclear power.	La legge del 2026 reintroduce il nucleare.
+stands	Editorials.Referendum.N1_law_against_popular_will	stands	A rejection by referendum stays the popular will until a new popular vote.	Un rifiuto per referendum resta la volontà popolare fino a un nuovo voto popolare.
+against	Editorials.Referendum.N1_law_against_popular_will	against	Reintroducing what the popular will still rejects goes against the popular will.	Reintrodurre ciò che la volontà popolare ancora respinge va contro di essa.
+lawAgainst	Editorials.Referendum.N1_law_against_popular_will	conclusion	The law goes against the popular will.	La legge va contro la volontà popolare.
+fear	Editorials.Referendum.N1_reply_not_against	fear	The 2011 result was driven by fear.	L'esito del 2011 fu dettato dalla paura.
+noStand	Editorials.Referendum.N1_reply_not_against	noStand	A result driven by fear does not stay the popular will.	Un esito dettato dalla paura non resta la volontà popolare.
+onlyIf	Editorials.Referendum.N1_reply_not_against	onlyIf	The law goes against the popular will only if the rejection still stands.	La legge va contro la volontà popolare solo se il rifiuto vale ancora.
+lawNotAgainst	Editorials.Referendum.N1_reply_not_against	conclusion	The law does not go against the popular will.	La legge non va contro la volontà popolare.
+rejected	Editorials.Referendum.N1_readings_inconsistent	rejected	=	=
+noVote	Editorials.Referendum.N1_readings_inconsistent	noVote	=	=
+stands	Editorials.Referendum.N1_readings_inconsistent	stands	=	=
+fear	Editorials.Referendum.N1_readings_inconsistent	fear	=	=
+noStand	Editorials.Referendum.N1_readings_inconsistent	noStand	=	=
+clashReferendum	Editorials.Referendum.N1_readings_inconsistent	conclusion	the 2011 referendum	il referendum del 2011
+datesA	Editorials.Delay.N2_delay_too_long	dates	The first reactor comes no earlier than 2034, eight years after the law.	Il primo reattore arriva non prima del 2034, otto anni dopo la legge.
+horizonA	Editorials.Delay.N2_delay_too_long	horizon	For cutting emissions, the acceptable wait is under eight years.	Per tagliare le emissioni, l'attesa accettabile è sotto gli otto anni.
+delayTooLong	Editorials.Delay.N2_delay_too_long	conclusion	The delay is not acceptable for cutting emissions.	Il ritardo non è accettabile per tagliare le emissioni.
+datesS	Editorials.Delay.N2_delay_acceptable	dates	The first reactor comes in 2033, at most 2034.	Il primo reattore arriva nel 2033, al massimo nel 2034.
+horizonS	Editorials.Delay.N2_delay_acceptable	horizon	For a supply without fossil fuels, a wait of eight years is acceptable.	Per un approvvigionamento senza fonti fossili, un'attesa di otto anni è accettabile.
+delayAcceptable	Editorials.Delay.N2_delay_acceptable	conclusion	The delay is acceptable for a supply without fossil fuels.	Il ritardo è accettabile per un approvvigionamento senza fonti fossili.
+available	Editorials.Sufficiency.N3_no_nuclear_needed	available	Renewables are available when needed thanks to storage and smart grids.	Le rinnovabili sono disponibili quando servono grazie agli accumuli e alle smart grid.
+volume	Editorials.Sufficiency.N3_no_nuclear_needed	volume	The non-nuclear low-carbon supply, with storage, covers the demand.	L'offerta non nucleare a basse emissioni, con gli accumuli, copre la domanda.
+noNuclearNeeded	Editorials.Sufficiency.N3_no_nuclear_needed	conclusion	The demand can be met with no nuclear power.	La domanda può essere coperta senza nucleare.
+demand	Editorials.Demand.N4_nuclear_needed	demand	Energy demand in 2035 is 391 TWh per year.	La domanda di energia nel 2035 è di 391 TWh all'anno.
+solarShort	Editorials.Demand.N4_nuclear_needed	solarShort	Solar power alone does not cover the demand.	Il solare da solo non copre la domanda.
+solarInMix	Editorials.Demand.N4_nuclear_needed	solarInMix	Solar power is part of the non-nuclear mix.	Il solare fa parte del mix non nucleare.
+mixShort	Editorials.Demand.N4_nuclear_needed	mixShort	The whole non-nuclear mix does not cover the demand.	L'intero mix non nucleare non copre la domanda.
+nuclearNeeded	Editorials.Demand.N4_nuclear_needed	conclusion	The demand cannot be met without nuclear power.	La domanda non può essere coperta senza nucleare.
+volume	Editorials.Disagreement.N5_sufficiency_inconsistent	volume	=	=
+mixShort	Editorials.Disagreement.N5_sufficiency_inconsistent	mixShort	=	=
+sameDemand	Editorials.Disagreement.N5_sufficiency_inconsistent	sameDemand	Both pieces speak of the same year and the same demand.	I due articoli parlano dello stesso anno e della stessa domanda.
+sameSupply	Editorials.Disagreement.N5_sufficiency_inconsistent	sameSupply	Both pieces speak of the same non-nuclear supply.	I due articoli parlano della stessa offerta non nucleare.
+clashSupply	Editorials.Disagreement.N5_sufficiency_inconsistent	conclusion	whether the non-nuclear mix covers the demand	se il mix non nucleare copre la domanda
+horizonA	Editorials.Disagreement.N5_horizon_inconsistent	hA	=	=
+horizonS	Editorials.Disagreement.N5_horizon_inconsistent	hS	=	=
+sameHorizon	Editorials.Disagreement.N5_horizon_inconsistent	sameHorizon	The two acceptable waits are one and the same.	Le due attese accettabili sono una sola.
+clashWait	Editorials.Disagreement.N5_horizon_inconsistent	conclusion	how long a wait is acceptable	quanto può durare un'attesa accettabile
+demandFixed	Editorials.Disagreement.N5_disputed_premises_decide	demand	For the comparison, energy demand in 2035 is 391 TWh per year.	Per il confronto, la domanda di energia nel 2035 è di 391 TWh all'anno.
+datesFixed	Editorials.Disagreement.N5_disputed_premises_decide	dates	For the comparison, the first reactor comes in 2034, after eight years.	Per il confronto, il primo reattore arriva nel 2034, dopo otto anni.
+disputedDecide	Editorials.Disagreement.N5_disputed_premises_decide	conclusion	Each piece's disputed premises give its own conclusions on supply and delay.	Le premesse contese di ciascun articolo danno le sue conclusioni su offerta e ritardo.
