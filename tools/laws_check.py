@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Checks the legal-systems page of the abortion topic (abortion/LAWS.md and its Italian twin).
+"""Checks the pages of legal systems: the `laws` column of topics.tsv, and the Italian twin of each.
 
 Usage: python3 tools/laws_check.py [ROOT]     (all checks below)
        python3 tools/laws_check.py verification [PAGE ...] [--only SYSTEM,SYSTEM]
                                                (the verification check only, on the named pages)
-Exit 0 = no problem, 1 = problems printed (one line each).
+Exit 0 = no problem, 1 = problems printed (one line each). With no page declared it says so and exits 0.
 
 Standard library only. Checks, on both language editions:
 - verification: a row that carries a verdict has a P-only verification cell: it starts with
@@ -25,8 +25,10 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = {"en": "abortion/LAWS.md", "it": "abortion/LAWS.it.md"}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import topics as config  # noqa: E402
+
+NO_PAGE = "no topic of topics.tsv declares a page of legal systems, nothing to do"
 HEADER_FIRST = {"en": "System", "it": "Ordinamento"}
 HEADERS = tuple("| %s |" % h for h in HEADER_FIRST.values())
 # A verification level written as a standalone token: "P", "S", "P/S", "partial", "parziale".
@@ -368,9 +370,19 @@ def check_terms(en_rows, it_rows):
     return problems
 
 
+def declared_pages(root):
+    """[{"en": page, "it": its twin}], one per topic with a `laws` page in topics.tsv."""
+    return [{"en": r["laws"], "it": re.sub(r"\.md$", ".it.md", r["laws"])}
+            for r in config.load(root) if r["laws"] != "-"]
+
+
 def check(root):
+    return [p for pages in declared_pages(root) for p in check_pair(root, pages)]
+
+
+def check_pair(root, pages):
     problems, rows = [], {}
-    for lang, rel in PAGES.items():
+    for lang, rel in pages.items():
         with open(os.path.join(root, rel), encoding="utf-8") as fh:
             text = fh.read()
         p, rows[lang] = check_page(text, lang, rel)
@@ -388,11 +400,15 @@ def main_verification(args):
         i = args.index("--only")
         only = set(s.strip() for s in args[i + 1].split(",") if s.strip())
         del args[i:i + 2]
-    pages = args or [os.path.join(ROOT, p) for p in PAGES.values()]
+    root = config.find_root()
+    pages = args or [os.path.join(root, p) for pair in declared_pages(root) for p in pair.values()]
+    if not pages:
+        print("laws verification: " + NO_PAGE)
+        return 0
     problems = []
     for page in pages:
         with open(page, encoding="utf-8") as fh:
-            problems += verification_problems(fh.read(), os.path.relpath(page, ROOT), only)
+            problems += verification_problems(fh.read(), os.path.relpath(page, root), only)
     for p in problems:
         print("LAWS FAIL: " + p)
     print("laws verification: %d problem(s)" % len(problems))
@@ -400,9 +416,20 @@ def main_verification(args):
 
 
 def main(argv):
+    try:
+        return run(argv)
+    except config.ConfigError as e:
+        print(f"laws: {e}")
+        return 1
+
+
+def run(argv):
     if len(argv) > 1 and argv[1] == "verification":
         return main_verification(list(argv[2:]))
-    root = argv[1] if len(argv) > 1 else ROOT
+    root = argv[1] if len(argv) > 1 else config.find_root()
+    if not declared_pages(root):
+        print("laws: " + NO_PAGE)
+        return 0
     problems = check(root)
     for p in problems:
         print(p)

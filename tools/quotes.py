@@ -8,7 +8,8 @@ Standard library only.
 Commands:
 
     python3 tools/quotes.py [ROOT]
-        Offline (run by verify.sh). Every text between double quotation marks on a page of a covered
+        Offline (run by verify.sh). A topic is covered when its `quotes` is `yes` in topics.tsv; with none
+        covered the tool says so and exits 0. Every text between double quotation marks on a page of a covered
         topic (README.md, README.it.md, the comments of the snippets) must have a line in
         tools/quotes.tsv, found by the hash of its words and punctuation. Problems, one line each with
         file:line, exit 1:
@@ -75,10 +76,11 @@ import time
 import unicodedata
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import topics as config  # noqa: E402
+
 LEDGER = "tools/quotes.tsv"
 HEADER = ["page", "source", "hash", "result", "before", "goes_on", "date", "reason"]
-COVERED = ["is-ought", "personal-identity", "knowledge", "calculation"]
 NOT_TOPICS = {"tools", "docs", "assets"}
 FOUND = {"whole", "starts late", "ends early", "elided"}
 UNCHECKED = {"not found", "not fetched", "unreadable"}
@@ -337,15 +339,20 @@ def tally(rows):
     return count
 
 
+def covered_topics(root, covered=None):
+    """The topics given, else those that topics.tsv puts under this check."""
+    return config.covered("quotes", root) if covered is None else covered
+
+
 def totals(root, covered=None):
     """The tally of all the covered topics: the counts of the README."""
     ledger = read_ledger(root)[0]
-    return tally(r for t in (COVERED if covered is None else covered) for rel in topic_pages(root, t) for r in ledger.get(rel, []))
+    return tally(r for t in covered_topics(root, covered) for rel in topic_pages(root, t) for r in ledger.get(rel, []))
 
 
 def check(root, covered=None):
     """(problems, report lines)."""
-    covered = COVERED if covered is None else covered
+    covered = covered_topics(root, covered)
     ledger, problems = read_ledger(root)
     report, seen = [], set()
     for topic in covered:
@@ -746,21 +753,29 @@ def save(root, ledger):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="quotations of the pages against their sources")
-    parser.add_argument("root", nargs="?", default=ROOT)
+    parser.add_argument("root", nargs="?", help="the repository; by default the one tools/topics.py finds")
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--cache", help="folder for the downloads, outside the repository")
     parser.add_argument("--only", help="topics, separated by commas")
     parser.add_argument("--write", action="store_true", help="add a ledger line for what was found")
     args = parser.parse_args(argv)
+    if args.fetch and not args.cache:
+        parser.error("--fetch needs --cache DIR")
+    root = args.root or config.find_root()
+    try:
+        topics = args.only.split(",") if args.fetch and args.only else covered_topics(root)
+    except config.ConfigError as e:
+        print(f"quotes: {e}")
+        return 1
+    if not topics:
+        print("quotes: no topic of topics.tsv is under this check, nothing to do")
+        return 0
     if not args.fetch:
-        problems, report = check(args.root)
+        problems, report = check(root, topics)
         print("\n".join(problems + report))
         print(f"quotes: {len(problems)} problem(s)")
         return 1 if problems else 0
-    if not args.cache:
-        parser.error("--fetch needs --cache DIR")
-    topics = args.only.split(",") if args.only else COVERED
-    report, problems = fetch(args.root, topics, Fetcher(args.cache).source, args.write)
+    report, problems = fetch(root, topics, Fetcher(args.cache).source, args.write)
     print("\n".join(report + ["", "TO SETTLE:"] + problems))
     print(f"quotes: {len(problems)} to settle")
     return 1 if problems else 0

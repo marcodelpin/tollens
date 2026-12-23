@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Tests for tools/laws_check.py (standard library only): python3 -m unittest tools/test_laws_check.py -v"""
+import contextlib
+import io
 import os
-import re
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import laws_check  # noqa: E402
+import topics  # noqa: E402
+
+PAGES = {"en": "statutes/LAWS.md", "it": "statutes/LAWS.it.md"}
 
 CAL_EN = ('| California | Penal Code 187(a): the offence of *murder*, "the unlawful killing of a human '
           'being, or a fetus, with malice aforethought" | rule | CS1, C3 | CS1 | P (PEN 187) |')
@@ -42,6 +46,13 @@ def ledger(rows):
     return out
 
 
+def configuration(*laws):
+    """A topics.tsv with one topic per entry; the entry is its `laws` column."""
+    rows = [["t%d" % n, "Lib/T%d" % n, "p.md", "p.it.md", "-", "items", "standard", cell, "no", "section", "no", "no"]
+            for n, cell in enumerate(laws)]
+    return "\n".join("\t".join(r) for r in [topics.FIELDS, *rows]) + "\n"
+
+
 def page(lang, rows, summary):
     head = ("| System | Principle | Rule | Verdict | Theorem | Verif. |" if lang == "en" else
             "| Ordinamento | Principio | Regola | Verdetto | Teorema | Verif. |")
@@ -55,9 +66,10 @@ IT_ROWS = [CAL_IT, ES_IT, HU_IT, JP_IT]
 class Base(unittest.TestCase):
     def run_pages(self, en_rows=None, it_rows=None, en_summary=EN_SUMMARY, it_summary=IT_SUMMARY):
         with tempfile.TemporaryDirectory() as root:
-            os.makedirs(os.path.join(root, "abortion"))
-            for rel, text in ((laws_check.PAGES["en"], page("en", en_rows or EN_ROWS, en_summary)),
-                              (laws_check.PAGES["it"], page("it", it_rows or IT_ROWS, it_summary))):
+            os.makedirs(os.path.join(root, "statutes"))
+            for rel, text in (("topics.tsv", configuration("-", PAGES["en"])),
+                              (PAGES["en"], page("en", en_rows or EN_ROWS, en_summary)),
+                              (PAGES["it"], page("it", it_rows or IT_ROWS, it_summary))):
                 with open(os.path.join(root, rel), "w", encoding="utf-8") as fh:
                     fh.write(text)
             return laws_check.check(root)
@@ -66,6 +78,37 @@ class Base(unittest.TestCase):
 class Clean(Base):
     def test_clean_pages_pass(self):
         self.assertEqual(self.run_pages(), [])
+
+
+class Configured(unittest.TestCase):
+    """The pages are those of the `laws` column of topics.tsv."""
+
+    def run_tool(self, *laws, verification=False):
+        with tempfile.TemporaryDirectory() as root:
+            if laws:
+                with open(os.path.join(root, "topics.tsv"), "w", encoding="utf-8") as fh:
+                    fh.write(configuration(*laws))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), unittest.mock.patch.dict(os.environ, {"TOLLENS_ROOT": root}):
+                code = laws_check.main(["laws_check.py"] + (["verification"] if verification else []))
+            return code, out.getvalue()
+
+    def test_no_page_declared_says_so_and_passes(self):
+        said = "no topic of topics.tsv declares a page of legal systems, nothing to do\n"
+        self.assertEqual(self.run_tool("-"), (0, "laws: " + said))
+        self.assertEqual(self.run_tool("-", verification=True), (0, "laws verification: " + said))
+
+    def test_every_declared_page_is_read(self):
+        with tempfile.TemporaryDirectory() as root:
+            with open(os.path.join(root, "topics.tsv"), "w", encoding="utf-8") as fh:
+                fh.write(configuration("a/LAWS.md", "-", "b/LAWS.md"))
+            self.assertEqual(laws_check.declared_pages(root), [{"en": "a/LAWS.md", "it": "a/LAWS.it.md"},
+                                                               {"en": "b/LAWS.md", "it": "b/LAWS.it.md"}])
+
+    def test_no_configuration_fails(self):
+        code, out = self.run_tool()
+        self.assertEqual(code, 1)
+        self.assertIn("topics.tsv", out)
 
 
 class Verification(Base):
@@ -149,27 +192,11 @@ class InternalReferences(Base):
         self.assertTrue(any("'mandato di L3'" in p for p in probs), probs)
 
 
-class LivePages(unittest.TestCase):
-    def test_owned_rows_and_references_are_clean(self):
-        probs = laws_check.check(os.path.dirname(HERE))
-        owned = ("Hungary", "Ungheria", "California", "Japan", "Giappone", "brief", "mandato di",
-                 "census", "summary", "twins", "terms")
-        self.assertEqual([p for p in probs if any(o in p for o in owned)], [], probs)
-
-    def test_whole_check_is_clean(self):
-        self.assertEqual(laws_check.check(ROOT), [])
-
-
 VHEAD = "| System | Proclaimed principle | Rule on abortion | Verdict | Theorem | Verif. |\n|---|---|---|---|---|---|\n"
 
 
 def vpage(*rows):
     return "intro\n\n" + VHEAD + "".join(r + "\n" for r in rows) + "\nafter\n"
-
-
-def read(rel):
-    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
-        return f.read()
 
 
 class VerificationCell(unittest.TestCase):
@@ -217,33 +244,6 @@ class VerificationCell(unittest.TestCase):
         self.assertEqual(len(self.check(text, only={"X"})), 1)
 
 
-class PublishedRows(unittest.TestCase):
-    """The rows the verification check was written for, on the published pages (EN and IT)."""
-
-    def test_spain_israel_india_rows_are_p_only(self):
-        only = {"Spain", "Spagna", "Israel", "Israele", "India"}
-        for rel in laws_check.PAGES.values():
-            rows = laws_check.system_rows(read(rel))
-            names = set(c[0] for _, c in rows if c)
-            self.assertTrue({"India"} <= names, rel)
-            self.assertEqual(laws_check.verification_problems(read(rel), rel, only), [], rel)
-
-    def test_india_cs1_does_not_rest_on_bns_92(self):
-        # BNS s.92 needs culpable-homicide circumstances and a quick unborn child: it differs from a
-        # medical termination in more than consent, so it cannot be the CS1 comparison.
-        for rel in laws_check.PAGES.values():
-            rows = dict((c[0], c) for _, c in laws_check.system_rows(read(rel)) if c)
-            verdict = rows["India"][3]
-            self.assertNotRegex(verdict, r"CS1 \(BNS 92\b", rel)
-            self.assertRegex(verdict, r"CS1 \(BNS 89 ", rel)
-
-    def test_cs1_theorem_name_has_no_status_claim(self):
-        # The schema has no victim-status predicate, so its name must not claim a status inference.
-        lean = read("Proofs/Abortion/Laws.lean")
-        self.assertIsNone(re.search(r"\bCS1_status_depends_on_consent\b", lean))
-        self.assertRegex(lean, r"theorem CS1_classification_differs_with_consent\b")
-
-
 class Provisions(unittest.TestCase):
     """The provisions and numbers of a row, compared across the two languages."""
 
@@ -266,74 +266,6 @@ class Provisions(unittest.TestCase):
         self.assertEqual(laws_check.provisions("week 12"), laws_check.provisions("12a settimana"))
         self.assertEqual(laws_check.provisions("week 12"),
                          laws_check.provisions("12\u00aa settimana"))
-
-
-class RowBinding(unittest.TestCase):
-    """Mutations of the published pages that keep the verdict labels, the theorem cell and the
-    verification level, and so must be caught by binding names, provisions and evidence per row."""
-
-    def check_mutated(self, en=lambda t: t, it=lambda t: t):
-        import tempfile
-        with tempfile.TemporaryDirectory() as d:
-            os.makedirs(os.path.join(d, "abortion"))
-            for (lang, rel), mutate in zip(laws_check.PAGES.items(), (en, it)):
-                text = read(rel)
-                new = mutate(text)
-                with open(os.path.join(d, rel), "w", encoding="utf-8") as f:
-                    f.write(new)
-            return laws_check.check(d)
-
-    @staticmethod
-    def swap_rows(text, a, b):
-        lines = text.split("\n")
-        ia = next(k for k, l in enumerate(lines) if l.startswith("| %s |" % a))
-        ib = next(k for k, l in enumerate(lines) if l.startswith("| %s |" % b))
-        la, lb = lines[ia], lines[ib]
-        lines[ia] = "| %s |" % b + la[len("| %s |" % a):]
-        lines[ib] = "| %s |" % a + lb[len("| %s |" % b):]
-        return "\n".join(lines)
-
-    def test_live_pages_pass(self):
-        self.assertEqual(self.check_mutated(), [])
-
-    def test_swapped_italian_country_names_fail(self):
-        probs = self.check_mutated(it=lambda t: self.swap_rows(t, "Israele", "Nuova Zelanda"))
-        self.assertTrue(any("Israel" in p for p in probs), probs)
-
-    def test_reversed_japan_exception_fails(self):
-        old = "the woman's consent alone suffices where the spouse is unknown or cannot express a decision"
-        new = "the spouse's consent is required even where the spouse is unknown or cannot express a decision"
-        self.assertIn(old, read(laws_check.PAGES["en"]))
-        probs = self.check_mutated(en=lambda t: t.replace(old, new))
-        self.assertTrue(any("Japan" in p for p in probs), probs)
-
-    def test_changed_italian_provision_fails(self):
-        probs = self.check_mutated(it=lambda t: t.replace("Legge penale s.313:", "Legge penale s.312:", 1))
-        self.assertTrue(any("Israel" in p for p in probs), probs)
-
-    def test_changed_end_of_an_italian_range_fails(self):
-        # South Africa's gestational range: both ends are numbers of the row, so 13-20 becoming
-        # 13-29 in Italian alone fails
-        def edit(t):
-            lines = t.split("\n")
-            k = next(k for k, l in enumerate(lines) if l.startswith("| Sudafrica |"))
-            self.assertIn("settimane 13-20", lines[k])
-            lines[k] = lines[k].replace("settimane 13-20", "settimane 13-29", 1)
-            return "\n".join(lines)
-        probs = self.check_mutated(it=edit)
-        self.assertTrue(any("South Africa" in p and "29" in p for p in probs), probs)
-
-    def test_changed_letter_of_an_italian_provision_fails(self):
-        # Malta's art. 243B written 243A in Italian alone: the letter is part of the provision
-        probs = self.check_mutated(it=lambda t: t.replace("art. 243B (2023)", "art. 243A (2023)", 1))
-        self.assertTrue(any("Malta" in p and "243" in p for p in probs), probs)
-
-    def test_removed_ledger_entry_of_a_p_row_fails(self):
-        def drop(t):
-            return "\n".join(l for l in t.split("\n")
-                             if not (l.startswith("| 2026-12-09 | Hungary |") or l.startswith("| 2026-12-09 | Ungheria |")))
-        probs = self.check_mutated(en=drop, it=drop)
-        self.assertTrue(any("Hungary" in p for p in probs), probs)
 
 
 if __name__ == "__main__":

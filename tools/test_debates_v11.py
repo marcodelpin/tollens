@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""Regression tests for the content of the five topics added in 1.1, corrected after the second
-review round (standard library only): python3 -m unittest tools/test_content_v11.py -v
+"""Regression tests for the content of the topics added in 1.1, corrected after the second review round.
 
-Each test reads the published files and fails on the wording that was corrected: a row that said
-more than its theorem proves, or left out a premise the proof uses. The Italian strings are
-verbatim quotations of the published Italian pages."""
+Each test fails on the wording that was corrected: a row that said more than its theorem proves, or left out a
+premise the proof uses. The Italian strings are verbatim quotations of the published Italian pages.
+
+They read the live pages, so they stay in the repository that holds the pages. To run them:
+python3 -m unittest tools/test_debates_v11.py -v
+The checkers are beside this file, or in the engine that Lake checked out. Standard library only."""
 import os
 import re
+import sys
 import unittest
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(ROOT, "tools"), os.path.join(ROOT, ".lake", "packages", "tollens", "tools")]
+import topics  # noqa: E402
 
 def read(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
         return f.read()
+
+
+def library(topic):
+    """The library folder of a topic, from topics.tsv."""
+    return next(r["lean"] for r in topics.load(ROOT) if r["topic"] == topic)
 
 
 def row(rel, aid):
@@ -98,7 +106,7 @@ class A0140NecessaryHalf(Case):
                  ["premessa RICOSTRUITA"])
 
     def test_lean_tag(self):
-        lean = read("Proofs/AnimalEthics/MarginalCases.lean")
+        lean = read(library("animal-ethics") + "/MarginalCases.lean")
         start = lean.index("namespace AnimalEthics.Potentiality")
         end = lean.index("end AnimalEthics.Potentiality")
         self.assertNotIn("RECONSTRUCTED", lean[start:end])
@@ -194,7 +202,7 @@ class A0146A0147Inputs(Case):
         self.has(head, ["`mixShort` (RECONSTRUCTED"], ["(asserted"])
 
     def test_mixshort_tag(self):
-        for rel in ("Proofs/Editorials/Nuclear.lean", "editorials/snippets/A0146.lean"):
+        for rel in (library("editorials") + "/Nuclear.lean", "editorials/snippets/A0146.lean"):
             self.has(read(rel), ["[Sola's premise] RECONSTRUCTED as a bound on annual totals"],
                      ["[Sola's premise] the whole non-nuclear mix"])
 

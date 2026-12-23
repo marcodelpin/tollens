@@ -11,6 +11,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sources  # noqa: E402
+import topics  # noqa: E402
 
 IDS = """id\tkind\tthemes\tpath\ttitle\talias\tdepth\treview\tstatus_note
 A0001\targument\tferry\tferry/snippets/A0001.lean\tThe toll\t\t1\tlean\t
@@ -259,6 +260,39 @@ class Documents(Base):
     def test_source_without_record(self):
         self.write("ids.tsv", IDS + "F0004\tsource\tferry\tferry/README.md\tNeri 1904\t\t\t\t\n")
         self.fails("F0004", "NO RECORD")
+
+
+class Configured(Base):
+    """The covered topics are those of topics.tsv."""
+
+    def run_configured(self, covered, *args):
+        row = ["ferry", "Lib/Ferry", "ferry/README.md", "ferry/README.it.md", "-", "items", "standard", "-",
+               "no", "section", "no", covered]
+        self.write("topics.tsv", "\t".join(topics.FIELDS) + "\n" + "\t".join(row) + "\n")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = sources.main([*args, self.root])
+        return code, out.getvalue()
+
+    def test_a_declared_topic_is_checked(self):
+        self.assertEqual(self.run_configured("yes")[0], 0)
+        self.change("tools/premises.tsv", "\tbare\t", "\tbear\t")
+        code, out = self.run_configured("yes")
+        self.assertEqual(code, 1, out)
+        self.assertIn("NO PREMISE", out)
+
+    def test_no_covered_topic_says_so_and_passes(self):
+        before = self.read("tools/premises.tsv")
+        for args in ((), ("--write",), ("without",)):
+            self.assertEqual(self.run_configured("no", *args),
+                             (0, "sources: no topic of topics.tsv is under this check, nothing to do\n"))
+        self.assertEqual(self.read("tools/premises.tsv"), before)
+
+    def test_no_configuration_fails(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(sources.main([self.root]), 1)
+        self.assertIn("topics.tsv", out.getvalue())
 
 
 class Repository(unittest.TestCase):

@@ -38,33 +38,25 @@ WITHDRAWN = [
 ]
 
 
-def published_files():
-    for d, dirs, files in os.walk(ROOT):
+def published_files(root=ROOT):
+    for d, dirs, files in os.walk(root):
         dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
         for f in sorted(files):
             if f.endswith((".md", ".lean")):
                 yield os.path.join(d, f)
 
 
-def hits(phrases):
+def hits(phrases, root=ROOT):
     out = []
     pats = [(p, re.compile(re.escape(p).replace(r"\ ", r"\s+"), re.I)) for p in phrases]
-    for path in published_files():
+    for path in published_files(root):
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
         for phrase, pat in pats:
             for m in pat.finditer(text):
                 ln = text.count("\n", 0, m.start()) + 1
-                out.append(f"{os.path.relpath(path, ROOT)}:{ln}: {phrase}")
+                out.append(f"{os.path.relpath(path, root)}:{ln}: {phrase}")
     return out
-
-
-def row(page, aid):
-    with open(os.path.join(ROOT, page), encoding="utf-8") as fh:
-        for line in fh:
-            if line.startswith(f"| {aid} "):
-                return [c.strip() for c in line.strip().strip("|").split("|")]
-    return None
 
 
 class Voice(unittest.TestCase):
@@ -77,29 +69,6 @@ class Voice(unittest.TestCase):
     def test_matcher_finds_a_wrapped_phrase(self):
         pat = re.compile(re.escape("the argument to use").replace(r"\ ", r"\s+"), re.I)
         self.assertIsNotNone(pat.search("Against it the argument\n    to use is F2"))
-
-
-class A0027Scope(unittest.TestCase):
-    """A0027 checks TR1 and DR7 only: its title says so and no verdict covers Little's thesis."""
-
-    def test_title_names_what_is_checked(self):
-        with open(os.path.join(ROOT, "ids.tsv"), encoding="utf-8") as fh:
-            title = next(line.split("\t")[4] for line in fh if line.startswith("A0027\t"))
-        self.assertIn("TR1", title)
-        self.assertIn("DR7", title)
-        self.assertIn("not formalized", title)
-
-    def test_rows_state_the_conditions(self):
-        en, it = row("abortion/POSITIONS.md", "A0027"), row("abortion/POSITIONS.it.md", "A0027")
-        self.assertIsNotNone(en)
-        self.assertIsNotNone(it)
-        self.assertIn("not formalized", en[1])
-        self.assertIn("non \u00e8 formalizzato", it[1])
-        for cell in (en[2], it[2]):
-            self.assertIn("VALID", cell)
-            self.assertIn("INCONSISTENT", cell)
-            self.assertIn("(TR1)", cell)
-            self.assertIn("(DR7)", cell)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import quotes  # noqa: E402
+import topics  # noqa: E402
 
 LETTER = "https://example.org/letter.html"
 SCAN = "https://example.org/scan.pdf"
@@ -246,9 +247,10 @@ class Readme(unittest.TestCase):
     """The counts in the README are those the tool prints."""
 
     def test_counts(self):
-        count = quotes.totals(quotes.ROOT)
-        number = {4: ("four", "quattro")}[len(quotes.COVERED)]
-        printed = "\n".join(quotes.check(quotes.ROOT)[1])
+        root = topics.find_root()
+        count = quotes.totals(root)
+        number = {4: ("four", "quattro")}[len(topics.covered("quotes", root))]
+        printed = "\n".join(quotes.check(root)[1])
         self.assertIn(f"{count['found']} of {count['lines']} quoted texts found in a source", printed)
         for name, wants in (("README.md", (
                 f"on {number[0]} topics the words of {count['found']} quotations were found in their sources; see Limits",
@@ -260,9 +262,41 @@ class Readme(unittest.TestCase):
                 f"contiene {count['lines']} testi tra virgolette: {count['found']} sono stati trovati in una fonte, "
                 f"{count['translation']} sono traduzioni fatte da questo repository, {count['not found']} non sono stati trovati dalla "
                 f"macchina, {count['unreadable']} ha una fonte che la macchina non sa leggere e {count['not a quotation']} non sono citazioni"))):
-            text = " ".join(quotes.read(quotes.ROOT, name).replace("\n> ", "\n").split())
+            text = " ".join(quotes.read(root, name).replace("\n> ", "\n").split())
             for want in wants:
                 self.assertIn(want, text, name)
+
+
+class Configured(Base):
+    """The covered topics are those of topics.tsv."""
+
+    def run_tool(self, quoted, *args):
+        row = ["topic", "Lib/Topic", "topic/README.md", "topic/README.it.md", "-", "items", "standard", "-",
+               "no", "section", quoted, "no"]
+        self.write("topics.tsv", "\t".join(topics.FIELDS) + "\n" + "\t".join(row) + "\n")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = quotes.main([*args, self.root])
+        return code, out.getvalue()
+
+    def test_a_declared_topic_is_checked(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger()
+        code, out = self.run_tool("yes")
+        self.assertEqual(code, 1, out)
+        self.assertIn("NOT IN LEDGER topic/README.md:3", out)
+
+    def test_no_covered_topic_says_so_and_passes(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        for args in ((), ("--fetch", "--cache", os.path.join(self.root, "cache"))):
+            code, out = self.run_tool("no", *args)
+            self.assertEqual((code, out), (0, "quotes: no topic of topics.tsv is under this check, nothing to do\n"))
+
+    def test_no_configuration_fails(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(quotes.main([self.root]), 1)
+        self.assertIn("topics.tsv", out.getvalue())
 
 
 class Extraction(unittest.TestCase):
