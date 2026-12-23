@@ -101,8 +101,8 @@ class Pages(Base):
             self.assertEqual(re.findall(r"^    (\w+)\[.*:::disputed$", d, re.M),
                              ["stands", "fear", "noStand", "volume", "mixShort", "horizonA", "horizonS"])
         d = self.diagrams()
-        self.assertIn('rejected & noVote & stands -->|"A0143, with 2 more premises"| lawAgainst', d)
-        self.assertIn('mixShort -->|"A0146, with 3 more premises"| nuclearNeeded', d)
+        self.assertIn('rejected & noVote & stands -->|"A0143, 2 premises not drawn"| lawAgainst', d)
+        self.assertIn('mixShort -->|"A0146, 3 premises not drawn"| nuclearNeeded', d)
 
     def test_sides_have_no_colour(self):
         d = self.diagrams()
@@ -231,6 +231,25 @@ class Planted(Base):
         self.change(MAP, "horizonS\tEditorials.Disagreement.N5_horizon_inconsistent\thS",
                     "stands\tEditorials.Disagreement.N5_horizon_inconsistent\thS")
         self.fails("TWO SIDES in one node, stands: F0176 and F0177")
+
+    def join(self, theorem, part, node):
+        """write the row of another node as one more row of `node`"""
+        lines = self.read(MAP).splitlines()
+        i = next(i for i, l in enumerate(lines) if l.split("\t")[1:3] == [theorem, part])
+        lines[i] = "\t".join([node, theorem, part, "=", "="])
+        self.write(MAP, "\n".join(lines) + "\n")
+
+    def test_facts_of_two_texts_in_one_node(self):
+        first = next(l.split("\t")[0] for l in self.read(MAP).splitlines()
+                     if l.split("\t")[1:3] == ["Editorials.Delay.N2_delay_too_long", "dates"])
+        self.join("Editorials.Delay.N2_delay_acceptable", "dates", first)
+        self.fails(f"TWO SOURCES in one node, {first}: F0176 and F0177")
+
+    def test_conclusions_of_two_sides_in_one_node(self):
+        first = next(l.split("\t")[0] for l in self.read(MAP).splitlines()
+                     if l.split("\t")[1:3] == ["Editorials.Delay.N2_delay_too_long", "conclusion"])
+        self.join("Editorials.Delay.N2_delay_acceptable", "conclusion", first)
+        self.fails(f"TWO SIDES in one node, {first}: F0176 and F0177")
 
     def test_added_premise_is_a_side_of_its_own(self):
         self.change(MAP, "sameHorizon\tEditorials.Disagreement.N5_horizon_inconsistent\tsameHorizon\tThe two acceptable waits are one "

@@ -46,6 +46,7 @@ the tools, because the names of the topics were written inside them.
   tollens-debates with the changed engine, so a change that breaks it is seen here first.
 - A third collection must choose its own block of ids: nothing prevents a clash with a repository that
   the register does not name.
+- A change in the text of the generated pages makes this job fail until tollens-debates writes them again.
 
 ## Consequences
 

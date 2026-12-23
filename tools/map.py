@@ -69,7 +69,7 @@ TEXT = {
         "part": "## Where the sides part", "point": "Point {0}", "texts": "The texts: ",
         "no_clash": "Lean checked no clash among the premises of this debate, so the map draws none. That none was found is not a proof\n"
                     "that the texts agree.",
-        "from": "From the premises of {0}:", "conclusion": "Conclusion:", "more": ["{0}", "{0}, with 1 more premise", "{0}, with {1} more premises"],
+        "from": "From the premises of {0}:", "conclusion": "Conclusion:", "more": ["{0}", "{0}, 1 premise not drawn", "{0}, {1} premises not drawn"],
         "without": "{0}, follows without it (IDLE)",
         "proved": "{0}: Lean proved, in `{1}` ({2}), that the {3} statements joined to the six-sided box cannot all hold.",
         "legend": "How to read it:\n\n"
@@ -100,7 +100,7 @@ TEXT = {
         "several": "two or more among {0}", "several_no_model": "nobody asked about them together",
         "inside": "{0} condition(s) stand inside the conclusion, without a name: part of what it says, so not a switch.",
         "states": "Of the {0} ways to assume or set aside these premises, {1} are answered and {2} are NOT STUDIED.",
-        "links": "[Open the proof in the browser]({0}) - [open its negative control]({1}): the same statement without a premise, which must fail.",
+        "links": "[Open the proof in the browser]({0}) - [open its negative control]({1}): the same statement with a premise removed or weakened, which must fail.",
         "browser": "The browser editor runs the current stable Lean, not always the version of this repository. The reference check is\n"
                    "`verify.sh`.",
         "follows": "Conclusion: {0} Lean's word for the step is {1}: it follows from the premises of the card. That does not say that it holds.",
@@ -116,7 +116,7 @@ TEXT = {
         FOLLOWS: "FOLLOWS", OPEN: "LEFT OPEN", CLASH: "CANNOT ALL HOLD", TOGETHER: "CAN HOLD TOGETHER", NOT_STUDIED: "NOT STUDIED",
         "open_means": "LEFT OPEN means that, with what is still assumed, the conclusion can hold or fail.",
         ADDED: "ADDED BY US TO COMPARE", "in part": "in part RECONSTRUCTED",
-        sources.RECONSTRUCTED: "RECONSTRUCTED", sources.FACT: "FACT", sources.BARE_FACT: "FACT, no source given",
+        sources.RECONSTRUCTED: "RECONSTRUCTED", sources.FACT: "STATED AS A FACT, not checked", sources.BARE_FACT: "STATED AS A FACT, no source given, not checked",
         sources.ATTRIBUTED: "ATTRIBUTED TO ANOTHER SOURCE", sources.STATED: "STATED IN THE TEXT", sources.DEFINITION: "DEFINITION",
         sources.NOT_STATED: "SOURCE NOT STATED",
     },
@@ -131,7 +131,7 @@ TEXT = {
         "part": "## Dove le parti si separano", "point": "Punto {0}", "texts": "I testi: ",
         "no_clash": "Lean non ha verificato alcuno scontro fra le premesse di questo dibattito, quindi la mappa non ne disegna. Non averne\n"
                     "trovati non dimostra che i testi siano d'accordo.",
-        "from": "Dalle premesse di {0}:", "conclusion": "Conclusione:", "more": ["{0}", "{0}, con un'altra premessa", "{0}, con altre {1} premesse"],
+        "from": "Dalle premesse di {0}:", "conclusion": "Conclusione:", "more": ["{0}", "{0}, 1 premessa non disegnata", "{0}, {1} premesse non disegnate"],
         "without": "{0}, segue anche senza (IDLE)",
         "proved": "{0}: Lean ha dimostrato, in `{1}` ({2}), che le {3} affermazioni unite al riquadro a sei lati non possono valere tutte.",
         "legend": "Come si legge:\n\n"
@@ -165,7 +165,7 @@ TEXT = {
         "several": "due o pi\u00f9 fra {0}", "several_no_model": "nessuno ha posto la domanda per tutte insieme",
         "inside": "Condizioni che stanno dentro la conclusione, senza nome: {0}. Sono parte di ci\u00f2 che dice, quindi non si possono mettere da parte.",
         "states": "Dei {0} modi di ammettere o mettere da parte queste premesse, {1} hanno una risposta e {2} sono NON STUDIATI.",
-        "links": "[Apri la dimostrazione nel browser]({0}) - [apri il suo controllo negativo]({1}): lo stesso enunciato senza una premessa, che deve fallire.",
+        "links": "[Apri la dimostrazione nel browser]({0}) - [apri il suo controllo negativo]({1}): lo stesso enunciato con una premessa tolta o indebolita, che deve fallire.",
         "browser": "L'editor nel browser usa la versione stabile corrente di Lean, non sempre quella di questo repository. Il controllo di\n"
                    "riferimento \u00e8 `verify.sh`.",
         "follows": "Conclusione: {0} La parola di Lean per il passaggio \u00e8 {1}: segue dalle premesse della scheda. Questo non dice che valga.",
@@ -181,7 +181,7 @@ TEXT = {
         FOLLOWS: "SEGUE", OPEN: "RESTA APERTA", CLASH: "NON POSSONO VALERE TUTTE", TOGETHER: "POSSONO VALERE INSIEME", NOT_STUDIED: "NON STUDIATO",
         "open_means": "RESTA APERTA vuol dire che, con ci\u00f2 che \u00e8 ancora ammesso, la conclusione pu\u00f2 valere oppure no.",
         ADDED: "AGGIUNTA DA NOI PER CONFRONTARE", "in part": "in parte RICOSTRUITA",
-        sources.RECONSTRUCTED: "RICOSTRUITA", sources.FACT: "FATTO", sources.BARE_FACT: "FATTO, nessuna fonte indicata",
+        sources.RECONSTRUCTED: "RICOSTRUITA", sources.FACT: "DATA PER FATTO, non verificata", sources.BARE_FACT: "DATA PER FATTO, nessuna fonte indicata, non verificata",
         sources.ATTRIBUTED: "ATTRIBUITA A UN'ALTRA FONTE", sources.STATED: "AFFERMATA NEL TESTO", sources.DEFINITION: "DEFINIZIONE",
         sources.NOT_STATED: "FONTE NON DICHIARATA",
     }}
@@ -429,6 +429,14 @@ class Debate:
             node.status = list(dict.fromkeys(node.status))
             if len(node.sides) > 1:
                 self.fail(f"{self.rel}:{node.line}: TWO SIDES in one node, {node.id}: " + " and ".join(node.sides))
+            named = list(dict.fromkeys(r["sources"] for r in node.records if r["sources"]))
+            if not node.sides and len(named) > 1:
+                self.fail(f"{self.rel}:{node.line}: TWO SOURCES in one node, {node.id}: " + " and ".join(named))
+        for node in self.nodes.values():
+            held = [self.holders(t) for t, _ in node.at] if node.kind == "conclusion" else []
+            if any(h != held[0] for h in held):
+                self.fail(f"{self.rel}:{node.line}: TWO SIDES in one node, {node.id}: "
+                          + " and ".join(", ".join(h) or "no side" for h in held))
 
     def side(self, record):
         if "comparison premise" in record["comment"]:

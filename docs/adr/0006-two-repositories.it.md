@@ -49,6 +49,7 @@ proprie doveva copiare gli strumenti, perché i nomi dei temi erano scritti al l
   anche tollens-debates con il motore modificato, così una modifica che lo rompe si vede prima qui.
 - Una terza raccolta deve scegliere il proprio blocco di id: nulla impedisce uno scontro con un repository che
   il registro non nomina.
+- Una modifica al testo delle pagine generate fa fallire questo job finché tollens-debates non le riscrive.
 
 ## Conseguenze
 
