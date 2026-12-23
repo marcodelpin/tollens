@@ -16,10 +16,10 @@ siano vere non si decide qui.
 flowchart LR
   subgraph point_1["Punto 1 - Se il calcolo abbia bisogno di prezzi di mercato o di un indice delle alternative (A0162)"]
     direction LR
-    noMarketPriceNoCalc["Mises 1920, AFFERMATA NEL TESTO<br/>Senza prezzi di mercato non c'è calcolo.<br/>(noPricing)"]:::disputed
-    noMarketPrice["Lange 1938, Mises 1920, AFFERMATA NEL TESTO<br/>Un ordinamento socialista non ha prezzi di mercato per i beni capitali.<br/>(noMarketPrice)"]:::plain
-    indexGiven["Lange 1938, AFFERMATA NEL TESTO<br/>Un ordinamento socialista ha un indice delle alternative.<br/>(indexGiven)"]:::disputed
-    indexEnough["Lange 1938, RICOSTRUITA<br/>Dove l'indice è dato c'è calcolo, se sono date anche le preferenze e le risorse.<br/>(indexEnough)"]:::disputed
+    noMarketPriceNoCalc["Mises 1920, AFFERMATA NEL TESTO (F0195)<br/>Senza prezzi di mercato non c'è calcolo.<br/>(noPricing)"]:::disputed
+    noMarketPrice["Lange 1938, Mises 1920, AFFERMATA NEL TESTO (F0197, F0195)<br/>Un ordinamento socialista non ha prezzi di mercato per i beni capitali.<br/>(noMarketPrice)"]:::plain
+    indexGiven["Lange 1938, AFFERMATA NEL TESTO (F0197)<br/>Un ordinamento socialista ha un indice delle alternative.<br/>(indexGiven)"]:::disputed
+    indexEnough["Lange 1938, RICOSTRUITA (F0197)<br/>Dove l'indice è dato c'è calcolo, se sono date anche le preferenze e le risorse.<br/>(indexEnough)"]:::disputed
     orderSocialist["DEFINIZIONE<br/>L'ordinamento di cui si parla è socialista.<br/>(socialist)"]:::plain
     clashIndex{{"NON POSSONO VALERE TUTTE<br/>KC3_both_sides"}}:::clash
     noCalculationWide(["Dalle premesse di Lange 1938, Mises 1920:<br/>La conclusione di Mises, con prezzo in senso ampio: nessun ordinamento socialista può calcolare."]):::plain
@@ -48,8 +48,8 @@ disaccordo fra due parti.
 flowchart LR
   subgraph point_2["Punto 2 - La frase di Mises sul calcolo, letta senza il limite che egli le pone, e lo stato statico (A0160)"]
     direction LR
-    everyOrder["UNA LETTURA NOSTRA, RICOSTRUITA<br/>In ogni ordinamento, anche statico, senza calcolo non c'è economia. Mises esclude questa lettura.<br/>(everyOrder)"]:::plain
-    staticCase["Mises 1920, AFFERMATA NEL TESTO<br/>Un ordinamento socialista statico, razionale senza calcolare, è concepibile, benché impossibile nella realtà.<br/>(staticCase)"]:::plain
+    everyOrder["UNA LETTURA NOSTRA, RICOSTRUITA (F0195)<br/>In ogni ordinamento, anche statico, senza calcolo non c'è economia. Mises esclude questa lettura.<br/>(everyOrder)"]:::plain
+    staticCase["Mises 1920, AFFERMATA NEL TESTO (F0195)<br/>Un ordinamento socialista statico, razionale senza calcolare, è concepibile, benché impossibile nella realtà.<br/>(staticCase)"]:::plain
     clashStatic{{"NON POSSONO VALERE TUTTE<br/>KC1_static_state"}}:::clash
     everyOrder --- clashStatic
     staticCase --- clashStatic
@@ -77,8 +77,10 @@ Come si legge:
   questa pagina non elenca ancora quei nomi.
 - **Bordo sottile**: una premessa che tutte le parti di quel punto sostengono, o che non è attribuita a nessuno, o che sta
   solo in punti dove non si separano due parti.
+- **Un codice fra parentesi**, F e quattro cifre: un testo che il commento della premessa nomina. Un commento può nominare un
+  testo anche per dire che cosa non contiene.
 
-I testi: **F0195** Mises 1920, Economic Calculation in the Socialist Commonwealth (in Hayek, ed., Collectivist Economic Planning, 1935; archive.org); **F0196** Hayek 1945, The Use of Knowledge in Society, American Economic Review 35 (https://www.econlib.org/library/Essays/hykKnw.html); **F0197** Lange 1938, On the Economic Theory of Socialism (in Lippincott, ed.; archive.org); **F0198** Taylor 1929, The Guidance of Production in a Socialist State (in Lippincott, ed., 1938; archive.org); **F0199** Barone 1908, The Ministry of Production in the Collectivist State (in Hayek, ed., 1935; archive.org); **F0200** Hayek 1935, The Present State of the Debate (in Collectivist Economic Planning; archive.org).
+I testi che le premesse nominano: **F0195** Mises 1920, Economic Calculation in the Socialist Commonwealth (in Hayek, ed., Collectivist Economic Planning, 1935; archive.org); **F0196** Hayek 1945, The Use of Knowledge in Society, American Economic Review 35 (https://www.econlib.org/library/Essays/hykKnw.html); **F0197** Lange 1938, On the Economic Theory of Socialism (in Lippincott, ed.; archive.org); **F0198** Taylor 1929, The Guidance of Production in a Socialist State (in Lippincott, ed., 1938; archive.org).
 
 ## Una premessa messa da parte
 
@@ -100,9 +102,9 @@ Ogni riga mette da parte una premessa, in ogni teorema in cui compare, e lascia 
 | Dove l'indice è dato c'è calcolo, se sono date anche le preferenze e le risorse. (`indexEnough`) | nessuna conclusione la usa: ognuna **SEGUE** ancora dalle sue premesse | [punto 1](#point-1): le altre POSSONO VALERE INSIEME | `KC3_both_sides`: NEEDED: modello trovato dalla ricerca; modello scritto a mano: `KC3_one_left_out_models` |
 | In ogni ordinamento, anche statico, senza calcolo non c'è economia. Mises esclude questa lettura. (`everyOrder`) | nessuna conclusione la usa: ognuna **SEGUE** ancora dalle sue premesse | [punto 2](#point-2): le altre POSSONO VALERE INSIEME | `KC1_static_state`: NEEDED: modello trovato dalla ricerca; modello scritto a mano: `KC1_static_state_models` |
 | Un ordinamento socialista statico, razionale senza calcolare, è concepibile, benché impossibile nella realtà. (`staticCase`) | nessuna conclusione la usa: ognuna **SEGUE** ancora dalle sue premesse | [punto 2](#point-2): le altre POSSONO VALERE INSIEME | `KC1_static_state`: NEEDED: modello trovato dalla ricerca |
-| Per ogni mente c'è un fatto rilevante che non le può essere dato. (`dispersed`) | Nessuna singola mente può ricavare dai fatti l'uso migliore delle risorse. **RESTA APERTA** Nessun ufficio può arrivare a fissare i prezzi che equilibrano domanda e offerta. **RESTA APERTA** | nessuno | `KC2_no_single_mind`: NEEDED: modello trovato dalla ricerca; modello scritto a mano: `KC2_apart_from_mises_models`<br/>`KC2_no_board_with_holding`: NEEDED: modello trovato dalla ricerca |
+| Per ogni mente c'è un fatto rilevante che non le può essere dato. (`dispersed`) | Nessuna singola mente può ricavare dai fatti l'uso migliore delle risorse. **RESTA APERTA** Se per fissare i prezzi di equilibrio serve ogni fatto rilevante, nessun ufficio può arrivare a fissarli. **RESTA APERTA** | nessuno | `KC2_no_single_mind`: NEEDED: modello trovato dalla ricerca; modello scritto a mano: `KC2_apart_from_mises_models`<br/>`KC2_no_board_with_holding`: NEEDED: modello trovato dalla ricerca |
 | Una mente può ricavare la risposta dai fatti solo se le possono essere dati tutti i fatti rilevanti. (`onlyIfAll`) | Nessuna singola mente può ricavare dai fatti l'uso migliore delle risorse. **RESTA APERTA** | nessuno | `KC2_no_single_mind`: NEEDED: modello trovato dalla ricerca |
-| Chi può fissare i prezzi che pareggiano domanda e offerta può ricevere ogni fatto rilevante. Hayek non lo afferma. (`settingNeedsAll`) | Nessun ufficio può arrivare a fissare i prezzi che equilibrano domanda e offerta. **RESTA APERTA** | nessuno | `KC2_no_board_with_holding`: NEEDED: modello trovato dalla ricerca; modello scritto a mano: `KC2_board_countermodel` |
+| Chi può fissare i prezzi che pareggiano domanda e offerta può ricevere ogni fatto rilevante. Hayek non lo afferma. (`settingNeedsAll`) | Se per fissare i prezzi di equilibrio serve ogni fatto rilevante, nessun ufficio può arrivare a fissarli. **RESTA APERTA** | nessuno | `KC2_no_board_with_holding`: NEEDED: modello trovato dalla ricerca; modello scritto a mano: `KC2_board_countermodel` |
 | una alla volta:<br/>Una valutazione sopra quella giusta lascia un'eccedenza del fattore. (`tooHigh`)<br/>Il caso considerato: alla fine del periodo non c'è né eccedenza né carenza. (`neither`) | Quando non compare né eccedenza né carenza, la valutazione è quella giusta. **RESTA APERTA** | nessuno | `KC4_stop_at_the_right_value`: NEEDED: modello trovato dalla ricerca |
 | Una valutazione sotto quella giusta lascia una carenza del fattore. (`tooLow`) | Quando non compare né eccedenza né carenza, la valutazione è quella giusta. **RESTA APERTA** | nessuno | `KC4_stop_at_the_right_value`: NEEDED: modello trovato dalla ricerca; modello scritto a mano: `KC4_no_sign_countermodel` |
 | una alla volta:<br/>A ogni tentativo, una valutazione sopra quella giusta lascia un'eccedenza. (`tooHigh`)<br/>A ogni tentativo, una valutazione sotto quella giusta lascia una carenza. (`tooLow`)<br/>Dopo un'eccedenza la valutazione è abbassata, e che il passo sia di un'unità lo diciamo noi. (`lower`)<br/>Dopo una carenza la valutazione è alzata, e che il passo sia di un'unità lo diciamo noi. (`raise`) | Se la valutazione giusta resta dov'è, qualche tentativo la raggiunge. **NON STUDIATO** | nessuno | `KC4_trials_arrive`: la ricerca non ha dato risposta (OUT OF REACH) |
@@ -140,11 +142,11 @@ Conclusione: Nessun ordinamento socialista può calcolare né, dove i dati cambi
 
 ```mermaid
 flowchart LR
-  commonOwnership["Mises 1920, DEFINIZIONE<br/>In un ordinamento socialista i mezzi di produzione non sono proprietà privata.<br/>(socialism)"]:::plain
-  exchangeNeedsOwners["Mises 1920, AFFERMATA NEL TESTO<br/>I beni di produzione si scambiano solo dove i mezzi di produzione sono proprietà privata.<br/>(ownership)"]:::plain
-  noMarketNoPricing["Mises 1920, AFFERMATA NEL TESTO, in parte RICOSTRUITA<br/>Dove non c'è un libero mercato, per noi quello dei beni di produzione, non c'è un meccanismo dei prezzi.<br/>(noMarket)"]:::plain
-  noPricingNoCalc["Mises 1920, AFFERMATA NEL TESTO<br/>Senza un meccanismo dei prezzi non c'è calcolo economico.<br/>(noPricing)"]:::plain
-  noCalcNoEconomy["Mises 1920, AFFERMATA NEL TESTO<br/>Dove i dati cambiano, senza calcolo economico non c'è un'economia razionale.<br/>(noEconomy)"]:::plain
+  commonOwnership["Mises 1920, DEFINIZIONE (F0195)<br/>In un ordinamento socialista i mezzi di produzione non sono proprietà privata.<br/>(socialism)"]:::plain
+  exchangeNeedsOwners["Mises 1920, AFFERMATA NEL TESTO (F0195)<br/>I beni di produzione si scambiano solo dove i mezzi di produzione sono proprietà privata.<br/>(ownership)"]:::plain
+  noMarketNoPricing["Mises 1920, AFFERMATA NEL TESTO, in parte RICOSTRUITA (F0195)<br/>Dove non c'è un libero mercato, per noi quello dei beni di produzione, non c'è un meccanismo dei prezzi.<br/>(noMarket)"]:::plain
+  noPricingNoCalc["Mises 1920, AFFERMATA NEL TESTO (F0195)<br/>Senza un meccanismo dei prezzi non c'è calcolo economico.<br/>(noPricing)"]:::plain
+  noCalcNoEconomy["Mises 1920, AFFERMATA NEL TESTO (F0195)<br/>Dove i dati cambiano, senza calcolo economico non c'è un'economia razionale.<br/>(noEconomy)"]:::plain
   noCalculation(["Dalle premesse di Mises 1920:<br/>Nessun ordinamento socialista può calcolare né, dove i dati cambiano, avere un'economia razionale."]):::plain
   commonOwnership -->|"NEEDED"| noCalculation
   exchangeNeedsOwners -->|"NEEDED"| noCalculation
@@ -184,9 +186,9 @@ Conclusione: La conclusione di Mises, con prezzo in senso ampio: nessun ordiname
 
 ```mermaid
 flowchart LR
-  calcNeedsIndex["Lange 1938, AFFERMATA NEL TESTO<br/>Il calcolo ha bisogno di un indice delle condizioni a cui le alternative sono offerte.<br/>(needsIndex)"]:::plain
-  onlyMarketIndex["Mises 1920, come riportato in Lange 1938<br/>Un indice delle alternative esiste solo dove ci sono prezzi di mercato. Lange lo respinge.<br/>(onlyMarket)"]:::plain
-  noMarketPrice["Lange 1938, Mises 1920, AFFERMATA NEL TESTO<br/>Un ordinamento socialista non ha prezzi di mercato per i beni capitali.<br/>(noMarketPrice)"]:::plain
+  calcNeedsIndex["Lange 1938, AFFERMATA NEL TESTO (F0197)<br/>Il calcolo ha bisogno di un indice delle condizioni a cui le alternative sono offerte.<br/>(needsIndex)"]:::plain
+  onlyMarketIndex["Mises 1920, come riportato in Lange 1938 (F0197, F0195)<br/>Un indice delle alternative esiste solo dove ci sono prezzi di mercato. Lange lo respinge.<br/>(onlyMarket)"]:::plain
+  noMarketPrice["Lange 1938, Mises 1920, AFFERMATA NEL TESTO (F0197, F0195)<br/>Un ordinamento socialista non ha prezzi di mercato per i beni capitali.<br/>(noMarketPrice)"]:::plain
   noCalculationWide(["Dalle premesse di Lange 1938, Mises 1920:<br/>La conclusione di Mises, con prezzo in senso ampio: nessun ordinamento socialista può calcolare."]):::plain
   calcNeedsIndex -->|"NEEDED"| noCalculationWide
   onlyMarketIndex -->|"NEEDED"| noCalculationWide
@@ -222,11 +224,11 @@ Conclusione: In un'economia socialista il problema della scelta è risolubile, s
 
 ```mermaid
 flowchart LR
-  threeData["Lange 1938, AFFERMATA NEL TESTO<br/>Date le preferenze, le condizioni delle alternative e le risorse, il problema della scelta è risolubile.<br/>(threeData)"]:::plain
-  termsFromRest["Lange 1938, AFFERMATA NEL TESTO, in parte RICOSTRUITA<br/>Date preferenze, risorse e funzioni di produzione, sono date le condizioni delle alternative: in parte è nostro.<br/>(termsFromRest)"]:::plain
-  sameData["Lange 1938, AFFERMATA NEL TESTO<br/>Preferenze e risorse sono date in un'economia socialista almeno quanto in una capitalistica.<br/>(sameData)"]:::plain
-  sameTechnique["Lange 1938, AFFERMATA NEL TESTO<br/>Gli amministratori socialisti conoscono, o ignorano, le funzioni di produzione quanto gli imprenditori capitalisti.<br/>(sameTechnique)"]:::plain
-  capitalistCase["Lange 1938, RICOSTRUITA<br/>In un'economia capitalistica preferenze, risorse e funzioni di produzione sono date. Lange non lo afferma.<br/>(capitalistCase)"]:::plain
+  threeData["Lange 1938, AFFERMATA NEL TESTO (F0197)<br/>Date le preferenze, le condizioni delle alternative e le risorse, il problema della scelta è risolubile.<br/>(threeData)"]:::plain
+  termsFromRest["Lange 1938, AFFERMATA NEL TESTO, in parte RICOSTRUITA (F0197)<br/>Date preferenze, risorse e funzioni di produzione, sono date le condizioni delle alternative: in parte è nostro.<br/>(termsFromRest)"]:::plain
+  sameData["Lange 1938, AFFERMATA NEL TESTO (F0197)<br/>Preferenze e risorse sono date in un'economia socialista almeno quanto in una capitalistica.<br/>(sameData)"]:::plain
+  sameTechnique["Lange 1938, AFFERMATA NEL TESTO (F0197)<br/>Gli amministratori socialisti conoscono, o ignorano, le funzioni di produzione quanto gli imprenditori capitalisti.<br/>(sameTechnique)"]:::plain
+  capitalistCase["Lange 1938, RICOSTRUITA (F0197)<br/>In un'economia capitalistica preferenze, risorse e funzioni di produzione sono date. Lange non lo afferma.<br/>(capitalistCase)"]:::plain
   solubleSocialist(["Dalle premesse di Lange 1938:<br/>In un'economia socialista il problema della scelta è risolubile, se in una capitalistica si dispone dei dati."]):::plain
   threeData -->|"NEEDED"| solubleSocialist
   termsFromRest -->|"NEEDED"| solubleSocialist
@@ -265,10 +267,10 @@ Dei 32 modi di ammettere o mettere da parte queste premesse, 32 hanno una rispos
 
 ```mermaid
 flowchart LR
-  noMarketPriceNoCalc["Mises 1920, AFFERMATA NEL TESTO<br/>Senza prezzi di mercato non c'è calcolo.<br/>(noPricing)"]:::disputed
-  noMarketPrice["Lange 1938, Mises 1920, AFFERMATA NEL TESTO<br/>Un ordinamento socialista non ha prezzi di mercato per i beni capitali.<br/>(noMarketPrice)"]:::plain
-  indexGiven["Lange 1938, AFFERMATA NEL TESTO<br/>Un ordinamento socialista ha un indice delle alternative.<br/>(indexGiven)"]:::disputed
-  indexEnough["Lange 1938, RICOSTRUITA<br/>Dove l'indice è dato c'è calcolo, se sono date anche le preferenze e le risorse.<br/>(indexEnough)"]:::disputed
+  noMarketPriceNoCalc["Mises 1920, AFFERMATA NEL TESTO (F0195)<br/>Senza prezzi di mercato non c'è calcolo.<br/>(noPricing)"]:::disputed
+  noMarketPrice["Lange 1938, Mises 1920, AFFERMATA NEL TESTO (F0197, F0195)<br/>Un ordinamento socialista non ha prezzi di mercato per i beni capitali.<br/>(noMarketPrice)"]:::plain
+  indexGiven["Lange 1938, AFFERMATA NEL TESTO (F0197)<br/>Un ordinamento socialista ha un indice delle alternative.<br/>(indexGiven)"]:::disputed
+  indexEnough["Lange 1938, RICOSTRUITA (F0197)<br/>Dove l'indice è dato c'è calcolo, se sono date anche le preferenze e le risorse.<br/>(indexEnough)"]:::disputed
   orderSocialist["DEFINIZIONE<br/>L'ordinamento di cui si parla è socialista.<br/>(socialist)"]:::plain
   clashIndex{{"NON POSSONO VALERE TUTTE<br/>KC3_both_sides"}}:::clash
   noMarketPriceNoCalc ---|"NEEDED"| clashIndex
@@ -308,8 +310,8 @@ Dei 32 modi di ammettere o mettere da parte queste premesse, 32 hanno una rispos
 
 ```mermaid
 flowchart LR
-  everyOrder["UNA LETTURA NOSTRA, RICOSTRUITA<br/>In ogni ordinamento, anche statico, senza calcolo non c'è economia. Mises esclude questa lettura.<br/>(everyOrder)"]:::plain
-  staticCase["Mises 1920, AFFERMATA NEL TESTO<br/>Un ordinamento socialista statico, razionale senza calcolare, è concepibile, benché impossibile nella realtà.<br/>(staticCase)"]:::plain
+  everyOrder["UNA LETTURA NOSTRA, RICOSTRUITA (F0195)<br/>In ogni ordinamento, anche statico, senza calcolo non c'è economia. Mises esclude questa lettura.<br/>(everyOrder)"]:::plain
+  staticCase["Mises 1920, AFFERMATA NEL TESTO (F0195)<br/>Un ordinamento socialista statico, razionale senza calcolare, è concepibile, benché impossibile nella realtà.<br/>(staticCase)"]:::plain
   clashStatic{{"NON POSSONO VALERE TUTTE<br/>KC1_static_state"}}:::clash
   everyOrder ---|"NEEDED"| clashStatic
   staticCase ---|"NEEDED"| clashStatic
@@ -342,8 +344,8 @@ Conclusione: Nessuna singola mente può ricavare dai fatti l'uso migliore delle 
 
 ```mermaid
 flowchart LR
-  dispersed["Hayek 1945, AFFERMATA NEL TESTO<br/>Per ogni mente c'è un fatto rilevante che non le può essere dato.<br/>(dispersed)"]:::plain
-  onlyIfAll["Hayek 1945, AFFERMATA NEL TESTO<br/>Una mente può ricavare la risposta dai fatti solo se le possono essere dati tutti i fatti rilevanti.<br/>(onlyIfAll)"]:::plain
+  dispersed["Hayek 1945, AFFERMATA NEL TESTO (F0196)<br/>Per ogni mente c'è un fatto rilevante che non le può essere dato.<br/>(dispersed)"]:::plain
+  onlyIfAll["Hayek 1945, AFFERMATA NEL TESTO (F0196)<br/>Una mente può ricavare la risposta dai fatti solo se le possono essere dati tutti i fatti rilevanti.<br/>(onlyIfAll)"]:::plain
   noSingleMind(["Da premesse sostenute da: Hayek 1945.<br/>Nessuna singola mente può ricavare dai fatti l'uso migliore delle risorse."]):::plain
   dispersed -->|"NEEDED"| noSingleMind
   onlyIfAll -->|"NEEDED"| noSingleMind
@@ -370,15 +372,15 @@ Dei 4 modi di ammettere o mettere da parte queste premesse, 4 hanno una risposta
 
 ### A0161 `KC2_no_board_with_holding`
 
-Conclusione: Nessun ufficio può arrivare a fissare i prezzi che equilibrano domanda e offerta. La parola di Lean per il passaggio è VALID: segue dalle premesse della scheda. Questo non dice che valga.
+Conclusione: Se per fissare i prezzi di equilibrio serve ogni fatto rilevante, nessun ufficio può arrivare a fissarli. La parola di Lean per il passaggio è VALID: segue dalle premesse della scheda. Questo non dice che valga.
 
 <details><summary>mostra la scheda</summary>
 
 ```mermaid
 flowchart LR
-  dispersed["Hayek 1945, AFFERMATA NEL TESTO<br/>Per ogni mente c'è un fatto rilevante che non le può essere dato.<br/>(dispersed)"]:::plain
-  settingNeedsAll["UNA LETTURA NOSTRA, RICOSTRUITA<br/>Chi può fissare i prezzi che pareggiano domanda e offerta può ricevere ogni fatto rilevante. Hayek non lo afferma.<br/>(settingNeedsAll)"]:::plain
-  noBoard(["Da premesse sostenute da: Hayek 1945. Con: una premessa nostra.<br/>Nessun ufficio può arrivare a fissare i prezzi che equilibrano domanda e offerta."]):::plain
+  dispersed["Hayek 1945, AFFERMATA NEL TESTO (F0196)<br/>Per ogni mente c'è un fatto rilevante che non le può essere dato.<br/>(dispersed)"]:::plain
+  settingNeedsAll["UNA LETTURA NOSTRA, RICOSTRUITA (F0196, F0197)<br/>Chi può fissare i prezzi che pareggiano domanda e offerta può ricevere ogni fatto rilevante. Hayek non lo afferma.<br/>(settingNeedsAll)"]:::plain
+  noBoard(["Da premesse sostenute da: Hayek 1945. Con: una premessa nostra.<br/>Se per fissare i prezzi di equilibrio serve ogni fatto rilevante, nessun ufficio può arrivare a fissarli."]):::plain
   dispersed -->|"NEEDED"| noBoard
   settingNeedsAll -->|"NEEDED"| noBoard
   classDef plain fill:#ffffff,stroke:#222222,color:#111111
@@ -410,9 +412,9 @@ Conclusione: Quando non compare né eccedenza né carenza, la valutazione è que
 
 ```mermaid
 flowchart LR
-  highSurplus["Taylor 1929, AFFERMATA NEL TESTO<br/>Una valutazione sopra quella giusta lascia un'eccedenza del fattore.<br/>(tooHigh)"]:::plain
-  lowDeficit["Taylor 1929, AFFERMATA NEL TESTO<br/>Una valutazione sotto quella giusta lascia una carenza del fattore.<br/>(tooLow)"]:::plain
-  noSign["Taylor 1929, DATA PER FATTO, non verificata<br/>Il caso considerato: alla fine del periodo non c'è né eccedenza né carenza.<br/>(neither)"]:::plain
+  highSurplus["Taylor 1929, AFFERMATA NEL TESTO (F0198)<br/>Una valutazione sopra quella giusta lascia un'eccedenza del fattore.<br/>(tooHigh)"]:::plain
+  lowDeficit["Taylor 1929, AFFERMATA NEL TESTO (F0198)<br/>Una valutazione sotto quella giusta lascia una carenza del fattore.<br/>(tooLow)"]:::plain
+  noSign["Taylor 1929, DATA PER FATTO, non verificata (F0198)<br/>Il caso considerato: alla fine del periodo non c'è né eccedenza né carenza.<br/>(neither)"]:::plain
   rightValue(["Dalle premesse di Taylor 1929:<br/>Quando non compare né eccedenza né carenza, la valutazione è quella giusta."]):::plain
   highSurplus -->|"NEEDED"| rightValue
   lowDeficit -->|"NEEDED"| rightValue
@@ -447,11 +449,11 @@ Conclusione: Se la valutazione giusta resta dov'è, qualche tentativo la raggiun
 
 ```mermaid
 flowchart LR
-  highSurplusEach["Taylor 1929, AFFERMATA NEL TESTO<br/>A ogni tentativo, una valutazione sopra quella giusta lascia un'eccedenza.<br/>(tooHigh)"]:::plain
-  lowDeficitEach["Taylor 1929, AFFERMATA NEL TESTO<br/>A ogni tentativo, una valutazione sotto quella giusta lascia una carenza.<br/>(tooLow)"]:::plain
-  lowerAfter["Taylor 1929, AFFERMATA NEL TESTO, in parte RICOSTRUITA<br/>Dopo un'eccedenza la valutazione è abbassata, e che il passo sia di un'unità lo diciamo noi.<br/>(lower)"]:::plain
-  raiseAfter["Taylor 1929, AFFERMATA NEL TESTO, in parte RICOSTRUITA<br/>Dopo una carenza la valutazione è alzata, e che il passo sia di un'unità lo diciamo noi.<br/>(raise)"]:::plain
-  still["UNA LETTURA NOSTRA, RICOSTRUITA<br/>La valutazione giusta resta la stessa durante i tentativi. Né Taylor né Lange lo affermano.<br/>(still)"]:::plain
+  highSurplusEach["Taylor 1929, AFFERMATA NEL TESTO (F0198)<br/>A ogni tentativo, una valutazione sopra quella giusta lascia un'eccedenza.<br/>(tooHigh)"]:::plain
+  lowDeficitEach["Taylor 1929, AFFERMATA NEL TESTO (F0198)<br/>A ogni tentativo, una valutazione sotto quella giusta lascia una carenza.<br/>(tooLow)"]:::plain
+  lowerAfter["Taylor 1929, AFFERMATA NEL TESTO, in parte RICOSTRUITA (F0198, F0197)<br/>Dopo un'eccedenza la valutazione è abbassata, e che il passo sia di un'unità lo diciamo noi.<br/>(lower)"]:::plain
+  raiseAfter["Taylor 1929, AFFERMATA NEL TESTO, in parte RICOSTRUITA (F0198, F0197)<br/>Dopo una carenza la valutazione è alzata, e che il passo sia di un'unità lo diciamo noi.<br/>(raise)"]:::plain
+  still["UNA LETTURA NOSTRA, RICOSTRUITA (F0198, F0197)<br/>La valutazione giusta resta la stessa durante i tentativi. Né Taylor né Lange lo affermano.<br/>(still)"]:::plain
   someTrial(["Da premesse sostenute da: Taylor 1929. Con: una premessa nostra.<br/>Se la valutazione giusta resta dov'è, qualche tentativo la raggiunge."]):::plain
   highSurplusEach -->|"NON STUDIATO"| someTrial
   lowDeficitEach -->|"NON STUDIATO"| someTrial

@@ -512,8 +512,8 @@
     {
      "id": "noBoard",
      "kind": "conclusion",
-     "label_en": "No board can come to fix the prices that balance demand and supply.",
-     "label_it": "Nessun ufficio pu\u00f2 arrivare a fissare i prezzi che equilibrano domanda e offerta.",
+     "label_en": "If fixing balancing prices needs every relevant fact, no board can come to fix them.",
+     "label_it": "Se per fissare i prezzi di equilibrio serve ogni fatto rilevante, nessun ufficio pu\u00f2 arrivare a fissarli.",
      "side": "",
      "status": [],
      "disputed": false,

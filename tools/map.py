@@ -58,6 +58,11 @@ A map with no checked clash has no section on where the sides part, no column fo
 first lines say that nothing in it is a clash. A theorem with no named premise has a card with words of its own. The title
 of a source follows the language of the page where tools/sources.tsv has its Italian line (`title_it`).
 
+The texts. A box ends its first line with the ids of the sources that the comment of its premise names, "STATED IN THE
+TEXT (F5013)", unless the id already stands there as a name. The opening of the page lists only the texts that the records
+of the map name, in the comment of a premise or as its holder: a register can hold many more. A map with more than 9 cards
+(MAX_POINT, as many as the boxes of one point) opens the section of the cards with a list of links to them.
+
 A conclusion names every holder whose premises it uses, then what else it rests on: a premise of ours, an example, the
 texts of others, what is assumed for the case, a premise with no source stated. A definition with no source is not
 counted, nor a premise read in a text of one of those holders. The tool finds this in the records, and prints it in the box alone.
@@ -118,7 +123,9 @@ TEXT = {
                 "[`map.tsv`](map.tsv), where a person wrote the short sentences and said which premises count as one.",
         "aside": "Setting a premise aside does not say it is false, and a conclusion left open is not refuted. Which premises are true\n"
                  "is not decided here.",
-        "part": "## Where the sides part", "point": "Point {0}", "texts": "The texts: ",
+        "part": "## Where the sides part", "point": "Point {0}", "texts": "The texts that the premises name: ",
+        "ids": "- **An id in brackets**, F and four digits: a text that the comment of the premise names. A comment can also name a text to\n"
+               "  say what is not in it.",
         "thin": "- **Thin border**: a premise that every side of the point holds, or that nobody is said to hold, or that stands only in\n"
                 "  points where no two sides part.",
         "one_side": "## Where no two sides part\n\n"
@@ -241,7 +248,9 @@ TEXT = {
                 "contano come una sola.",
         "aside": "Mettere da parte una premessa non dice che \u00e8 falsa, e una conclusione lasciata aperta non \u00e8 confutata. Quali premesse\n"
                  "siano vere non si decide qui.",
-        "part": "## Dove le parti si separano", "point": "Punto {0}", "texts": "I testi: ",
+        "part": "## Dove le parti si separano", "point": "Punto {0}", "texts": "I testi che le premesse nominano: ",
+        "ids": "- **Un codice fra parentesi**, F e quattro cifre: un testo che il commento della premessa nomina. Un commento pu\u00f2 nominare un\n"
+               "  testo anche per dire che cosa non contiene.",
         "thin": "- **Bordo sottile**: una premessa che tutte le parti di quel punto sostengono, o che non \u00e8 attribuita a nessuno, o che sta\n"
                 "  solo in punti dove non si separano due parti.",
         "one_side": "## Dove non si separano due parti\n\n"
@@ -749,6 +758,10 @@ class Debate:
                 out += [f for f in named if f not in own] or named
         return list(dict.fromkeys(out))
 
+    def cited(self, node):
+        """the sources that the comments of a premise name"""
+        return list(dict.fromkeys(f for r in node.records for f in r["sources"].split(",") if f))
+
     # --- questions the pages ask ---
 
     def node(self, t, part="conclusion"):
@@ -948,6 +961,8 @@ class Page:
                 head = self.t["held_with"].format(", ".join(self.source(s) for s in sides), "; ".join(more))
             return f'{node.id}(["{head}<br/>{self.label(node)}"]):::plain'
         head = ", ".join(x for x in (self.who(node), self.status(node)) if x)
+        cited = [f for f in self.d.cited(node) if not re.search(r"\b%s\b" % re.escape(f), head)]
+        head += f" ({', '.join(cited)})" if cited else ""
         style = "added" if node.side == ADDED else "disputed" if self.d.disputed(node) else "plain"
         return f'{node.id}["{head}<br/>{self.label(node)}<br/>({", ".join(node.names)})"]:::{style}'
 
@@ -990,11 +1005,11 @@ class Page:
     def sides_part(self):
         clashes, t = self.d.clashes, self.t
         if not clashes:
-            return [t["legend_no_clash"], "", *self.texts()]
+            return [t["legend_no_clash"] + self.ids_line(), "", *self.texts()]
         if not self.d.sided:
             out = [t["cannot_part"], ""]
             out += [t["no_sides"], "", *(self.proof(c) for c in clashes)]
-            return out + ["", t["legend_no_sides"], "", *self.texts()]
+            return out + ["", t["legend_no_sides"] + self.ids_line(), "", *self.texts()]
         out = [t["part"], ""] if any(self.d.parts(c) for c in clashes) else []
         # one diagram for each point: side by side, three points are four times as wide as a page of GitHub
         rest = [c for c in clashes if not self.d.parts(c)]
@@ -1008,7 +1023,11 @@ class Page:
         named = set(clashes) | {x for c in clashes for x, _ in self.d.drawn(c)}
         if any(x not in named for x in self.d.order):
             out += ["", t["apart"]]
-        return out + ["", t["legend"] + ("\n" + t["thin_no_holder" if any(self.d.no_holder(c) for c in rest) else "thin"] if self.d.shared else ""), "", *self.texts()]
+        return out + ["", t["legend"] + ("\n" + t["thin_no_holder" if any(self.d.no_holder(c) for c in rest) else "thin"] if self.d.shared else "") + self.ids_line(), "", *self.texts()]
+
+    def ids_line(self):
+        """the line of the legend on the ids, when a box can have one"""
+        return "\n" + self.t["ids"] if any(self.d.cited(n) for n in self.d.nodes.values()) else ""
 
     def proof(self, c):
         """the line of one clash: its title, its theorem, how many premises"""
@@ -1017,8 +1036,9 @@ class Page:
             f"**{name}, {self.label(self.d.node(c))}**", c.short, c.id, len(c.words))
 
     def texts(self):
-        """the sources of the topic, then those of another topic or repository that a premise names, with their link"""
-        said = [f"**{f}** {self.title(f, title)}" for f, title in self.d.titles.items()]
+        """the sources of the topic that a record names, then those of another topic or repository, with their link"""
+        named = {f for n in self.d.nodes.values() for f in (*self.d.cited(n), *n.sides, n.example)}
+        said = [f"**{f}** {self.title(f, title)}" for f, title in self.d.titles.items() if f in named]
         for f, (title, link, where) in sorted(self.d.others.items()):
             name = self.d.texts[f][self.lang] + ", " if f in self.d.texts else ""
             said.append(f"**{f}** {name}{self.title(f, title)} ([{where}]({link}))")
@@ -1088,6 +1108,17 @@ class Page:
             out.append(f"| {t['one'].format(names) if len(nodes) > 1 else names} | " + " | ".join(cells) + " |")
         return out + [""]
 
+    def card_list(self):
+        """links to the cards, for a map with more than MAX_POINT of them"""
+        if len(self.d.order) <= MAX_POINT:
+            return []
+        said = [(x, self.label(self.d.node(x))) for x in self.d.order]
+        return [f"- [{x.id} `{x.short}`](#card-{x.name}): " + (f"{self.t[CLASH]}: {label}" if x.is_clash else label) for x, label in said] + [""]
+
+    def heading(self, x):
+        """the heading of a card, with the place that the list links to"""
+        return ([f'<a id="card-{x.name}"></a>', ""] if len(self.d.order) > MAX_POINT else []) + [f"### {x.id} `{x.short}`", ""]
+
     def card(self, x):
         t, goal = self.t, self.d.node(x)
         arrow, plain = ("---", True) if x.is_clash else ("-->", False)
@@ -1100,13 +1131,13 @@ class Page:
             lines.append(f"  {self.d.part[(x, p)]} {'-.->' if w == 'IDLE' and not plain else arrow}|\"{word}\"| {goal.id}")
         lines += STYLES + ["```"]
         if not x.words:
-            out = [f"### {x.id} `{x.short}`", "", t["bare"].format(self.label(goal), x.verdict), "",
+            out = [*self.heading(x), t["bare"].format(self.label(goal), x.verdict), "",
                    f"<details><summary>{t['open']}</summary>", "", *lines, ""]
             out += [t["inside"].format(x.inside), ""] if x.inside else []
             return out + [t["links_bare"].format(*self.links(x)), "", "</details>", ""]
         said = t["cannot"].format(self.point_link(x), self.label(goal), x.verdict, len(x.words), t[CLASH]) if x.is_clash \
             else t["follows"].format(self.label(goal), x.verdict)
-        out = [f"### {x.id} `{x.short}`", "", said, "",
+        out = [*self.heading(x), said, "",
                f"<details><summary>{t['open']}</summary>", "", *lines, "", t["aside"], ""]
         # the last column says where else a premise is part of a clash
         head = "card_head_no_clash" if not self.d.clashes else "card_head" if self.d.sided and all(self.d.parts(c) for c in self.d.clashes) \
@@ -1143,7 +1174,7 @@ class Page:
         out = [t["twin"], "", t["title"].format(m.group(1) if m else self.d.topic), "", t["lead_no_clash" if not self.d.clashes else "lead" if self.d.sided else "lead_no_sides"].format(os.path.basename(page)), "",
                t["aside"], ""]
         out += self.sides_part() + self.all_switches() + self.declared()
-        out += [t["cards"], "", t["cards_text"].format(t[NOT_STUDIED]), "", t["browser"], ""]
+        out += [t["cards"], "", t["cards_text"].format(t[NOT_STUDIED]), "", t["browser"], "", *self.card_list()]
         for x in self.d.order:
             out += self.card(x)
         counts = [x.states() for x in self.d.order]

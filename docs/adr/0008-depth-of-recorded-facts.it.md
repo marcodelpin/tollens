@@ -28,14 +28,15 @@ provvista di fonti, e la scheda diceva di una sua premessa "fatto senza fonte".
 
 ## Conseguenze
 
-- In Tollens nessuna profondità cambia. In tollens-debates sette righe passano a profondità 1: A0119, A0120, A0122 e A0123 (fine vita)
-  da 2, A0143, A0145 e A0146 (editoriali) da 3. Non cambia alcun teorema né alcun verdetto.
+- In Tollens nessuna profondità cambia. In tollens-debates tre righe passano da profondità 3 a 1: A0143, A0145 e A0146 (editoriali).
+  Quattro righe del fine vita (A0119, A0120, A0122, A0123) restano a 2: una persona ne ha riletto i fatti e li ha etichettati
+  come definizioni o condizioni del caso. Non cambia alcun teorema né alcun verdetto.
 - Una profondità più bassa non dice nulla contro l'argomento: dice che la nostra analisi si ferma prima.
-- Alcuni dei fatti del fine vita ("il paziente lo chiede") si leggono come condizioni di un caso. Oggi non sono etichettati così;
-  l'etichetta è un'affermazione sulla premessa, fatta da una persona che la rilegge, non un modo per alzare una profondità.
+- Un'etichetta è un'affermazione sulla premessa, fatta da una persona che la rilegge, non un modo per alzare una profondità.
 
 ## Limiti
 
 - Il programma crede all'etichetta. Un fatto etichettato come condizione del caso passa; solo chi legge può vedere che è fuori
   posto. L'unico controllo è che `[condition of the case]` non nomini alcun testo.
 - Le righe di un tema che le schede non coprono (`sources` in `topics.tsv`) sono giudicate soltanto dalla pagina e dalle etichette.
+- Le schede coprono solo i teoremi elencati in `tools/ablation.tsv`.

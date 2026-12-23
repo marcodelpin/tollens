@@ -15,10 +15,10 @@ is not decided here.
 flowchart LR
   subgraph point_1["Point 1 - Whether calculation needs market prices or an index of alternatives (A0162)"]
     direction LR
-    noMarketPriceNoCalc["Mises 1920, STATED IN THE TEXT<br/>Without market prices there is no calculation.<br/>(noPricing)"]:::disputed
-    noMarketPrice["Lange 1938, Mises 1920, STATED IN THE TEXT<br/>A socialist order has no market prices for capital goods.<br/>(noMarketPrice)"]:::plain
-    indexGiven["Lange 1938, STATED IN THE TEXT<br/>A socialist order has an index of alternatives.<br/>(indexGiven)"]:::disputed
-    indexEnough["Lange 1938, RECONSTRUCTED<br/>Where the index is given there is calculation, if preferences and resources are given too.<br/>(indexEnough)"]:::disputed
+    noMarketPriceNoCalc["Mises 1920, STATED IN THE TEXT (F0195)<br/>Without market prices there is no calculation.<br/>(noPricing)"]:::disputed
+    noMarketPrice["Lange 1938, Mises 1920, STATED IN THE TEXT (F0197, F0195)<br/>A socialist order has no market prices for capital goods.<br/>(noMarketPrice)"]:::plain
+    indexGiven["Lange 1938, STATED IN THE TEXT (F0197)<br/>A socialist order has an index of alternatives.<br/>(indexGiven)"]:::disputed
+    indexEnough["Lange 1938, RECONSTRUCTED (F0197)<br/>Where the index is given there is calculation, if preferences and resources are given too.<br/>(indexEnough)"]:::disputed
     orderSocialist["DEFINITION<br/>The order in question is socialist.<br/>(socialist)"]:::plain
     clashIndex{{"CANNOT ALL HOLD<br/>KC3_both_sides"}}:::clash
     noCalculationWide(["From the premises of Lange 1938, Mises 1920:<br/>Mises's conclusion, with price in the wide sense: no socialist order can calculate."]):::plain
@@ -46,8 +46,8 @@ others are nobody's, or a reading of ours. So the point is not a disagreement be
 flowchart LR
   subgraph point_2["Point 2 - Mises's sentence on calculation, read without the limit he sets, and the static state (A0160)"]
     direction LR
-    everyOrder["A READING OF OURS, RECONSTRUCTED<br/>In every order, the static one included, no calculation means no economy. Mises excludes this reading.<br/>(everyOrder)"]:::plain
-    staticCase["Mises 1920, STATED IN THE TEXT<br/>A static socialist order, rational without calculating, is conceivable, though impossible in real life.<br/>(staticCase)"]:::plain
+    everyOrder["A READING OF OURS, RECONSTRUCTED (F0195)<br/>In every order, the static one included, no calculation means no economy. Mises excludes this reading.<br/>(everyOrder)"]:::plain
+    staticCase["Mises 1920, STATED IN THE TEXT (F0195)<br/>A static socialist order, rational without calculating, is conceivable, though impossible in real life.<br/>(staticCase)"]:::plain
     clashStatic{{"CANNOT ALL HOLD<br/>KC1_static_state"}}:::clash
     everyOrder --- clashStatic
     staticCase --- clashStatic
@@ -74,8 +74,10 @@ How to read it:
   does not list those names yet.
 - **Thin border**: a premise that every side of the point holds, or that nobody is said to hold, or that stands only in
   points where no two sides part.
+- **An id in brackets**, F and four digits: a text that the comment of the premise names. A comment can also name a text to
+  say what is not in it.
 
-The texts: **F0195** Mises 1920, Economic Calculation in the Socialist Commonwealth (in Hayek, ed., Collectivist Economic Planning, 1935; archive.org); **F0196** Hayek 1945, The Use of Knowledge in Society, American Economic Review 35 (https://www.econlib.org/library/Essays/hykKnw.html); **F0197** Lange 1938, On the Economic Theory of Socialism (in Lippincott, ed.; archive.org); **F0198** Taylor 1929, The Guidance of Production in a Socialist State (in Lippincott, ed., 1938; archive.org); **F0199** Barone 1908, The Ministry of Production in the Collectivist State (in Hayek, ed., 1935; archive.org); **F0200** Hayek 1935, The Present State of the Debate (in Collectivist Economic Planning; archive.org).
+The texts that the premises name: **F0195** Mises 1920, Economic Calculation in the Socialist Commonwealth (in Hayek, ed., Collectivist Economic Planning, 1935; archive.org); **F0196** Hayek 1945, The Use of Knowledge in Society, American Economic Review 35 (https://www.econlib.org/library/Essays/hykKnw.html); **F0197** Lange 1938, On the Economic Theory of Socialism (in Lippincott, ed.; archive.org); **F0198** Taylor 1929, The Guidance of Production in a Socialist State (in Lippincott, ed., 1938; archive.org).
 
 ## One premise set aside
 
@@ -97,9 +99,9 @@ Each row sets one premise aside, in every theorem where it stands, and leaves th
 | Where the index is given there is calculation, if preferences and resources are given too. (`indexEnough`) | no conclusion uses it: each still **FOLLOWS** from its own premises | [point 1](#point-1): the others CAN HOLD TOGETHER | `KC3_both_sides`: NEEDED: model found by the search; model written by hand: `KC3_one_left_out_models` |
 | In every order, the static one included, no calculation means no economy. Mises excludes this reading. (`everyOrder`) | no conclusion uses it: each still **FOLLOWS** from its own premises | [point 2](#point-2): the others CAN HOLD TOGETHER | `KC1_static_state`: NEEDED: model found by the search; model written by hand: `KC1_static_state_models` |
 | A static socialist order, rational without calculating, is conceivable, though impossible in real life. (`staticCase`) | no conclusion uses it: each still **FOLLOWS** from its own premises | [point 2](#point-2): the others CAN HOLD TOGETHER | `KC1_static_state`: NEEDED: model found by the search |
-| For every mind there is a relevant fact that cannot be given to it. (`dispersed`) | No single mind can work out the best use of resources from the facts. **LEFT OPEN** No board can come to fix the prices that balance demand and supply. **LEFT OPEN** | none | `KC2_no_single_mind`: NEEDED: model found by the search; model written by hand: `KC2_apart_from_mises_models`<br/>`KC2_no_board_with_holding`: NEEDED: model found by the search |
+| For every mind there is a relevant fact that cannot be given to it. (`dispersed`) | No single mind can work out the best use of resources from the facts. **LEFT OPEN** If fixing balancing prices needs every relevant fact, no board can come to fix them. **LEFT OPEN** | none | `KC2_no_single_mind`: NEEDED: model found by the search; model written by hand: `KC2_apart_from_mises_models`<br/>`KC2_no_board_with_holding`: NEEDED: model found by the search |
 | A mind can work out the answer from the facts only if all the relevant facts can be given to it. (`onlyIfAll`) | No single mind can work out the best use of resources from the facts. **LEFT OPEN** | none | `KC2_no_single_mind`: NEEDED: model found by the search |
-| Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this. (`settingNeedsAll`) | No board can come to fix the prices that balance demand and supply. **LEFT OPEN** | none | `KC2_no_board_with_holding`: NEEDED: model found by the search; model written by hand: `KC2_board_countermodel` |
+| Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this. (`settingNeedsAll`) | If fixing balancing prices needs every relevant fact, no board can come to fix them. **LEFT OPEN** | none | `KC2_no_board_with_holding`: NEEDED: model found by the search; model written by hand: `KC2_board_countermodel` |
 | one at a time:<br/>A valuation above the right one leaves a surplus of the factor. (`tooHigh`)<br/>The case considered: at the end of the period there is neither a surplus nor a deficit. (`neither`) | When neither a surplus nor a deficit appears, the valuation is the right one. **LEFT OPEN** | none | `KC4_stop_at_the_right_value`: NEEDED: model found by the search |
 | A valuation below the right one leaves a deficit of the factor. (`tooLow`) | When neither a surplus nor a deficit appears, the valuation is the right one. **LEFT OPEN** | none | `KC4_stop_at_the_right_value`: NEEDED: model found by the search; model written by hand: `KC4_no_sign_countermodel` |
 | one at a time:<br/>At every trial, a valuation above the right one leaves a surplus. (`tooHigh`)<br/>At every trial, a valuation below the right one leaves a deficit. (`tooLow`)<br/>After a surplus the valuation is lowered, and that the step is one unit is ours. (`lower`)<br/>After a deficit the valuation is raised, and that the step is one unit is ours. (`raise`) | If the right valuation stays where it is, some trial reaches it. **NOT STUDIED** | none | `KC4_trials_arrive`: the search gave no answer (OUT OF REACH) |
@@ -136,11 +138,11 @@ Conclusion: No socialist order can calculate or, where the data change, have a r
 
 ```mermaid
 flowchart LR
-  commonOwnership["Mises 1920, DEFINITION<br/>In a socialist order the means of production are not privately owned.<br/>(socialism)"]:::plain
-  exchangeNeedsOwners["Mises 1920, STATED IN THE TEXT<br/>Production-goods can be exchanged only where the means of production are privately owned.<br/>(ownership)"]:::plain
-  noMarketNoPricing["Mises 1920, STATED IN THE TEXT, in part RECONSTRUCTED<br/>Where there is no free market, for us that of production-goods, there is no pricing mechanism.<br/>(noMarket)"]:::plain
-  noPricingNoCalc["Mises 1920, STATED IN THE TEXT<br/>Without a pricing mechanism there is no economic calculation.<br/>(noPricing)"]:::plain
-  noCalcNoEconomy["Mises 1920, STATED IN THE TEXT<br/>Where the data change, without economic calculation there is no rational economy.<br/>(noEconomy)"]:::plain
+  commonOwnership["Mises 1920, DEFINITION (F0195)<br/>In a socialist order the means of production are not privately owned.<br/>(socialism)"]:::plain
+  exchangeNeedsOwners["Mises 1920, STATED IN THE TEXT (F0195)<br/>Production-goods can be exchanged only where the means of production are privately owned.<br/>(ownership)"]:::plain
+  noMarketNoPricing["Mises 1920, STATED IN THE TEXT, in part RECONSTRUCTED (F0195)<br/>Where there is no free market, for us that of production-goods, there is no pricing mechanism.<br/>(noMarket)"]:::plain
+  noPricingNoCalc["Mises 1920, STATED IN THE TEXT (F0195)<br/>Without a pricing mechanism there is no economic calculation.<br/>(noPricing)"]:::plain
+  noCalcNoEconomy["Mises 1920, STATED IN THE TEXT (F0195)<br/>Where the data change, without economic calculation there is no rational economy.<br/>(noEconomy)"]:::plain
   noCalculation(["From the premises of Mises 1920:<br/>No socialist order can calculate or, where the data change, have a rational economy."]):::plain
   commonOwnership -->|"NEEDED"| noCalculation
   exchangeNeedsOwners -->|"NEEDED"| noCalculation
@@ -180,9 +182,9 @@ Conclusion: Mises's conclusion, with price in the wide sense: no socialist order
 
 ```mermaid
 flowchart LR
-  calcNeedsIndex["Lange 1938, STATED IN THE TEXT<br/>Calculation needs an index of the terms on which alternatives are offered.<br/>(needsIndex)"]:::plain
-  onlyMarketIndex["Mises 1920, as reported in Lange 1938<br/>An index of the alternatives exists only where there are market prices. Lange rejects this.<br/>(onlyMarket)"]:::plain
-  noMarketPrice["Lange 1938, Mises 1920, STATED IN THE TEXT<br/>A socialist order has no market prices for capital goods.<br/>(noMarketPrice)"]:::plain
+  calcNeedsIndex["Lange 1938, STATED IN THE TEXT (F0197)<br/>Calculation needs an index of the terms on which alternatives are offered.<br/>(needsIndex)"]:::plain
+  onlyMarketIndex["Mises 1920, as reported in Lange 1938 (F0197, F0195)<br/>An index of the alternatives exists only where there are market prices. Lange rejects this.<br/>(onlyMarket)"]:::plain
+  noMarketPrice["Lange 1938, Mises 1920, STATED IN THE TEXT (F0197, F0195)<br/>A socialist order has no market prices for capital goods.<br/>(noMarketPrice)"]:::plain
   noCalculationWide(["From the premises of Lange 1938, Mises 1920:<br/>Mises's conclusion, with price in the wide sense: no socialist order can calculate."]):::plain
   calcNeedsIndex -->|"NEEDED"| noCalculationWide
   onlyMarketIndex -->|"NEEDED"| noCalculationWide
@@ -218,11 +220,11 @@ Conclusion: In a socialist economy the problem of choice is soluble, if the data
 
 ```mermaid
 flowchart LR
-  threeData["Lange 1938, STATED IN THE TEXT<br/>Given preferences, the terms of the alternatives and resources, the problem of choice is soluble.<br/>(threeData)"]:::plain
-  termsFromRest["Lange 1938, STATED IN THE TEXT, in part RECONSTRUCTED<br/>Given preferences, resources and production functions, the terms of the alternatives are given: in part ours.<br/>(termsFromRest)"]:::plain
-  sameData["Lange 1938, STATED IN THE TEXT<br/>Preferences and resources are given in a socialist economy at least as much as in a capitalist one.<br/>(sameData)"]:::plain
-  sameTechnique["Lange 1938, STATED IN THE TEXT<br/>Socialist administrators know the production functions as much, or as little, as capitalist entrepreneurs.<br/>(sameTechnique)"]:::plain
-  capitalistCase["Lange 1938, RECONSTRUCTED<br/>In a capitalist economy preferences, resources and production functions are given. Lange does not state this.<br/>(capitalistCase)"]:::plain
+  threeData["Lange 1938, STATED IN THE TEXT (F0197)<br/>Given preferences, the terms of the alternatives and resources, the problem of choice is soluble.<br/>(threeData)"]:::plain
+  termsFromRest["Lange 1938, STATED IN THE TEXT, in part RECONSTRUCTED (F0197)<br/>Given preferences, resources and production functions, the terms of the alternatives are given: in part ours.<br/>(termsFromRest)"]:::plain
+  sameData["Lange 1938, STATED IN THE TEXT (F0197)<br/>Preferences and resources are given in a socialist economy at least as much as in a capitalist one.<br/>(sameData)"]:::plain
+  sameTechnique["Lange 1938, STATED IN THE TEXT (F0197)<br/>Socialist administrators know the production functions as much, or as little, as capitalist entrepreneurs.<br/>(sameTechnique)"]:::plain
+  capitalistCase["Lange 1938, RECONSTRUCTED (F0197)<br/>In a capitalist economy preferences, resources and production functions are given. Lange does not state this.<br/>(capitalistCase)"]:::plain
   solubleSocialist(["From the premises of Lange 1938:<br/>In a socialist economy the problem of choice is soluble, if the data are given in a capitalist one."]):::plain
   threeData -->|"NEEDED"| solubleSocialist
   termsFromRest -->|"NEEDED"| solubleSocialist
@@ -261,10 +263,10 @@ Of the 32 ways to assume or set aside these premises, 32 are answered and 0 are 
 
 ```mermaid
 flowchart LR
-  noMarketPriceNoCalc["Mises 1920, STATED IN THE TEXT<br/>Without market prices there is no calculation.<br/>(noPricing)"]:::disputed
-  noMarketPrice["Lange 1938, Mises 1920, STATED IN THE TEXT<br/>A socialist order has no market prices for capital goods.<br/>(noMarketPrice)"]:::plain
-  indexGiven["Lange 1938, STATED IN THE TEXT<br/>A socialist order has an index of alternatives.<br/>(indexGiven)"]:::disputed
-  indexEnough["Lange 1938, RECONSTRUCTED<br/>Where the index is given there is calculation, if preferences and resources are given too.<br/>(indexEnough)"]:::disputed
+  noMarketPriceNoCalc["Mises 1920, STATED IN THE TEXT (F0195)<br/>Without market prices there is no calculation.<br/>(noPricing)"]:::disputed
+  noMarketPrice["Lange 1938, Mises 1920, STATED IN THE TEXT (F0197, F0195)<br/>A socialist order has no market prices for capital goods.<br/>(noMarketPrice)"]:::plain
+  indexGiven["Lange 1938, STATED IN THE TEXT (F0197)<br/>A socialist order has an index of alternatives.<br/>(indexGiven)"]:::disputed
+  indexEnough["Lange 1938, RECONSTRUCTED (F0197)<br/>Where the index is given there is calculation, if preferences and resources are given too.<br/>(indexEnough)"]:::disputed
   orderSocialist["DEFINITION<br/>The order in question is socialist.<br/>(socialist)"]:::plain
   clashIndex{{"CANNOT ALL HOLD<br/>KC3_both_sides"}}:::clash
   noMarketPriceNoCalc ---|"NEEDED"| clashIndex
@@ -304,8 +306,8 @@ Of the 32 ways to assume or set aside these premises, 32 are answered and 0 are 
 
 ```mermaid
 flowchart LR
-  everyOrder["A READING OF OURS, RECONSTRUCTED<br/>In every order, the static one included, no calculation means no economy. Mises excludes this reading.<br/>(everyOrder)"]:::plain
-  staticCase["Mises 1920, STATED IN THE TEXT<br/>A static socialist order, rational without calculating, is conceivable, though impossible in real life.<br/>(staticCase)"]:::plain
+  everyOrder["A READING OF OURS, RECONSTRUCTED (F0195)<br/>In every order, the static one included, no calculation means no economy. Mises excludes this reading.<br/>(everyOrder)"]:::plain
+  staticCase["Mises 1920, STATED IN THE TEXT (F0195)<br/>A static socialist order, rational without calculating, is conceivable, though impossible in real life.<br/>(staticCase)"]:::plain
   clashStatic{{"CANNOT ALL HOLD<br/>KC1_static_state"}}:::clash
   everyOrder ---|"NEEDED"| clashStatic
   staticCase ---|"NEEDED"| clashStatic
@@ -338,8 +340,8 @@ Conclusion: No single mind can work out the best use of resources from the facts
 
 ```mermaid
 flowchart LR
-  dispersed["Hayek 1945, STATED IN THE TEXT<br/>For every mind there is a relevant fact that cannot be given to it.<br/>(dispersed)"]:::plain
-  onlyIfAll["Hayek 1945, STATED IN THE TEXT<br/>A mind can work out the answer from the facts only if all the relevant facts can be given to it.<br/>(onlyIfAll)"]:::plain
+  dispersed["Hayek 1945, STATED IN THE TEXT (F0196)<br/>For every mind there is a relevant fact that cannot be given to it.<br/>(dispersed)"]:::plain
+  onlyIfAll["Hayek 1945, STATED IN THE TEXT (F0196)<br/>A mind can work out the answer from the facts only if all the relevant facts can be given to it.<br/>(onlyIfAll)"]:::plain
   noSingleMind(["From premises held by: Hayek 1945.<br/>No single mind can work out the best use of resources from the facts."]):::plain
   dispersed -->|"NEEDED"| noSingleMind
   onlyIfAll -->|"NEEDED"| noSingleMind
@@ -366,15 +368,15 @@ Of the 4 ways to assume or set aside these premises, 4 are answered and 0 are NO
 
 ### A0161 `KC2_no_board_with_holding`
 
-Conclusion: No board can come to fix the prices that balance demand and supply. Lean's word for the step is VALID: it follows from the premises of the card. That does not say that it holds.
+Conclusion: If fixing balancing prices needs every relevant fact, no board can come to fix them. Lean's word for the step is VALID: it follows from the premises of the card. That does not say that it holds.
 
 <details><summary>show the card</summary>
 
 ```mermaid
 flowchart LR
-  dispersed["Hayek 1945, STATED IN THE TEXT<br/>For every mind there is a relevant fact that cannot be given to it.<br/>(dispersed)"]:::plain
-  settingNeedsAll["A READING OF OURS, RECONSTRUCTED<br/>Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this.<br/>(settingNeedsAll)"]:::plain
-  noBoard(["From premises held by: Hayek 1945. With: a premise of ours.<br/>No board can come to fix the prices that balance demand and supply."]):::plain
+  dispersed["Hayek 1945, STATED IN THE TEXT (F0196)<br/>For every mind there is a relevant fact that cannot be given to it.<br/>(dispersed)"]:::plain
+  settingNeedsAll["A READING OF OURS, RECONSTRUCTED (F0196, F0197)<br/>Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this.<br/>(settingNeedsAll)"]:::plain
+  noBoard(["From premises held by: Hayek 1945. With: a premise of ours.<br/>If fixing balancing prices needs every relevant fact, no board can come to fix them."]):::plain
   dispersed -->|"NEEDED"| noBoard
   settingNeedsAll -->|"NEEDED"| noBoard
   classDef plain fill:#ffffff,stroke:#222222,color:#111111
@@ -406,9 +408,9 @@ Conclusion: When neither a surplus nor a deficit appears, the valuation is the r
 
 ```mermaid
 flowchart LR
-  highSurplus["Taylor 1929, STATED IN THE TEXT<br/>A valuation above the right one leaves a surplus of the factor.<br/>(tooHigh)"]:::plain
-  lowDeficit["Taylor 1929, STATED IN THE TEXT<br/>A valuation below the right one leaves a deficit of the factor.<br/>(tooLow)"]:::plain
-  noSign["Taylor 1929, STATED AS A FACT, not checked<br/>The case considered: at the end of the period there is neither a surplus nor a deficit.<br/>(neither)"]:::plain
+  highSurplus["Taylor 1929, STATED IN THE TEXT (F0198)<br/>A valuation above the right one leaves a surplus of the factor.<br/>(tooHigh)"]:::plain
+  lowDeficit["Taylor 1929, STATED IN THE TEXT (F0198)<br/>A valuation below the right one leaves a deficit of the factor.<br/>(tooLow)"]:::plain
+  noSign["Taylor 1929, STATED AS A FACT, not checked (F0198)<br/>The case considered: at the end of the period there is neither a surplus nor a deficit.<br/>(neither)"]:::plain
   rightValue(["From the premises of Taylor 1929:<br/>When neither a surplus nor a deficit appears, the valuation is the right one."]):::plain
   highSurplus -->|"NEEDED"| rightValue
   lowDeficit -->|"NEEDED"| rightValue
@@ -443,11 +445,11 @@ Conclusion: If the right valuation stays where it is, some trial reaches it. Lea
 
 ```mermaid
 flowchart LR
-  highSurplusEach["Taylor 1929, STATED IN THE TEXT<br/>At every trial, a valuation above the right one leaves a surplus.<br/>(tooHigh)"]:::plain
-  lowDeficitEach["Taylor 1929, STATED IN THE TEXT<br/>At every trial, a valuation below the right one leaves a deficit.<br/>(tooLow)"]:::plain
-  lowerAfter["Taylor 1929, STATED IN THE TEXT, in part RECONSTRUCTED<br/>After a surplus the valuation is lowered, and that the step is one unit is ours.<br/>(lower)"]:::plain
-  raiseAfter["Taylor 1929, STATED IN THE TEXT, in part RECONSTRUCTED<br/>After a deficit the valuation is raised, and that the step is one unit is ours.<br/>(raise)"]:::plain
-  still["A READING OF OURS, RECONSTRUCTED<br/>The right valuation stays the same during the trials. Neither Taylor nor Lange states this.<br/>(still)"]:::plain
+  highSurplusEach["Taylor 1929, STATED IN THE TEXT (F0198)<br/>At every trial, a valuation above the right one leaves a surplus.<br/>(tooHigh)"]:::plain
+  lowDeficitEach["Taylor 1929, STATED IN THE TEXT (F0198)<br/>At every trial, a valuation below the right one leaves a deficit.<br/>(tooLow)"]:::plain
+  lowerAfter["Taylor 1929, STATED IN THE TEXT, in part RECONSTRUCTED (F0198, F0197)<br/>After a surplus the valuation is lowered, and that the step is one unit is ours.<br/>(lower)"]:::plain
+  raiseAfter["Taylor 1929, STATED IN THE TEXT, in part RECONSTRUCTED (F0198, F0197)<br/>After a deficit the valuation is raised, and that the step is one unit is ours.<br/>(raise)"]:::plain
+  still["A READING OF OURS, RECONSTRUCTED (F0198, F0197)<br/>The right valuation stays the same during the trials. Neither Taylor nor Lange states this.<br/>(still)"]:::plain
   someTrial(["From premises held by: Taylor 1929. With: a premise of ours.<br/>If the right valuation stays where it is, some trial reaches it."]):::plain
   highSurplusEach -->|"NOT STUDIED"| someTrial
   lowDeficitEach -->|"NOT STUDIED"| someTrial

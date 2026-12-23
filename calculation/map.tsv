@@ -29,7 +29,7 @@ onlyIfAll	Calculation.Debate.KC2_no_single_mind	onlyIfAll	A mind can work out th
 noSingleMind	Calculation.Debate.KC2_no_single_mind	conclusion	No single mind can work out the best use of resources from the facts.	Nessuna singola mente può ricavare dai fatti l'uso migliore delle risorse.
 dispersed	Calculation.Debate.KC2_no_board_with_holding	dispersed	=	=
 settingNeedsAll	Calculation.Debate.KC2_no_board_with_holding	settingNeedsAll	Whoever can come to fix the balancing prices can be given every relevant fact. Hayek does not state this.	Chi può fissare i prezzi che pareggiano domanda e offerta può ricevere ogni fatto rilevante. Hayek non lo afferma.
-noBoard	Calculation.Debate.KC2_no_board_with_holding	conclusion	No board can come to fix the prices that balance demand and supply.	Nessun ufficio può arrivare a fissare i prezzi che equilibrano domanda e offerta.
+noBoard	Calculation.Debate.KC2_no_board_with_holding	conclusion	If fixing balancing prices needs every relevant fact, no board can come to fix them.	Se per fissare i prezzi di equilibrio serve ogni fatto rilevante, nessun ufficio può arrivare a fissarli.
 highSurplus	Calculation.Debate.KC4_stop_at_the_right_value	tooHigh	A valuation above the right one leaves a surplus of the factor.	Una valutazione sopra quella giusta lascia un'eccedenza del fattore.
 lowDeficit	Calculation.Debate.KC4_stop_at_the_right_value	tooLow	A valuation below the right one leaves a deficit of the factor.	Una valutazione sotto quella giusta lascia una carenza del fattore.
 noSign	Calculation.Debate.KC4_stop_at_the_right_value	neither	The case considered: at the end of the period there is neither a surplus nor a deficit.	Il caso considerato: alla fine del periodo non c'è né eccedenza né carenza.

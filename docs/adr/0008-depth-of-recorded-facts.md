@@ -27,14 +27,15 @@ its premises "fact without a source".
 
 ## Consequences
 
-- In Tollens no depth changes. In tollens-debates seven rows go to depth 1: A0119, A0120, A0122 and A0123 (end of life) from 2,
-  A0143, A0145 and A0146 (editorials) from 3. No theorem and no verdict changes.
+- In Tollens no depth changes. In tollens-debates three rows go to depth 1 from 3: A0143, A0145 and A0146 (editorials). Four
+  end-of-life rows (A0119, A0120, A0122, A0123) stay at 2: a person read their facts again and tagged them as definitions or
+  conditions of the case. No theorem and no verdict changes.
 - A lower depth says nothing against the argument: it says that our analysis of it stops earlier.
-- Some of the end-of-life facts ("the patient requests it") read like conditions of a case. They are not tagged so today; the
-  tag is a statement about the premise, made by a person who reads it again, not a way to raise a depth.
+- A tag is a statement about the premise, made by a person who reads it again, not a way to raise a depth.
 
 ## Limits
 
 - The program believes the tag. A fact tagged as a condition of the case passes; only a reader can see that it is misplaced. The
   one check is that `[condition of the case]` names no text.
 - The rows of a topic that is not covered by the records (`sources` in `topics.tsv`) are judged by the page and the tags alone.
+- The records cover only the theorems that `tools/ablation.tsv` lists.

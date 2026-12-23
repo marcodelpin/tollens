@@ -120,7 +120,7 @@ class Pages(Base):
     def test_sides_have_no_colour(self):
         d = self.diagrams()
         self.assertIn('stands["Ambrosi 2026, RECONSTRUCTED<br/>', d)
-        self.assertIn('fear["Sola 2026, RECONSTRUCTED<br/>', d)
+        self.assertIn('fear["Sola 2026, RECONSTRUCTED (F0177)<br/>', d)
         self.assertEqual({re.search(n + r"\[.*:::(\w+)", d).group(1) for n in ("stands", "fear", "volume", "mixShort")}, {"disputed"})
         self.assertRegex(d, r"sameHorizon\[\"ADDED BY US TO COMPARE<br/>.*:::added")
         fills = dict(re.findall(r"classDef (\w+) fill:(#\w+)", d))
@@ -603,8 +603,8 @@ class Holders(Base):
         self.write(MAP, self.read(MAP) + "Minister\t-\tholder\tThe minister\tIl ministro\nSola\t-\tholder\tSola 2026\tSola 2026\n"
                    "Ambrosi\t-\tholder\tAmbrosi 2026\tAmbrosi 2026\nF0176\t-\ttext\tAmbrosi's editorial\tL'editoriale di Ambrosi\n")
         text = self.page()
-        self.assertIn('stands["The minister, as reported in Ambrosi\'s editorial<br/>', text)
-        self.assertIn('stands["Il ministro, come riportato in L\'editoriale di Ambrosi<br/>', self.read(MADE[1]))
+        self.assertIn('stands["The minister, as reported in Ambrosi\'s editorial (F0176)<br/>', text)
+        self.assertIn('stands["Il ministro, come riportato in L\'editoriale di Ambrosi (F0176)<br/>', self.read(MADE[1]))
         self.assertNotRegex(text, r'stands\[[^\n]*ATTRIBUTED')
 
     def test_the_name_of_a_text_that_no_premise_names(self):
@@ -654,7 +654,7 @@ class Holders(Base):
                 c[5], c[6], c[7] = "not stated", "", "F0176"
                 lines[i] = "\t".join(c)
         self.write("tools/premises.tsv", "".join(lines))
-        self.assertIn('stands["Ambrosi 2026, SOURCE NAMED, NOT READ FOR THIS PAGE<br/>', self.page())
+        self.assertIn('stands["Ambrosi 2026, SOURCE NAMED, NOT READ FOR THIS PAGE (F0176)<br/>', self.page())
         self.assertIn("FONTE INDICATA, NON LETTA PER QUESTA PAGINA", self.read(MADE[1]))
         self.assertIn("#source-not-read", self.read(MADE[2]))
 
@@ -753,8 +753,8 @@ class Contributors(Base):
         self.example()
         self.names("Doe\t-\tholder\tDoe 1999\tDoe 1999")
         text = self.page()
-        self.assertIn('rejected["CONDITION OF AN EXAMPLE OF Doe 1999, as reported in Ambrosi 2026<br/>', text)
-        self.assertIn('rejected["CONDIZIONE DI UN ESEMPIO DI Doe 1999, come riportato in Ambrosi 2026<br/>', self.read(MADE[1]))
+        self.assertIn('rejected["CONDITION OF AN EXAMPLE OF Doe 1999, as reported in Ambrosi 2026 (F0176)<br/>', text)
+        self.assertIn('rejected["CONDIZIONE DI UN ESEMPIO DI Doe 1999, come riportato in Ambrosi 2026 (F0176)<br/>', self.read(MADE[1]))
         self.assertRegex(text, r'lawAgainst\(\["From premises held by: Ambrosi 2026\. With: an example of Doe 1999[.;]')
         self.assertIn("#example-of-Doe", self.read(MADE[2]))
         node = next(n for n in json.loads(self.read(MADE[3]))["topics"][0]["nodes"] if n["id"] == "rejected")
@@ -866,6 +866,62 @@ class NoMap(Base):
         with contextlib.redirect_stdout(out):
             self.assertEqual(tool.main(["states", self.root]), 0)
         self.assertIn("editorials: 10 theorems with a named premise, 128 states, 122 answered, 6 NOT STUDIED", out.getvalue())
+
+
+class Texts(Base):
+    """the id of a source in the box, the texts of the opening, the links to the cards"""
+
+    def test_the_box_gives_the_ids_that_the_comments_name(self):
+        text = self.page()
+        self.assertIn('fear["Sola 2026, RECONSTRUCTED (F0177)<br/>', text)
+        self.assertRegex(text, r'law\["Ambrosi 2026, Sola 2026, STATED AS A FACT, not checked \(F0176, F0177\)<br/>')
+        self.assertIn('fear["Sola 2026, RICOSTRUITA (F0177)<br/>', self.read(MADE[1]))
+        self.assertIn(tool.TEXT["en"]["ids"], text)
+        self.assertIn(tool.TEXT["it"]["ids"], self.read(MADE[1]))
+
+    def test_a_box_whose_comments_name_no_source_has_no_id(self):
+        self.assertIn('stands["Ambrosi 2026, RECONSTRUCTED<br/>', self.page())
+
+    def test_an_id_that_stands_for_the_name_is_not_repeated(self):
+        self.change("ids.tsv", "Ambrosi 2026, C'e'", "The editorial of Ambrosi on nuclear power of that day 2026, C'e'")
+        text = self.page()  # no short name: the box already says F0176
+        self.assertRegex(text, r'noVote\["F0176, STATED AS A FACT, not checked<br/>')
+
+    def test_the_opening_lists_only_the_texts_that_the_records_name(self):
+        row = next(l for l in self.read("ids.tsv").splitlines(True) if l.startswith("F0177\t"))
+        self.write("ids.tsv", self.read("ids.tsv") + row.replace("F0177", "F0999").replace("Sola 2026, ", "Rossi 2026, "))
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            line = next(l for l in self.page(rel).splitlines() if l.startswith(tool.TEXT[lang]["texts"]))
+            self.assertIn("**F0176**", line)
+            self.assertIn("**F0177**", line)
+            self.assertNotIn("F0999", line)
+
+    def test_a_holder_shown_by_a_text_keeps_the_text_in_the_opening(self):
+        lines = self.read("tools/premises.tsv").splitlines(True)
+        for i, l in enumerate(lines[1:], 1):  # the comments name no source: Ambrosi is known from the tag alone
+            c = l.split("\t")
+            c[7] = ""
+            lines[i] = "\t".join(c)
+        self.write("tools/premises.tsv", "".join(lines))
+        debate = self.debate()
+        self.assertEqual(debate.problems, [])
+        self.assertIn("**F0176**", "".join(tool.Page(debate, "en").texts()))
+
+    def test_a_map_with_many_cards_lists_them_with_links(self):
+        for rel, lang in ((MADE[0], "en"), (MADE[1], "it")):
+            text, order = self.page(rel), self.debate().order
+            self.assertGreater(len(order), tool.MAX_POINT)
+            listed = text.split(tool.TEXT[lang]["cards"])[1].split("\n### ")[0]
+            links = re.findall(r"^- \[A\d+ `(\w+)`\]\(#([\w.-]+)\): .", listed, re.M)
+            self.assertEqual([short for short, _ in links], [t.short for t in order])
+            for _, anchor in links:
+                self.assertEqual(text.count(f'<a id="{anchor}"></a>'), 1)
+
+    def test_a_map_with_few_cards_has_no_list(self):
+        debate = self.debate()
+        debate.order = debate.order[:tool.MAX_POINT]
+        self.assertEqual(tool.Page(debate, "en").card_list(), [])
+        self.assertNotIn("card-", "".join(tool.Page(debate, "en").card(debate.order[0])))
 
 
 if __name__ == "__main__":
