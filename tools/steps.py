@@ -26,6 +26,11 @@ A SOURCE FOR OURS, NOT READ, NO NOTE, ONE LANGUAGE, BAD SENTENCE; and against th
     NOT AN INVALID THEOREM           neither its comment nor its line "-- NAME (INVALID)" says INVALID or countermodel
     LEADING ROW WITHOUT A RECORD     the header `Verdict:` of a row starts with INVALID and the row has no line
     ROW HALF RECORDED                a row has a line, and another theorem whose comment says INVALID has none
+and against tools/ablation.tsv, tools/ablation-report.tsv and tools/premises.tsv:
+    BAD REPAIR                       not a VALID theorem of the row, or not a premise the report has for it
+    REPAIR RESTATES THE CONCLUSION   the added premise and the conclusion are the same text
+    TEXT STATES IT                   the step is `text`, and the record of the added premise says that the same source
+                                     states it
 A theorem is known as INVALID by a word in its comment: one whose comment has neither word is not asked for a line.
 With no tools/steps.tsv there is nothing to do.
 """
@@ -42,6 +47,7 @@ STEPS = "tools/steps.tsv"
 HEADER = ["id", "theorem", "whose", "source", "passage", "step_en", "step_it", "note_en", "note_it", "repair"]
 TEXT, POINTED, OURS = VALUES = ("text", "pointed", "ours")
 LONGEST = 240
+NUMBER = {2: ("two", "due"), 3: ("three", "tre"), 4: ("four", "quattro")}
 # words that turn a sentence on a step into a judgement on a person
 JUDGING = re.compile(r"\b(?:wrong(?:ly)?|mistake[ns]?|errors?|fallac(?:y|ies|ious)|flaw(?:s|ed)?|refute[ds]?|"
                      r"sbagli\w*|error[ei]|erroneamente|errat[oaie]|fallaci[ae]?|fallace|difett[oi]|confuta(?:t[oaie])?)\b", re.I)
@@ -90,6 +96,103 @@ def read_steps(root):
         else:
             records.append(dict(zip(HEADER, cells), line=n))
     return records, problems
+
+
+def statement(text, name):
+    """({premise: its type}, conclusion) of a theorem, as text with single spaces; ({}, "") when it is not found"""
+    code = claims.strip_comments(text)
+    m = re.search(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s+(?:[\w']+\.)*%s(?![\w'.])" % re.escape(name),
+                  code, re.M)
+    premises, depth, start = {}, 0, None
+    for i in range(m.end() if m else len(code), len(code)):
+        c = code[i]
+        if depth == 0 and code.startswith(":=", i):
+            return (premises, " ".join(code[start:i].split())) if start else ({}, "")
+        if depth == 0 and c == ":" and start is None:
+            start = i + 1
+        if c in "([{":
+            opened, depth = i + 1 if depth == 0 else opened, depth + 1
+        elif c in ")]}":
+            depth -= 1
+            if depth == 0 and start is None:
+                names, colon, said = code[opened:i].partition(":")
+                premises.update({n: " ".join(said.split()) for n in names.split()} if colon else {})
+    return {}, ""
+
+
+class Evidence:
+    """what Lean and the records of the premises say of the theorems that a step names as a repair"""
+    def __init__(self, root):
+        def lines(rel):
+            return [r for _, r in sources.table(root, rel) if r] if os.path.exists(os.path.join(root, rel)) else []
+        self.valid = {(r["id"], r["theorem"]) for r in lines("tools/ablation.tsv") if r["verdict"] == "VALID"}
+        self.words = {}
+        for r in lines("tools/ablation-report.tsv"):
+            self.words.setdefault((r["id"], r["theorem"]), {})[r["premise"]] = r["word"]
+        self.premises = {(r["id"], r["theorem"], r["premise"]): r for r in lines(sources.PREMISES)}
+
+
+def repairs(r, evidence):
+    """([(theorem, [added premise])], problems) of the column `repair`"""
+    out, problems = [], []
+    for part in r["repair"].split(";") if r["repair"] != "-" else []:
+        name, _, added = part.strip().partition(":")
+        added = added.split("+")
+        full = [t for aid, t in evidence.valid if aid == r["id"] and name in (t, t.split(".")[-1])]
+        words = evidence.words.get((r["id"], full[0]), {}) if len(full) == 1 else {}
+        if len(full) != 1:
+            problems.append(f"BAD REPAIR: {name or part!r} is not listed VALID for {r['id']} in tools/ablation.tsv")
+        elif not all(p in words and re.fullmatch(r"[\w']+", p) for p in added):
+            problems.append(f"BAD REPAIR: {'+'.join(added) or 'no premise'}: tools/ablation-report.tsv has other premises for {name}")
+        else:
+            out.append((full[0], added))
+    return out, problems
+
+
+def repair_problems(r, evidence, text):
+    found, problems = repairs(r, evidence)
+    yield from problems
+    for theorem, added in found:
+        premises, conclusion = statement(text, theorem.split(".")[-1])
+        for p in added:
+            if conclusion and premises.get(p) == conclusion:
+                yield f"REPAIR RESTATES THE CONCLUSION: {p} of {theorem.split('.')[-1]}"
+            record = evidence.premises.get((r["id"], theorem, p))
+            if r["whose"] == TEXT and record and record["status"] == sources.STATED and r["source"] in record["sources"].split(","):
+                yield f"TEXT STATES IT: {r['source']} states {p}, says {sources.PREMISES}, and the step is `{TEXT}`"
+
+
+def together(names, lang):
+    """`a`, `b` and `c`"""
+    return ", ".join(names[:-1]) + {"en": " and ", "it": " e "}[lang] + names[-1] if len(names) > 1 else names[0]
+
+
+def repair_text(r, evidence, lang):
+    """the sentences on the repairs of a step, with the words of the report as they are"""
+    en, out = lang == "en", []
+    for theorem, added in repairs(r, evidence)[0]:
+        words, named = evidence.words[(r["id"], theorem)], []
+        for p in added:
+            record = evidence.premises.get((r["id"], theorem, p))
+            status = record and (record["status"] if en else sources.STATUS_IT[record["status"]])
+            named.append(f"`{p}` ({status})" if status else f"`{p}`")
+        name, one = theorem.split(".")[-1], len(added) == 1
+        said = ", ".join(f"`{p}` {words[p]}" for p in added)
+        others = [f"`{p}`" for p, word in words.items() if word == "NEEDED" and p not in added]
+        if en:
+            text = f"Follows in `{name}` once {together(named, lang)} {'is' if one else 'are'} added. The report says: {said}"
+            text += f"; all the premises {words['(all together)']}." if "(all together)" in words else "."
+            if others:
+                text += f" {together(others, lang)} {'is' if len(others) == 1 else 'are'} NEEDED too: " + \
+                    (f"`{added[0]}` alone does" if one else f"those {NUMBER.get(len(added), (len(added),))[0]} alone do") + " not give the conclusion."
+        else:
+            text = f"Segue in `{name}` una volta aggiunt{'a' if one else 'e'} {together(named, lang)}. Il rapporto dice: {said}"
+            text += f"; tutte le premesse {words['(all together)']}." if "(all together)" in words else "."
+            if others:
+                text += f" Anche {together(others, lang)} {chr(232) if len(others) == 1 else 'sono'} NEEDED: " + \
+                    (f"`{added[0]}` da sola non d{chr(224)}" if one else f"da sole quelle {NUMBER.get(len(added), (0, len(added)))[1]} non danno") + " la conclusione."
+        out.append(text)
+    return " ".join(out)
 
 
 def unread(root):
@@ -144,7 +247,7 @@ def check(root):
         return records, problems
     known, register, not_read = rows(), sources.Register(root), unread(root)
     pages = {topic: claims.read(pair[0]) for topic, pair in claims.TABLE_PAGES.items()}
-    seen = {}
+    seen, evidence = {}, Evidence(root)
     for r in records:
         at = f"{STEPS}:{r['line']}: "
         if r["id"] not in known:
@@ -164,6 +267,7 @@ def check(root):
         if not re.search(r"\bINVALID\b|\bcountermodel\b", said[r["full"]], re.I):
             problems.append(at + f"NOT AN INVALID THEOREM {r['theorem']}: its comment says neither INVALID nor countermodel")
         problems += [at + p for p in form_problems(r, register, not_read, pages[topic])]
+        problems += [at + p for p in repair_problems(r, evidence, claims.read(claims.snippet_path(topic, r["id"])))]
     done = {r["full"] for r in records if "full" in r}
     for aid, (topic, leading, said) in known.items():
         at = claims.snippet_path(topic, aid) + ": "

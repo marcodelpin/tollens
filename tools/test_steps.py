@@ -238,5 +238,80 @@ class Binding(Base):
         self.assertEqual((rc, out.splitlines()[-1]), (0, "all: 0 of 3"))
 
 
+class Repairs(Base):
+    """the column `repair`, against the reports that Lean wrote"""
+    REPORT = "tools/ablation-report.tsv"
+
+    def said(self, lang="en"):
+        claims.configure(self.root)
+        records, problems = steps.check(self.root)
+        self.assertEqual(problems, [])
+        return steps.repair_text(next(r for r in records if r["theorem"] == FIRST), steps.Evidence(self.root), lang)
+
+    def test_a_repair_that_the_reports_do_not_have(self):
+        for repair in ("T1_with_bridge", "T1_with_bridge:", "T1_with_bridge:toll", "T1_with_bridge:bridge+toll",
+                       "T1_with_bridge:(all together)", "T1_unlisted:duty", "T2_no_span:Span", FIRST + ":Custom",
+                       "T1_with_bridge:bridge;"):
+            with self.subTest(repair):
+                self.record(FIRST, repair=repair)
+                self.one("tools/steps.tsv:2: BAD REPAIR")
+
+    def test_a_theorem_that_is_not_valid_repairs_nothing(self):
+        for rel in ("tools/ablation.tsv", self.REPORT):
+            self.write(rel, self.read(rel).replace("VALID\tFerry.T1_with", "INCONSISTENT\tFerry.T1_with"))
+        self.one("tools/steps.tsv:2: BAD REPAIR", "T1_with_bridge")
+
+    def test_a_premise_that_restates_the_conclusion(self):
+        self.record(FIRST, repair="T1_restated:again")
+        self.one("tools/steps.tsv:2: REPAIR RESTATES THE CONCLUSION", "again")
+        self.record(FIRST, repair="T1_restated:custom")
+        self.none()
+
+    def test_two_repairs_and_two_premises(self):
+        self.record(FIRST, repair="T1_with_bridge:bridge+daily;T1_restated:custom")
+        self.none()
+
+    def test_the_text_states_the_premise(self):
+        self.record(FIRST, whose="text", repair="T1_with_bridge:daily")
+        self.one("tools/steps.tsv:2: TEXT STATES IT", "daily")
+        self.record(FIRST, whose="text", repair="T1_with_bridge:bridge")  # reconstructed by us
+        self.none()
+        self.record(FIRST, whose="text", repair="T1_with_bridge:daily", source="https://example.org/letters")
+        self.none()
+        self.record(FIRST, whose="pointed", source="F0001")
+        self.none()
+
+    def test_what_the_page_says_of_a_repair(self):
+        self.assertEqual(self.said(), "Follows in `T1_with_bridge` once `bridge` (reconstructed by us) is added. The report "
+                         "says: `bridge` NEEDED; all the premises TOGETHER. `custom` is NEEDED too: `bridge` alone does not give the conclusion.")
+        self.assertEqual(self.said("it"), "Segue in `T1_with_bridge` una volta aggiunta `bridge` (ricostruita da noi). Il rapporto "
+                         "dice: `bridge` NEEDED; tutte le premesse TOGETHER. Anche `custom` \u00e8 NEEDED: `bridge` da sola non d\u00e0 la conclusione.")
+
+    def test_the_word_of_the_report_is_printed_as_it_is(self):
+        good = self.read(self.REPORT)
+        for word in ("IDLE", "UNKNOWN", "OUT OF REACH"):
+            with self.subTest(word):
+                self.write(self.REPORT, good.replace("bridge\tNEEDED", "bridge\t" + word))
+                self.assertIn(f"`bridge` {word};", self.said())
+                self.assertNotIn("`bridge` NEEDED", self.said())
+
+    def test_alone_is_said_only_when_another_premise_is_needed(self):
+        self.change(self.REPORT, "custom\tNEEDED", "custom\tUNKNOWN")
+        for lang, word in (("en", "alone"), ("it", "da sola")):
+            self.assertNotIn(word, self.said(lang))
+
+    def test_two_added_premises_in_words(self):
+        self.record(FIRST, repair="T1_with_bridge:bridge+daily")
+        self.assertIn("once `bridge` (reconstructed by us) and `daily` (stated by the source) are added", self.said())
+        self.assertIn("`bridge` NEEDED, `daily` IDLE;", self.said())
+        self.assertIn("`custom` is NEEDED too: those two alone do not give", self.said())
+        self.assertIn("aggiunte `bridge` (ricostruita da noi) e `daily` (affermata dalla fonte)", self.said("it"))
+        self.assertIn("da sole quelle due non danno la conclusione", self.said("it"))
+
+    def test_without_the_records_of_the_premises_no_status_is_said(self):
+        os.remove(os.path.join(self.root, "tools/premises.tsv"))
+        self.assertIn("once `bridge` is added", self.said())
+
+
 if __name__ == "__main__":
     unittest.main()
