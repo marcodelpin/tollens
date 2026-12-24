@@ -40,7 +40,7 @@ class Base(unittest.TestCase):
         self.assertEqual(text.count(old), 1, f"{rel}: {old}")
         self.write(rel, text.replace(old, new))
 
-    def record(self, theorem, **cells):
+    def record(self, theorem, /, **cells):
         """the line of a theorem in tools/steps.tsv, with these cells changed"""
         lines = self.read(steps.STEPS).splitlines()
         for i, line in enumerate(lines[1:], 1):
@@ -176,6 +176,66 @@ class Form(Base):
                 self.record(FIRST, **{cell: text})
                 self.one("tools/steps.tsv:2: BAD SENTENCE", cell)
                 self.write(steps.STEPS, good)
+
+
+class Binding(Base):
+    """the lines against the snippets of their rows"""
+    def test_a_theorem_that_the_snippet_does_not_declare(self):
+        self.record(SECOND, theorem="T2_no_span")  # declared, in the snippet of another row
+        rc, out = self.run_it()
+        self.assertIn("tools/steps.tsv:3: NO SUCH THEOREM T2_no_span", out)
+        self.assertEqual(rc, 1)
+
+    def test_a_line_on_a_theorem_that_is_not_invalid(self):
+        lines = self.read(steps.STEPS)
+        self.write(steps.STEPS, lines + lines.splitlines()[2].replace(SECOND, "T1_with_bridge") + "\n")
+        self.one("tools/steps.tsv:4: NOT AN INVALID THEOREM T1_with_bridge")
+
+    def test_countermodel_in_the_comment_is_enough_for_a_line(self):
+        self.change("ferry/snippets/A0001.lean", "/-- A0001 (INVALID) From the custom", "/-- A0001 (countermodel) From the custom")
+        self.none()
+
+    def test_the_word_in_the_line_of_the_list_is_enough(self):
+        """T1_other_way has INVALID in the line above its comment, and not in the comment"""
+        self.change("ferry/snippets/A0001.lean", "-- T1_other_way (INVALID): the", "-- The")
+        self.one("tools/steps.tsv:3: NOT AN INVALID THEOREM " + SECOND)
+
+    def test_a_leading_row_without_a_record(self):
+        self.drop(FIRST, SECOND)
+        self.one("ferry/snippets/A0001.lean: LEADING ROW WITHOUT A RECORD: A0001")
+
+    def test_a_row_half_recorded(self):
+        for gone in (FIRST, SECOND):
+            with self.subTest(gone):
+                good = self.read(steps.STEPS)
+                self.drop(gone)
+                self.one("ferry/snippets/A0001.lean: ROW HALF RECORDED: A0001", gone)
+                self.write(steps.STEPS, good)
+
+    def test_a_theorem_that_two_rows_declare_is_recorded_once(self):
+        self.change("ferry/snippets/A0002.lean", "theorem T2_no_span", "theorem " + FIRST)
+        self.none()
+        rc, out = self.run_it("report")
+        self.assertIn("ferry: 2 of 2", out)
+
+    def test_a_full_name_is_one_name_with_the_short_one(self):
+        self.record(FIRST, theorem="Ferry." + FIRST)
+        self.none()
+        lines = self.read(steps.STEPS)
+        self.write(steps.STEPS, lines + lines.splitlines()[1].replace("Ferry." + FIRST, FIRST) + "\n")
+        self.one("tools/steps.tsv:4: DUPLICATE")
+
+    def test_the_report_counts_and_never_fails(self):
+        self.record(FIRST, whose="author")
+        rc, out = self.run_it("report")
+        self.assertEqual(rc, 0)
+        self.assertEqual(out, "ferry: 2 of 3 theorems whose comment says INVALID have a line\n"
+                              "  A0002 T2_no_span\nall: 2 of 3\n")
+
+    def test_the_report_with_no_table(self):
+        os.remove(os.path.join(self.root, steps.STEPS))
+        rc, out = self.run_it("report")
+        self.assertEqual((rc, out.splitlines()[-1]), (0, "all: 0 of 3"))
 
 
 if __name__ == "__main__":
