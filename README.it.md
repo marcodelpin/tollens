@@ -80,6 +80,10 @@ che un'affermazione deve cadere, non quale. La tabella degli ordinamenti giuridi
 tollens-debates usa livelli più fini, definiti lì. Il vocabolario è definito una sola volta, come forme di
 enunciato, in `Proofs/Core/Verdicts.lean`.
 
+INVALID si dice di premesse e di una conclusione, non di un autore. [`docs/STEPS.it.md`](docs/STEPS.it.md) dice
+di chi è il passo: uno che il testo compie, uno di cui è il testo stesso a dire che non segue, o una forma
+nostra.
+
 ### Profondità e revisione
 
 Un verdetto dice che cosa segue; due misure ulteriori dicono fin dove arriva l'analisi di una riga e
@@ -301,6 +305,10 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   ciò che si intende.
 - Una formalizzazione è una lettura di un'argomentazione. Dove un testo ammette più letture, il file
   del dominio nomina quella usata, e altre letture possono dare altri verdetti.
+- Di chi è il passo, dove una conclusione non segue, è registrato per le righe che si aprono con INVALID; gli
+  altri teoremi INVALID sono elencati in [`docs/STEPS.it.md`](docs/STEPS.it.md) come ancora senza risposta. Le
+  risposte sono letture nostre, e `tools/steps.py` ne controlla solo la forma
+  ([ADR 0009](docs/adr/0009-whose-step.it.md)).
 - Le premesse empiriche non sono mai dimostrate, e non tutte sono ancora etichettate e corredate di
   fonte. Una riga arriva alla profondità 2 in uno di due modi: un punto della sezione "Le premesse
   in parole e le loro fonti" della pagina del suo argomento nomina la riga, e allora le righe

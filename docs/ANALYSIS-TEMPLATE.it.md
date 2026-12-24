@@ -181,6 +181,7 @@ A ogni riga si risponde "sì", "no" (con il motivo) oppure "n/a" (con l'ambito c
 | 2.10 | Ogni fonte a cui la pagina attribuisce un'affermazione è stata aperta, oppure è nominata come non ottenuta con ciò che si è tentato (copia aperta dell'editore, archivio istituzionale, preprint, pagina dell'autore, testi e copie salvate di archive.org)? | |
 | 3.1 | La pagina usa un solo schema di codici, senza lettere che significano già qualcosa per il suo lettore? | |
 | 3.2 | Ogni verdetto è una delle cinque parole, e i controesempi sono nominati come prova di INVALIDO? | |
+| 3.4 | Ogni teorema citato come INVALIDO ha la sua scheda in `tools/steps.tsv`, che dice se il testo compie il passo, segnala la lacuna o non enuncia il passo in questa forma? | |
 | 4.1 | La pagina si apre con "Come leggere questa pagina", che copre ogni codice, etichetta, parola del verdetto, numero da solo, nome in carattere di codice, colore, lettera di pseudonimo, marca, classe delle affermazioni, la scala del grado e il livello di ricerca? | |
 | 4.2 | Ogni riga di verdetto, per ogni teorema, dice su che cosa si reggono le sue premesse? | |
 | 4.3 | Ogni teorema ha i cinque campi? | |

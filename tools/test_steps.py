@@ -5,6 +5,7 @@ tools/testdata/steps is a small repository without a problem. Every test of a pr
 import contextlib
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -396,6 +397,26 @@ class Page(Base):
             self.assertIsNone(steps.JUDGING.search(text), rel)
             self.assertNotRegex(text, r"\bfails?\b|\bcade\b")
         self.assertTrue(self.read(self.PAGES[0]).isascii())
+
+
+class TheGuide(unittest.TestCase):
+    """rule 3.4 of the method guide, its row of the log, and the line of the checklist, in both languages"""
+
+    def test_rule_and_log_and_checklist(self):
+        for guide, template in (("METHOD.md", "ANALYSIS-TEMPLATE.md"), ("METHOD.it.md", "ANALYSIS-TEMPLATE.it.md")):
+            with open(os.path.join(claims.ROOT, "docs", guide), encoding="utf-8") as fh:
+                text = fh.read()
+            version = int(re.search(r"^(?:Method guide version|Versione della guida al metodo): \*\*(\d+)\*\*", text, re.M).group(1))
+            log = [int(n) for n in re.findall(r"^\| (\d+) \| \d{4}-\d\d-\d\d \|", text, re.M)]
+            self.assertGreaterEqual(version, 20, guide)
+            self.assertEqual(version, max(log), guide)
+            self.assertRegex(text, r"(?m)^\| 20 \| 2026-12-24 \|.*\| 3\.4 \|", guide)
+            rule = re.search(r"^### 3\.4 .*?(?=^##)", text, re.M | re.S)
+            self.assertIsNotNone(rule, guide)
+            for needed in ("tools/steps.py", "tools/steps.tsv", "adr/0009-whose-step", "`text`", "`pointed`", "`ours`"):
+                self.assertIn(needed, rule.group(0), guide)
+            with open(os.path.join(claims.ROOT, "docs", template), encoding="utf-8") as fh:
+                self.assertRegex(fh.read(), r"(?m)^\| 3\.4 \| .+\? \| \|$", template)
 
 
 if __name__ == "__main__":

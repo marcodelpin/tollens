@@ -72,6 +72,9 @@ A CONSISTENT verdict says nothing about whether the claims are true; an INCONSIS
 that one claim must go, not which one. The legal-systems table of tollens-debates uses finer
 levels, defined there. The vocabulary is defined once as statement shapes in `Proofs/Core/Verdicts.lean`.
 
+INVALID is said of premises and a conclusion, not of an author. [`docs/STEPS.md`](docs/STEPS.md) says whose
+step it is: one that the text takes, one that the text itself says does not follow, or a form of ours.
+
 ### Depth and review
 
 A verdict says what follows; two further measures say how far the analysis of a row goes and who
@@ -273,6 +276,9 @@ Cite two things: the version of Tollens and the id of the element.
   meant.
 - A formalization is one reading of an argument. Where a text admits several readings, the
   domain file names the one used, and other readings may give other verdicts.
+- Whose step it is, where a conclusion does not follow, is recorded for the rows that open with INVALID; the
+  other INVALID theorems are listed in [`docs/STEPS.md`](docs/STEPS.md) as not answered yet. The answers are
+  readings of ours, and `tools/steps.py` checks only their form ([ADR 0009](docs/adr/0009-whose-step.md)).
 - Empirical premises are never proved, and not every one is tagged and sourced yet. A row reaches
   depth 2 in one of two ways: a bullet of the section "Premises in words and their sources" of its
   topic page names the row, and then the `[fact]` lines of its snippet are not checked one by one;

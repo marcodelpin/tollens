@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **19** (2026-12-23)
+Method guide version: **20** (2026-12-24)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -437,6 +437,26 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
   by hand; `tools/test_ablation.py` checks that no row is missing. Limits: small models only, and no
   quantifier over all the numbers ([ADR 0004](adr/0004-premise-ablation.md)).
 
+### 3.4 Say whose step it is when a conclusion does not follow (G)
+
+- **Rule.** For every theorem cited as INVALID the analyst opens the passage again and asks three
+  questions in this order; the first yes is the value recorded in `tools/steps.tsv`.
+  (1) In the passages read, does the text draw this conclusion from these premises, and state no other
+  premise for it? `text`; in doubt, not this value. (2) Does the text itself say that these premises do
+  not give the conclusion? `pointed`; where it says so in other words, the note begins with "Our
+  reading". (3) Otherwise `ours`: no text read states the step in this form. The line also gives the
+  passage, the step in plain words and, where the row has one, the theorem in which the conclusion
+  follows once a premise is added. The sentences speak of the step, and never judge its author.
+- **Why.** INVALID beside the name of an author was read as a finding about the author, also where the
+  author had pointed the gap out.
+- **Example.** The row of Hume's paragraph on "is" and "ought" (A0149) opens with INVALID. The value is
+  `pointed`: Hume says that a reason should be given for the step. The conclusion follows in
+  `IO1_with_bridge`, once the premise `bridge` is added.
+- **Check.** Mechanical for the form: `tools/steps.py` (run by `verify.sh`) stops on a row that opens with
+  INVALID and has no line, and on a page [`STEPS.md`](STEPS.md) that differs from the table. The answers
+  to the three questions are read by a person: no program checks them
+  ([ADR 0009](adr/0009-whose-step.md)).
+
 ## 4. Present
 
 ### 4.1 Open with "How to read this page" (G)
@@ -800,3 +820,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 17 | 2026-12-23 | a map said that a point was not a disagreement where it had only given no holder to a premise, named one author for a conclusion that also used a premise of ours and an example of another author, and had no way to say whose example a condition belongs to | 4.12 | what the map does not attribute is a limit of the map, not a fact about the authors; a reader takes the names over a conclusion for all those it rests on | a map already written needs its pages written again; its text changes where a clash has a premise with no holder, where a conclusion rests on more than its holders, or where a comment names an example |
 | 18 | 2026-12-23 | a case set for a theorem with no text named was tagged as a fact and read as a claim of ours; a map with no checked clash had a section on where the sides part; a row counted as sourced while its own record said that a fact has no source | 2.2, 4.12 | what only sets the case is claimed by nobody; an empty section suggests a disagreement that nothing on the page supports; one repository cannot say two things about one premise | a map already written needs its pages written again; a row with such a fact goes to depth 1 until the source is found or the condition is declared |
 | 19 | 2026-12-23 | the map of a topic with 40 theorems was one page of over 1700 lines, which nobody reads through | 4.12 | a reader comes with one question, and a page about that question can be read alone; a title that presupposes an answer would take a side before the first premise | a map already written may stay on one page: without the file of the parts nothing changes |
+| 20 | 2026-12-24 | a verdict INVALID stood beside the name of an author who had named the gap himself, and beside forms that no text states | 3.4 | INVALID is said of a form, and a reader took it as a finding about the author | yes for the nine rows that open with INVALID; the other INVALID theorems are counted on the page, and not recorded yet |

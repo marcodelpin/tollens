@@ -172,6 +172,7 @@ Each line is answered "yes", "no" (with the reason) or "n/a" (with the scope tha
 | 2.10 | Was every source the page attributes a claim to opened, or named as not obtained with what was tried (open-access copy, institutional repository, preprint, author page, archive.org texts and web snapshots)? | |
 | 3.1 | Does the page use one code scheme, with no letter that already means something to its reader? | |
 | 3.2 | Is every verdict one of the five words, with countermodels named as evidence of INVALID? | |
+| 3.4 | Does every theorem cited as INVALID have its line in `tools/steps.tsv`, saying whether the text takes the step, points the gap out, or does not state the step in this form? | |
 | 4.1 | Does the page open with "How to read this page", covering every code, tag, verdict word, bare number, code-font name, colour, pseudonym letter, mark, claim class, the grade scale and the search level? | |
 | 4.2 | Does every verdict line, for every theorem, say what its premises rest on? | |
 | 4.3 | Does every theorem have the five fields? | |

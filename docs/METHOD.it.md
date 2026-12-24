@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **19** (2026-12-23)
+Versione della guida al metodo: **20** (2026-12-24)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -478,6 +478,26 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   solo modelli piccoli, e nessun quantificatore su tutti i numeri
   ([ADR 0004](adr/0004-premise-ablation.it.md)).
 
+### 3.4 Dire di chi è il passo quando una conclusione non segue (G)
+
+- **Regola.** Per ogni teorema citato come INVALIDO chi analizza riapre il brano e si pone tre domande, in
+  quest'ordine; il primo sì è il valore registrato in `tools/steps.tsv`.
+  (1) Nei brani letti, il testo trae questa conclusione da queste premesse, senza dichiararne altre?
+  `text`; nel dubbio, non questo valore. (2) È il testo stesso a dire che queste premesse non danno la
+  conclusione? `pointed`; dove lo dice con altre parole, la nota comincia con "Lettura nostra".
+  (3) Altrimenti `ours`: nessun testo letto enuncia il passo in questa forma. La scheda dà anche il
+  brano, il passo in parole semplici e, dove la riga ne ha uno, il teorema in cui la conclusione segue
+  una volta aggiunta una premessa. Le frasi parlano del passo, e non giudicano mai il suo autore.
+- **Perché.** INVALIDO accanto al nome di un autore veniva letto come un rilievo sull'autore, anche dove
+  era stato l'autore a segnalare la lacuna.
+- **Esempio.** La riga sul paragrafo di Hume su "è" e "deve" (A0149) si apre con INVALIDO. Il valore è
+  `pointed`: Hume dice che del passo si dovrebbe dare una ragione. La conclusione segue in
+  `IO1_with_bridge`, una volta aggiunta la premessa `bridge`.
+- **Controllo.** Meccanico per la forma: `tools/steps.py` (eseguito da `verify.sh`) si ferma su una riga che
+  si apre con INVALIDO e non ha una scheda, e su una pagina [`STEPS.it.md`](STEPS.it.md) diversa dalla
+  tabella. Le risposte alle tre domande le dà una persona che legge: nessun programma le controlla
+  ([ADR 0009](adr/0009-whose-step.it.md)).
+
 ## 4. Presentare
 
 ### 4.1 Aprire con "Come leggere questa pagina" (G)
@@ -863,3 +883,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 17 | 2026-12-23 | una mappa diceva che un punto non era un disaccordo quando soltanto non aveva attribuito a nessuno una premessa, nominava un solo autore per una conclusione che usava anche una premessa nostra e un esempio di un altro autore, e non poteva dire di chi è l'esempio a cui appartiene una condizione | 4.12 | ciò che la mappa non attribuisce è un limite della mappa, non un fatto sugli autori; chi legge prende i nomi sopra una conclusione per tutti quelli su cui poggia | di una mappa già scritta vanno riscritte le pagine; il testo cambia dove uno scontro ha una premessa non attribuita a nessuno, dove una conclusione poggia su altro oltre alle premesse di chi è nominato, o dove un commento nomina un esempio |
 | 18 | 2026-12-23 | un caso posto per un teorema, senza alcun testo nominato, era etichettato come un fatto e si leggeva come una tesi nostra; una mappa senza scontri verificati aveva una sezione su dove le parti si separano; una riga contava come provvista di fonti mentre la sua stessa scheda diceva che un fatto non ne ha | 2.2, 4.12 | ciò che pone soltanto il caso non è una tesi di nessuno; una sezione vuota suggerisce un disaccordo che nulla nella pagina sostiene; un repository non può dire due cose della stessa premessa | di una mappa già scritta vanno riscritte le pagine; una riga con un fatto così passa a profondità 1 finché non si trova la fonte o non si dichiara la condizione |
 | 19 | 2026-12-23 | la mappa di un tema con 40 teoremi era una sola pagina di oltre 1700 righe, che nessuno legge per intero | 4.12 | chi legge arriva con una domanda, e una pagina dedicata a quella si legge da sola; un titolo che presuppone una risposta prenderebbe posizione prima della prima premessa | una mappa già scritta può restare su una pagina: senza il file delle sezioni non cambia nulla |
+| 20 | 2026-12-24 | un verdetto INVALIDO stava accanto al nome di un autore che aveva indicato lui stesso la lacuna, e accanto a forme che nessun testo enuncia | 3.4 | INVALIDO si dice di una forma, e chi leggeva lo prendeva per un rilievo sull'autore | sì per le nove righe che si aprono con INVALIDO; gli altri teoremi INVALIDI sono contati nella pagina, e non ancora registrati |
