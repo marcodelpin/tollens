@@ -41,7 +41,7 @@ sa certificarne alcune, ma [nessun comando usa ancora quella parte](https://gith
 | Ogni assioma dell'ontologia è usato? | No. Le regole coprono 37 delle 78 del profilo OWL 2 RL, e un assioma che nessuna regola legge non si vede ("is invisible here") |
 | L'ontologia è coerente? | Un certificato accettato non lo dice, e nemmeno un'esecuzione che non trova contraddizioni |
 
-Le ultime tre righe vengono dalla [sua documentazione](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md). Le abbiamo aggiunte dopo che il suo
+Le ultime tre righe vengono dal suo [README](https://github.com/fabio-rovai/open-ontologies/blob/main/README.md) e dalla sua [documentazione](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md). Le abbiamo aggiunte dopo che il suo
 autore [ha letto questa pagina](https://github.com/fabio-rovai/open-ontologies/issues/523) e le ha indicate.
 
 Tollens traccia lo stesso confine fra "ne segue" e "è vero". La differenza sta nel punto di partenza.

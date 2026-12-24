@@ -41,7 +41,7 @@ of them, but [no command calls that part yet](https://github.com/fabio-rovai/ope
 | Is every axiom of the ontology used? | No. The rules cover 37 of the 78 of the OWL 2 RL profile, and an axiom that no rule reads "is invisible here" |
 | Is the ontology consistent? | An accepted certificate does not say it, and a run that finds no clash does not either |
 
-The last three rows come from [its documentation](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md). We added them after its author
+The last three rows come from its [README](https://github.com/fabio-rovai/open-ontologies/blob/main/README.md) and its [documentation](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md). We added them after its author
 [read this page](https://github.com/fabio-rovai/open-ontologies/issues/523) and named them.
 
 Tollens draws the same line between "it follows" and "it is true". The difference is in the starting
