@@ -280,6 +280,9 @@ class Repairs(Base):
         self.none()
         self.record(FIRST, whose="pointed", source="F0001")
         self.none()
+        self.record(FIRST, whose="text")
+        self.change("tools/premises.tsv", "stated by the source", "attributed by one source to another")
+        self.none()
 
     def test_what_the_page_says_of_a_repair(self):
         self.assertEqual(self.said(), "Follows in `T1_with_bridge` once `bridge` (reconstructed by us) is added. The report "
@@ -311,6 +314,86 @@ class Repairs(Base):
     def test_without_the_records_of_the_premises_no_status_is_said(self):
         os.remove(os.path.join(self.root, "tools/premises.tsv"))
         self.assertIn("once `bridge` is added", self.said())
+
+
+class Page(Base):
+    """docs/STEPS.md and its twin, which the table gives"""
+    PAGES = ("docs/STEPS.md", "docs/STEPS.it.md")
+
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(self.run_it("--write")[0], 0)
+
+    def entries(self, rel):
+        return [x for x in self.read(rel).splitlines() if x.startswith("**[A")]
+
+    def test_the_pages_as_written_pass_and_a_second_write_changes_nothing(self):
+        self.assertEqual(self.run_it(), (0, "steps: 2 step(s), 0 problem(s)\n"))
+        before = [self.read(p) for p in self.PAGES]
+        self.run_it("--write")
+        self.assertEqual([self.read(p) for p in self.PAGES], before)
+
+    def test_one_character_of_a_page_or_no_page(self):
+        for rel in self.PAGES:
+            for text in (self.read(rel).replace("INVALID", "INVALIDS", 1), None):
+                with self.subTest(rel, text=bool(text)):
+                    good = self.read(rel)
+                    self.write(rel, text) if text else os.remove(os.path.join(self.root, rel))
+                    rc, out = self.run_it()
+                    self.assertEqual((rc, out.splitlines()[0]), (1, f"{rel}: STALE, run python3 tools/steps.py --write"))
+                    self.write(rel, good)
+
+    def test_a_table_with_a_problem_writes_no_page(self):
+        good = self.read(self.PAGES[0])
+        self.record(SECOND, whose="author")
+        self.assertEqual(self.run_it("--write")[0], 1)
+        self.assertEqual(self.read(self.PAGES[0]), good)
+
+    def test_both_pages_have_every_entry(self):
+        for rel in self.PAGES:
+            self.assertEqual([x.split("`")[1] for x in self.entries(rel)], [FIRST, SECOND])
+
+    def test_an_entry_in_both_languages(self):
+        en, it = (self.entries(p) for p in self.PAGES)
+        self.assertTrue(en[0].startswith(
+            f"**[A0001](../ferry/README.md)** `{FIRST}`. From the custom of a toll to a duty to pay it. POINTED OUT BY THE "
+            "TEXT: Rossi, page 12 (F0001). Rossi has the ferryman take the step. Follows in `T1_with_bridge`"), en[0])
+        self.assertTrue(it[0].startswith(
+            f"**[A0001](../ferry/README.it.md)** `{FIRST}`. Dalla consuetudine di un pedaggio al dovere di pagarlo. SEGNALATO "
+            "DAL TESTO: Rossi, page 12 (F0001). Rossi fa compiere il passo al traghettatore. Segue in `T1_with_bridge`"), it[0])
+        self.assertTrue(en[1].endswith("From the duty to the custom. A FORM OF OURS."), en[1])
+        self.assertTrue(it[1].endswith("Dal dovere alla consuetudine. UNA FORMA NOSTRA."), it[1])
+
+    def test_the_value_text_and_an_address(self):
+        self.record(FIRST, whose="text", source="https://example.org/letters", passage="Rossi, letter 4")
+        self.run_it("--write")
+        self.assertIn("IN THE TEXT: [Rossi, letter 4](https://example.org/letters). Rossi has", self.entries(self.PAGES[0])[0])
+        self.assertIn("NEL TESTO: [Rossi, letter 4](https://example.org/letters). Rossi fa", self.entries(self.PAGES[1])[0])
+
+    def test_the_counts_and_the_steps_with_no_answer(self):
+        en, it = (self.read(p) for p in self.PAGES)
+        self.assertIn("for 2 of the 3 INVALID results", " ".join(en.split()))
+        self.assertIn("per 2 dei 3 risultati INVALID", " ".join(it.split()))
+        self.assertIn("- The ferry, 1: A0002 `T2_no_span`", en)
+        self.assertIn("- Il traghetto, 1: A0002 `T2_no_span`", it)
+        self.assertIn("IN THE TEXT 0, POINTED OUT BY THE TEXT 1, A FORM OF OURS 1", en)
+
+    def test_only_the_words_of_the_report_that_the_page_has_are_explained(self):
+        for rel in self.PAGES:
+            self.assertIn("- NEEDED: ", self.read(rel))
+            self.assertNotIn("- IDLE: ", self.read(rel))
+        self.record(FIRST, repair="-")
+        self.run_it("--write")
+        for rel in self.PAGES:
+            self.assertNotIn("NEEDED", self.read(rel))
+
+    def test_the_words_of_the_page_never_judge(self):
+        """rule of the page: the subject is the text or the step, and a step `does not follow`"""
+        for rel in self.PAGES:
+            text = self.read(rel)
+            self.assertIsNone(steps.JUDGING.search(text), rel)
+            self.assertNotRegex(text, r"\bfails?\b|\bcade\b")
+        self.assertTrue(self.read(self.PAGES[0]).isascii())
 
 
 if __name__ == "__main__":
