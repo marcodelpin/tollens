@@ -199,7 +199,7 @@ class WholeRun(unittest.TestCase):
 
     def engine(self, folder):
         self.write(folder, "verify.sh", read(VERIFY))
-        for name in ("ids", "claims", "laws_check", "quotes", "sources", "map", "depth"):
+        for name in ("ids", "claims", "laws_check", "quotes", "sources", "steps", "map", "depth"):
             self.write(folder, f"tools/{name}.py", FAKE_TOOL)
         self.write(folder, "tools/topics.py", read(os.path.join(HERE, "topics.py")))
         self.write(folder, "tools/test_ablation.py", FAKE_TEST % ("test_ablation", "test_ablation"))
@@ -292,6 +292,13 @@ class WholeRun(unittest.TestCase):
         self.assertEqual(self.run_it()[0], 3)
         self.assertIn(("map.py", self.root), self.called())
         rc, out = self.run_it(RED="map.py")
+        self.assertEqual(rc, 1, out)
+
+    def test_the_step_on_whose_step_it_is_can_fail_the_run(self):
+        self.engine(self.root)
+        self.assertEqual(self.run_it()[0], 3)
+        self.assertIn(("steps.py", self.root), self.called())
+        rc, out = self.run_it(RED="steps.py")
         self.assertEqual(rc, 1, out)
 
     def test_tollens_root_names_the_content(self):

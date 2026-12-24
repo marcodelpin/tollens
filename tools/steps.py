@@ -172,7 +172,7 @@ def together(names, lang):
 
 
 def repair_text(r, evidence, lang):
-    """the sentences on the repairs of a step, with the words of the report as they are"""
+    """for each repair of a step the sentences on it, with the words of the report as they are"""
     en, out = lang == "en", []
     for theorem, added in repairs(r, evidence)[0]:
         words, named = evidence.words[(r["id"], theorem)], []
@@ -196,7 +196,7 @@ def repair_text(r, evidence, lang):
                 text += f" Anche {together(others, lang)} {chr(232) if len(others) == 1 else 'sono'} NEEDED: " + \
                     (f"`{added[0]}` da sola non d{chr(224)}" if one else f"da sole quelle {NUMBER.get(len(added), (0, len(added)))[1]} non danno") + " la conclusione."
         out.append(text)
-    return " ".join(out)
+    return out
 
 
 def unread(root):
@@ -244,12 +244,12 @@ def form_problems(r, register, not_read, page):
     yield from sentence_problems(r)
 
 
-def check(root):
+def check(root, known):
     """(records, problems)"""
     records, problems = read_steps(root)
     if problems:  # a line that cannot be read would be reported again as a row with no line
         return records, problems
-    known, register, not_read = rows(), sources.Register(root), unread(root)
+    register, not_read = sources.Register(root), unread(root)
     pages = {topic: claims.read(pair[0]) for topic, pair in claims.TABLE_PAGES.items()}
     seen, evidence = {}, Evidence(root)
     for r in records:
@@ -309,7 +309,7 @@ conclusion follows. INVALID is the word for one result: the premises can all hol
 not say that the conclusion is false. It does not say who passes from those premises to that conclusion, or whether
 anyone does.
 
-This page says whose the step is, for {done} of the {total} INVALID results of this repository.{rest}
+This page says whose step it is, for {done} of the {total} INVALID results of this repository.{rest}
 
 The answers are declared by us after reading the passage. A program checks their form, not the reading. There are three:
 
@@ -394,9 +394,9 @@ def page(root, known, records, evidence, lang):
                 used |= {words[p] for p in added} | {words.get("(all together)")} | ({"NEEDED"} & set(words.values()))
             link = os.path.relpath(claims.TABLE_PAGES[topic][lang == "it"], "docs").replace(os.sep, "/")
             value = shown[r["whose"]] + (f": {cited(r, authors)}." if r["whose"] != OURS else ".")
-            parts = [f"**[{r['id']}]({link})** `{r['full'].split('.')[-1]}`.", r["step_" + lang], value, r["note_" + lang],
-                     repair_text(r, evidence, lang)]
-            body += [" ".join(p for p in parts if p not in ("", "-")), ""]
+            parts = [f"**[{r['id']}]({link})** `{r['full'].split('.')[-1]}`.", r["step_" + lang], value, r["note_" + lang]]
+            follows = [f"- {said}" for said in repair_text(r, evidence, lang)]
+            body += [" ".join(p for p in parts if p != "-"), "", *follows, *([""] if follows else [])]
     if any(c[3] for c in counted):
         body += [LAST[lang], ""]
         body += [f"- {named[topic]}, {len(rest)}: " + "; ".join(f"{', '.join(i)} `{name.split('.')[-1]}`" for i, name in rest)
@@ -408,7 +408,8 @@ def page(root, known, records, evidence, lang):
 
 
 def report(root):
-    counted = count(rows(), check(root)[0] if os.path.exists(os.path.join(root, STEPS)) else [])
+    known = rows()
+    counted = count(known, check(root, known)[0] if os.path.exists(os.path.join(root, STEPS)) else [])
     for topic, done, total, rest in counted:
         if total:
             print(f"{topic}: {done} of {total} theorems whose comment says INVALID have a line")
@@ -428,10 +429,11 @@ def main(argv):
         if not os.path.exists(os.path.join(root, STEPS)):
             print(f"steps: no {STEPS}, nothing to do")
             return 0
-        records, problems = check(root)
+        known = rows()
+        records, problems = check(root, known)
         command = os.path.relpath(os.path.abspath(__file__), root).replace(os.sep, "/")  # under .lake/ in another repository
         command = "tools/steps.py" if command.startswith("..") else command
-        made = {} if problems else {rel: page(root, rows(), records, Evidence(root), lang) for lang, rel in PAGES.items()}
+        made = {} if problems else {rel: page(root, known, records, Evidence(root), lang) for lang, rel in PAGES.items()}
         for rel, text in made.items():
             path = os.path.join(root, rel)
             if "--write" in argv:

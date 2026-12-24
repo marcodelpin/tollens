@@ -52,6 +52,10 @@
 # Sources (`python3 tools/sources.py`): on the topics it covers, every premise of the theorems of
 # tools/ablation.tsv has a record in tools/premises.tsv that says what its comment says, every source id
 # exists, and docs/sources.json and the tables of docs/SOURCES.md are the ones the records give.
+# Steps (`python3 tools/steps.py`): when tools/steps.tsv exists, each of its lines says whose step an INVALID theorem
+# is about; every row that opens with INVALID has its lines, the text named is on record, the theorem in which the
+# conclusion follows is in the ablation report, and docs/STEPS.md and its twin are the ones the table gives. The
+# reading of the passage is not checked (docs/adr/0009-whose-step.md).
 # Maps (`python3 tools/map.py`): for a topic whose column `map` of topics.tsv names its map.tsv, every
 # premise and conclusion of the listed theorems has a row, a clash is a theorem that Lean proved
 # INCONSISTENT, every answered switch state has a proof or a model behind it, and MAP.md, its Italian
@@ -157,6 +161,10 @@ printf '%s\n' "$quotecheck"
 # --- sources: the comment of every premise of a covered topic says what its record says (no network) ---
 if ! sourcecheck=$("$PYTHON" "$TOOLS/sources.py" 2>&1); then all_ok=0; fi
 printf '%s\n' "$sourcecheck"
+
+# --- steps: whose step it is when a conclusion does not follow; no tools/steps.tsv, nothing to do ---
+if ! stepcheck=$("$PYTHON" "$TOOLS/steps.py" 2>&1); then all_ok=0; fi
+printf '%s\n' "$stepcheck"
 
 # --- maps: the page of a debate is the one its theorems give; no topic with a map, nothing to do ---
 if ! mapcheck=$("$PYTHON" "$TOOLS/map.py" 2>&1); then all_ok=0; fi

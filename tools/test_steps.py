@@ -244,9 +244,9 @@ class Repairs(Base):
 
     def said(self, lang="en"):
         claims.configure(self.root)
-        records, problems = steps.check(self.root)
+        records, problems = steps.check(self.root, steps.rows())
         self.assertEqual(problems, [])
-        return steps.repair_text(next(r for r in records if r["theorem"] == FIRST), steps.Evidence(self.root), lang)
+        return steps.repair_text(next(r for r in records if r["theorem"] == FIRST), steps.Evidence(self.root), lang)[0]
 
     def test_a_repair_that_the_reports_do_not_have(self):
         for repair in ("T1_with_bridge", "T1_with_bridge:", "T1_with_bridge:toll", "T1_with_bridge:bridge+toll",
@@ -357,10 +357,12 @@ class Page(Base):
         en, it = (self.entries(p) for p in self.PAGES)
         self.assertTrue(en[0].startswith(
             f"**[A0001](../ferry/README.md)** `{FIRST}`. From the custom of a toll to a duty to pay it. POINTED OUT BY THE "
-            "TEXT: Rossi, page 12 (F0001). Rossi has the ferryman take the step. Follows in `T1_with_bridge`"), en[0])
+            "TEXT: Rossi, page 12 (F0001). Rossi has the ferryman take the step."), en[0])
+        self.assertIn("\n\n- Follows in `T1_with_bridge` once `bridge`", self.read(self.PAGES[0]))
         self.assertTrue(it[0].startswith(
             f"**[A0001](../ferry/README.it.md)** `{FIRST}`. Dalla consuetudine di un pedaggio al dovere di pagarlo. SEGNALATO "
-            "DAL TESTO: Rossi, page 12 (F0001). Rossi fa compiere il passo al traghettatore. Segue in `T1_with_bridge`"), it[0])
+            "DAL TESTO: Rossi, page 12 (F0001). Rossi fa compiere il passo al traghettatore."), it[0])
+        self.assertIn("\n\n- Segue in `T1_with_bridge` una volta aggiunta `bridge`", self.read(self.PAGES[1]))
         self.assertTrue(en[1].endswith("From the duty to the custom. A FORM OF OURS."), en[1])
         self.assertTrue(it[1].endswith("Dal dovere alla consuetudine. UNA FORMA NOSTRA."), it[1])
 
