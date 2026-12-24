@@ -16,7 +16,8 @@ issue. "Our" rows are those of this repository and of
 
 | Date of reading | Projects |
 |---|---|
-| 23 December 2026 | Open Ontologies, formal, Lean Init IDE, Formalizing Philosophical Texts, Machine-Verified Ethics, formal-logos, Argdown, CMDDR, LogiKEy |
+| 24 December 2026 | Open Ontologies |
+| 23 December 2026 | formal, Lean Init IDE, Formalizing Philosophical Texts, Machine-Verified Ethics, formal-logos, Argdown, CMDDR, LogiKEy |
 | 22 December 2026 | all the others on this page |
 
 ## Open Ontologies
@@ -36,6 +37,12 @@ of them, but [no command calls that part yet](https://github.com/fabio-rovai/ope
 | What does an accepted certificate guarantee? | With the built-in rules, every conclusion is true in every model of the asserted triples: it follows from them |
 | Does it say that the triples are true? | No: it "certifies the inference and never the premises" |
 | What if the user supplies rules? | The verdict changes from `entailed` to `entailed_under_supplied_rules`: "the rules themselves are assumed, not checked" |
+| Are the triples in the file those of the store? | The checker cannot tell: "it reads files, not the store and not the run". Another command, `certificate-check`, compares a digest of the two |
+| Is every axiom of the ontology used? | No. The rules cover 37 of the 78 of the OWL 2 RL profile, and an axiom that no rule reads "is invisible here" |
+| Is the ontology consistent? | An accepted certificate does not say it, and a run that finds no clash does not either |
+
+The last three rows come from [its documentation](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md). We added them after its author
+[read this page](https://github.com/fabio-rovai/open-ontologies/issues/523) and named them.
 
 Tollens draws the same line between "it follows" and "it is true". The difference is in the starting
 point. Open Ontologies starts from data and rules that are already formal. Tollens starts from

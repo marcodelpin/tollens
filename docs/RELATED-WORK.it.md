@@ -16,7 +16,8 @@ superata, aprite una issue. Le righe "nostre" sono quelle di questo repository e
 
 | Data della lettura | Progetti |
 |---|---|
-| 23 dicembre 2026 | Open Ontologies, formal, Lean Init IDE, Formalizing Philosophical Texts, Machine-Verified Ethics, formal-logos, Argdown, CMDDR, LogiKEy |
+| 24 dicembre 2026 | Open Ontologies |
+| 23 dicembre 2026 | formal, Lean Init IDE, Formalizing Philosophical Texts, Machine-Verified Ethics, formal-logos, Argdown, CMDDR, LogiKEy |
 | 22 dicembre 2026 | tutti gli altri di questa pagina |
 
 ## Open Ontologies
@@ -36,6 +37,12 @@ sa certificarne alcune, ma [nessun comando usa ancora quella parte](https://gith
 | Che cosa garantisce un certificato accettato? | Con le regole predefinite, ogni conclusione è vera in ogni modello delle triple asserite: ne segue logicamente |
 | Dice che le triple sono vere? | No: certifica l'inferenza e mai le premesse ("certifies the inference and never the premises") |
 | E se le regole le fornisce l'utente? | Il verdetto cambia da `entailed` a `entailed_under_supplied_rules`: le regole sono assunte, non controllate ("the rules themselves are assumed, not checked") |
+| Le triple nel file sono quelle dell'archivio? | Il verificatore non può saperlo: legge i file, non l'archivio né l'esecuzione ("it reads files, not the store and not the run"). Un altro comando, `certificate-check`, confronta un'impronta dei due |
+| Ogni assioma dell'ontologia è usato? | No. Le regole coprono 37 delle 78 del profilo OWL 2 RL, e un assioma che nessuna regola legge non si vede ("is invisible here") |
+| L'ontologia è coerente? | Un certificato accettato non lo dice, e nemmeno un'esecuzione che non trova contraddizioni |
+
+Le ultime tre righe vengono dalla [sua documentazione](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/lean-certificates.md). Le abbiamo aggiunte dopo che il suo
+autore [ha letto questa pagina](https://github.com/fabio-rovai/open-ontologies/issues/523) e le ha indicate.
 
 Tollens traccia lo stesso confine fra "ne segue" e "è vero". La differenza sta nel punto di partenza.
 Open Ontologies parte da dati e regole già formali. Tollens parte da argomenti in lingua comune,
