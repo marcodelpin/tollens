@@ -8,8 +8,9 @@
   Faeuste untersagen wollte."
   A0065 (Brouwer): without it, the excluded middle, double negation elimination and the proof by
   cases are NOT derivable (countermodel in the three-element Heyting chain, i.e. the two-node
-  Kripke model of the SEP), while "not not (A or not A)" IS derivable: Brouwer's remark that
-  PEM is not valid but not false either.
+  Kripke model of the SEP), while "not not (A or not A)" IS derivable. Brouwer (1908,
+  p. 157) says that the principle is "as yet not reliable" in infinite systems, and that its
+  unjustified use never meets a contradiction.
 
   Two levels are kept apart. (1) Lean itself: its logic is intuitionistic until the axiom
   `Classical.choice` is used (`Classical.em` is derived from it, Diaconescu's argument); the
@@ -35,10 +36,19 @@
   - D. Hilbert, Die Grundlagen der Mathematik, Hamburger Mathematische Einzelschriften 5 (1928),
     Internet Archive, https://archive.org/details/hilbert-1928-die-grundlagen-der-mathematik
     (the passage on the Tertium non datur, quoted above)
+  - L. E. J. Brouwer, "De onbetrouwbaarheid der logische principes", Tijdschrift voor
+    Wijsbegeerte 2 (1908) 152-158, Dutch text with the English translation of M. van Atten and
+    G. Sundholm, https://arxiv.org/abs/1511.01113 (read 2026-12-24; p. 156: the principle demands
+    that for every supposed fitting of systems "either the termination or the blockage by
+    impossibility, can be constructed"; p. 157: "Zoodat in oneindige systemen het principium
+    tertii exclusi vooralsnog niet betrouwbaar is", "in infinite systems the principium tertii
+    exclusi is as yet not reliable"; note 9: the method of indirect proof does not depend
+    on the principle of contradiction alone). The paper has no formula and does not state double
+    negation elimination as a law
   - M. van Atten, "The Development of Intuitionistic Logic", Stanford Encyclopedia of
     Philosophy, Sec. 2.4, https://plato.stanford.edu/entries/intuitionistic-logic-development/
-    (Brouwer 1908: PEM is not valid; "the fact that PEM is not valid does not mean that it is
-    false", "not not (A or not A) is correct")
+    (on Brouwer 1908; the words "the fact that PEM is not valid does not mean that it is false"
+    and the formula "not not (A or not A)" are van Atten's)
   - R. Iemhoff, "Intuitionism in the Philosophy of Mathematics", SEP, Sec. 1 and 3.1-3.2,
     https://plato.stanford.edu/entries/intuitionism/ (BHK interpretation; the excluded middle
     "is no longer valid")
@@ -267,12 +277,14 @@ theorem nj_sound {G : List Form} {a : Form} (d : Derives false G a) :
   | lem h => exact Bool.noConfusion h
 
 /-- A0065 (INVALID in NJ) The excluded middle is not derivable without its rule. Countermodel:
-    the atom has the value half; "p or not p" then has the value half, not one. -/
+    the atom has the value half; "p or not p" then has the value half, not one. Brouwer 1908,
+    p. 157, says it of infinite systems: there the principle "is as yet not reliable". -/
 theorem nj_not_lem : Not (Derives false [] (Form.disj (Form.var 0) (Form.neg (Form.var 0)))) :=
   fun d => absurd (nj_sound d (fun _ => V3.half)) (by decide)
 
 /-- A0065 (INVALID in NJ) Double negation elimination is not derivable. Same countermodel:
-    not-not-p has the value one, p the value half. -/
+    not-not-p has the value one, p the value half. Brouwer 1908 does not state this law; that
+    intuitionistic logic is without it is said in SEP "Intuitionistic Logic", Sec. 1. -/
 theorem nj_not_dne : Not (Derives false [] (Form.imp (Form.neg (Form.neg (Form.var 0))) (Form.var 0))) :=
   fun d => absurd (nj_sound d (fun _ => V3.half)) (by decide)
 
@@ -284,8 +296,9 @@ theorem nj_not_by_cases :
         (Form.disj (Form.var 0) Form.bot)))) :=
   fun d => absurd (nj_sound d (fun _ => V3.half)) (by decide)
 
-/-- A0065 (VALID in NJ) "not not (p or not p)": the excluded middle is never refuted (Brouwer
-    1908, as reported by van Atten, SEP Sec. 2.4). -/
+/-- A0065 (VALID in NJ) "not not (p or not p)": the excluded middle is never refuted.
+    Brouwer 1908, p. 157: "one can never, in unjustified application, be blocked by a
+    contradiction"; the formula is van Atten's (SEP Sec. 2.4). -/
 theorem nj_not_not_lem (a : Form) :
     Derives false [] (Form.neg (Form.neg (Form.disj a (Form.neg a)))) :=
   Derives.impI (Derives.impE (Derives.hyp (List.Mem.head _))

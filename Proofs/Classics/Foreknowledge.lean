@@ -24,7 +24,7 @@ import Proofs.Core.Modal
 
   Mapping the authors to premises is an interpretation, reported with its sources: Erasmus
   accepts the scholastic distinction ("recipiunt necessitatem consequentiae, consequentis
-  necessitatem rejiciunt", De libero arbitrio, Opera omnia IX, col. 1231); Luther calls it "a
+  necessitatem rejiciunt", De libero arbitrio, Opera omnia IX, col. 1232); Luther calls it "a
   mere nothing" and asserts the immutability of God's will and knowledge, from which "if God
   foreknew that Judas would be a traitor, Judas necessarily became a traitor" (De servo arbitrio,
   tr. Cole 1823, Part I Sect. XI and Part IV Sect. XVIII). Luther's "necessity of immutability,
@@ -59,7 +59,7 @@ open Core.Modal (MProp Box Dia box_k consequence_not_consequent)
     foreknowledge, "necessarily I do A" does NOT follow, even in S5 (every world sees every
     world). Countermodel (Core `consequence_not_consequent`): two worlds; at `true` I do A and
     God foreknew it; at `false` I do not, and God did not foreknow it. Erasmus, De libero
-    arbitrio (Opera omnia IX, col. 1231): "What if Judas had changed his will? God's
+    arbitrio (Opera omnia IX, col. 1232): "What if Judas had changed his will? God's
     foreknowledge would not have been false, since He would have foreknown exactly that". -/
 theorem consequence_reading_invalid :
     Not (forall (knew does : MProp Bool) (w : Bool),

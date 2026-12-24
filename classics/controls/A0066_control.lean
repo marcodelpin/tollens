@@ -56,7 +56,7 @@ open Core.Modal (MProp Box Dia box_k consequence_not_consequent)
     foreknowledge, "necessarily I do A" does NOT follow, even in S5 (every world sees every
     world). Countermodel (Core `consequence_not_consequent`): two worlds; at `true` I do A and
     God foreknew it; at `false` I do not, and God did not foreknow it. Erasmus, De libero
-    arbitrio (Opera omnia IX, col. 1231): "What if Judas had changed his will? God's
+    arbitrio (Opera omnia IX, col. 1232): "What if Judas had changed his will? God's
     foreknowledge would not have been false, since He would have foreknown exactly that". -/
 theorem consequence_reading_invalid :
     Not (forall (knew does : MProp Bool) (w : Bool),

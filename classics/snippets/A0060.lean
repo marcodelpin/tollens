@@ -19,8 +19,11 @@ namespace Classics.Nietzsche
   `V`: values (moral precepts). `from_M v`: v originated from the motive M (in the Genealogy,
   for instance, the ressentiment of the weak, First Essay, par. 10); `valid v`: v is valid
   (has the worth or authority it claims). The step "v originated from M, therefore v is not
-  valid" is the one the objection calls a genetic fallacy ("to falsely suppose that there is a
-  general entailment from a belief's origin to its truth-value", Srinivasan 2019, Sec. 1). -/
+  valid" is the one Nietzsche finds in "the more subtle" of the earlier historians of morality:
+  "they think that just by so doing they have criticised the morality itself" (Gay Science 345).
+  For beliefs and their truth it is called the genetic fallacy: "to falsely suppose that there is
+  a general entailment from a belief's origin to its truth-value" (Srinivasan 2019, Sec. 1, on
+  Xenophanes' account of the Greek gods). No text read here gives the step to the Genealogy. -/
 
 /-- A0060 (INVALID) From origin to invalidity, with no further premise. Countermodel: one value,
     which originated from M and is valid. Nietzsche himself, Gay Science 345: "A morality
@@ -51,7 +54,7 @@ theorem genealogy_valid_via_effects {V : Type} (from_M harmful valid : V -> Prop
     Not (valid v) :=
   harm_defeats_value v (origin_reveals_effects v origin)
 
-/-- A0060 (VALID, the epistemic reading) Kail (2011), as reported by Srinivasan (2019, Sec. 4): the
+/-- A0060 (VALID, the epistemic reading) Kail (2011), as reported by Srinivasan (2019, Sec. 5): the
     origin "calls into question" the beliefs' ability to track moral reality. Premise
     `origin_not_truth_tracking` (beliefs from M are formed by a process insensitive to their
     truth) and `tracking_needed` (a belief so formed is not justified). Conclusion: belief in
@@ -63,8 +66,8 @@ theorem genealogy_epistemic {V : Type} (from_M tracks justified : V -> Prop)
   fun hj => origin_not_truth_tracking v origin (tracking_needed v hj)
 
 /-- A0060 (INVALID) From "belief in v is unjustified" to "v is not valid". Countermodel: one value,
-    unjustified and valid. Srinivasan (2019, Sec. 1): a debunking genealogy "does not entail"
-    that the debunked belief is false. -/
+    unjustified and valid. Srinivasan (2019, Sec. 1), on Xenophanes: his genealogy of Greek
+    theology "does not entail" that the theology is false. -/
 theorem debunked_may_be_valid :
     Not ((fun (_ : Unit) => False) ()) /\ Not (Not ((fun (_ : Unit) => True) ())) :=
   And.intro (fun h => h) (fun h => h trivial)

@@ -63,8 +63,12 @@ theorem lichtenberg_valid_with_thinker {T S : Type} (thinks : S -> T -> Prop)
 /-- A0054 (INVALID, quantifier shift) Even with `every_thought_has_thinker`, it does not follow
     that ONE subject thinks every thought (the "I" of "I think" as the single subject of all
     thoughts): "every thought has a thinker" is "forall t, exists s", the single subject is
-    "exists s, forall t". The step is the quantifier shift of Proofs/Core/QuantifierShift.lean,
-    with two thoughts, each thought by a different subject. -/
+    "exists s, forall t". Lichtenberg's note does not speak of this step; Russell does (The
+    Problems of Philosophy, 1912, ch. 2): that a brown colour is being seen "of course involves
+    something (or somebody) which (or who) sees the brown colour; but it does not of itself
+    involve that more or less permanent person whom we call 'I'". The step is the quantifier
+    shift of Proofs/Core/QuantifierShift.lean, with two thoughts, each thought by a different
+    subject. -/
 theorem lichtenberg_no_single_subject :
     Not (forall (thinks : Bool -> Bool -> Prop),
       (forall t, exists s, thinks s t) -> exists s, forall t, thinks s t) := by

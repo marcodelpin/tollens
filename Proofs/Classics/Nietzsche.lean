@@ -15,8 +15,9 @@ import Proofs.Core.SelfApplication
     of the early reception (Simmel, Heidegger, Loewith); since Nehamas (1985) many commentators
     read it instead as a practical thought experiment (Gay Science 341 is a hypothesis: "What
     if a demon ..."), to which no verdict here applies (SEP "Friedrich Nietzsche", Sec. 6.3).
-  - A0060: whether the Genealogy argues from origin to invalidity at all is contested.
-    Nietzsche himself says the origin does not settle the worth (Gay Science 345); Leiter
+  - A0060: whether the Genealogy argues from origin to invalidity at all is contested, and no
+    text read here gives it that step. Nietzsche himself finds the step in earlier historians
+    of morality and says the origin does not settle the worth (Gay Science 345); Leiter
     (2002) reads origin as evidence of a morality's effects; Kail (2011) as undermining the
     reliability of moral beliefs; Geuss (1994) and Srinivasan (2019) give readings on which
     no such inference is intended.
@@ -62,8 +63,10 @@ import Proofs.Core.SelfApplication
   - M. Clark, Nietzsche on Truth and Philosophy (Cambridge 1990), pp. 3 and 151-158 (the
     problem of self-reference), https://doi.org/10.1017/CBO9780511624728
   - A. Srinivasan, "Genealogy, Epistemology and Worldmaking", Proceedings of the Aristotelian
-    Society 119 (2019) 127-156, https://doi.org/10.1093/arisoc/aoz009 (Sec. 1, the genetic
-    fallacy; Sec. 4, Kail's and Geuss's readings of the Genealogy)
+    Society 119 (2019) 127-156, https://doi.org/10.1093/arisoc/aoz009; read on
+    2026-12-24 in the accepted manuscript, whose section numbers are used here,
+    https://ora.ox.ac.uk/objects/uuid:9c45952e-b00f-4da7-8059-3893116bf999 (Sec. 1, the genetic
+    fallacy, on Xenophanes; Sec. 5, Kail's and Geuss's readings of the Genealogy)
   - B. Leiter, Nietzsche on Morality (2002), pp. 177-178, as quoted in J. Metzger, Nature and
     the Moral Evolution of Humanity in Nietzsche's "On the Genealogy of Morals" (thesis,
     University of Toronto, 2010), p. 15,
@@ -287,8 +290,11 @@ theorem present_need_not_return :
   `V`: values (moral precepts). `from_M v`: v originated from the motive M (in the Genealogy,
   for instance, the ressentiment of the weak, First Essay, par. 10); `valid v`: v is valid
   (has the worth or authority it claims). The step "v originated from M, therefore v is not
-  valid" is the one the objection calls a genetic fallacy ("to falsely suppose that there is a
-  general entailment from a belief's origin to its truth-value", Srinivasan 2019, Sec. 1). -/
+  valid" is the one Nietzsche finds in "the more subtle" of the earlier historians of morality:
+  "they think that just by so doing they have criticised the morality itself" (Gay Science 345).
+  For beliefs and their truth it is called the genetic fallacy: "to falsely suppose that there is
+  a general entailment from a belief's origin to its truth-value" (Srinivasan 2019, Sec. 1, on
+  Xenophanes' account of the Greek gods). No text read here gives the step to the Genealogy. -/
 
 /-- A0060 (INVALID) From origin to invalidity, with no further premise. Countermodel: one value,
     which originated from M and is valid. Nietzsche himself, Gay Science 345: "A morality
@@ -319,7 +325,7 @@ theorem genealogy_valid_via_effects {V : Type} (from_M harmful valid : V -> Prop
     Not (valid v) :=
   harm_defeats_value v (origin_reveals_effects v origin)
 
-/-- A0060 (VALID, the epistemic reading) Kail (2011), as reported by Srinivasan (2019, Sec. 4): the
+/-- A0060 (VALID, the epistemic reading) Kail (2011), as reported by Srinivasan (2019, Sec. 5): the
     origin "calls into question" the beliefs' ability to track moral reality. Premise
     `origin_not_truth_tracking` (beliefs from M are formed by a process insensitive to their
     truth) and `tracking_needed` (a belief so formed is not justified). Conclusion: belief in
@@ -331,8 +337,8 @@ theorem genealogy_epistemic {V : Type} (from_M tracks justified : V -> Prop)
   fun hj => origin_not_truth_tracking v origin (tracking_needed v hj)
 
 /-- A0060 (INVALID) From "belief in v is unjustified" to "v is not valid". Countermodel: one value,
-    unjustified and valid. Srinivasan (2019, Sec. 1): a debunking genealogy "does not entail"
-    that the debunked belief is false. -/
+    unjustified and valid. Srinivasan (2019, Sec. 1), on Xenophanes: his genealogy of Greek
+    theology "does not entail" that the theology is false. -/
 theorem debunked_may_be_valid :
     Not ((fun (_ : Unit) => False) ()) /\ Not (Not ((fun (_ : Unit) => True) ())) :=
   And.intro (fun h => h) (fun h => h trivial)

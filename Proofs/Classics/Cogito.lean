@@ -34,6 +34,9 @@ import Proofs.Core.Equivocation
     Archive, https://archive.org/details/vermischteschrif02lichuoft ("Es denkt, sollte man
     sagen, so wie man sagt: es blitzt. Zu sagen cogito, ist schon zu viel, so bald man es
     durch Ich denke uebersetzt")
+  - B. Russell, The Problems of Philosophy (1912), ch. 2, Project Gutenberg eBook 5827,
+    https://www.gutenberg.org/ebooks/5827 (read 2026-12-24; the passage quoted at
+    `lichtenberg_no_single_subject`)
   - I. Kant, Critique of Pure Reason, B410-411 (Paralogisms of Pure Reason), tr. J. M. D.
     Meiklejohn, Project Gutenberg eBook 4280, https://www.gutenberg.org/ebooks/4280
   - J. Hintikka, "Cogito, ergo sum: Inference or Performance?", The Philosophical Review 71
@@ -41,7 +44,8 @@ import Proofs.Core.Equivocation
     Descartes: A Collection of Critical Essays (1967) 108-139, Internet Archive,
     Doney, W. (ed.) (1967), Descartes: A Collection of Critical Essays, Anchor Books (Sec. 4 and 6)
   - L. Newman, "Descartes' Epistemology", Stanford Encyclopedia of Philosophy, Sec. 4.1,
-    https://plato.stanford.edu/entries/descartes-epistemology/
+    https://plato.stanford.edu/entries/descartes-epistemology/ (Lichtenberg's objection, echoed
+    by Russell in 1945: "the word 'I' is really illegitimate")
   - A. Brook, "Kant's View of the Mind and Consciousness of Self", Stanford Encyclopedia of
     Philosophy, Sec. 4.4, https://plato.stanford.edu/entries/kant-mind/
 
@@ -149,8 +153,12 @@ theorem lichtenberg_valid_with_thinker {T S : Type} (thinks : S -> T -> Prop)
 /-- A0054 (INVALID, quantifier shift) Even with `every_thought_has_thinker`, it does not follow
     that ONE subject thinks every thought (the "I" of "I think" as the single subject of all
     thoughts): "every thought has a thinker" is "forall t, exists s", the single subject is
-    "exists s, forall t". The step is the quantifier shift of Proofs/Core/QuantifierShift.lean,
-    with two thoughts, each thought by a different subject. -/
+    "exists s, forall t". Lichtenberg's note does not speak of this step; Russell does (The
+    Problems of Philosophy, 1912, ch. 2): that a brown colour is being seen "of course involves
+    something (or somebody) which (or who) sees the brown colour; but it does not of itself
+    involve that more or less permanent person whom we call 'I'". The step is the quantifier
+    shift of Proofs/Core/QuantifierShift.lean, with two thoughts, each thought by a different
+    subject. -/
 theorem lichtenberg_no_single_subject :
     Not (forall (thinks : Bool -> Bool -> Prop),
       (forall t, exists s, thinks s t) -> exists s, forall t, thinks s t) := by

@@ -144,12 +144,14 @@ theorem nj_sound {G : List Form} {a : Form} (d : Derives false G a) :
   | lem h => exact Bool.noConfusion h
 
 /-- A0065 (INVALID in NJ) The excluded middle is not derivable without its rule. Countermodel:
-    the atom has the value half; "p or not p" then has the value half, not one. -/
+    the atom has the value half; "p or not p" then has the value half, not one. Brouwer 1908,
+    p. 157, says it of infinite systems: there the principle "is as yet not reliable". -/
 theorem nj_not_lem : Not (Derives false [] (Form.disj (Form.var 0) (Form.neg (Form.var 0)))) :=
   fun d => absurd (nj_sound d (fun _ => V3.half)) (by decide)
 
 /-- A0065 (INVALID in NJ) Double negation elimination is not derivable. Same countermodel:
-    not-not-p has the value one, p the value half. -/
+    not-not-p has the value one, p the value half. Brouwer 1908 does not state this law; that
+    intuitionistic logic is without it is said in SEP "Intuitionistic Logic", Sec. 1. -/
 theorem nj_not_dne : Not (Derives false [] (Form.imp (Form.neg (Form.neg (Form.var 0))) (Form.var 0))) :=
   fun d => absurd (nj_sound d (fun _ => V3.half)) (by decide)
 
@@ -161,8 +163,9 @@ theorem nj_not_by_cases :
         (Form.disj (Form.var 0) Form.bot)))) :=
   fun d => absurd (nj_sound d (fun _ => V3.half)) (by decide)
 
-/-- A0065 (VALID in NJ) "not not (p or not p)": the excluded middle is never refuted (Brouwer
-    1908, as reported by van Atten, SEP Sec. 2.4). -/
+/-- A0065 (VALID in NJ) "not not (p or not p)": the excluded middle is never refuted.
+    Brouwer 1908, p. 157: "one can never, in unjustified application, be blocked by a
+    contradiction"; the formula is van Atten's (SEP Sec. 2.4). -/
 theorem nj_not_not_lem (a : Form) :
     Derives false [] (Form.neg (Form.neg (Form.disj a (Form.neg a)))) :=
   Derives.impI (Derives.impE (Derives.hyp (List.Mem.head _))
