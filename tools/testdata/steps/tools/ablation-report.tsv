@@ -1,0 +1,8 @@
+id	topic	verdict	theorem	premise	word	detail
+A0001	ferry	VALID	Ferry.T1_with_bridge	(all together)	TOGETHER	-
+A0001	ferry	VALID	Ferry.T1_with_bridge	custom	NEEDED	-
+A0001	ferry	VALID	Ferry.T1_with_bridge	daily	IDLE	-
+A0001	ferry	VALID	Ferry.T1_with_bridge	bridge	NEEDED	-
+A0001	ferry	VALID	Ferry.T1_restated	(all together)	TOGETHER	-
+A0001	ferry	VALID	Ferry.T1_restated	custom	IDLE	-
+A0001	ferry	VALID	Ferry.T1_restated	again	NEEDED	-

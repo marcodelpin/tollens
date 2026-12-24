@@ -1,0 +1,3 @@
+id	kind	path	title	repo	state
+A0900	argument	harbour/snippets/A0900.lean	A row of another repository	https://example.org/other	published
+F0900	source	harbour/README.md	Neri 1904, Quays	https://example.org/other	published

@@ -1,0 +1,3 @@
+id	topic	verdict	theorem
+A0001	ferry	VALID	Ferry.T1_with_bridge
+A0001	ferry	VALID	Ferry.T1_restated

@@ -1,0 +1,3 @@
+id	theorem	whose	source	passage	step_en	step_it	note_en	note_it	repair
+A0001	T1_custom_countermodel	pointed	F0001	page 12	From the custom of a toll to a duty to pay it.	Dalla consuetudine di un pedaggio al dovere di pagarlo.	Rossi has the ferryman take the step.	Rossi fa compiere il passo al traghettatore.	T1_with_bridge:bridge
+A0001	T1_other_way	ours	-	-	From the duty to the custom.	Dal dovere alla consuetudine.	-	-	-

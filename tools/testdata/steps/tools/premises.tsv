@@ -1,0 +1,4 @@
+id	topic	theorem	premise	tag	status	reconstructed	sources	passage	comment
+A0001	ferry	Ferry.T1_with_bridge	custom	fact	fact with a source		F0001	F0001: page 12	the toll is a custom
+A0001	ferry	Ferry.T1_with_bridge	daily	Rossi's premise	stated by the source		F0001	F0001: page 12	the toll is daily
+A0001	ferry	Ferry.T1_with_bridge	bridge	moral premise	reconstructed by us	whole			RECONSTRUCTED: a daily custom binds

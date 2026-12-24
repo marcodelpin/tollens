@@ -1,0 +1,5 @@
+id	kind	themes	path	title	alias	depth	review	status_note
+A0001	argument	ferry	ferry/snippets/A0001.lean	The toll		1	lean	x
+A0002	argument	ferry	ferry/snippets/A0002.lean	The bridge		1	lean	x
+F0001	source	ferry	ferry/README.md	Rossi 1901, On Tolls				
+F0002	source	ferry	ferry/README.md	Verdi 1903, Bridges (not read)				
