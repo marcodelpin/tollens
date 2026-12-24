@@ -20,9 +20,10 @@ Le risposte sono dichiarate da noi dopo aver letto il brano. Un programma ne con
   una lettura fra più d'una, o una forma comune per cui non è nominato alcun testo. INVALID riguarda la forma, e non
   dice che nessuno la sostenga.
 
-In questa pagina: NEL TESTO 0, SEGNALATO DAL TESTO 10, UNA FORMA NOSTRA 2.
+In questa pagina: NEL TESTO 0, SEGNALATO DAL TESTO 11, UNA FORMA NOSTRA 1.
 
-"Segue in" indica un altro risultato sullo stesso argomento, in cui la conclusione segue una volta aggiunta una premessa. Le
+"Segue in" indica un altro risultato sullo stesso argomento, in cui la conclusione segue una volta aggiunta una premessa. I
+nomi in carattere di codice sono quelli dei file Lean; questa pagina non li spiega ancora a parole. Le
 parole in maiuscolo che lo accompagnano sono quelle di [un rapporto scritto da Lean](PREMISES.it.md):
 
 - NEEDED: senza questa premessa le altre non danno la conclusione.
@@ -30,7 +31,7 @@ parole in maiuscolo che lo accompagnano sono quelle di [un rapporto scritto da L
 
 ## Argomenti classici
 
-**[A0046](../classics/README.it.md)** `voltaire_step_invalid`. Dal male in questo mondo alla possibilità di un mondo migliore. SEGNALATO DAL TESTO: [Leibniz, Theodicy, par. 9-10](https://www.gutenberg.org/ebooks/17147). Leibniz attribuisce il passo a un avversario, e nega che un mondo senza male sarebbe stato migliore. Il poema di Voltaire pone il confronto mancante come domanda: se l'universo sarebbe stato peggiore senza la voragine di Lisbona.
+**[A0046](../classics/README.it.md)** `voltaire_step_invalid`. Dal male in questo mondo alla possibilità di un mondo migliore. SEGNALATO DAL TESTO: [Leibniz, Theodicy, par. 9-10](https://www.gutenberg.org/ebooks/17147). Lettura nostra: Leibniz fa dire a un avversario che il mondo poteva essere senza male, e nega che sarebbe stato migliore. Il poema di Voltaire chiede se l'universo sarebbe stato peggiore senza la voragine di Lisbona.
 
 - Segue in `voltaire_valid_with_comparison` una volta aggiunte `comparison` e `less_evil_better`. Il rapporto dice: `comparison` NEEDED, `less_evil_better` NEEDED; tutte le premesse TOGETHER.
 
@@ -38,7 +39,7 @@ parole in maiuscolo che lo accompagnano sono quelle di [un rapporto scritto da L
 
 - Segue in `lichtenberg_valid_with_thinker` una volta aggiunta `every_thought_has_thinker`. Il rapporto dice: `every_thought_has_thinker` NEEDED; tutte le premesse TOGETHER.
 
-**[A0054](../classics/README.it.md)** `lichtenberg_no_single_subject`. Da un pensante per ogni pensiero a un solo pensante di tutti i pensieri. UNA FORMA NOSTRA. Il brano di Lichtenberg non lo enuncia, e per questo passo non è stato letto un altro testo.
+**[A0054](../classics/README.it.md)** `lichtenberg_no_single_subject`. Da un pensante per ogni pensiero a un solo pensante di tutti i pensieri. SEGNALATO DAL TESTO: [Russell, The Problems of Philosophy, ch. 2](https://www.gutenberg.org/ebooks/5827). Lettura nostra: Russell concede che qualcosa veda il colore, e dice che può essere momentaneo, non lo stesso che ha l'esperienza seguente. Il brano di Lichtenberg non parla di questo passo.
 
 **[A0060](../classics/README.it.md)** `genealogy_invalid`. Dal motivo da cui un valore è nato al fatto che il valore non sia valido. SEGNALATO DAL TESTO: [Nietzsche, The Joyful Wisdom, par. 345](https://www.gutenberg.org/ebooks/52881). Nietzsche attribuisce il passo agli storici della morale più sottili, che trattandone l'origine credono di avere criticato la morale stessa. Risponde che così il problema del suo valore non è nemmeno toccato.
 
@@ -53,7 +54,7 @@ parole in maiuscolo che lo accompagnano sono quelle di [un rapporto scritto da L
 
 **[A0065](../classics/README.it.md)** `nj_not_by_cases`. Da due casi, q dà a e non q dà b, ad a o b. UNA FORMA NOSTRA. Abbiamo scritto noi questa formula, sul modello della dimostrazione per casi di A0064. INVALID è detto qui della logica intuizionista; nella logica classica la conclusione segue.
 
-**[A0066](../classics/README.it.md)** `consequence_reading_invalid`. Dal fatto che Dio preveda un atto, che non può essere previsto senza che accada, alla necessità dell'atto in sé. SEGNALATO DAL TESTO: [Erasmus, De libero arbitrio, Opera omnia, vol. IX, col. 1232](https://archive.org/details/roterodamvs-erasmus-opera-omnia-1-10). Erasmo lo fa sollevare come obiezione, e riferisce che gli scolastici accettano la prima necessità e respingono la seconda. Lutero, letto anch'egli in questa riga, aggiunge una premessa: la conoscenza di Dio non può mutare.
+**[A0066](../classics/README.it.md)** `consequence_reading_invalid`. Dal fatto che Dio preveda un atto, che non può essere previsto senza che accada, alla necessità dell'atto in sé. SEGNALATO DAL TESTO: [Erasmus, De libero arbitrio, Opera omnia, vol. IX, col. 1232](https://archive.org/details/roterodamvs-erasmus-opera-omnia-1-10). Erasmo lo fa sollevare come obiezione. Riferisce che gli scolastici accettano la necessità del legame, se previsto allora accade, e respingono quella dell'atto in sé. Lutero aggiunge che la conoscenza di Dio non può mutare.
 
 - Segue in `consequent_reading_valid` una volta aggiunta `necessity_of_consequent`. Il rapporto dice: `necessity_of_consequent` NEEDED; tutte le premesse TOGETHER. Anche `foreknowledge` è NEEDED: `necessity_of_consequent` da sola non dà la conclusione.
 - Segue in `immutability_valid` una volta aggiunta `immutable_knowledge`. Il rapporto dice: `immutable_knowledge` NEEDED; tutte le premesse TOGETHER. Anche `infallible` è NEEDED: `immutable_knowledge` da sola non dà la conclusione.
@@ -63,7 +64,7 @@ parole in maiuscolo che lo accompagnano sono quelle di [un rapporto scritto da L
 
 ## Essere e dover essere
 
-**[A0149](../is-ought/README.it.md)** `IO1_facts_alone_countermodel`. Dall'esistenza di un Dio e da un'osservazione sulle cose umane a un dovere. SEGNALATO DAL TESTO: Hume, Treatise 3.1.1.27 (F0178). Hume trova il passo in ogni sistema di morale che ha incontrato, non nomina alcun autore, e chiede che se ne dia una ragione.
+**[A0149](../is-ought/README.it.md)** `IO1_facts_alone_countermodel`. Dall'esistenza di un Dio e da un'osservazione sulle cose umane a un dovere. SEGNALATO DAL TESTO: Hume, Treatise 3.1.1.27 (F0178). Lettura nostra: Hume trova il passo in ogni sistema di morale che ha incontrato, non nomina alcun autore, dice che una tale deduzione sembra del tutto inconcepibile, e chiede che se ne dia una ragione.
 
 - Segue in `IO1_with_bridge` una volta aggiunta `bridge` (ricostruita da noi). Il rapporto dice: `bridge` NEEDED; tutte le premesse TOGETHER. Anche `being` e `observation` sono NEEDED: `bridge` da sola non dà la conclusione.
 

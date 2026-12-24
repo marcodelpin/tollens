@@ -236,9 +236,9 @@ def form_problems(r, register, not_read, page):
     elif source not in register and source not in register.elsewhere and \
             source not in {u.rstrip(".,;") for u in sources.URL.findall(page)}:
         yield f"SOURCE NOT ON RECORD: {source} is no source id of a register and no address of the topic page"
+    if source in not_read:
+        yield f"NOT READ: {source}, says {sources.SOURCES}"
     if r["whose"] == TEXT:
-        if source in not_read:
-            yield f"NOT READ: {source}, says {sources.SOURCES}"
         if (r["note_en"], r["note_it"]) == ("-", "-"):
             yield "NO NOTE: `text` needs the reading on which the passage takes the step"
     yield from sentence_problems(r)
@@ -346,9 +346,11 @@ Le risposte sono dichiarate da noi dopo aver letto il brano. Un programma ne con
 In questa pagina: {counts}.
 """}
 REST = {"en": " The others are listed at the end, with no answer yet.", "it": " Gli altri sono elencati in fondo, ancora senza risposta."}
-FOLLOWS = {"en": "\"Follows in\" names another result about the same argument, in which the conclusion follows once a premise is added. The words in\n"
+FOLLOWS = {"en": "\"Follows in\" names another result about the same argument, in which the conclusion follows once a premise is added. The names in\n"
+                 "code type are those of the Lean files; this page does not put them in words yet. The words in\n"
                  "capitals after it are those of [a report that Lean writes](PREMISES.md):\n",
-           "it": "\"Segue in\" indica un altro risultato sullo stesso argomento, in cui la conclusione segue una volta aggiunta una premessa. Le\n"
+           "it": "\"Segue in\" indica un altro risultato sullo stesso argomento, in cui la conclusione segue una volta aggiunta una premessa. I\n"
+                 "nomi in carattere di codice sono quelli dei file Lean; questa pagina non li spiega ancora a parole. Le\n"
                  "parole in maiuscolo che lo accompagnano sono quelle di [un rapporto scritto da Lean](PREMISES.it.md):\n"}
 WORDS = {"en": {"NEEDED": "without this premise the others do not give the conclusion", "IDLE": "the others give the conclusion without it",
                 "TOGETHER": "all the premises can hold at once", "UNKNOWN": "the search found no answer",

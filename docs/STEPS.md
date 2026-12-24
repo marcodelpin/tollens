@@ -20,9 +20,10 @@ The answers are declared by us after reading the passage. A program checks their
 - A FORM OF OURS. No text read here states the step in this form. We wrote it: a shorter form, one reading among
   several, or a common form for which no text is named. INVALID concerns the form, and does not say that nobody holds it.
 
-On this page: IN THE TEXT 0, POINTED OUT BY THE TEXT 10, A FORM OF OURS 2.
+On this page: IN THE TEXT 0, POINTED OUT BY THE TEXT 11, A FORM OF OURS 1.
 
-"Follows in" names another result about the same argument, in which the conclusion follows once a premise is added. The words in
+"Follows in" names another result about the same argument, in which the conclusion follows once a premise is added. The names in
+code type are those of the Lean files; this page does not put them in words yet. The words in
 capitals after it are those of [a report that Lean writes](PREMISES.md):
 
 - NEEDED: without this premise the others do not give the conclusion.
@@ -30,7 +31,7 @@ capitals after it are those of [a report that Lean writes](PREMISES.md):
 
 ## Classic arguments
 
-**[A0046](../classics/README.md)** `voltaire_step_invalid`. From the evil in this world to the possibility of a better world. POINTED OUT BY THE TEXT: [Leibniz, Theodicy, par. 9-10](https://www.gutenberg.org/ebooks/17147). Leibniz gives the step to some adversary, and denies that a world without evil would have been better. Voltaire's poem puts the missing comparison as a question: whether the universe would have been worse without Lisbon's gulf.
+**[A0046](../classics/README.md)** `voltaire_step_invalid`. From the evil in this world to the possibility of a better world. POINTED OUT BY THE TEXT: [Leibniz, Theodicy, par. 9-10](https://www.gutenberg.org/ebooks/17147). Our reading: Leibniz has an adversary say that the world could have been without evil, and denies that it would then have been better. Voltaire's poem asks whether the universe would have been worse without Lisbon's gulf.
 
 - Follows in `voltaire_valid_with_comparison` once `comparison` and `less_evil_better` are added. The report says: `comparison` NEEDED, `less_evil_better` NEEDED; all the premises TOGETHER.
 
@@ -38,7 +39,7 @@ capitals after it are those of [a report that Lean writes](PREMISES.md):
 
 - Follows in `lichtenberg_valid_with_thinker` once `every_thought_has_thinker` is added. The report says: `every_thought_has_thinker` NEEDED; all the premises TOGETHER.
 
-**[A0054](../classics/README.md)** `lichtenberg_no_single_subject`. From a thinker for every thought to one thinker of all the thoughts. A FORM OF OURS. Lichtenberg's passage does not state it, and no other text was read for it.
+**[A0054](../classics/README.md)** `lichtenberg_no_single_subject`. From a thinker for every thought to one thinker of all the thoughts. POINTED OUT BY THE TEXT: [Russell, The Problems of Philosophy, ch. 2](https://www.gutenberg.org/ebooks/5827). Our reading: Russell grants something that sees the colour, and says that it may be momentary, not the same as what has the next experience. Lichtenberg's passage does not speak of this step.
 
 **[A0060](../classics/README.md)** `genealogy_invalid`. From the motive out of which a value grew to the value not being valid. POINTED OUT BY THE TEXT: [Nietzsche, The Joyful Wisdom, par. 345](https://www.gutenberg.org/ebooks/52881). Nietzsche gives the step to the more subtle historians of morality, who think that by treating of its origin they have criticised the morality itself. He answers that this does not even touch the problem of its worth.
 
@@ -53,7 +54,7 @@ capitals after it are those of [a report that Lean writes](PREMISES.md):
 
 **[A0065](../classics/README.md)** `nj_not_by_cases`. From two cases, q gives a and not q gives b, to a or b. A FORM OF OURS. We wrote this formula after the proof by cases of A0064. INVALID is said here of intuitionistic logic; in classical logic the conclusion follows.
 
-**[A0066](../classics/README.md)** `consequence_reading_invalid`. From God foreknowing an act, which cannot be foreknown unless it happens, to the act being necessary in itself. POINTED OUT BY THE TEXT: [Erasmus, De libero arbitrio, Opera omnia, vol. IX, col. 1232](https://archive.org/details/roterodamvs-erasmus-opera-omnia-1-10). Erasmus has someone raise it as an objection, and reports that the schoolmen accept the first necessity and reject the second. Luther, whom the row also reads, adds a premise: God's knowledge cannot change.
+**[A0066](../classics/README.md)** `consequence_reading_invalid`. From God foreknowing an act, which cannot be foreknown unless it happens, to the act being necessary in itself. POINTED OUT BY THE TEXT: [Erasmus, De libero arbitrio, Opera omnia, vol. IX, col. 1232](https://archive.org/details/roterodamvs-erasmus-opera-omnia-1-10). Erasmus has someone raise it as an objection. He reports that the schoolmen accept the necessity of the link, if foreseen then done, and reject the necessity of the act in itself. Luther adds that God's knowledge cannot change.
 
 - Follows in `consequent_reading_valid` once `necessity_of_consequent` is added. The report says: `necessity_of_consequent` NEEDED; all the premises TOGETHER. `foreknowledge` is NEEDED too: `necessity_of_consequent` alone does not give the conclusion.
 - Follows in `immutability_valid` once `immutable_knowledge` is added. The report says: `immutable_knowledge` NEEDED; all the premises TOGETHER. `infallible` is NEEDED too: `immutable_knowledge` alone does not give the conclusion.
@@ -63,7 +64,7 @@ capitals after it are those of [a report that Lean writes](PREMISES.md):
 
 ## Is and ought
 
-**[A0149](../is-ought/README.md)** `IO1_facts_alone_countermodel`. From the existence of a God and an observation on human affairs to an ought. POINTED OUT BY THE TEXT: Hume, Treatise 3.1.1.27 (F0178). Hume finds the step in every system of morality he has met, names no author, and asks that a reason be given for it.
+**[A0149](../is-ought/README.md)** `IO1_facts_alone_countermodel`. From the existence of a God and an observation on human affairs to an ought. POINTED OUT BY THE TEXT: Hume, Treatise 3.1.1.27 (F0178). Our reading: Hume finds the step in every system of morality he has met, names no author, says that such a deduction seems altogether inconceivable, and asks that a reason be given for it.
 
 - Follows in `IO1_with_bridge` once `bridge` (reconstructed by us) is added. The report says: `bridge` NEEDED; all the premises TOGETHER. `being` and `observation` are NEEDED too: `bridge` alone does not give the conclusion.
 

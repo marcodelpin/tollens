@@ -27,7 +27,7 @@ origin of a value. In others no text states the step in the form that Lean check
 3. **The value is ours, the form is checked.** `tools/steps.py`, run by `verify.sh`, accepts a line only if the row and the
    theorem exist, the theorem is marked INVALID in its snippet, the source is on record, both languages are there, no sentence
    contains a word that judges, and each added premise is one that Lean's report has for that theorem. A source recorded as not read
-   cannot carry the value `text`.
+   cannot carry the value `text` or `pointed`.
 4. **A row that opens with INVALID must have its lines**, and a row with one line has a line for each of its theorems marked INVALID.
    The other INVALID theorems are counted and listed on the page, and stop nothing.
 5. **The page is generated** from the table. `verify.sh` stops when the two differ.
@@ -35,9 +35,10 @@ origin of a value. In others no text states the step in the form that Lean check
 
 ## Consequences
 
-- Nine rows open with INVALID: eight here, with 12 theorems (`pointed` 10, `ours` 2, `text` none), and one in tollens-debates, A0017,
+- Nine rows open with INVALID: eight here, with 12 theorems (`pointed` 11, `ours` 1, `text` none), and one in tollens-debates, A0017,
   with 4 theorems, all `ours`. The other theorems marked INVALID, 32 here and 15 there, are listed as not answered yet.
-- No theorem, verdict or depth changes, and no topic page is edited.
+- No theorem, verdict or depth changes. Reading the passages again led to corrections on the page of the classics, and to new
+  wording for A0017 on the page of abortion.
 - A new row that opens with INVALID cannot be published without saying whose step it is.
 
 ## Limits

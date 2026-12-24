@@ -141,10 +141,10 @@ class Form(Base):
                 self.one("tools/steps.tsv:3: A SOURCE FOR OURS")
 
     def test_a_text_that_was_not_read(self):
-        self.record(FIRST, whose="text", source="F0002", repair="-")
-        self.one("tools/steps.tsv:2: NOT READ", "F0002")
-        self.record(FIRST, whose="pointed")
-        self.none()
+        for whose in ("text", "pointed"):
+            with self.subTest(whose):
+                self.record(FIRST, whose=whose, source="F0002", repair="-")
+                self.one("tools/steps.tsv:2: NOT READ", "F0002")
 
     def test_the_value_text_without_a_note(self):
         self.record(FIRST, whose="text", note_en="-", note_it="-", repair="-")

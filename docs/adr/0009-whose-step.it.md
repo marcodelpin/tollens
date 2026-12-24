@@ -28,7 +28,7 @@ Nessuna scheda diceva quale fosse il caso.
 3. **Il valore è nostro, la forma è controllata.** `tools/steps.py`, eseguito da `verify.sh`, accetta una riga solo se la riga del
    registro e il teorema esistono, il teorema è segnato INVALID nel suo snippet, la fonte è registrata, ci sono le due lingue,
    nessuna frase contiene una parola che giudica, e ogni premessa aggiunta è una di quelle che il rapporto di Lean ha per quel teorema.
-   Una fonte registrata come non letta non può reggere il valore `text`.
+   Una fonte registrata come non letta non può reggere il valore `text` né `pointed`.
 4. **Una riga del registro che si apre con INVALID deve avere le sue schede**, e una riga con una scheda ne ha una per ogni suo teorema
    segnato INVALID. Gli altri teoremi INVALID sono contati ed elencati nella pagina, e non fermano nulla.
 5. **La pagina è generata** dalla tabella. `verify.sh` si ferma quando le due differiscono.
@@ -36,9 +36,10 @@ Nessuna scheda diceva quale fosse il caso.
 
 ## Conseguenze
 
-- Nove righe si aprono con INVALID: otto qui, con 12 teoremi (`pointed` 10, `ours` 2, `text` nessuno), e una in tollens-debates, A0017,
+- Nove righe si aprono con INVALID: otto qui, con 12 teoremi (`pointed` 11, `ours` 1, `text` nessuno), e una in tollens-debates, A0017,
   con 4 teoremi, tutti `ours`. Gli altri teoremi segnati INVALID, 32 qui e 15 là, sono elencati come ancora senza risposta.
-- Non cambia alcun teorema, verdetto o profondità, e nessuna pagina di tema è modificata.
+- Non cambia alcun teorema, verdetto o profondità. La rilettura dei brani ha portato a correzioni nella pagina dei classici, e a
+  parole nuove per A0017 in quella sull'aborto.
 - Una nuova riga che si apre con INVALID non può essere pubblicata senza dire di chi è il passo.
 
 ## Limiti
