@@ -52,7 +52,7 @@
   - R. Iemhoff, "Intuitionism in the Philosophy of Mathematics", SEP, Sec. 1 and 3.1-3.2,
     https://plato.stanford.edu/entries/intuitionism/ (BHK interpretation; the excluded middle
     "is no longer valid")
-  - J. Moschovakis, "Intuitionistic Logic", SEP, Sec. 1 and 5.2,
+  - J. Moschovakis, "Intuitionistic Logic", SEP, Sec. 1 and 5.1,
     https://plato.stanford.edu/entries/logic-intuitionistic/ (intuitionistic logic as classical
     logic without LEM and DNE; "the Kripke model with K = {k, k', k''}, k < k' and k < k'', and
     with P true only at k', shows that both P or not P and not P or not not P are unprovable")
