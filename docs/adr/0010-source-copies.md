@@ -39,8 +39,8 @@ text taken out of it, once for each address, for the reasons below.
 ## Consequences
 
 - Measured on 25 December 2026, with three readings within a quarter of an hour: the text of the 16 recorded
-  addresses was the same each time, while one of the 19 files differed in the second reading and in the third. How the sources behave
-  over months is not known yet.
+  addresses was the same each time, while one of the 19 files differed in the second reading and in the third.
+  How the sources behave over months is not known yet.
 - No text of a source is stored: the hash tells that a text changed, not what changed in it. Offline nothing can say
   whether a hash is right; that takes another reading.
 - A source can have several addresses, and the ledger does not say in which one a quotation was found. When it leaves
