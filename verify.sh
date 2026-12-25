@@ -46,8 +46,8 @@
 # editions carry the same labels and verification status, listed rows keep their qualified terms,
 # and no reference to unpublished working documents remains.
 # Quotations (`python3 tools/quotes.py`): on the topics it covers, every text in double quotation marks
-# has its line in tools/quotes.tsv, so a changed word or a new quotation fails, and so does a label or a
-# cut with no reason and a source that is not named beside the quotation; the other folders are counted,
+# has its line in tools/quotes.tsv, and every source used has its copy in tools/source-copies.tsv, so a
+# changed word or a new quotation fails, and so does a label or a cut with no reason and a source that is not named beside the quotation; the other folders are counted,
 # not checked. It uses no network: `--fetch` looks the words up in the sources, by hand.
 # Sources (`python3 tools/sources.py`): on the topics it covers, every premise of the theorems of
 # tools/ablation.tsv has a record in tools/premises.tsv that says what its comment says, every source id

@@ -270,6 +270,7 @@ Cite two things: the version of Tollens and the id of the element.
   source, 143 are translations made by this repository, 14 were not found by the machine, 1 has a source
   that it cannot read, and 187 are not quotations (a word that is mentioned, a gloss, a title). The program
   compares words, not punctuation or meaning; the labels and the reasons in the file are judgements.
+  `tools/source-copies.tsv` says which copy of each source was read ([ADR 0010](docs/adr/0010-source-copies.md)).
   `verify.sh` checks only that the pages still have the texts of that file; the look-up needs the network and
   is run by hand (`tools/quotes.py --fetch`). The quotations of the other folders are counted, not looked up.
 - A theorem compiles even when a premise is badly worded: check that each premise says what is

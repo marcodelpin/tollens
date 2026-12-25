@@ -33,6 +33,9 @@ def page(*lines):
     return "# t\n\n" + "\n\n".join(lines) + f"\n\n## Sources\n\n- F0001: Letter, {LETTER}\n- F0002: Scan, {SCAN}\n"
 
 
+GOLDEN = "c67e23d0b0e229d31e981e73"
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -326,7 +329,8 @@ class Fetch(Base):
     def one(self, quote, fid="F0001"):
         self.write("topic/README.md", page(f'{fid}: "{quote}"'))
         self.ledger()
-        return self.fetch()
+        report, problems = self.fetch()
+        return [x for x in report if not x.startswith("NO COPY RECORDED")], problems
 
     def test_whole(self):
         self.assertEqual(self.one(FULL), ([], []))
@@ -375,6 +379,80 @@ class Fetch(Base):
         words = sorted(p.split()[0] for p in self.check()[0])
         self.assertEqual(words, ["NO", "NOT", "NOT"])
 
+    def copies(self):
+        return quotes.read_copies(self.root)
+
+    def run_with(self, text, write=False, today="2026-12-24", more=()):
+        def get(url):
+            return quotes.Source(text) if url == LETTER else "unreadable"
+        return quotes.fetch(self.root, ["topic"], get, write, today)
+
+    def test_the_copy_that_was_read_is_recorded_once_for_each_address(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"', f'F0001: "{CUT}"'))
+        self.ledger()
+        self.assertIsNone(self.copies()[0])
+        report, _ = self.fetch()
+        self.assertTrue(any(x.startswith("NO COPY RECORDED " + LETTER) for x in report))
+        self.assertIsNone(self.copies()[0], "nothing is written without --write")
+        self.fetch(write=True)
+        rows, problems = self.copies()
+        self.assertEqual((list(rows), problems), ([LETTER], []))
+        row, text = rows[LETTER], source(LETTER).text
+        self.assertEqual((row["copy"], row["words"], row["reader"], row["date"]),
+                         (quotes.copy_of(source(LETTER)), str(len(source(LETTER).spans)), quotes.READER, "2026-12-22"))
+        self.assertNotIn(text[:20], open(os.path.join(self.root, quotes.COPIES), encoding="utf-8").read())
+        self.assertFalse([x for x in self.fetch()[0] if "COPY" in x or "CHANGED" in x])
+
+    def test_a_source_that_changed_elsewhere_is_reported_and_recorded_again(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL))
+        self.fetch(write=True)
+        new = source(LETTER).text + "\n\nA paragraph added later."
+        report, problems = self.run_with(new)
+        self.assertEqual(problems, [])
+        self.assertTrue(any(x.startswith("SOURCE CHANGED " + LETTER) and "all 1 as recorded" in x for x in report))
+        self.assertEqual(self.copies()[0][LETTER]["date"], "2026-12-22")
+        self.run_with(new, write=True)
+        self.assertEqual(self.copies()[0][LETTER]["date"], "2026-12-24")
+        self.assertFalse([x for x in self.run_with(new)[0] if "CHANGED" in x])
+
+    def test_a_result_that_differs_says_whether_the_source_changed(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL))
+        self.fetch(write=True)
+        kept = self.copies()[0][LETTER]
+        changed = source(LETTER).text.replace("very rare", "very common")
+        _, problems = self.run_with(changed, write=True)
+        self.assertTrue(problems[0].startswith("NOT FOUND") and "the source changed since 2026-12-22" in problems[0], problems)
+        self.assertEqual(self.copies()[0][LETTER], kept, "a copy is not accepted while a quotation is to settle")
+        self.ledger(self.row(FULL, "starts late"))
+        _, problems = self.fetch()
+        self.assertTrue(problems[0].startswith("LEDGER DIFFERS") and "the same copy as on 2026-12-22" in problems[0], problems)
+
+    def test_another_reader_cannot_be_compared(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL))
+        self.fetch(write=True)
+        path = os.path.join(self.root, quotes.COPIES)
+        text = open(path, encoding="utf-8").read().replace(f"\t{quotes.READER}\t", "\t0\t")
+        self.write(quotes.COPIES, text)
+        self.assertTrue(any(x.startswith("READ BY ANOTHER VERSION") for x in self.fetch()[0]))
+
+    def test_offline_every_source_used_has_a_copy(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL))
+        self.assertEqual(self.check()[0], [])
+        self.assertTrue(any("no tools/source-copies.tsv" in x for x in self.check()[1]))
+        self.fetch(write=True)
+        self.assertEqual(self.check()[0], [])
+        head = "\t".join(quotes.COPY_HEADER)
+        self.write(quotes.COPIES, head + "\n")
+        self.assertTrue(self.check()[0][0].startswith("NO COPY F0001"))
+        good = "\t".join(["https://example.org/gone", "0" * 24, "9", quotes.READER, "2026-12-22", "-"])
+        self.write(quotes.COPIES, f"{head}\n{good}\nx\ty\n")
+        words = sorted(x.split()[0] + " " + x.split()[1] for x in self.check()[0])
+        self.assertEqual(words, ["BAD COPY", "GONE tools/source-copies.tsv:2:", "NO COPY"])
+
     def test_ledger_that_says_more_than_the_source(self):
         self.write("topic/README.md", page(f'F0001: "{CUT}"'))
         self.ledger(self.row(CUT, "whole"))
@@ -413,6 +491,13 @@ class Text(unittest.TestCase):
             finally:
                 quotes.urllib.request.urlopen = before
             self.assertEqual(len(calls), 2, "the address and its archived copy, once each")
+
+    def test_the_version_of_the_reader_goes_up_with_the_reader(self):
+        """The copies are compared by the text that plain_text and Source take out of a download. When this fails, the text taken out
+        has changed: raise quotes.READER, put the new value here, and record the copies again (--fetch --write)."""
+        page_, scan = HTML.encode("utf-8"), b"one sen-\ntence that\n\n42 HEAD OF PAGE\n\ngoes on [3].\n\nNext.\r\n"
+        out = quotes.plain_text(page_, "text/html") + "\x00" + quotes.plain_text(scan, "text/plain")
+        self.assertEqual((quotes.READER, quotes.copy_of(quotes.Source(out))), ("1", GOLDEN))
 
     def test_command_needs_a_cache(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):

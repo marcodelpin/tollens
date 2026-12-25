@@ -298,7 +298,8 @@ Si citano due cose: la versione di Tollens e l'id dell'elemento.
   stati trovati in una fonte, 143 sono traduzioni fatte da questo repository, 14 non sono stati trovati dalla
   macchina, 1 ha una fonte che la macchina non sa leggere e 187 non sono citazioni (una parola menzionata, una
   glossa, un titolo). Il programma confronta le parole, non la punteggiatura né il significato; le etichette e
-  i motivi scritti nel file sono giudizi. `verify.sh` controlla soltanto che le pagine abbiano ancora i testi
+  i motivi scritti nel file sono giudizi. `tools/source-copies.tsv` dice quale copia di ogni fonte è stata letta
+  ([ADR 0010](docs/adr/0010-source-copies.it.md)). `verify.sh` controlla soltanto che le pagine abbiano ancora i testi
   di quel file; la ricerca nelle fonti richiede la rete e si esegue a mano (`tools/quotes.py --fetch`). Le
   citazioni delle altre cartelle sono contate, non cercate.
 - Un teorema compila anche quando una premessa è formulata male: controllare che ogni premessa dica

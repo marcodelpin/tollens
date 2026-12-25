@@ -2,7 +2,7 @@
 
 # Guida al metodo - come si fa l'analisi di un testo con Tollens
 
-Versione della guida al metodo: **20** (2026-12-24)
+Versione della guida al metodo: **21** (2026-12-25)
 
 Questa guida è il procedimento da seguire quando si usa Tollens per analizzare un testo: un testo
 pubblicato (un articolo, una sentenza, un editoriale) o una discussione fra più persone. È scritta
@@ -395,7 +395,8 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
 - **Controllo.** Meccanico sui temi segnati `quotes` in `topics.tsv`: `verify.sh` fallisce su una
   citazione senza riga in `tools/quotes.tsv`; `tools/quotes.py --fetch` scarica le fonti, trova le
   parole e stampa ciò che nella frase le precede e le segue. Il registro contiene impronte (hash), mai
-  il testo di una fonte. Un taglio, una negazione o una condizione prima della citazione, e una fonte che
+  il testo di una fonte. `tools/source-copies.tsv` registra quale copia di ogni fonte è stata letta, così una lettura
+  successiva distingue una fonte cambiata da una lettura cambiata ([ADR 0010](adr/0010-source-copies.it.md)). Un taglio, una negazione o una condizione prima della citazione, e una fonte che
   non è fra quelle indicate accanto, richiedono ciascuno un motivo nel registro. Due etichette tolgono un
   testo dalla ricerca: "translation" (traduzione), solo in una pagina italiana e con il testo inglese che
   traduce; e "not a quotation" (non è una citazione), con un motivo che nessun altro testo della pagina ha.
@@ -884,3 +885,4 @@ chi rivede cerca nel testo pubblicato nomi di strumenti, di file, di test e note
 | 18 | 2026-12-23 | un caso posto per un teorema, senza alcun testo nominato, era etichettato come un fatto e si leggeva come una tesi nostra; una mappa senza scontri verificati aveva una sezione su dove le parti si separano; una riga contava come provvista di fonti mentre la sua stessa scheda diceva che un fatto non ne ha | 2.2, 4.12 | ciò che pone soltanto il caso non è una tesi di nessuno; una sezione vuota suggerisce un disaccordo che nulla nella pagina sostiene; un repository non può dire due cose della stessa premessa | di una mappa già scritta vanno riscritte le pagine; una riga con un fatto così passa a profondità 1 finché non si trova la fonte o non si dichiara la condizione |
 | 19 | 2026-12-23 | la mappa di un tema con 40 teoremi era una sola pagina di oltre 1700 righe, che nessuno legge per intero | 4.12 | chi legge arriva con una domanda, e una pagina dedicata a quella si legge da sola; un titolo che presuppone una risposta prenderebbe posizione prima della prima premessa | una mappa già scritta può restare su una pagina: senza il file delle sezioni non cambia nulla |
 | 20 | 2026-12-24 | un verdetto INVALIDO stava accanto al nome di un autore che aveva indicato lui stesso la lacuna, e accanto a forme che nessun testo enuncia | 3.4 | INVALIDO si dice di una forma, e chi leggeva lo prendeva per un rilievo sull'autore | sì per le nove righe che si aprono con INVALIDO; gli altri teoremi INVALIDI sono contati nella pagina, e non ancora registrati |
+| 21 | 2026-12-25 | il registro delle citazioni aveva la data di una ricerca e non la copia della fonte che era stata letta (segnalato dall'autore di un altro progetto) | 2.11 | quando un esito cambia, chi legge deve sapere se è cambiata la fonte o la nostra lettura | le fonti dei quattro temi coperti sono state rilette e le loro copie registrate; nessuna citazione è cambiata |

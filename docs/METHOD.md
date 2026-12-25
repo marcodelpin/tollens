@@ -2,7 +2,7 @@
 
 # Method guide - how an analysis of a text is made with Tollens
 
-Method guide version: **20** (2026-12-24)
+Method guide version: **21** (2026-12-25)
 
 This guide is the process to follow when Tollens is used to analyse a text: a published piece (an
 article, a ruling, an editorial) or a discussion among several people. It is written for whoever
@@ -363,7 +363,8 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
 - **Check.** Mechanical on the topics marked `quotes` in `topics.tsv`: `verify.sh` fails on a quotation
   with no line in `tools/quotes.tsv`; `tools/quotes.py --fetch` downloads the sources, finds the
   words and prints what stands before and after them in the sentence. The ledger holds hashes, never
-  the text of a source. A cut, a denial or condition before the quotation, and a source that is not one
+  the text of a source. `tools/source-copies.tsv` records which copy of each source was read, so that a later
+  run can tell a source that changed from a reading that did ([ADR 0010](adr/0010-source-copies.md)). A cut, a denial or condition before the quotation, and a source that is not one
   named beside it each need a reason in the ledger. Two labels take a text out of the look-up:
   "translation", only on an Italian page, with the English text it translates; and "not a quotation",
   with a reason that no other text of the page has. `--fetch` looks the words of both up too, and
@@ -821,3 +822,4 @@ looks for tool names, file names, test labels and revision notes in the publishe
 | 18 | 2026-12-23 | a case set for a theorem with no text named was tagged as a fact and read as a claim of ours; a map with no checked clash had a section on where the sides part; a row counted as sourced while its own record said that a fact has no source | 2.2, 4.12 | what only sets the case is claimed by nobody; an empty section suggests a disagreement that nothing on the page supports; one repository cannot say two things about one premise | a map already written needs its pages written again; a row with such a fact goes to depth 1 until the source is found or the condition is declared |
 | 19 | 2026-12-23 | the map of a topic with 40 theorems was one page of over 1700 lines, which nobody reads through | 4.12 | a reader comes with one question, and a page about that question can be read alone; a title that presupposes an answer would take a side before the first premise | a map already written may stay on one page: without the file of the parts nothing changes |
 | 20 | 2026-12-24 | a verdict INVALID stood beside the name of an author who had named the gap himself, and beside forms that no text states | 3.4 | INVALID is said of a form, and a reader took it as a finding about the author | yes for the nine rows that open with INVALID; the other INVALID theorems are counted on the page, and not recorded yet |
+| 21 | 2026-12-25 | the quotation ledger had the date of a look-up and not the copy of the source that was read (pointed out by the author of another project) | 2.11 | when a result changes, a reader must know whether the source changed or our reading did | the sources of the four covered topics were read again and their copies recorded; no quotation changed |
