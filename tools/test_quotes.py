@@ -33,7 +33,7 @@ def page(*lines):
     return "# t\n\n" + "\n\n".join(lines) + f"\n\n## Sources\n\n- F0001: Letter, {LETTER}\n- F0002: Scan, {SCAN}\n"
 
 
-GOLDEN = "fa2d2929dae9e6ee0aa606bc"
+GOLDEN = "1c019620446ba8a37768c9c8"
 
 
 class Base(unittest.TestCase):
@@ -458,7 +458,7 @@ class Fetch(Base):
         self.assertTrue(self.offline()[0].startswith("NO COPY F0001"))
         self.line(address="https://example.org/gone")
         self.assertEqual([x.split()[0] for x in self.offline()], ["NO", "GONE"])
-        for change in (dict(date="1999-01-01"), dict(date="2099-01-01"), dict(date="2026-99-99"), dict(words="0"), dict(reader="999"),
+        for change in (dict(date="1999-01-01"), dict(date="2099-01-01"), dict(date="2026-99-99"), dict(words="0"), dict(reader="999"), dict(reader="\u00b2"),
                        dict(read_at="nowhere"), dict(copy="x")):
             self.line(**change)
             self.assertTrue(self.offline()[0].startswith("BAD COPY"), change)
@@ -527,11 +527,22 @@ class Fetch(Base):
         def get(url):
             s = quotes.Source(source(LETTER).text + " Archived.") if url == LETTER else "unreadable"
             if url == LETTER:
-                s.read_at = "https://archive.example/x"
+                s.read_at = quotes.ARCHIVE + "x"
             return s
         report, problems = quotes.fetch(self.root, ["topic"], get, True, "2026-12-25")
         self.assertTrue(any(x.startswith("READ AT ANOTHER ADDRESS") for x in report))
         self.assertEqual((problems, self.copies()[0]), ([], kept))
+        version = quotes.READER
+        quotes.READER = str(int(version) + 1)  # also on the day the copies are recorded again
+        try:
+            quotes.fetch(self.root, ["topic"], get, True, "2026-12-25")
+            self.assertEqual(self.copies()[0], kept)
+        finally:
+            quotes.READER = version
+        self.line(copy="1" * 24, read_at=quotes.ARCHIVE + "x", date="2026-12-22")
+        self.fetch(write=True)
+        row = self.copies()[0][LETTER]
+        self.assertEqual((row["read_at"], row["copy"]), ("-", kept[LETTER]["copy"]), "the live page takes the place of an archived one")
 
     def test_a_line_that_cannot_be_read_is_not_lost(self):
         self.write("topic/README.md", page(f'F0001: "{FULL}"'))
@@ -596,7 +607,7 @@ class Text(unittest.TestCase):
         tags = "".join(f"<{t}>in {t}</{t}> after {t} " for t in sorted(strip.BLOCK | strip.SKIP | {"td", "dd", "dt", "h4", "title", "a", "em", "nav"}))
         page_ = HTML.encode("utf-8") + f"<p>{tags}a<br>b n<sup>12</sup> e<sup>th</sup> co\u00adop [123] [1234] &amp; \u2019</p>".encode("utf-8")
         scan = (b"one sen-\ntence that\n\n42 HEAD OF PAGE\n\ngoes on [3].\n\nNext.\r\n\r\nA para-\r\ngraph; broken\n\nhere, but not.\n\nhere "
-                + b"X" * 80 + b"\n\n17\n\nend \xe8")
+                + b"X" * 80 + b"\n\n17\n\n" + b"LONG CAPITALS " * 6 + b"\n\nSHORT CAPITALS\n\nsoft\xac\nhyphen\r\n\r\nhe said \"so\"\n\nand went on. \x93cp\x94 end \xe8")
         out = quotes.plain_text(page_, "text/html") + "\x00" + quotes.plain_text(scan, "text/plain")
         self.assertEqual((quotes.READER, quotes.copy_of(quotes.Source(out))), ("1", GOLDEN))
 

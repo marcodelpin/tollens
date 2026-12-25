@@ -32,15 +32,15 @@ text taken out of it, once for each address, for the reasons below.
    is the copy recorded.
 6. A changed copy is recorded only when every quotation of the ledger in it was looked up and is as recorded. Until
    then the old line stays, because it names the copy the ledger was checked against. An archived page does not take
-   the place of the live one.
+   the place of the live one, and a live page replaces an archived one.
 7. Offline, `verify.sh` fails when a source in which quotations were found has no copy recorded, the whole file
    missing included.
 
 ## Consequences
 
 - Measured on 25 December 2026, with three readings within a quarter of an hour: the text of the 16 recorded
-  addresses was the same each time, while one of the 19 files differed in the second reading and in the third.
-  How the sources behave over months is not known yet.
+  addresses was the same each time, while the page of one of them
+  (econlib.org) was a different file each time. How the sources behave over months is not known yet.
 - No text of a source is stored: the hash tells that a text changed, not what changed in it. Offline nothing can say
   whether a hash is right; that takes another reading.
 - A source can have several addresses, and the ledger does not say in which one a quotation was found. When it leaves

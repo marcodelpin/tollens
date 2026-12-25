@@ -396,7 +396,7 @@ in [`ANALYSIS-TEMPLATE.it.md`](ANALYSIS-TEMPLATE.it.md).
   citazione senza riga in `tools/quotes.tsv`; `tools/quotes.py --fetch` scarica le fonti, trova le
   parole e stampa ciò che nella frase le precede e le segue. Il registro contiene impronte (hash), mai
   il testo di una fonte. `tools/source-copies.tsv` registra quale copia di ogni fonte è stata letta, così una lettura
-  successiva distingue una fonte cambiata da una lettura cambiata ([ADR 0010](adr/0010-source-copies.it.md)). Un taglio, una negazione o una condizione prima della citazione, e una fonte che
+  successiva può spesso distinguere una fonte cambiata da una lettura cambiata ([ADR 0010](adr/0010-source-copies.it.md)). Un taglio, una negazione o una condizione prima della citazione, e una fonte che
   non è fra quelle indicate accanto, richiedono ciascuno un motivo nel registro. Due etichette tolgono un
   testo dalla ricerca: "translation" (traduzione), solo in una pagina italiana e con il testo inglese che
   traduce; e "not a quotation" (non è una citazione), con un motivo che nessun altro testo della pagina ha.

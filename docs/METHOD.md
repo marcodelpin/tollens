@@ -364,7 +364,7 @@ the checklist are in [`ANALYSIS-TEMPLATE.md`](ANALYSIS-TEMPLATE.md).
   with no line in `tools/quotes.tsv`; `tools/quotes.py --fetch` downloads the sources, finds the
   words and prints what stands before and after them in the sentence. The ledger holds hashes, never
   the text of a source. `tools/source-copies.tsv` records which copy of each source was read, so that a later
-  run can tell a source that changed from a reading that did ([ADR 0010](adr/0010-source-copies.md)). A cut, a denial or condition before the quotation, and a source that is not one
+  run can often tell a source that changed from a reading that did ([ADR 0010](adr/0010-source-copies.md)). A cut, a denial or condition before the quotation, and a source that is not one
   named beside it each need a reason in the ledger. Two labels take a text out of the look-up:
   "translation", only on an Italian page, with the English text it translates; and "not a quotation",
   with a reason that no other text of the page has. `--fetch` looks the words of both up too, and

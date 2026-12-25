@@ -33,14 +33,14 @@ l'impronta del testo che se ne ricava, una volta per ogni indirizzo, per le ragi
    quel giorno ed è la copia registrata.
 6. Una copia cambiata si registra solo quando ogni citazione del registro in essa è stata cercata ed è come
    registrata. Fino ad allora resta la riga vecchia, perché nomina la copia su cui il registro è stato controllato.
-   Una pagina archiviata non prende il posto di quella viva.
+   Una pagina archiviata non prende il posto di quella viva, e una pagina viva sostituisce quella archiviata.
 7. Senza rete, `verify.sh` fallisce quando una fonte in cui sono state trovate citazioni non ha una copia registrata,
    anche se manca l'intero file.
 
 ## Conseguenze
 
 - Misurato il 25 dicembre 2026, con tre letture in un quarto d'ora: il testo dei 16 indirizzi registrati era ogni
-  volta lo stesso, mentre uno dei 19 file era diverso nella seconda lettura e nella terza. Come si comportano le fonti
+  volta lo stesso, mentre la pagina di uno di essi (econlib.org) era ogni volta un file diverso. Come si comportano le fonti
   nel corso dei mesi non si sa ancora.
 - Il testo di una fonte non viene conservato: l'impronta dice che un testo è cambiato, non che cosa è cambiato. Senza
   rete niente può dire se un'impronta è giusta: serve un'altra lettura.

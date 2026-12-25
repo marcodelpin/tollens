@@ -101,6 +101,7 @@ import topics as config  # noqa: E402
 
 LEDGER = "tools/quotes.tsv"
 COPIES = "tools/source-copies.tsv"
+ARCHIVE = "https://web.archive.org/web/"
 COPY_HEADER = ["address", "copy", "words", "reader", "date", "read_at"]
 READER = "1"  # goes up when plain_text or Source takes another text out of the same download (a test holds it)
 HEADER = ["page", "source", "hash", "result", "before", "goes_on", "date", "reason"]
@@ -348,7 +349,7 @@ def read_copies(root, today=None):
         row = dict(zip(COPY_HEADER, cells), line=i)
         if (len(cells) != len(COPY_HEADER) or not re.match(r"https?://", row["address"]) or row["address"] in rows
                 or not re.fullmatch(r"[0-9a-f]{24}", row["copy"]) or not re.fullmatch(r"[1-9]\d*", row["words"])
-                or not row["reader"].isdigit() or int(row["reader"]) > int(READER) or not real_day(row["date"], today)
+                or not re.fullmatch(r"[0-9]+", row["reader"]) or int(row["reader"]) > int(READER) or not real_day(row["date"], today)
                 or not re.fullmatch(r"-|https?://\S+", row["read_at"])):
             problems.append(f"BAD COPY {COPIES}:{i}: a column, the date, the reader, or the same address twice")
             continue
@@ -752,7 +753,7 @@ class Fetcher:
             target = self.address(url)
             data, kind = self.get(target)
             if data is None and "archive.org" not in target:
-                target = "https://web.archive.org/web/2025id_/" + target
+                target = ARCHIVE + "2025id_/" + target
                 data, kind = self.get(target)
             text = "" if data is None else plain_text(data, kind)
             self.memory[url] = "not fetched" if data is None else Source(text) if len(text) > 500 else "unreadable"
@@ -873,17 +874,19 @@ class Copies:
         return "-" if at == url else at
 
     def state(self, url):
-        """"same", "changed", "new" (no line), "reader" and "elsewhere" (not comparable), or "unread"."""
+        """"same", "changed", "new" (no line), "unread", or not comparable: "elsewhere" (an archived page now, the live one in the line),
+        "moved" (another address, and not an archived page in the place of a live one), "reader"."""
         if url not in self.now and not isinstance(self.get(url), Source):
             return "unread"
         row = self.old.get(url)
         if not row:
             return "new"
-        if row["reader"] != READER:
-            return "reader"
-        if row["copy"] == copy_of(self.now[url]):
+        at = self.read_at(url)
+        if row["reader"] == READER and row["copy"] == copy_of(self.now[url]):
             return "same"
-        return "changed" if row["read_at"] == self.read_at(url) else "elsewhere"
+        if row["read_at"] != at:
+            return "elsewhere" if at.startswith(ARCHIVE) else "moved"
+        return "changed" if row["reader"] == READER else "reader"
 
     def since(self, urls):
         """Whose the change is, when a result is not the recorded one. urls: every address of the source the ledger names.
@@ -894,7 +897,7 @@ class Copies:
             return f"; the source changed since {min(changed)}"
         if urls and set(states.values()) == {"same"}:
             return f"; the source is the same copy as on {max(self.old[u]['date'] for u in urls)}: the change is ours"
-        why = {"unread": "not read today", "new": "with no copy recorded", "reader": "recorded by another reader", "elsewhere": "read at another address"}
+        why = {"unread": "not read today", "new": "with no copy recorded", "reader": "recorded by another reader", "elsewhere": "read at another address", "moved": "read at another address"}
         return "; whose change it is cannot be told: " + (", ".join(sorted({why[x] for x in states.values() if x != "same"})) or "no address")
 
     def unsettled(self, urls):
@@ -917,9 +920,11 @@ class Copies:
                 out.append(f"SOURCE CHANGED {url}: since {row['date']}, {row['words']} words then, {len(self.now[url].spans)} now; quotations in it: {tail}")
             elif state == "elsewhere":
                 out.append(f"READ AT ANOTHER ADDRESS {url}: {self.read_at(url)}, not {row['read_at']}; the copy of {row['date']} stays; quotations in it: {tail}")
+            elif state == "moved":
+                out.append(f"READ AT ANOTHER ADDRESS {url}: {self.read_at(url)}, not {row['read_at']}; quotations in it: {tail}")
             elif state == "reader":
                 out.append(f"READ BY ANOTHER VERSION {url}: {row['reader']} then, {READER} now; quotations in it: {tail}")
-            if state in ("new", "changed", "reader") and url in self.elsewhere:
+            if state in ("new", "changed", "moved", "reader") and url in self.elsewhere:
                 out.append(f"NOT RECORDED {url}: a topic that was not read uses it too")
         return out
 
@@ -927,7 +932,7 @@ class Copies:
         """A copy is recorded when every quotation the ledger has in it was looked up and is as recorded; else its line stays."""
         rows = dict(self.old)
         for url, source in self.now.items():
-            if self.good[url] and url not in self.bad and url not in self.elsewhere and self.state(url) in ("new", "changed", "reader"):
+            if self.good[url] and url not in self.bad and url not in self.elsewhere and self.state(url) in ("new", "changed", "moved", "reader"):
                 rows[url] = dict(address=url, copy=copy_of(source), words=str(len(source.spans)), reader=READER,
                                  date=getattr(source, "date", self.today), read_at=self.read_at(url))
         with open(os.path.join(self.root, COPIES), "w", encoding="utf-8", newline="\n") as fh:
