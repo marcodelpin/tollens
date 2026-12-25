@@ -53,15 +53,20 @@ No text of a source is stored.
 The copies, tools/source-copies.tsv, tab-separated, one line for each address in which a quotation was found: address, copy
 (a hash of the text taken out of the download), words (how many it has), reader (the version of the code that takes
 the text out), date (the day of the download), read_at (the address of the text, when it is another: a text file
-beside a scan, an archived page; else "-"). The hash is of the text and not of the file, because menus, scripts and
-dates change at every download. --fetch compares:
+beside a scan, an archived page; else "-"). The hash is of the text and not of the file: the code of a page (scripts,
+styles, attributes) can change at every download with the same text. A menu or a date that a reader of the page sees is
+text, and a change of it is reported as a change of the source. --fetch compares:
           NO COPY RECORDED         the address has no line yet
           SOURCE CHANGED           the text is not the one recorded; how many of its quotations are as recorded
           READ BY ANOTHER VERSION  the line was written by another reader and cannot be compared
-and a quotation that is NOT FOUND or LEDGER DIFFERS says whether its source is the same copy as before. --write
-records the copy of an address whose quotations are all as recorded. Offline: NO COPY (a source with quotations found
-and no line for any of its addresses), BAD COPY, and GONE (an address that no covered page names). Without the file
-the offline check says so and asks for nothing.
+          READ AT ANOTHER ADDRESS  another text, read elsewhere than the recorded one (an archived page): not compared
+          NOT READ TODAY           an address with a line could not be read
+and a quotation that is NOT FOUND or LEDGER DIFFERS says whether its source changed. "The change is ours" is said only
+when every address of the source the ledger names was read and is the copy recorded. --write records the copy of an
+address whose quotations are all as recorded, and not that of an address used by a topic left out with --only.
+Offline: NO COPY (a source with quotations found and no line for any of its addresses), OLD READER, BAD COPY, and GONE
+(an address that no covered page names). Whether a hash is right is seen only by reading the source again. When a
+source has several addresses, the ledger does not say in which one a quotation was found.
 
 Results of the ledger: `whole`; `starts late`,
 `ends early`, `elided`, joined by "; " when more than one holds; and, not checked: `not found`, `not fetched`,
@@ -319,7 +324,17 @@ def copy_of(source):
     return hashlib.blake2b(source.text.encode("utf-8"), digest_size=12).hexdigest()
 
 
-def read_copies(root):
+def real_day(text, today=None):
+    """A day that exists, not before this record was thought of and not after tomorrow (the clock of the writer may be ahead)."""
+    try:
+        day = datetime.date.fromisoformat(text) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) else None
+    except ValueError:
+        day = None
+    last = datetime.date.fromisoformat(today) if today else datetime.date.today()
+    return bool(day) and datetime.date(2026, 12, 22) <= day <= last + datetime.timedelta(days=1)
+
+
+def read_copies(root, today=None):
     """({address: row} or None without the file, problems)."""
     if not os.path.exists(os.path.join(root, COPIES)):
         return None, []
@@ -332,9 +347,10 @@ def read_copies(root):
             continue
         row = dict(zip(COPY_HEADER, cells), line=i)
         if (len(cells) != len(COPY_HEADER) or not re.match(r"https?://", row["address"]) or row["address"] in rows
-                or not re.fullmatch(r"[0-9a-f]{24}", row["copy"]) or not row["words"].isdigit()
-                or not re.fullmatch(r"\d+", row["reader"]) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["date"])):
-            problems.append(f"BAD COPY {COPIES}:{i}: a column, or the same address twice")
+                or not re.fullmatch(r"[0-9a-f]{24}", row["copy"]) or not re.fullmatch(r"[1-9]\d*", row["words"])
+                or not row["reader"].isdigit() or int(row["reader"]) > int(READER) or not real_day(row["date"], today)
+                or not re.fullmatch(r"-|https?://\S+", row["read_at"])):
+            problems.append(f"BAD COPY {COPIES}:{i}: a column, the date, the reader, or the same address twice")
             continue
         rows[row["address"]] = row
     return rows, problems
@@ -352,13 +368,15 @@ def topic_urls(root, topic):
 def check_copies(root, covered, ledger):
     """(problems, report lines) of tools/source-copies.tsv, offline."""
     copies, problems = read_copies(root)
+    used = {r["source"] for rows in ledger.values() for r in rows if parts_of(r["result"]) <= FOUND}
     if copies is None:
-        return [], [f"quotes: no {COPIES}, the copies of the sources are not recorded"]
+        return [f"NO COPY {', '.join(sorted(used))}: quotations were found in them, and there is no {COPIES}"] if used else [], []
+    problems += [f"OLD READER {COPIES}:{r['line']}: read by version {r['reader']}, now {READER}: record the copy again (--fetch --write)"
+                 for r in copies.values() if r["reader"] != READER]
     named = {}
     for topic in covered:
         for fid, urls in topic_urls(root, topic).items():
             named[fid] = named.get(fid, []) + urls
-    used = {r["source"] for rows in ledger.values() for r in rows if parts_of(r["result"]) <= FOUND}
     problems += [f"NO COPY {fid}: quotations were found in it, and none of its addresses is in {COPIES}"
                  for fid in sorted(used) if fid in named and not any(u in copies for u in named[fid])]
     known = {u for urls in named.values() for u in urls}
@@ -760,14 +778,16 @@ def examine(quote, near, urls, get):
     return states.get(fid, "not found"), fid, None
 
 
-def fetch(root, topics, get, write=False, today=None):
+def fetch(root, topics, get, write=False, today=None, covered=None):
     """(report lines, problems): every quotation of the topics looked up in its source."""
     today = today or datetime.date.today().isoformat()
     ledger, _ = read_ledger(root)
     report, problems = [], []
-    seen = Copies(root, get, today)
+    left_out = {u for t in covered or () if t not in topics for urls in topic_urls(root, t).values() for u in urls}
+    seen, addresses = Copies(root, get, today, left_out), {}
     for topic in topics:
         urls = topic_urls(root, topic)
+        addresses.update((u, 1) for more in urls.values() for u in more)
         for rel in topic_pages(root, topic):
             old = {r["hash"]: r for r in ledger.get(rel, [])}
             new, done, last = [], set(), []
@@ -807,8 +827,8 @@ def fetch(root, topics, get, write=False, today=None):
                 found = (fid, result, hit.before, goes_on)
                 if row and (row["source"], row["result"], row["before"], row["goes_on"]) != found:
                     problems.append(f"LEDGER DIFFERS {where}: {result}, before it: {hit.before}, goes on: {goes_on}; "
-                                    f"{LEDGER}:{row['line']} says {row['source']} {row['result']}, {row['before']}, {row['goes_on']}{seen.since([address])}")
-                    seen.unsettled([address])
+                                    f"{LEDGER}:{row['line']} says {row['source']} {row['result']}, {row['before']}, {row['goes_on']}{seen.since(urls.get(row['source'], []))}")
+                    seen.unsettled([address, *urls.get(row["source"], [])])
                 else:
                     seen.good[address] += 1
                 if not row and word == "CONDITION CUT":
@@ -820,19 +840,23 @@ def fetch(root, topics, get, write=False, today=None):
                 new.append(row or dict(page=rel, source=fid, hash=key, result=result, before=hit.before, goes_on=goes_on,
                                        date=today, reason=""))
             ledger[rel] = new
-    report += seen.lines()
+    report += seen.lines(addresses)
+    if seen.broken:
+        problems += seen.broken + ([f"NOTHING RECORDED in {COPIES}: a line of it cannot be read, and writing would lose it"] if write else [])
     if write:
         save(root, ledger)
-        seen.save()
+        if not seen.broken:
+            seen.save()
     return report, problems
 
 
 class Copies:
-    """The sources as they are read now beside the copies recorded before."""
+    """The sources as they are read now beside the copies recorded before. elsewhere: addresses used by covered topics left out of this run."""
 
-    def __init__(self, root, get, today):
-        self.root, self.fetch, self.today = root, get, today
-        self.old = read_copies(root)[0] or {}
+    def __init__(self, root, get, today, elsewhere=()):
+        self.root, self.fetch, self.today, self.elsewhere = root, get, today, set(elsewhere)
+        old, self.broken = read_copies(root, today)
+        self.old = old or {}
         self.now, self.good, self.bad = {}, collections.Counter(), set()
 
     def get(self, url):
@@ -844,50 +868,68 @@ class Copies:
     def has(self, url, quote):
         return url in self.now and bool(look_up(quote, self.now[url]))
 
+    def read_at(self, url):
+        at = getattr(self.now[url], "read_at", url)
+        return "-" if at == url else at
+
     def state(self, url):
-        """"new", "same", "changed", "reader" (not comparable) or "unread"."""
-        if url not in self.now:
+        """"same", "changed", "new" (no line), "reader" and "elsewhere" (not comparable), or "unread"."""
+        if url not in self.now and not isinstance(self.get(url), Source):
             return "unread"
         row = self.old.get(url)
         if not row:
             return "new"
-        return "reader" if row["reader"] != READER else "same" if row["copy"] == copy_of(self.now[url]) else "changed"
+        if row["reader"] != READER:
+            return "reader"
+        if row["copy"] == copy_of(self.now[url]):
+            return "same"
+        return "changed" if row["read_at"] == self.read_at(url) else "elsewhere"
 
     def since(self, urls):
-        """What the copy says about a result that is not the recorded one."""
-        for state, words in (("changed", "the source changed since {}"), ("same", "the source is the same copy as on {}: the change is ours")):
-            for url in urls:
-                if self.state(url) == state:
-                    return "; " + words.format(self.old[url]["date"])
-        return ""
+        """Whose the change is, when a result is not the recorded one. urls: every address of the source the ledger names.
+        It is ours only when all of them were read and are the copies recorded."""
+        states = {u: self.state(u) for u in urls}
+        changed = [self.old[u]["date"] for u in urls if states[u] == "changed"]
+        if changed:
+            return f"; the source changed since {min(changed)}"
+        if urls and set(states.values()) == {"same"}:
+            return f"; the source is the same copy as on {max(self.old[u]['date'] for u in urls)}: the change is ours"
+        why = {"unread": "not read today", "new": "with no copy recorded", "reader": "recorded by another reader", "elsewhere": "read at another address"}
+        return "; whose change it is cannot be told: " + (", ".join(sorted({why[x] for x in states.values() if x != "same"})) or "no address")
 
     def unsettled(self, urls):
         self.bad.update(urls)
 
-    def lines(self):
+    def lines(self, urls):
+        """The addresses of the topics read, those that have a line or a quotation."""
         out = []
-        for url in self.now:
-            state, count = self.state(url), self.good[url]
-            if not count and url not in self.old:
+        for url in urls:
+            if not self.good[url] and url not in self.old:
                 continue
-            words = len(self.now[url].spans)
+            state, row = self.state(url), self.old.get(url)
+            count = self.good[url]
             tail = f"not all as recorded, {count} are" if url in self.bad else f"all {count} as recorded"
-            if state == "new":
-                out.append(f"NO COPY RECORDED {url}: {words} words")
+            if state == "unread":
+                out.append(f"NOT READ TODAY {url}: the copy of {row['date']} stays")
+            elif state == "new":
+                out.append(f"NO COPY RECORDED {url}: {len(self.now[url].spans)} words")
             elif state == "changed":
-                out.append(f"SOURCE CHANGED {url}: since {self.old[url]['date']}, {self.old[url]['words']} words then, {words} now; quotations in it: {tail}")
+                out.append(f"SOURCE CHANGED {url}: since {row['date']}, {row['words']} words then, {len(self.now[url].spans)} now; quotations in it: {tail}")
+            elif state == "elsewhere":
+                out.append(f"READ AT ANOTHER ADDRESS {url}: {self.read_at(url)}, not {row['read_at']}; the copy of {row['date']} stays; quotations in it: {tail}")
             elif state == "reader":
-                out.append(f"READ BY ANOTHER VERSION {url}: {self.old[url]['reader']} then, {READER} now; quotations in it: {tail}")
+                out.append(f"READ BY ANOTHER VERSION {url}: {row['reader']} then, {READER} now; quotations in it: {tail}")
+            if state in ("new", "changed", "reader") and url in self.elsewhere:
+                out.append(f"NOT RECORDED {url}: a topic that was not read uses it too")
         return out
 
     def save(self):
-        """A copy is recorded when every quotation found in it is as recorded; the others keep their line."""
+        """A copy is recorded when every quotation the ledger has in it was looked up and is as recorded; else its line stays."""
         rows = dict(self.old)
         for url, source in self.now.items():
-            if self.good[url] and url not in self.bad and self.state(url) != "same":
-                at = getattr(source, "read_at", url)
+            if self.good[url] and url not in self.bad and url not in self.elsewhere and self.state(url) in ("new", "changed", "reader"):
                 rows[url] = dict(address=url, copy=copy_of(source), words=str(len(source.spans)), reader=READER,
-                                 date=getattr(source, "date", self.today), read_at="-" if at == url else at)
+                                 date=getattr(source, "date", self.today), read_at=self.read_at(url))
         with open(os.path.join(self.root, COPIES), "w", encoding="utf-8", newline="\n") as fh:
             fh.write("\t".join(COPY_HEADER) + "\n")
             for _, row in sorted(rows.items()):
@@ -933,7 +975,7 @@ def main(argv=None):
         print("\n".join(problems + report))
         print(f"quotes: {len(problems)} problem(s)")
         return 1 if problems else 0
-    report, problems = fetch(root, topics, Fetcher(args.cache).source, args.write)
+    report, problems = fetch(root, topics, Fetcher(args.cache).source, args.write, covered=covered_topics(root))
     print("\n".join(report + ["", "TO SETTLE:"] + problems))
     print(f"quotes: {len(problems)} to settle")
     return 1 if problems else 0

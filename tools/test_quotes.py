@@ -33,7 +33,7 @@ def page(*lines):
     return "# t\n\n" + "\n\n".join(lines) + f"\n\n## Sources\n\n- F0001: Letter, {LETTER}\n- F0002: Scan, {SCAN}\n"
 
 
-GOLDEN = "c67e23d0b0e229d31e981e73"
+GOLDEN = "fa2d2929dae9e6ee0aa606bc"
 
 
 class Base(unittest.TestCase):
@@ -55,7 +55,9 @@ class Base(unittest.TestCase):
         return [page, fid, quotes.digest(quote), result, before, goes_on, "2026-12-22", reason]
 
     def check(self):
-        return quotes.check(self.root, ["topic"])
+        """Without the copies of the sources, which have their own tests."""
+        problems, report = quotes.check(self.root, ["topic"])
+        return [p for p in problems if not p.startswith("NO COPY")], report
 
     def fetch(self, write=False):
         return quotes.fetch(self.root, ["topic"], source, write, "2026-12-22")
@@ -438,20 +440,114 @@ class Fetch(Base):
         self.write(quotes.COPIES, text)
         self.assertTrue(any(x.startswith("READ BY ANOTHER VERSION") for x in self.fetch()[0]))
 
+    def offline(self):
+        return quotes.check(self.root, ["topic"])[0]
+
+    def line(self, **change):
+        row = dict(address=LETTER, copy="0" * 24, words="9", reader=quotes.READER, date="2026-12-25", read_at="-", **{})
+        row.update(change)
+        self.write(quotes.COPIES, "\t".join(quotes.COPY_HEADER) + "\n" + "\t".join(row[c] for c in quotes.COPY_HEADER) + "\n")
+
     def test_offline_every_source_used_has_a_copy(self):
         self.write("topic/README.md", page(f'F0001: "{FULL}"'))
         self.ledger(self.row(FULL))
-        self.assertEqual(self.check()[0], [])
-        self.assertTrue(any("no tools/source-copies.tsv" in x for x in self.check()[1]))
+        self.assertTrue(self.offline()[0].startswith("NO COPY F0001"), "without the file")
+        self.line()
+        self.assertEqual(self.offline(), [])
+        self.write(quotes.COPIES, "\t".join(quotes.COPY_HEADER) + "\n")
+        self.assertTrue(self.offline()[0].startswith("NO COPY F0001"))
+        self.line(address="https://example.org/gone")
+        self.assertEqual([x.split()[0] for x in self.offline()], ["NO", "GONE"])
+        for change in (dict(date="1999-01-01"), dict(date="2099-01-01"), dict(date="2026-99-99"), dict(words="0"), dict(reader="999"),
+                       dict(read_at="nowhere"), dict(copy="x")):
+            self.line(**change)
+            self.assertTrue(self.offline()[0].startswith("BAD COPY"), change)
+        with_old = quotes.READER
+        quotes.READER = str(int(with_old) + 1)
+        try:
+            self.line(reader=with_old)
+            self.assertTrue(self.offline()[0].startswith("OLD READER"))
+        finally:
+            quotes.READER = with_old
+
+    def test_a_ledger_with_nothing_found_needs_no_file(self):
+        self.write("topic/README.md", page('"word"'))
+        self.ledger(self.row("word", "not a quotation", reason="a word", fid="-"))
+        self.assertEqual(self.offline(), [])
+
+    def two(self, texts):
+        """A topic whose F0001 is at two addresses; texts: {address: text or a word for no text}"""
+        other = "https://example.org/second.html"
+        self.write("topic/README.md", page(f'F0001: "{FULL}"').replace(f"Letter, {LETTER}", f"Letter, {LETTER} and {other}"))
+
+        def get(url):
+            t = texts.get(url, "unreadable")
+            return t if t in ("unreadable", "not fetched") else quotes.Source(t)
+        return other, get
+
+    def test_the_change_is_ours_only_when_all_was_read_and_is_the_same(self):
+        good = source(LETTER).text
+        texts = {LETTER: good, "https://example.org/second.html": good + " More."}
+        other, get = self.two(texts)
+        self.ledger(self.row(FULL))
+        run = lambda write=False: quotes.fetch(self.root, ["topic"], get, write, "2026-12-25")
+        run(True)
+        self.ledger(self.row(FULL, "starts late"))
+        self.assertIn("with no copy recorded", run()[1][0])
+        self.line(copy=quotes.copy_of(quotes.Source(good)))
+        with open(os.path.join(self.root, quotes.COPIES), "a", encoding="utf-8") as fh:
+            fh.write("\t".join([other, quotes.copy_of(quotes.Source(good + " More.")), "9", quotes.READER, "2026-12-25", "-"]) + "\n")
+        self.assertIn("the change is ours", run()[1][0])
+        texts[LETTER] = "not fetched"
+        self.assertIn("cannot be told: not read today", run()[1][0])
+        texts[LETTER] = "The words have left this page. " * 40
+        self.assertIn("the source changed since 2026-12-25", run()[1][0])
+        before = self.copies()[0]
+        run(True)
+        self.assertEqual(self.copies()[0], before, "neither address is recorded while the quotation is to settle")
+
+    def test_only_does_not_record_what_another_topic_uses(self):
+        os.makedirs(os.path.join(self.root, "second"))
+        for d in ("topic", "second"):
+            self.write(d + "/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL), self.row(FULL, page="second/README.md"))
+        get = lambda url: source(url)
+        report, _ = quotes.fetch(self.root, ["topic"], get, True, "2026-12-25", covered=["topic", "second"])
+        self.assertTrue(any(x.startswith("NOT RECORDED " + LETTER) for x in report))
+        self.assertEqual(self.copies()[0], {})
+        quotes.fetch(self.root, ["topic", "second"], get, True, "2026-12-25", covered=["topic", "second"])
+        self.assertEqual(list(self.copies()[0]), [LETTER])
+
+    def test_an_archived_page_does_not_take_the_place_of_the_live_one(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL))
         self.fetch(write=True)
-        self.assertEqual(self.check()[0], [])
-        head = "\t".join(quotes.COPY_HEADER)
-        self.write(quotes.COPIES, head + "\n")
-        self.assertTrue(self.check()[0][0].startswith("NO COPY F0001"))
-        good = "\t".join(["https://example.org/gone", "0" * 24, "9", quotes.READER, "2026-12-22", "-"])
-        self.write(quotes.COPIES, f"{head}\n{good}\nx\ty\n")
-        words = sorted(x.split()[0] + " " + x.split()[1] for x in self.check()[0])
-        self.assertEqual(words, ["BAD COPY", "GONE tools/source-copies.tsv:2:", "NO COPY"])
+        kept = self.copies()[0]
+
+        def get(url):
+            s = quotes.Source(source(LETTER).text + " Archived.") if url == LETTER else "unreadable"
+            if url == LETTER:
+                s.read_at = "https://archive.example/x"
+            return s
+        report, problems = quotes.fetch(self.root, ["topic"], get, True, "2026-12-25")
+        self.assertTrue(any(x.startswith("READ AT ANOTHER ADDRESS") for x in report))
+        self.assertEqual((problems, self.copies()[0]), ([], kept))
+
+    def test_a_line_that_cannot_be_read_is_not_lost(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL))
+        self.write(quotes.COPIES, "\t".join(quotes.COPY_HEADER) + "\nx\ty\n")
+        _, problems = self.fetch(write=True)
+        self.assertEqual([x.split()[0] for x in problems], ["BAD", "NOTHING"])
+        with open(os.path.join(self.root, quotes.COPIES), encoding="utf-8") as fh:
+            self.assertIn("x\ty", fh.read())
+
+    def test_an_address_that_is_not_read_is_named(self):
+        self.write("topic/README.md", page(f'F0001: "{FULL}"'))
+        self.ledger(self.row(FULL, "not fetched", reason="gone"))
+        self.line()
+        report, _ = quotes.fetch(self.root, ["topic"], lambda url: "not fetched", False, "2026-12-25")
+        self.assertTrue(any(x.startswith("NOT READ TODAY " + LETTER) for x in report))
 
     def test_ledger_that_says_more_than_the_source(self):
         self.write("topic/README.md", page(f'F0001: "{CUT}"'))
@@ -493,9 +589,14 @@ class Text(unittest.TestCase):
             self.assertEqual(len(calls), 2, "the address and its archived copy, once each")
 
     def test_the_version_of_the_reader_goes_up_with_the_reader(self):
-        """The copies are compared by the text that plain_text and Source take out of a download. When this fails, the text taken out
-        has changed: raise quotes.READER, put the new value here, and record the copies again (--fetch --write)."""
-        page_, scan = HTML.encode("utf-8"), b"one sen-\ntence that\n\n42 HEAD OF PAGE\n\ngoes on [3].\n\nNext.\r\n"
+        """The copies are compared by the text that plain_text takes out of a download. When this fails, the text of the samples has
+        changed: raise quotes.READER, put the new value here, and record the copies again (--fetch --write). It sees only what the
+        samples have in them: whoever changes the reader raises the version."""
+        strip = quotes.Strip
+        tags = "".join(f"<{t}>in {t}</{t}> after {t} " for t in sorted(strip.BLOCK | strip.SKIP | {"td", "dd", "dt", "h4", "title", "a", "em", "nav"}))
+        page_ = HTML.encode("utf-8") + f"<p>{tags}a<br>b n<sup>12</sup> e<sup>th</sup> co\u00adop [123] [1234] &amp; \u2019</p>".encode("utf-8")
+        scan = (b"one sen-\ntence that\n\n42 HEAD OF PAGE\n\ngoes on [3].\n\nNext.\r\n\r\nA para-\r\ngraph; broken\n\nhere, but not.\n\nhere "
+                + b"X" * 80 + b"\n\n17\n\nend \xe8")
         out = quotes.plain_text(page_, "text/html") + "\x00" + quotes.plain_text(scan, "text/plain")
         self.assertEqual((quotes.READER, quotes.copy_of(quotes.Source(out))), ("1", GOLDEN))
 
